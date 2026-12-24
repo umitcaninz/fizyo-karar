@@ -133,6 +133,7 @@ h1,h2,h3{font-family:var(--bas);font-weight:500;letter-spacing:-.04em;line-heigh
 .sahne .soz .tirnak{font-family:var(--bas);font-size:1.45rem;letter-spacing:-.03em;line-height:1.12;font-weight:500}
 .sahne .soz span{color:var(--bordo2);font-size:15px;display:block;margin-bottom:3px}
 .sahne .dikkat{position:absolute;left:24px;right:24px;bottom:14px;z-index:2;display:flex;justify-content:space-between;gap:30px;align-items:end;font-size:15px;pointer-events:none}
+.sahne .dikkat button{pointer-events:auto}
 .sahne .dikkat p:first-child{max-width:36em;font-size:1rem}
 .sahne .dikkat p:last-child{color:var(--bordo2);text-align:right;font-size:13px;flex:none}
 .sahne.yazili{display:grid;align-content:center;padding:4vh 8% 10vh;gap:1.4rem}
@@ -326,3 +327,5 @@ body.dayanakli .eksikdoz { display: block }
 .alan.genis{grid-column:1/-1}.alan .isa{color:var(--bordo2);font-size:15px;margin-top:.5em}
 .ilet{line-height:1.4}
 .eksik{list-style:none;padding:0;margin:.4rem 0 1.6rem}.eksik li{padding:.55rem 0;border-top:1px solid #e3cfd6;font-size:1.1rem}
+/* sesli okuma: okunan satır */
+.okunuyor{background:var(--gul);box-shadow:0 0 0 6px var(--gul)}

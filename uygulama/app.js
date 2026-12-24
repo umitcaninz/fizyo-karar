@@ -1,15 +1,15 @@
-import { durum, kararHasta, hastaYap, metinSuz } from '../js/karar.js?v=d5dadd0574';
-import { ILETISIM, ILETISIM_NOT, TEDAVI, gozlem, gozlemGoster, iletisimDurum, iletisimSorulur, iletisimYaz, komutGirdisi, muayeneNot } from '../js/iletisim.js?v=d5dadd0574';
-import { TARAF, taraflar, ikiYanli, nesne, oku, yaz, yeniHasta, sayiOku, bant, deger, yetiYanlari, hamHesapla, sirada, kosulTutar, tarafGirdi, tarafYaz, formAlanlari, hesaplananlar, celiski, tuhafSayi, yeniSeans } from '../js/hasta.js?v=d5dadd0574';
-import { YETI, KAS, EKIPMAN, BOLGE, SONUCLAR, SOZLUK } from '../kaynak/ortak.mjs?v=d5dadd0574';
-import { Sahne, modeldeVar } from '../js/uc.js?v=d5dadd0574';
-import * as depo from '../js/depo.js?v=d5dadd0574';
-import { anlat, sorular, adi, nerede, acan, ilkPlan } from '../js/pratik.js?v=d5dadd0574';
-import { latince, latinceYap, EK_SOZLUK } from '../js/terim.mjs?v=d5dadd0574'; import { kartAdla } from '../js/kart-ad.mjs?v=d5dadd0574';
-import { RESIM } from '../js/figur.js?v=d5dadd0574'; import KONU_EK from '../js/konu-ek.mjs?v=d5dadd0574';
-import { tedaviHareketi, muayeneHareketi, adimHareketi, eklemYazi } from '../js/hareket.js?v=d5dadd0574';
-import { notYap, sema } from '../js/not.js?v=d5dadd0574';
-import { LISTE, notOku } from '../kaynak/notlar.mjs?v=d5dadd0574';
+import { durum, kararHasta, hastaYap, metinSuz } from '../js/karar.js?v=8b2993d6bd';
+import { ILETISIM, ILETISIM_NOT, TEDAVI, gozlem, gozlemGoster, iletisimDurum, iletisimSorulur, iletisimYaz, komutGirdisi, muayeneNot } from '../js/iletisim.js?v=8b2993d6bd';
+import { TARAF, taraflar, ikiYanli, nesne, oku, yaz, yeniHasta, sayiOku, bant, deger, yetiYanlari, hamHesapla, sirada, kosulTutar, tarafGirdi, tarafYaz, formAlanlari, hesaplananlar, celiski, tuhafSayi, yeniSeans } from '../js/hasta.js?v=8b2993d6bd';
+import { YETI, KAS, EKIPMAN, BOLGE, SONUCLAR, SOZLUK } from '../kaynak/ortak.mjs?v=8b2993d6bd';
+import { Sahne, modeldeVar } from '../js/uc.js?v=8b2993d6bd';
+import * as depo from '../js/depo.js?v=8b2993d6bd';
+import { anlat, sorular, adi, nerede, acan, ilkPlan } from '../js/pratik.js?v=8b2993d6bd';
+import { latince, latinceYap, EK_SOZLUK } from '../js/terim.mjs?v=8b2993d6bd'; import { kartAdla } from '../js/kart-ad.mjs?v=8b2993d6bd';
+import { seslendir } from '../js/ses.js?v=8b2993d6bd'; import { RESIM } from '../js/figur.js?v=8b2993d6bd'; import KONU_EK from '../js/konu-ek.mjs?v=8b2993d6bd';
+import { tedaviHareketi, muayeneHareketi, adimHareketi, eklemYazi } from '../js/hareket.js?v=8b2993d6bd';
+import { notYap, sema } from '../js/not.js?v=8b2993d6bd';
+import { LISTE, notOku } from '../kaynak/notlar.mjs?v=8b2993d6bd';
 
 const $ = (s, k = document) => k.querySelector(s), $$ = (s, k = document) => [...k.querySelectorAll(s)], ana = $('#ana');
 const e = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -251,9 +251,10 @@ function girdiHTML(g, x, isaret) {
   const arHTML = ar ? `<p class="isa arb">${g.yalnizAralik ? 'Gördüğünü seç' : 'Açıyı ölçmediysen gördüğünü seç'}</p><div class="kartlar${rs ? '' : ' duz'}">${ar.map((q, i) => `<button type="button" data-aralik="${i}" aria-pressed="${!!(dg && x >= q.enaz && x <= q.encok)}">${rs ? kartResmi(rs[i]) : ''}<b>${e(q.ad)}</b><small>${e(aralikAd(g, q))}</small></button>`).join('')}</div>` : '';
   const resimli = rs && !Array.isArray(rs) && g.secenekler ? `<div class="kartlar">${g.secenekler.map((q) => `<button type="button" data-deger="${e(q)}" aria-pressed="${x === q}">${rs[q] ? kartResmi(rs[q]) : ''}<b>${e(g.secenekAd?.[q] || q)}</b></button>`).join('')}</div>` : '';
   const ic = resimli || (g.yalnizAralik ? arHTML : '') || (g.puanlar ? `<div class="puan" role="group" aria-labelledby="l-${g.id}">${g.puanlar.map(([a, n], i) => `<button type="button" data-sayi="${g.enaz + i}" aria-pressed="${dg && x === g.enaz + i}"><i>${g.enaz + i}</i><span><b>${m(a)}</b><small>${e(n)}</small></span></button>`).join('')}</div>`
-    : g.tur === 'sayi' ? `<div class="adet"><button type="button" data-ad="-1" aria-label="Azalt">−</button><div><input type="number" step="any" inputmode="decimal" min="${g.enaz}" max="${g.encok}" aria-labelledby="l-${g.id}" value="${dg && !secili ? x : ''}"><span>${e(g.birim === 'puan' ? '' : g.birim || '')}</span></div><button type="button" data-ad="1" aria-label="Artır">+</button></div>${ar ? arHTML : g.bantlar ? `<div class="bant">${g.bantlar.map((q) => `<i class="b${q.renk || ''}${q === b ? ' var' : ''}"></i>`).join('')}</div><p class="bantad">${e(b?.ad || '')}</p>` : ''}<p class="hata" hidden></p>`
+    : g.tur === 'sayi' ? `<div class="adet"><button type="button" data-ad="-1" aria-label="Azalt">−</button><div><input type="number" step="any" inputmode="decimal" min="${g.enaz}" max="${g.encok}" aria-labelledby="l-${g.id}" value="${dg ? x : ''}"><span>${e(g.birim === 'puan' ? '' : g.birim || '')}</span></div><button type="button" data-ad="1" aria-label="Artır">+</button></div>${ar ? arHTML : g.bantlar ? `<div class="bant">${g.bantlar.map((q) => `<i class="b${q.renk || ''}${q === b ? ' var' : ''}"></i>`).join('')}</div><p class="bantad">${e(b?.ad || '')}</p>` : ''}<p class="hata" hidden></p>`
       : secim(g.ad, g.secenekler.map((q) => [q, g.secenekAd?.[q] || q]), x));
-  return `<div class="gir${D.secili === g.id ? ' etkin' : ''}" data-g="${g.id}" ${g.ham ? 'data-ham="1"' : ''}>${ad}${ic}${olmaz}</div>`;
+  const yak = secili && g.tur === 'sayi' && !g.yalnizAralik ? `<p class="isa">Kutudaki ${e(deger(g, x))} seçtiğin aralıktan yazıldı, yaklaşıktır. Ölçtüysen düzelt.</p>` : '';
+  return `<div class="gir${D.secili === g.id ? ' etkin' : ''}" data-g="${g.id}" ${g.ham ? 'data-ham="1"' : ''}>${ad}${ic}${yak}${olmaz}</div>`;
 }
 const yolKaydir = () => { const y = $('.yol'), s = $('.yol .simdi'); if (y && s) y.scrollTop = Math.max(0, s.offsetTop - y.clientHeight + s.offsetHeight + 90); };
 const kismi = (v, id) => { let q = false; JSON.stringify(v.kartlar, (k, y) => { if (y?.yeti === id && y.enaz === 'destekle') q = true; return y; }); return q; };
@@ -529,13 +530,25 @@ document.addEventListener('click', (o) => {
   } else if (is === 'tumu') { D.tumu = true; tazele(); }
   else if (is === 'dayanak') { document.body.classList.toggle('dayanakli'); d.textContent = document.body.classList.contains('dayanakli') ? 'Dayanakları gizle' : 'Hangi bilgi nereden geliyor, göster'; }
   else if (is === 'vaka-olc') { vakaOlc(v); tazele(); }
-  else if (is === 'dinle') { const S = speechSynthesis; if (S.speaking) { S.cancel(); return; } sesler().then((sl) => { const y = $('.yapilis'), t = [...y.querySelectorAll('dt,dd,.tirnak')].map((q) => { const c = q.cloneNode(true); c.querySelectorAll('.s,.day').forEach((z) => z.remove()); return c.textContent; }).join('. '), u = new SpeechSynthesisUtterance(t); u.lang = 'tr-TR'; u.voice = sl.find((q) => q.lang.startsWith('tr')) || null; if (!u.voice) duyur('Bu bilgisayarda Türkçe ses yok', 4000); S.speak(u); }); }
+  else if (is === 'dinle') dinle();
   else if (is === 'seans') { const r = D.s.r, k = v.kartlar[r.sonuc]; delete h.yeniSeans; delete h.yineleOlc; h.seanslar.push({ tarih: new Date().toISOString(), kart: r.sonuc, bicim: r.bicim, taraf: r.taraf, yaklasik: structuredClone(h.yaklasik || {}), olcumler: Object.fromEntries(k.yenidenOlc.filter((q) => h.girdiler[q.girdi] !== undefined).map((q) => [q.girdi, structuredClone(h.girdiler[q.girdi])])) }); kaydet(); duyur('Seans kaydedildi'); ciz(); }
   else if (is === 'yeni-seans') { yeniSeans(v, D.v[h.konu].hesap, h); devam(); }
   else if (is === 'ekip-gordu') { h.seanslar.push({ tarih: new Date().toISOString(), kart: d.dataset.kart, hedefSonuc: 'ekip-gordu', olcumler: {} }); h.guvenlik = {}; devam(); }
 });
 // Tarayıcı ses listesini geç doldurur, ilk basışta boş gelebilir.
-const sesler = () => new Promise((ol) => { const S = speechSynthesis, l = S.getVoices(); if (l.length) return ol(l); const bit = () => ol(S.getVoices()); S.addEventListener('voiceschanged', bit, { once: true }); setTimeout(bit, 2000); });
+// Yapılışı satır satır okur; okunan satır belli olur, düğme durdurmaya döner
+function dinle() {
+  const l = $$('.yapilis dt, .yapilis dd, .yapilis .tirnak').filter((q) => q.offsetParent), blok = [];
+  const metin = (q) => { const c = q.cloneNode(true); c.querySelectorAll('.s,.day').forEach((z) => z.remove()); return c.textContent.replace(/\s+/g, ' ').trim(); };
+  for (let i = 0; i < l.length; i++) { const es = l[i].tagName === 'DT' && l[i + 1]?.tagName === 'DD' ? l[++i] : null, t = es ? `${metin(l[i - 1])}. ${metin(es)}` : metin(l[i]); if (t) blok.push([es || l[i], t]); }
+  seslendir(blok.map((q) => q[1]), (d, n) => {
+    for (const q of $$('.okunuyor')) q.classList.remove('okunuyor');
+    if (d === 'okuyor') blok[n]?.[0].classList.add('okunuyor');
+    for (const q of $$('[data-is=dinle]')) { q.textContent = d === 'okuyor' ? 'Okumayı durdur' : 'Yapılışı dinle'; q.setAttribute('aria-pressed', d === 'okuyor'); }
+    if (d === 'ses-yok') duyur('Bu bilgisayarda Türkçe ses yüklü değil. Sistem ayarlarından Türkçe ses ekle.', 6000);
+    if (d === 'baslamadi') duyur('Ses başlamadı. Tarayıcının sesi kapalı olabilir, yeniden dene.', 6000);
+  });
+}
 const formYenile = (v, id) => { const y = scrollY; cizForm(v); scrollTo(0, y); ($(`[data-g="${CSS.escape(id)}"] [aria-pressed=true]`) || $(`[data-g="${CSS.escape(id)}"] button`))?.focus({ preventScroll: true }); };
 const gBul = (d) => { const k = d.closest('[data-g]'), { v, hesap } = D.v[D.h.konu]; return k.dataset.ham ? hesap.HAM.find((q) => q.id === k.dataset.g) : v.girdiler.find((q) => q.id === k.dataset.g); };
 document.addEventListener('input', (o) => {

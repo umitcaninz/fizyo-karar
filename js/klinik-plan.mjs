@@ -1,6 +1,6 @@
 // Vaka pratiği şıklarının klinik plan satırları. Her satır kartın kendi bilgisinden kısaltıldı: pozisyon, elin yeri, uygulama, yük.
 // Yeni sayı, doz ya da kaynak eklenmez. Test her sayının kartta geçtiğini denetler. Anahtar: konu > kart > biçim, '*' öteki biçimler için.
-import EK from './konu-ek.mjs?v=d5dadd0574';
+import EK from './konu-ek.mjs?v=8b2993d6bd';
 export const PLAN = {
   bel: {
     yatistir: { 'kucuk-hareket-yuruyus': 'Supin, kalça ve diz ~90° fleksiyonda destekli ya da yan yatış. Pelvisten küçük amplitüdlü ağrısız salınım, ardından kısa ev içi yürüyüş. Yük yok', 'kucuk-hareket-yatakta': 'Supin, kalça ve diz ~90° fleksiyonda destekli. Aktif küçük pelvik tilt, dizleri yana yuvarlama, yatakta dönme. Yük yok', edilgen: 'Semptomu en çok azaltan yatış pozisyonu. Pelvisten pasif, küçük amplitüdlü salınım; aktif kasılma istenmez. Yük yok' },

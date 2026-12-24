@@ -1,7 +1,7 @@
 // Canlı üç boyutlu beden. Model: BodyParts3D, CC BY 4.0. Kas ve kemik yalnız sağ bacakta; sol taraf ayna görüntüsü.
-import * as T from '../uygulama/three/three.module.js?v=d5dadd0574';
-import { adres } from './depo.js?v=d5dadd0574';
-import { DUZ, EKLEM, N, agirliklar, uygula, nokta, ss } from './iskelet.js?v=d5dadd0574';
+import * as T from '../uygulama/three/three.module.js?v=8b2993d6bd';
+import { adres } from './depo.js?v=8b2993d6bd';
+import { DUZ, EKLEM, N, agirliklar, uygula, nokta, ss } from './iskelet.js?v=8b2993d6bd';
 
 const RAD = Math.PI / 180;
 const YER_ETIKET = { b: 'ayak', d: 'diz', k: 'kalca', y: 'kalca', om: 'omuz', oa: 'omuz', or: 'omuz', di: 'dirsek', on: 'bilek', el: 'bilek', pa: 'parmak', bf: 'boyun', by: 'boyun', bd: 'boyun', cn: 'boyun', gf: 'bel', gy: 'bel', gd: 'bel' };
