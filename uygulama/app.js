@@ -1,12 +1,12 @@
 import { durum, kararHasta, hastaYap, metinSuz } from '../js/karar.js';
-import { ILETISIM, ILETISIM_NOT, TEDAVI, gozlem, gozlemGoster, iletisimDurum, iletisimYaz, komutGirdisi, muayeneNot } from '../js/iletisim.js';
+import { ILETISIM, ILETISIM_NOT, TEDAVI, gozlem, gozlemGoster, iletisimDurum, iletisimSorulur, iletisimYaz, komutGirdisi, muayeneNot } from '../js/iletisim.js';
 import { TARAF, taraflar, ikiYanli, nesne, oku, yaz, yeniHasta, sayiOku, bant, deger, yetiYanlari, hamHesapla, sirada, kosulTutar, tarafGirdi, tarafYaz, formAlanlari, hesaplananlar, celiski, tuhafSayi, yeniSeans } from '../js/hasta.js';
 import { YETI, KAS, EKIPMAN, BOLGE, SONUCLAR, SOZLUK } from '../kaynak/ortak.mjs';
 import { Sahne, modeldeVar } from '../js/uc.js';
 import * as depo from '../js/depo.js';
 import { anlat, sorular, adi, nerede, acan, ilkPlan } from '../js/pratik.js';
 import { latince, latinceYap, EK_SOZLUK } from '../js/terim.mjs'; import { kartAdla } from '../js/kart-ad.mjs';
-import { RESIM } from '../js/figur.js';
+import { RESIM } from '../js/figur.js'; import KONU_EK from '../js/konu-ek.mjs';
 import { tedaviHareketi, muayeneHareketi, eklemYazi } from '../js/hareket.js';
 import { notYap, sema } from '../js/not.js';
 import { LISTE, notOku } from '../kaynak/notlar.mjs';
@@ -18,6 +18,8 @@ const KONU = {
   'diz-kireclenme': ['Diz kireçlenmesi', 'Kas ve iskelet', 'yetiskin', 'Diz'], meniskus: ['Menisküs sorunu', 'Kas ve iskelet', 'yetiskin', 'Diz'], topuk: ['Topuk ağrısı', 'Kas ve iskelet', 'yetiskin', 'Ayak'],
   inme: ['İnme', 'Sinir sistemi', 'yetiskin', 'Vücudun bir yarısı'], cp: ['Serebral palsi', 'Çocuk', 'cocuk', 'Yürüme'], 'kirik-sonrasi': ['Kırık sonrası', 'Kırık sonrası', 'yetiskin', 'Yeni kırık geçirdi'],
 };
+for (const [k, x] of Object.entries(KONU_EK)) if (x.konu) KONU[k] = x.konu;
+const tarafsiz = (konu) => KONU_EK[konu]?.taraf === false; // sağ-sol ayrımı kararı değiştirmeyen konu
 const D = { konular: [], v: {}, h: null, sahne: null, gorulen: new Set(), secili: null, taraf: null, tumu: false, bul: {} };
 
 // ---------- metin, terim, dayanak ----------
@@ -70,7 +72,7 @@ async function ciz() {
   $$('.ust nav a').forEach((x) => { if (x.getAttribute('href') === '#' + a) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
   try {
     if (a !== 'h') { D.h = null; $('#kim').textContent = ''; }
-    if (a === 'yeni' && KONU[b]) { await konuYukle(b); D.h = { ...yeniHasta(b, crypto.randomUUID(), ''), akis: true }; await gonder(); D.h.taslak = true; history.replaceState(null, '', yol('form')); D.bellek = D.h; return cizHasta('form'); }
+    if (a === 'yeni' && KONU[b]) { await konuYukle(b); D.h = { ...yeniHasta(b, crypto.randomUUID(), ''), akis: true, ...(tarafsiz(b) ? { taraf: 'sag' } : {}) }; await gonder(); D.h.taslak = true; history.replaceState(null, '', yol('form')); D.bellek = D.h; return cizHasta('form'); }
     if (a === 'h') {
       if (D.bellek?.id === b) D.h = D.bellek; else { await gonder(); const r = await depo.getir(b); if (!r) { duyur('Bu kayıt bulunamadı', 4000); return git('#giris'); } D.h = r; D.bellek = D.h; }
       await konuYukle(D.h.konu); if (!D.h.akis) { D.h.akis = true; D.h.guvenlik = {}; hamHesapla(D.v[D.h.konu].v, D.v[D.h.konu].hesap, D.h); } // eski kayıt: kaldırılan güvenlik ekranının yanıtları kararı kilitlemesin
@@ -108,7 +110,7 @@ function cizBul() {
 function cizHasta(ekran, alt) {
   const { v } = D.v[D.h.konu], s = sira(v, D.h); 
   if (!ekran) { ekran = s.ekran; alt = s.adim; }
-  if (ekran === 'tedavi' && s.ekran !== 'tedavi') { ekran = s.ekran; alt = s.adim; }
+  if (ekran === 'tedavi' && s.ekran !== 'tedavi') { if (D.h.vaka) { ekran = s.ekran; alt = s.adim; } else { sekmeler(v, s, ekran); D.s = s; scrollTo(0, 0); return cizEksik(v, s); } }
   if (!['form', 'muayene', 'tedavi'].includes(ekran)) { ekran = s.ekran; alt = s.adim; }
   if (ekran === 'muayene' && s.ekran === 'form') ekran = 'form';
   sekmeler(v, s, ekran);
@@ -118,8 +120,28 @@ function cizHasta(ekran, alt) {
 // Hangi ekranda olursan ol hastanın üç bölümü üstte: bilgi, muayene, tedavi
 function sekmeler(v, s, ekran) {
   const h = D.h, ad = h.takma || (h.vaka ? 'Vaka' : 'Yeni hasta'), ilk = s.ekran === 'muayene' ? s.adim : v.adimlar.find((a) => adimBulgu(v, a).length)?.id || v.adimlar[0].id;
-  const l = [['form', 'Hasta bilgisi', 'form', true], ['muayene', 'Muayene', 'muayene/' + ilk, s.ekran !== 'form'], ['tedavi', 'Tedavi', 'tedavi', s.ekran === 'tedavi']];
+  const l = [['form', 'Hasta bilgisi', 'form', true], ['muayene', 'Muayene', 'muayene/' + ilk, s.ekran !== 'form'], ['tedavi', 'Tedavi', 'tedavi', s.ekran === 'tedavi' || !h.vaka]];
   $('#kim').innerHTML = `<b title="${e(v.ad || KONU[h.konu][0])}">${e(ad)}</b>${l.map(([id, a, y, acik]) => (acik ? `<a href="${yol(y)}" ${id === ekran ? 'aria-current="step"' : ''}>${a}</a>` : `<span>${a}</span>`)).join('')}`;
+}
+// Yarım kalan hasta: tedavi neden çıkmadı, ne eksik, kalan ölçümlere göre ne çıkabilir
+function eksikler(v, h, s) {
+  if (s.ekran === 'form') return [...(h.taraf ? [] : ['Etkilenen taraf']), ...formAlanlari(v, h).filter((g) => !g.yalnizNot && durum(h.girdiler[g.id]) === 'bakilmadi').map((g) => g.ad)];
+  const a = s.adim === 'yeti' ? null : v.adimlar.find((x) => x.id === s.adim), yan = v.ikiTaraf && taraflar(h).length > 1 && s.taraf && a?.girdiler.some((x) => ikiYanli(v.girdiler.find((g) => g.id === x))) ? `, ${TARAF[s.taraf].toLocaleLowerCase('tr')}` : '';
+  return a ? [a.ad + yan] : (s.yetiler || []).map((y) => yetiAd(y)[0]);
+}
+function cikabilir(v, h) {
+  const say = {}; let c = 11; const r = () => (c = (c * 48271) % 2147483647) / 2147483647, val = (g) => (g.tur === 'sayi' ? Math.round(g.enaz + r() * (g.encok - g.enaz)) : g.secenekler[Math.floor(r() * g.secenekler.length)]);
+  for (let n = 0; n < 60; n++) { const k = structuredClone(h); let s; for (let i = 0; i < 60; i++) { s = sirada(v, k); if (s.ekran !== 'muayene') break; if (s.adim === 'yeti') for (const y of s.yetiler) k.yetiler[y] = r() < 0.7 ? 'var' : 'yok'; else for (const id of s.girdiler) { const g = v.girdiler.find((x) => x.id === id); yaz(k, g, s.taraf, val(g)); } } if (v.kartlar[s.r?.sonuc]?.tur === 'tedavi') say[s.r.sonuc] = (say[s.r.sonuc] || 0) + 1; }
+  return Object.entries(say).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([id]) => v.kartlar[id].baslik);
+}
+function cizEksik(v, s) {
+  const h = D.h, l = eksikler(v, h, s), form = s.ekran === 'form', ol = form ? [] : cikabilir(v, h);
+  sayfa(bolum(() => `<div class="iki"><div class="sol"><h1>${form ? 'Hasta bilgisi eksik' : 'Muayene yarım'}</h1><p>Tedavi, kararı değiştiren ölçümler tamamlanınca çıkar.</p><div class="son"><a class="dugme" href="${yol(s.ekran + (s.adim ? '/' + s.adim : ''))}">Kaldığım yerden sürdür</a></div></div><div class="sag"><h2>${form ? 'Boş kalanlar' : 'Sıradaki ölçüm'}</h2><ul class="eksik">${l.map((x) => `<li>${m(x)}</li>`).join('')}</ul>${ol.length ? `<h2>${ol.length === 1 ? 'Bu bulgularla çıkacak tedavi' : 'Kalan ölçümlere göre çıkabilecek tedaviler'}</h2><ul class="eksik">${ol.map((x) => `<li>${m(x)}</li>`).join('')}</ul><p>Kesin seçim, yapılış ve doz son ölçümden sonra yazılır.</p>` : ''}${bulguListe(v) ? `<h2>Girdiğin bulgular</h2>${bulguListe(v)}` : ''}</div></div>`), form ? 'Hasta bilgisi eksik' : 'Muayene yarım');
+}
+// Kayıt listesinde her hastanın nerede kaldığı
+async function kayitDurum(x) {
+  try { const h = await depo.getir(x.id); if (!h || !KONU[h.konu]) return ''; const { v } = await konuYukle(h.konu); if (!h.akis) { h.akis = true; h.guvenlik = {}; } const s = sira(v, h), eski = D.h; D.h = h; const l = s.ekran === 'tedavi' ? [] : eksikler(v, h, s); D.h = eski;
+    return s.ekran === 'tedavi' ? `${e((v.kartlar[s.r.sonuc] || v.sonuclar[s.r.sonuc]).baslik)}` : `${s.ekran === 'form' ? 'Bilgi eksik' : 'Muayene yarım'}: ${e(l.slice(0, 2).join(', '))}${l.length > 2 ? ` ve ${l.length - 2} soru daha` : ''}`; } catch { return ''; }
 }
 // Bir adımda girilmiş bulgular: [{ g, metin }]
 const adimBulgu = (v, a) => a.girdiler.map((id) => v.girdiler.find((g) => g.id === id)).filter(Boolean).map((g) => ({ g, metin: taraflar(D.h).filter((t) => durum(oku(D.h, g, t)) !== 'bakilmadi').map((t) => `${ikiYanli(g) && taraflar(D.h).length > 1 ? TARAF[t] + ' ' : ''}${yazi(D.h, g, oku(D.h, g, t), t)}`).filter((x, i, l) => l.indexOf(x) === i).join(', ') })).filter((x) => x.metin);
@@ -146,14 +168,14 @@ function devam() { kaydet(); const s = sira(D.v[D.h.konu].v, D.h); if (s.taraf) 
 const secim = (ad, secenekler, x, ek = '') => `<div class="secim" role="group" aria-label="${e(ad)}">${secenekler.map(([d, a]) => `<button type="button" aria-pressed="${JSON.stringify(x) === JSON.stringify(d)}" ${ek} data-deger="${e(d)}">${e(a)}</button>`).join('')}</div>`;
 const tuhafMetin = (h) => { const l = tuhafSayi(h); return l.length ? `${e(l.join(' '))} Yazımı bir daha kontrol et.` : ''; };
 const formNe = (l, ek) => { const s = [['yas', 'yaş'], ['kilo', 'kilo'], ['boy', 'boy']].filter(([a]) => l.some((g) => g.id === 'ortak.girdi.' + a)).map(([, a]) => a); if (ek.length) s.push('ek hastalık'); const t = s.length > 1 ? `${s.slice(0, -1).join(', ')} ve ${s.at(-1)}` : s[0] || 'buradaki yanıtlar'; return t[0].toLocaleUpperCase('tr') + t.slice(1); };
-const iletisimAlan = (h) => { const x = iletisimDurum(h); return `<div class="alan genis" data-g="iletisim"><span class="et">İletişim</span>${secim('İletişim', ILETISIM, x)}<p class="isa">${e(ILETISIM_NOT)}</p></div>`; };
+const iletisimAlan = (h) => { if (!iletisimSorulur(h.konu)) return ''; const x = iletisimDurum(h); return `<div class="alan genis" data-g="iletisim"><span class="et">İletişim</span>${secim('İletişim', ILETISIM, x)}<p class="isa">${e(ILETISIM_NOT)}</p></div>`; };
 function cizForm(v) {
   const h = D.h, tg = tarafGirdi(v), T = v.ikiTaraf ? [['iki', 'İki yan'], ['sag', 'Sağ'], ['sol', 'Sol']] : [['sag', 'Sağ'], ['sol', 'Sol'], ...(tg?.secenekler.includes('iki') ? [['iki:sag', 'İkisi de, sağ daha ağrılı'], ['iki:sol', 'İkisi de, sol daha ağrılı']] : [])], tx = tg && h.girdiler[tg.id] === 'iki' ? `iki:${h.taraf}` : h.taraf;
   const alan = (g) => { const x = h.girdiler[g.id]; return `<div class="alan" data-g="${g.id}"><span class="et" id="l-${g.id}">${m(g.ad)}</span>${g.tur === 'sayi' ? `<div class="sayi"><input type="number" inputmode="decimal" step="any" aria-labelledby="l-${g.id}" min="${g.enaz}" max="${g.encok}" value="${durum(x) === 'deger' ? x : ''}"><span>${e(g.birim === 'puan' ? '' : g.birim || '')}</span></div><p class="hata" hidden></p>` : secim(g.ad, g.secenekler.map((s) => [s, g.secenekAd?.[s] || s]), x)}${/yas$|kilo$|boy$|gmfcs|yonlendirme/.test(g.id) ? '' : `<div class="olmadi"><button type="button" data-durum="bilinmiyor" aria-pressed="${durum(x) === 'bilinmiyor'}">Bilinmiyor</button></div>`}</div>`; };
   const ek = v.girdiler.filter((g) => g.ekDurum), yanli = formAlanlari(v, h).filter((g) => g.id !== komutGirdisi(h.konu));
   sayfa(bolum(() => `<div class="iki"><div class="sol"><h1>${h.takma ? 'Hasta bilgisi' : 'Hasta oluştur'}</h1><p>${e(v.ad || KONU[h.konu][0])}. ${e(formNe(yanli, ek))} çıkacak işi ve dozunu değiştirir. Değişiklik kendiliğinden kaydedilir.</p><p>Gerçek ad yazma. Kayıt yalnız bu ${depo.yerel ? 'bilgisayarda' : 'tarayıcıda'} durur.</p><div class="son"><button class="dugme" type="button" data-is="form-bitti">${D.s?.ekran === 'tedavi' ? 'Tedaviye dön' : 'Muayeneye geç'}</button></div><p class="hata" id="eksik" role="alert"></p><p class="notk" id="tuhaf" role="status" ${tuhafSayi(h).length ? '' : 'hidden'}>${tuhafMetin(h)}</p></div>
     <div class="sag"><h2>Hasta</h2><div class="alanlar"><div class="alan"><label for="takma">Takma ad</label><input type="text" id="takma" maxlength="40" autocomplete="off" value="${e(h.takma)}" ${h.vaka ? 'disabled' : ''}></div>
-    <div class="alan" data-g="taraf"><span class="et">${v.ikiTaraf ? 'Etkilenen bacak' : e(tg?.ad || 'Yakınmanın olduğu taraf')}</span>${secim('Taraf', T, tx)}</div>${iletisimAlan(h)}${yanli.map(alan).join('')}</div>
+    ${tarafsiz(h.konu) ? '' : `<div class="alan" data-g="taraf"><span class="et">${v.ikiTaraf ? 'Etkilenen bacak' : e(tg?.ad || 'Yakınmanın olduğu taraf')}</span>${secim('Taraf', T, tx)}</div>`}${iletisimAlan(h)}${yanli.map(alan).join('')}</div>
     ${ek.length ? `<h2>Bunların yanında ne var?</h2><p>Yalnız olanları işaretle. İşaretlemediğin yok sayılır.</p><div class="secim ekler">${ek.map((g) => `<button type="button" data-ek="${g.id}" aria-pressed="${h.girdiler[g.id] === 'var'}">${e(g.ad)}</button>`).join('')}</div>` : ''}${bulguListe(v) ? `<h2>Muayene bulguları</h2>${bulguListe(v)}` : ''}</div></div>`), 'Hasta oluştur');
 }
 
@@ -431,8 +453,8 @@ function vakaSonuc(v, r) { const t = D.h.vaka.tahmin; return `<div class="karsil
 
 // ---------- kayıtlar ----------
 async function cizKayit() {
-  await gonder(); const l = await depo.liste();
-  sayfa(`<div class="iki"><div class="sol"><h1>Kayıtlı hastalar</h1><p>Kayıtlar yalnız bu ${depo.yerel ? 'bilgisayarda' : 'tarayıcıda'} durur. Gerçek hasta bilgisi yazma.</p></div><div class="sag">${l.length ? `<table class="kayitlar"><tr><th>Takma ad</th><th>Hastalık</th><th>Seans</th><th>Son değişiklik</th><th></th></tr>${l.map((h) => `<tr><td><a href="#h/${e(h.id)}">${e(h.takma || 'Adsız')}</a></td><td>${e(KONU[h.konu]?.[0] || h.konu)}</td><td>${h.seans}</td><td>${new Date(h.degisme).toLocaleString('tr-TR', { dateStyle: 'medium', timeStyle: 'short' })}</td><td class="kis"><a class="dugme bos kucuk" href="#h/${e(h.id)}/form">Düzenle</a> <a class="dugme bos kucuk" href="#h/${e(h.id)}">Aç</a> <button type="button" class="alt" data-sil="${e(h.id)}" data-ad="${e(h.takma || 'Adsız')}">Sil</button></td></tr>`).join('')}</table>` : '<h2>Kayıt yok</h2><p>Bir hastalık seçip hasta oluşturunca burada durur.</p><p style="margin-top:1em"><a class="dugme" href="#giris">Hastalık seç</a></p>'}</div></div>`, 'Kayıtlı hastalar');
+  await gonder(); const l = await depo.liste(), nerde = await Promise.all(l.map(kayitDurum));
+  sayfa(`<div class="iki"><div class="sol"><h1>Kayıtlı hastalar</h1><p>Kayıtlar yalnız bu ${depo.yerel ? 'bilgisayarda' : 'tarayıcıda'} durur. Gerçek hasta bilgisi yazma.</p></div><div class="sag">${l.length ? `<table class="kayitlar"><tr><th>Takma ad</th><th>Hastalık</th><th>Tedavi</th><th>Seans</th><th>Son değişiklik</th><th></th></tr>${l.map((h, i) => `<tr><td><a href="#h/${e(h.id)}">${e(h.takma || 'Adsız')}</a></td><td>${e(KONU[h.konu]?.[0] || h.konu)}</td><td>${nerde[i]}</td><td>${h.seans}</td><td>${new Date(h.degisme).toLocaleString('tr-TR', { dateStyle: 'medium', timeStyle: 'short' })}</td><td class="kis"><a class="dugme bos kucuk" href="#h/${e(h.id)}/form">Düzenle</a> <a class="dugme bos kucuk" href="#h/${e(h.id)}">Aç</a> <button type="button" class="alt" data-sil="${e(h.id)}" data-ad="${e(h.takma || 'Adsız')}">Sil</button></td></tr>`).join('')}</table>` : '<h2>Kayıt yok</h2><p>Bir hastalık seçip hasta oluşturunca burada durur.</p><p style="margin-top:1em"><a class="dugme" href="#giris">Hastalık seç</a></p>'}</div></div>`, 'Kayıtlı hastalar');
 }
 
 // ---------- kutu ----------
@@ -486,7 +508,7 @@ document.addEventListener('click', (o) => {
   const is = d.dataset.is;
   if (is === 'oynat') D.oynat?.();
   else if (is === 'form-bitti') {
-    const bos = [...(h.taraf ? [] : ['taraf']), ...(iletisimDurum(h) ? [] : ['iletisim']), ...formAlanlari(v, h).filter((g) => g.id !== komutGirdisi(h.konu) && !g.yalnizNot && durum(h.girdiler[g.id]) === 'bakilmadi').map((g) => g.id)];
+    const bos = [...(h.taraf ? [] : ['taraf']), ...(iletisimDurum(h) || !iletisimSorulur(h.konu) ? [] : ['iletisim']), ...formAlanlari(v, h).filter((g) => g.id !== komutGirdisi(h.konu) && !g.yalnizNot && durum(h.girdiler[g.id]) === 'bakilmadi').map((g) => g.id)];
     for (const g of v.girdiler) if (g.ekDurum && durum(h.girdiler[g.id]) === 'bakilmadi') h.girdiler[g.id] = 'yok';
     if (!h.takma.trim()) { $('#eksik').textContent = 'Takma ad yaz.'; return $('#takma').focus(); }
     if (bos.length) { $('#eksik').textContent = `${bos.length} soru boş. İlkine götürdüm.`; const q = $(`[data-g="${CSS.escape(bos[0])}"]`); q.scrollIntoView({ block: 'center' }); return $('input,button', q).focus({ preventScroll: true }); }

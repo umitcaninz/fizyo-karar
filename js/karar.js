@@ -1,6 +1,7 @@
 // Karar motoru, ağaç biçimi 2. Kurallar docs/DEVIR.md bölüm 5-10. Eski motor (js/motor.js) ayrıdır.
 // Tarayıcıda ve node'da aynı dosya çalışır; dosya okumaz, saat okumaz.
 
+import EK from './konu-ek.mjs';
 const SINIF = ['acil', 'bugun', 'beklet', 'bildir'];
 const SONUC = { acil: 'ortak.sonuc.acil', bugun: 'ortak.sonuc.bugun-hekim', beklet: 'ortak.sonuc.beklet' };
 const EKSIK = 'ortak.sonuc.eksik-bulgu', EKIP = 'ortak.sonuc.ekip-karar';
@@ -160,11 +161,13 @@ const ANLAMAZ = {
   inme: { ...D(['gercek-is', 'kisitlayici', 'kol-gorev-uyarim', 'omuz-agri-kaynagi'], ['kol-koruma']), ...D(['yurume-hizi', 'kondisyon', 'dusuk-ayak'], ['denge', 'destekli-yurume']), ...D(['kalkma', 'ayakta-durma'], ['cihazla-ayakta', 'oturma']), ...D(['bacak-gucu-ayakta', 'bacak-gucu-oturarak'], ['bacak-gucu-yercekimsiz']) },
   'kirik-sonrasi': D(['ayak-denge', 'yuruyus-hedefi', 'darbe-donus', 'baldir-kuvvet'], ['ayak-bilegi-hareket']),
 };
+// Konu klasöründe yazılan ekler (kaynak/<konu>/uygulama.mjs)
+for (const [k, x] of Object.entries(EK)) { if (x.surer) SURER[k] = { ...SURER[k], ...x.surer }; if (x.yedek) YEDEK[k] = x.yedek.map((y) => `${k}.kart.${y}`); if (x.anlamaz) ANLAMAZ[k] = { ...ANLAMAZ[k], ...x.anlamaz }; }
 const TANI = 'ortak.sonuc.tani-bekle', KAPSAM = 'ortak.sonuc.kapsam-disi', YAS = 'ortak.girdi.yas';
 // Bu yönlendirmeyle sürülür mü? Dönen: kapatılacak işler ya da null (dur).
 function surer(v, git, eger, h) {
   if (git === TANI) return [];
-  if (git === KAPSAM) return eger && typeof h.girdiler[YAS] === 'number' && kosul(eger, { ...h, girdiler: { ...h.girdiler, [YAS]: v.konu === 'cp' ? 8 : 40 } }) !== true ? [] : null; // tek neden yaşsa sürer
+  if (git === KAPSAM) return eger && typeof h.girdiler[YAS] === 'number' && kosul(eger, { ...h, girdiler: { ...h.girdiler, [YAS]: EK[v.konu]?.yasOrnek ?? (v.konu === 'cp' ? 8 : 40) } }) !== true ? [] : SURER[v.konu]?.[git] || null; // tek neden yaşsa sürer
   return SURER[v.konu]?.[git] || null;
 }
 

@@ -4,7 +4,7 @@
 import { durum, hastaYap, kapi, kararHasta, kosul, metinSuz } from './karar.js';
 import { celiski, hesaplananlar, nesne } from './hasta.js';
 import { klinikDoz, planSatiri } from './klinik-plan.mjs';
-import { iletisimSorusu } from './iletisim.js';
+import { iletisimSorulur, iletisimSorusu } from './iletisim.js';
 const EKSIK = 'ortak.sonuc.eksik-bulgu';
 export const acan = (v, r) => { // Kararı açan son satırın bulguları
   const l = [], al = (x) => { for (const id of girdileri(x)) if (!/yonlendirme$/.test(id) && !l.includes(id)) l.push(id); };
@@ -52,7 +52,7 @@ export function sorular(v, hesap, i) {
   }
   if (guvenli) { const g = karistir(v.guvenlik.filter((x) => x.sinif !== 'bildir'), tohum, (x) => x.id).map((x) => dene({ tur: 'guvenlik', id: x.id }, (y) => { y.guvenlik[x.id] = 'evet'; })).find((s) => s && s.r.sonuc !== r.sonuc); if (g) sec.push(g); }
   const l = [ilk, belirleyen(v, hesap, { h, r }, yol, tohum), ...sec].filter(Boolean);
-  if (tedavi && guvenli && i % 2 && h.yetiler['anlama-komut'] !== 'yok') l.push({ ...iletisimSorusu(tohum, (i - 1) / 2), h, r });
+  if (tedavi && guvenli && i % 2 && iletisimSorulur(v.konu) && h.yetiler['anlama-komut'] !== 'yok') l.push({ ...iletisimSorusu(tohum, (i - 1) / 2), h, r });
   return l.map((s, n) => (s.secenekler ? s : { ...s, ...secenekYap(v, { h, r, bulgu }, s, tohum + n) }));
 }
 

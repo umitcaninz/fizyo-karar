@@ -1,5 +1,6 @@
 // 3B modelin oynattığı hareketler. Poz: b ayak bileği (dorsifleksiyon artı), d diz fleksiyonu, k kalça fleksiyonu, y abdüksiyon.
 // Tedavi hareketleri yönü gösterir, açı hedefi ya da doz değildir. Fizyoterapist onayı bekler.
+import EK from './konu-ek.mjs';
 const OTUR = { b: 10, d: 90, k: 90 }, AYAKTA = { b: 0, d: 0, k: 0 };
 export const YURUYUS = [{ k: 28, d: 3, b: 0 }, { k: 22, d: 14, b: -6 }, { k: 8, d: 6, b: 5 }, { k: -10, d: 5, b: 11 }, { k: -4, d: 34, b: -14 }, { k: 20, d: 58, b: -4 }, { k: 30, d: 28, b: 0 }];
 const HAZIR = {
@@ -20,6 +21,7 @@ const KART = {
   'topuk.baldir-germe': 'germe', 'topuk.kuvvet': 'topuk', 'topuk.asil-yukle': 'topuk', 'topuk.spastik': 'germe',
   'kirik-sonrasi.baldir-kuvvet': 'topuk', 'kirik-sonrasi.ayak-bilegi-hareket': 'germe', 'kirik-sonrasi.yurume': 'yuru', 'kirik-sonrasi.yuruyus-hedefi': 'yuru', 'kirik-sonrasi.kalca-kalkma': 'kalk', 'kirik-sonrasi.kalca-yurume': 'yuru', 'kirik-sonrasi.kalca-direnc': 'dizac',
 };
+for (const [k, x] of Object.entries(EK)) for (const [a, y] of Object.entries(x.hareket || {})) { if (!HAZIR[y]) throw new Error(`hareket yok: ${k} ${y}`); KART[`${k}.${a}`] = y; }
 export function tedaviHareketi(kart, bicim) { const a = String(kart).replace('.kart.', '.'); return HAZIR[KART[`${a}/${bicim}`] || KART[a]] || null; }
 // Muayene adımında modelin yaptığı hareket: başlangıç pozundan sahnenin kendi pozuna (hastanın ölçümüne).
 const BAS = { scale: { b: -20, d: 90 }, 'ayak-kaldiran': { b: -25 }, 'baldir-guc': { b: 5 }, 'topuk-yukselt': { b: 5 }, 'diz-kalca-guc': { d: 90 }, 'bacak-gucu': { d: 90 }, 'diz-guc': { d: 90 }, kalkma: { b: 0, d: 0, k: 0 }, 'otur-kalk': { b: 0, d: 0, k: 0 }, comelme: { b: 0, d: 0, k: 0 }, uyarim: { k: 0 }, 'on-uyluk': { k: 0 }, 'duz-bacak': { k: 0 } };

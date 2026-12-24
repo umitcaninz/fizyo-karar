@@ -324,3 +324,4 @@ body.dayanakli .eksikdoz { display: block }
 /* İletişim: anlamayan ve konuşamayan hasta */
 .alan.genis{grid-column:1/-1}.alan .isa{color:var(--bordo2);font-size:15px;margin-top:.5em}
 .ilet{line-height:1.4}
+.eksik{list-style:none;padding:0;margin:.4rem 0 1.6rem}.eksik li{padding:.55rem 0;border-top:1px solid #e3cfd6;font-size:1.1rem}

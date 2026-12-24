@@ -2,6 +2,7 @@
 // Konuşamamak tedaviyi değiştirmez, soruş ve izleme biçimini değiştirir. Komut izleyememek komut isteyen işi kapatır.
 // Metinlerin hepsi programın önerisidir (taslak), fizyoterapist onayı bekler.
 import { durum } from './karar.js';
+import EK from './konu-ek.mjs';
 export const ILETISIM = [
   ['konusuyor', 'Anlıyor, konuşuyor'],
   ['konusamiyor', 'Anlıyor, konuşamıyor'],
@@ -18,6 +19,8 @@ const GIRDI = {
   meniskus: ['ortak.girdi.anlama', { konusuyor: 'komutla', konusamiyor: 'komutla', gostererek: 'gostererek', yapamiyor: 'anlamiyor' }],
   'kirik-sonrasi': ['ortak.girdi.anlama-komut', { konusuyor: 'var', konusamiyor: 'var', gostererek: 'var', yapamiyor: 'yok' }],
 };
+// Komut izlemesi beklenmeyen konuda (bebek) soru sorulmaz: uygulama.mjs içinde iletisim: false.
+export const iletisimSorulur = (konu) => EK[konu]?.iletisim !== false;
 export const komutGirdisi = (konu) => GIRDI[konu]?.[0];
 export function iletisimYaz(h, x) {
   h.iletisim = x; const [id, d] = GIRDI[h.konu] || [];
@@ -26,8 +29,9 @@ export function iletisimYaz(h, x) {
 }
 // Muayenede komut sorusu değiştirildiyse geçerli olan odur.
 export function iletisimDurum(h) {
+  if (!iletisimSorulur(h.konu)) return null;
   const [id] = GIRDI[h.konu] || [], x = id && h.girdiler[id];
-  if (h.yetiler?.[YETI] === 'yok' || /^(izleyemiyor|anlamiyor)$/.test(x) || (h.konu === 'kirik-sonrasi' && x === 'yok')) return 'yapamiyor';
+  if (h.yetiler?.[YETI] === 'yok' || /^(izleyemiyor|anlamiyor)$/.test(x) || (h.konu === 'kirik-sonrasi' && x === 'yok') || (id && durum(x) === 'yapamiyor')) return 'yapamiyor';
   if (x === 'gostererek') return 'gostererek';
   if (h.iletisim === 'konusuyor' || h.iletisim === 'konusamiyor') return h.iletisim;
   if (h.iletisim === 'gostererek' && !(GIRDI[h.konu]?.[1].gostererek === 'gostererek' && durum(x) === 'deger')) return 'gostererek';
@@ -51,6 +55,7 @@ const GOZLEM = {
   'ortak.girdi.dusme-uc-soru': 'Yakınına sor: son bir yılda düşme, yürürken dengesizlik, düşmekten kaçınma.', 'inme.girdi.bilek-acma': 'Günlük işte gözle: uzanırken el bileği kendiliğinden kalkıyor mu?', 'inme.girdi.parmak-acma-en-az': 'Günlük işte gözle: tuttuğunu bırakırken parmaklar açılıyor mu?', 'kirik-sonrasi.girdi.el-istemli-hareket': 'Eline tanıdık bir eşya ver, kendiliğinden kavrayıp bıraktığını gözle.', 'meniskus.girdi.on-uyluk-guc-orani': 'Güç ölçümü güvenilir değil. Sandalyeden kalkarken iki bacağa yük dağılımını gözle.',
   'omuz.girdi.agrili-ark': 'Pasif elevasyonda hangi açıda yüzünü buruşturduğunu ya da kolunu çektiğini izle.', 'omuz.girdi.hawkins': 'Test yapılmaz: bildik ağrıyı söyleyemez.', 'omuz.girdi.direncli-acma': 'Test yapılmaz. Giyinirken ve uzanırken kolu koruyuşunu gözle.', 'omuz.girdi.spadi': 'Ölçek doldurulmaz. Giyinme, yıkanma ve uykudaki zorlanmayı yakınına sor.', 'topuk.girdi.sinir-testi': 'Test yapılmaz. Deri duyusunu hafif dokunmaya çekme yanıtıyla, renk ve ısıyı bakıyla değerlendir.',
 };
+for (const x of Object.values(EK)) Object.assign(GOZLEM, x.gozlem || {});
 const komutIster = (g) => JSON.stringify(g.ister || []).includes(YETI);
 export const gozlem = (g) => (g.yapamazsa?.metin && !/\.girdi\.|ile aynı/.test(g.yapamazsa.metin) ? g.yapamazsa.metin : GOZLEM[g.id] || '');
 export const gozlemGoster = (d, g) => d === 'yapamiyor' && komutIster(g) && gozlem(g);

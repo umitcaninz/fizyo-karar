@@ -1,5 +1,6 @@
 // Vaka pratiği şıklarının klinik plan satırları. Her satır kartın kendi bilgisinden kısaltıldı: pozisyon, elin yeri, uygulama, yük.
 // Yeni sayı, doz ya da kaynak eklenmez. Test her sayının kartta geçtiğini denetler. Anahtar: konu > kart > biçim, '*' öteki biçimler için.
+import EK from './konu-ek.mjs';
 export const PLAN = {
   bel: {
     yatistir: { 'kucuk-hareket-yuruyus': 'Supin, kalça ve diz ~90° fleksiyonda destekli ya da yan yatış. Pelvisten küçük amplitüdlü ağrısız salınım, ardından kısa ev içi yürüyüş. Yük yok', 'kucuk-hareket-yatakta': 'Supin, kalça ve diz ~90° fleksiyonda destekli. Aktif küçük pelvik tilt, dizleri yana yuvarlama, yatakta dönme. Yük yok', edilgen: 'Semptomu en çok azaltan yatış pozisyonu. Pelvisten pasif, küçük amplitüdlü salınım; aktif kasılma istenmez. Yük yok' },
@@ -189,6 +190,7 @@ export const PLAN = {
     'kalca-ilerleme': { merdiven: 'Trabzanla birkaç basamak, sonra dış ortam yürüyüşü. Terapist çıkarken arkada, inerken önde, bir basamak aşağıda', rampa: 'Merdiven yok. Asansör ya da rampayla dış ortam yürüyüşü, yardımcı eşliğinde' },
   },
 };
+for (const [k, x] of Object.entries(EK)) if (x.plan) PLAN[k] = { ...PLAN[k], ...x.plan };
 export const planSatiri = (id, bicim) => { const [konu, , kart] = id.split('.'), k = PLAN[konu]?.[kart]; return k?.[bicim] || ''; };
 // Doz satırının klinik yazılışı. Soldaki ağaçtan okunan ham satır, sağdaki aynı sayılarla kısaltılmış biçimi.
 const DOZ = {
