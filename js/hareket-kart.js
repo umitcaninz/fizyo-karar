@@ -247,4 +247,12 @@ const K = {
   'muayene.dix': 'dixEpley', 'muayene.roll': 'yatBoyunDon', 'muayene.one-egme': 'boyunOne', 'muayene.bakis': 'bakisSabit', 'muayene.romberg': 'dikDur', 'muayene.yuruyus-bas': 'yuruBas', 'muayene.engel': 'boyunDon',
 },
 };
-export default Object.fromEntries(Object.entries(K).flatMap(([konu, t]) => Object.entries(t).flatMap(([a, h]) => a.split(' ').map((x) => [`${konu}.${x}`, h]))));
+// Bacak sahnesinde kendi hareketi olmayan muayene adımları (hareket: 'konu.adım ...').
+const BACAK = {
+  tekAyak: 'ayak-bilegi.tek-ayak diz-kireclenme.legen diz-protezi.denge kirik-sonrasi.tek-ayak on-capraz.denge',
+  yuru: 'ayak-bilegi.yuk dusme.dort-metre ms.duzey omurilik.yurume topuk.bant-yaniti',
+  sicra: 'ayak-bilegi.sicrama meniskus.sicrama on-capraz.sicrama',
+  kalk: 'diz-kireclenme.kalk-yuru dusme.bes-kalk kirik-sonrasi.cas parkinson.bes-kalkma',
+  merdiven: 'diz-protezi.merdiven', agirlik: 'inme.yuk-aktarma',
+};
+export default { ...Object.fromEntries(Object.entries(K).flatMap(([konu, t]) => Object.entries(t).flatMap(([a, h]) => a.split(' ').map((x) => [`${konu}.${x}`, h])))), ...Object.fromEntries(Object.entries(BACAK).flatMap(([h, l]) => l.split(' ').map((x) => [x.replace('.', '.muayene.'), h]))) };

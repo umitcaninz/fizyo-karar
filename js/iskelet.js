@@ -26,7 +26,7 @@ export function agirlik(x, y, z, w, o) {
   if (y < 950) { // bacak
     const s = govde; w[o + 0] = s * (1 - ss(-34, 34, y - (x < 60 ? 0 : 6))); w[o + 1] = s * (1 - ss(345, 431, y)); w[o + 2] = s * (1 - ss(735, 890, y + Math.max(0, x - 80) * 0.3)) * (y > 640 ? ss(2, 34, az) : 1);
   }
-  w[o + 8] = ss(1432, 1494, y - Math.max(0, x - 120) * 0.15) * (az < 130 ? 1 : 0);
+  w[o + 8] = ss(1385, 1455, y + (x - 80) * 0.35) * (1 - ss(85, 125, az)); // eğik sınır: çene ucu (y 1415, x 180) başla birlikte döner, yoksa yüz burkuluyor
   w[o + 9] = Math.max(ss(975, 1130, y), kol);
 }
 const PARCALI = ['b', 'd', 'k', 'y'];
@@ -39,17 +39,17 @@ export function uygula(v, w, o, yan, p) {
   if (w[o + 7]) {
     if (w[o + 3] && p['pa' + s]) one(v, c('parmak'), p['pa' + s] * RAD * w[o + 3]);
     if (w[o + 4] && p['el' + s]) one(v, c('bilek'), -p['el' + s] * RAD * w[o + 4]);
-    if (w[o + 5] && p['on' + s]) don(v, c('bilek'), yan * p['on' + s] * RAD * w[o + 5]);
+    if (w[o + 5] && p['on' + s]) don(v, c('bilek'), -yan * p['on' + s] * RAD * w[o + 5]);
     if (w[o + 6] && p['di' + s]) one(v, c('dirsek'), p['di' + s] * RAD * w[o + 6]);
-    if (p['or' + s]) don(v, c('omuz'), -yan * p['or' + s] * RAD * w[o + 7]);
+    if (p['or' + s]) don(v, c('omuz'), yan * p['or' + s] * RAD * w[o + 7]);
     if (p['om' + s]) one(v, c('omuz'), p['om' + s] * RAD * w[o + 7]);
     if (p['oa' + s]) yana(v, c('omuz'), yan * p['oa' + s] * RAD * w[o + 7]);
   }
   if (w[o + 8]) {
     const n = EKLEM.boyun; if (p.cn) v[0] -= p.cn * 2 * w[o + 8];
-    if (p.bd) don(v, n, p.bd * RAD * w[o + 8]); if (p.bf) one(v, n, -p.bf * RAD * w[o + 8]); if (p.by) yana(v, n, p.by * RAD * w[o + 8]);
+    if (p.bd) don(v, n, p.bd * RAD * w[o + 8]); if (p.bf) one(v, n, -p.bf * RAD * w[o + 8]); if (p.by) yana(v, n, -p.by * RAD * w[o + 8]);
   }
-  if (w[o + 9]) { const n = EKLEM.bel; if (p.gd) don(v, n, p.gd * RAD * w[o + 9]); if (p.gf) one(v, n, -p.gf * RAD * w[o + 9]); if (p.gy) yana(v, n, p.gy * RAD * w[o + 9]); }
+  if (w[o + 9]) { const n = EKLEM.bel; if (p.gd) don(v, n, p.gd * RAD * w[o + 9]); if (p.gf) one(v, n, -p.gf * RAD * w[o + 9]); if (p.gy) yana(v, n, -p.gy * RAD * w[o + 9]); }
   return v;
 }
 // Bir noktanın poz sonrası yeri (eklem yazıları ve kamera için).

@@ -1,4 +1,4 @@
-import { klinikHedef } from './klinik-plan.mjs?v=8b2993d6bd';
+import { klinikHedef } from './klinik-plan.mjs?v=3ee0bae1aa';
 // Kart başlıklarının klinik adı. Ekranda her yerde bu ad görünür, ağaç dosyası değişmez.
 // Ad yalnız işi söyler, hastadaki bulguyu söylemez: vaka pratiğinde şık yanıtı ele vermesin.
 const A = {

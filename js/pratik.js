@@ -1,10 +1,11 @@
 // Vaka pratiği: kurgu hastayı anlatır, "ne yapardın" ve "böyle olsaydı ne yapardın" sorularını ağacın kendisinden üretir.
 // Hiçbir yanıt elle yazılmaz: hastada tek şey değiştirilir, doğru yanıt karar motorundan okunur.
 // Tek istisna iletişim sorusu (js/iletisim.js): orada tedavi değişmez, öğretme ve ağrı izleme yolu sorulur.
-import { durum, hastaYap, kapi, kararHasta, kosul, metinSuz } from './karar.js?v=8b2993d6bd';
-import { celiski, hesaplananlar, nesne } from './hasta.js?v=8b2993d6bd';
-import { klinikDoz, planSatiri } from './klinik-plan.mjs?v=8b2993d6bd';
-import { iletisimSorulur, iletisimSorusu } from './iletisim.js?v=8b2993d6bd';
+import { durum, hastaYap, kapi, kararHasta, kosul, metinSuz } from './karar.js?v=3ee0bae1aa';
+import { BOLGE, EKIPMAN, KAS, YETI } from '../kaynak/ortak.mjs?v=3ee0bae1aa';
+import { celiski, deger, hesaplananlar, nesne, tarafGirdi } from './hasta.js?v=3ee0bae1aa';
+import { klinikDoz, planSatiri } from './klinik-plan.mjs?v=3ee0bae1aa';
+import { iletisimSorulur, iletisimSorusu } from './iletisim.js?v=3ee0bae1aa';
 const EKSIK = 'ortak.sonuc.eksik-bulgu';
 export const acan = (v, r) => { // Kararı açan son satırın bulguları
   const l = [], al = (x) => { for (const id of girdileri(x)) if (!/yonlendirme$/.test(id) && !l.includes(id)) l.push(id); };
@@ -54,6 +55,50 @@ export function sorular(v, hesap, i) {
   const l = [ilk, belirleyen(v, hesap, { h, r }, yol, tohum), ...sec].filter(Boolean);
   if (tedavi && guvenli && i % 2 && iletisimSorulur(v.konu) && h.yetiler['anlama-komut'] !== 'yok') l.push({ ...iletisimSorusu(tohum, (i - 1) / 2), h, r });
   return l.map((s, n) => (s.secenekler ? s : { ...s, ...secenekYap(v, { h, r, bulgu }, s, tohum + n) }));
+}
+
+// ---------- vaka listesi ve kartları ----------
+// Listeye giren vakalar: kararı çıkan, üçten çok soru üreten, formu dolu olanlar
+export function vakaListesi(v, hesap, say = {}) {
+  const gorulen = new Set();
+  return v.testler.map((t, i) => i).filter((i) => {
+    const veri = JSON.stringify(v.testler[i].degisen); if (gorulen.has(veri)) return false; gorulen.add(veri); // aynı hasta iki kez listelenmez
+    const h = hastaYap(v, v.testler[i]), r = karar(v, h);
+    return r.sonuc !== EKSIK && (say[i] ??= sorular(v, hesap, i).length) > 3 && !v.guvenlik.some((g) => durum(h.guvenlik[g.id]) === 'bakilmadi') && !v.form.some((id) => { const g = v.girdiler.find((q) => q.id === id); return g && !g.ekDurum && !g.yalnizNot && !g.sorKosul && durum(h.girdiler[id]) === 'bakilmadi' && g !== tarafGirdi(v); });
+  });
+}
+export function yetiBaslik(id) {
+  const [a, b] = id.split(':');
+  return YETI[id]?.[0] || (a === 'istemli-kas' ? `İstemli kasılma: ${KAS[b] || b}` : a === 'ekipman' ? EKIPMAN[b] || b : a === 'duyu' ? `Duyu: ${BOLGE[b] || b}` : a === 'eklem-acikligi' ? `Hareket açıklığı: ${BOLGE[b] || b}` : id);
+}
+// Kartta parantezli açıklama gösterilmez. Yalnız ölçümü ayıran kısa parantez (pasif, ameliyatlı) kalır.
+const kartAd = (g) => (g.uzunAd && !/\(A |\b[A-Z]\d /.test(g.uzunAd) ? g.uzunAd : g.ad).replace(/\s*\((?![^)]{0,12}(pasif|aktif|ameliyat))[^)]*\)/g, '');
+const OLUMSUZ = /^(yok|hayir|normal|negatif|uygun|oynuyor|sozle|komutla|aciliyor|iki-basamak|kendi-elsiz|simetrik-desteksiz)$/;
+// Bir vakanın karta yazılabilecek bulguları, hepsi adıyla. Önce kararı açanlar, sonra o vakada değişenler, sonra ötekiler.
+function kartAday(v, i, yetiAdi) {
+  const { h, r, on, arka, evet } = anlat(v, i), t = h.hastaTaraf || 'sag', yan = (x) => (nesne(x) && !('durum' in x) ? x[t] : x), oku = (id) => yan(r.h.girdiler?.[id] ?? h.girdiler[id]);
+  const metin = (id) => { const g = v.girdiler.find((q) => q.id === id); if (!g || (g.yalnizNot && !g.ekDurum) || /yonlendirme$|taraf$|\.boy$|\.yas$|tortikolis\.girdi\.ay$/.test(id) || (g.sorKosul && kosul(g.sorKosul, r.h) !== true)) return ''; const x = oku(id); return durum(x) === 'bakilmadi' || (g.ekDurum && x !== 'var') ? '' : `${kartAd(g)}: ${deger(g, x).replace(' MRC 0-5', '/5').replace(' puan', '')}`; };
+  const ac = acan(v, r), acik = ac.filter((id) => !/komut|anlama|izni|izin|uygun|thompson/.test(id) && !OLUMSUZ.test(oku(id))), degisen = v.testler[i].degisen;
+  // Yeti iki yanlı tutuluyorsa öbür yan da yazılır: iki vaka yalnız onda ayrılabilir
+  const yap = (d) => (d === 'yok' ? 'yapamıyor' : 'kısmen'), yeti = (id) => { const x = h.yetiler[id], d = yan(x), o = nesne(x) ? x[t === 'sag' ? 'sol' : 'sag'] : undefined, ad = yetiAdi(id), l = []; if (d && d !== 'var') l.push(o === d ? `${ad}, iki yan: ${yap(d)}` : `${ad}: ${yap(d)}`); if (o && o !== 'var' && o !== d) l.push(`${ad}, öbür yan: ${yap(o)}`); return l; };
+  const gecmis = Object.entries(h.izlem || {}).filter(([, d]) => d === 'iki-kez-degismedi').map(([id]) => `İki seansta sonuç vermeyen: ${v.kartlar[id]?.baslik || 'başka bir tedavi'}`);
+  const l = [...acik.map(metin), ...Object.keys(degisen.girdiler || {}).map(metin), ...gecmis, ...Object.keys(degisen.yetiler || {}).flatMap(yeti), ...[...ac, ...on, ...arka.toReversed()].map(metin), ...evet.map((g) => `Uyarı sorusuna evet: ${g.soru.replace(/( var)? m[ıiuü]?\?$|\?$/, '')}`), ...Object.keys(h.girdiler).map(metin), ...Object.keys(h.yetiler).flatMap(yeti)];
+  const ay = oku('tortikolis.girdi.ay'), yas = oku('ortak.girdi.yas');
+  return { form: v.form.map(metin).filter((x) => x && !/: (Yok|Hayır)\b/.test(x)), yas: typeof ay === 'number' ? `${ay} aylık` : typeof yas === 'number' ? `${yas} yaşında` : '', acik: acik.map(metin).filter(Boolean), l: [...new Set(l.filter(Boolean))] };
+}
+// Kartta yaş ve o vakayı kendi yoluna götüren 1-2 bulgu yazar. Bir konuda iki kart aynı metni taşımaz: aynıysa ayıran bulgu eklenir.
+export function kartMetinleri(v, liste, yetiAdi) {
+  const k = liste.map((i) => kartAday(v, i, yetiAdi)), ortak = k.length > 1 ? k[0].l.filter((x) => k.every((q) => q.l.includes(x))) : [];
+  const bulgu = k.map((q) => { const acik = q.acik.filter((x) => !ortak.includes(x)); return acik.length ? acik.slice(0, 2) : q.l.filter((x) => !ortak.includes(x)).slice(0, 1); }), ek = k.map(() => []);
+  const yazi = (n) => JSON.stringify([k[n].yas, ...bulgu[n], ...ek[n]].sort());
+  for (let tur = 0; tur < 30; tur++) {
+    const g = {}; k.forEach((q, n) => (g[yazi(n)] ??= []).push(n));
+    let degisti = false;
+    for (const ayni of Object.values(g).filter((x) => x.length > 1)) for (const n of ayni) { const f = k[n].l.find((x) => !bulgu[n].includes(x) && !ek[n].includes(x) && !ayni.every((m) => k[m].l.includes(x))); if (f) { ek[n].push(f); degisti = true; } }
+    if (!degisti) break;
+  }
+  // Ayıran bulgu başlığa geçer, başlıkta en çok iki bulgu durur. Üstteki "hepsinde aynı" satırında yalnız form bilgisi yazar.
+  return { ortak: k.length > 1 ? k[0].form.filter((x) => ortak.includes(x)) : [], kartlar: k.map((q, n) => { const l = [...ek[n], ...bulgu[n]]; return { yas: q.yas, bulgu: l.slice(0, 2), ek: l.slice(2) }; }) };
 }
 
 // ---------- seçenekler: her biri uygulanabilir bir plan ----------
