@@ -3,7 +3,7 @@ import { TARAF, taraflar, ikiYanli, nesne, oku, yaz, yeniHasta, sayiOku, bant, d
 import { YETI, KAS, EKIPMAN, BOLGE, SONUCLAR, SOZLUK } from '../kaynak/ortak.mjs';
 import { Sahne, modeldeVar } from '../js/uc.js';
 import * as depo from '../js/depo.js';
-import { anlat, sorular, adi } from '../js/pratik.js';
+import { anlat, sorular, adi, nerede } from '../js/pratik.js';
 import { latince, latinceYap, EK_SOZLUK } from '../js/terim.mjs';
 import { RESIM } from '../js/figur.js';
 import { tedaviHareketi, muayeneHareketi, eklemYazi } from '../js/hareket.js';
@@ -324,6 +324,7 @@ async function cizPratik(k, i) {
 const prDeger = (g, x) => deger(g, x).replace(' MRC 0-5', '/5').replace(' puan', '');
 const prAd = (v, id) => v.girdiler.find((g) => g.id === id), yetiDurum = (x) => (nesne(x) ? ['sag', 'sol'].map((t) => `${TARAF[t].toLocaleLowerCase('tr')} ${yetiDurum(x[t])}`).join(', ') : { yok: 'yok', destekle: 'kısmen', var: 'var' }[x] || 'bilinmiyor');
 function prDegisen(v, s) {
+  if (s.tur === 'belirleyen') return '<b>Kararı belirleyen bulgu</b>';
   if (s.tur === 'bulgu') { const g = prAd(v, s.id); return `<b>${e(g.uzunAd || g.ad)}</b><span><s>${e(prDeger(g, s.eski))}</s> ${e(prDeger(g, s.yeni))}</span>`; }
   if (s.tur === 'yeti') return `<b>${e(yetiAd(s.id)[0])}</b><span><s>var</s> yok</span>`;
   if (s.tur === 'guvenlik') return `<b>Aile ya da hasta "evet" dedi</b><span>${e(v.guvenlik.find((g) => g.id === s.id).soru)}</span>`;
@@ -331,6 +332,7 @@ function prDegisen(v, s) {
 }
 // Yanıtın nedeni ve yapılışı, o hastanın kendi hâliyle
 function prNeden(v, s) {
+  if (s.tur === 'belirleyen') { const g = prAd(v, s.dogru), f = s.olurdu; return `<p><b>${e(g.uzunAd || g.ad)}</b> bugün ${e(prDeger(g, f.eski))}. ${e(prDeger(g, f.yeni))} olsaydı ilk iş değişirdi: <b>${e(adi(v, f.r.sonuc))}</b>.</p><p>Öteki bulgular tek başına değişince ilk iş aynı kalıyor.</p>`; }
   const r = s.r; D.s = { r }; D.h = { ...s.h, konu: D.pr.k, vaka: {}, taraf: s.h.hastaTaraf || 'sag' }; D.taraf = r.taraf;
   const k = v.kartlar[r.sonuc] && metinSuz(v.kartlar[r.sonuc], r.h, r.bicim), o = v.sonuclar[r.sonuc], g = (r.nedenler || []).map((id) => v.guvenlik.find((x) => x.id === id)).filter(Boolean);
   const eski = s.tur === 'bulgu' && s.r.sonuc === D.pr.a.r.sonuc ? '<p>Bu bulgu değişse de ilk iş değişmiyor. Kararı başka bulgular veriyor.</p>' : '';
@@ -357,6 +359,11 @@ async function prSahneSec(v, n) {
   $('#prnasil2').innerHTML = `${a ? `<ul class="prhasta">${olc}</ul><p><b>Nasıl ölçülür.</b> ${m(a.nasil)}</p>${a.komut ? `<p><b>Hastaya de:</b> "${e(a.komut)}"</p>` : ''}` : `<p><b>${e(D.pr.hr.ad)}</b>. Yönü gösterir, açı hedefi değildir.</p>`}<button type="button" class="dugme bos kucuk" data-is="oynat">Yeniden oynat</button>`;
   D.oynat = () => (a ? oynatAdim(sahne, a) : oynatHareket(sahne, D.pr.hr, k.kas, s.r.taraf)); return D.oynat().catch((x) => { console.error(x); duyur('Üç boyutlu model açılamadı', 5000); });
 }
+// Bir seçenek: planın adı, altında hedef, uygulama ve doz. Yanıttan sonra yanlış planın hangi bulguda doğru olacağı yazar.
+function prSecenek(v, s, x, y) {
+  const n = y && x.id !== s.dogru ? (s.yer ??= nerede(v, D.v[D.pr.k].hesap, s))[x.id] : null, g = n && prAd(v, n.id), b = x.girdi && prAd(v, x.girdi);
+  return `<button type="button" data-prs="${e(x.id)}" ${y ? 'disabled' : ''} class="${y ? (x.id === s.dogru ? 'prdogru' : x.id === y ? 'prsecilen' : 'proteki') : ''}">${y && x.id === s.dogru ? '<small>Ağacın yanıtı</small>' : y === x.id ? '<small>Senin yanıtın</small>' : ''}<b>${e(x.ad)}</b>${b ? `<span class="pl"><i>Bu hastada</i>${e(prDeger(b, s.h.girdiler[x.girdi]))}</span>` : ''}${(x.satir || []).map(([ad, t]) => `<span class="pl">${ad ? `<i>${ad}</i>` : ''}${e(t)}</span>`).join('')}${g ? `<span class="pl prneder">Şu olsaydı doğruydu. ${e(g.uzunAd || g.ad)}: ${e(prDeger(g, n.yeni))}</span>` : y && x.yapamaz && x.id !== s.dogru ? '<span class="pl prneder">Bu hasta bunu yapamaz.</span>' : ''}</button>`;
+}
 function cizSoru() {
   const { v, k, i, l, n, yanit, a } = D.pr, s = l[n]; D.gorulen = new Set(); $('#kim').textContent = `Vaka pratiği, ${KONU[k][0]}`;
   if (!s) {
@@ -365,8 +372,8 @@ function cizSoru() {
   }
   const y = yanit[n], sat = (id) => { const g = prAd(v, id), dg = s.tur === 'bulgu' && s.id === id; return `<li${dg ? ' class="deg"' : ''}><span>${e(id === 'ortak.girdi.yas' ? 'Yaş' : g.uzunAd || g.ad)}</span><b>${dg ? `<s>${e(prDeger(g, s.eski))}</s> ${e(prDeger(g, s.yeni))}` : e(id === 'ortak.girdi.yas' ? a.h.girdiler[id] : prDeger(g, a.h.girdiler[id]))}</b></li>`; }, ek = s.tur === 'bulgu' && !a.on.includes(s.id) ? sat(s.id) : '';
   sayfa(`<div class="iki pratik"><div class="sol"><h1>Hasta</h1><ul class="prhasta">${ek}${a.on.map(sat).join('')}${a.yeti.map((id) => `<li><span>${e(yetiAd(id)[0])}</span><b>${yetiDurum(a.h.yetiler[id])}</b></li>`).join('')}${a.evet.length ? `<li><span>Uyarı bulgusu</span><b>${e(a.evet.map((g) => g.soru).join(' '))} Evet</b></li>` : ''}</ul>${a.arka.length ? `<details><summary class="alt">Öteki bulgular, ${a.arka.length}</summary><ul class="prhasta">${a.arka.filter((x) => x !== s.id).map(sat).join('')}</ul></details>` : ''}${v.adimlar.some((x) => !x.sahne.yok) ? '' : '<p class="isa">3B model yalnız bacak. Bu hastalıkta hareket gösterimi yok.</p>'}</div>
-    ${prSahne(v, s, y)}<div class="sag"><p class="prsay">Soru ${n + 1} / ${l.length}</p>${s.tur === 'ilk' ? '<h2 class="prsoru">Bu hastada ilk iş ne olurdu?</h2>' : `<div class="prdeg"><p>Aynı hasta, tek fark:</p>${prDegisen(v, s)}</div><h2 class="prsoru">${s.bicimSor ? `"${e(adi(v, a.r.sonuc))}" işini nasıl yaptırırdın?` : 'Böyle olsaydı ne yapardın?'}</h2>`}
-    <div class="tahmin">${s.secenekler.map((x) => `<button type="button" data-prs="${e(x.id)}" ${y ? 'disabled' : ''} class="${y ? (x.id === s.dogru ? 'prdogru' : x.id === y ? 'prsecilen' : 'proteki') : ''}">${e(x.ad)}${y && x.id === s.dogru ? '<small>Ağacın yanıtı</small>' : y === x.id ? '<small>Senin yanıtın</small>' : ''}</button>`).join('')}</div>
+    ${prSahne(v, s, y)}<div class="sag"><p class="prsay">Soru ${n + 1} / ${l.length}</p>${s.tur === 'ilk' ? '<h2 class="prsoru">Bu hastada ilk tedavi planın hangisi?</h2>' : s.tur === 'belirleyen' ? '<h2 class="prsoru">Bu kararı hangi bulgu belirledi?</h2><p class="pralt">Yalnız birinin değişmesi ilk işi değiştirir.</p>' : `<div class="prdeg"><p>Aynı hasta, tek fark:</p>${prDegisen(v, s)}</div><h2 class="prsoru">${s.bicimSor ? `"${e(adi(v, a.r.sonuc))}" işini nasıl yaptırırdın?` : 'Böyle olsaydı planın ne olurdu?'}</h2>`}
+    <div class="tahmin plan">${s.secenekler.map((x) => prSecenek(v, s, x, y)).join('')}</div>
     <div id="prsonuc" aria-live="polite">${y ? `<h2>${y === s.dogru ? 'Doğru' : 'Ağaç başka diyor'}</h2>${prNeden(v, s)}<button class="dugme" type="button" data-is="pr-ileri">${n + 1 < l.length ? 'Sonraki soru' : 'Bitir'}</button>` : ''}</div></div></div>`, 'Vaka pratiği'); prSahneAc(v);
 }
 

@@ -28,7 +28,7 @@ export function sayiOku(g, s) {
   return { deger: Number((y(Number((x / a).toFixed(6))) * a).toFixed(4)) };
 }
 export const bant = (g, x) => (typeof x === 'number' ? g.bantlar?.find((b) => x >= b.enaz && x <= b.encok) : null);
-export const deger = (g, x) => { const s = durum(x); return s === 'bakilmadi' ? 'boş' : s === 'yapamiyor' ? 'yapamıyor' : s !== 'deger' ? 'bilinmiyor' : g.tur === 'sayi' ? `${x}${g.birim === '0-10' ? '/10' : g.birim === 'derece' ? '°' : g.birim && g.birim !== 'puan' && g.birim !== 'sayı' ? ' ' + g.birim : ''}` : g.secenekAd?.[x] || String(x); };
+export const deger = (g, x) => { const s = durum(x); return s === 'bakilmadi' ? 'boş' : s === 'yapamiyor' ? 'yapamıyor' : s !== 'deger' ? 'bilinmiyor' : g.tur === 'sayi' ? `${g.birim === 'yüzde' || g.birim === '%' ? '%' : ''}${x}${g.birim === '0-10' ? '/10' : g.birim === '0-9' ? '/9' : g.birim === 'derece' ? '°' : g.birim && !['puan', 'sayı', 'yüzde', '%'].includes(g.birim) ? ' ' + g.birim : ''}` : g.secenekAd?.[x] || String(x); };
 
 // Hangi yetinin hangi yanı sorulur: ağaçta yalnız hastanın yanı isteniyorsa öteki yan sorulmaz.
 export function yetiYanlari(v, h, id) {
