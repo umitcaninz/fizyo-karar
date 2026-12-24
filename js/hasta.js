@@ -1,5 +1,5 @@
 // Hasta kaydı ile ağaç arasındaki saf yardımcılar. Ekran bilmez, test edilir.
-import { durum, kararHasta, kosul } from './karar.js?v=4f1a2bbb99';
+import { durum, kararHasta, kosul } from './karar.js?v=c48b0ca483';
 export const TARAF = { sag: 'Sağ', sol: 'Sol' };
 export const taraflar = (h) => (h.taraf === 'iki' ? ['sag', 'sol'] : [h.taraf || 'sag']);
 export const ikiYanli = (g) => g?.taraf === 'bakilan-bacak' || g?.taraf === true;
@@ -28,7 +28,7 @@ export function sayiOku(g, s) {
   return { deger: Number((y(Number((x / a).toFixed(6))) * a).toFixed(4)) };
 }
 export const bant = (g, x) => (typeof x === 'number' ? g.bantlar?.find((b) => x >= b.enaz && x <= b.encok) : null);
-export const deger = (g, x) => { const s = durum(x); return s === 'bakilmadi' ? 'boş' : s === 'yapamiyor' ? 'yapamıyor' : s !== 'deger' ? 'bilinmiyor' : g.tur === 'sayi' ? `${g.birim === 'yüzde' || g.birim === '%' ? '%' : ''}${x}${g.birim === '0-10' ? '/10' : g.birim === '0-9' ? '/9' : g.birim === 'derece' ? '°' : g.birim && !['puan', 'sayı', 'yüzde', '%'].includes(g.birim) ? ' ' + g.birim : ''}` : g.secenekAd?.[x] || String(x); };
+export const deger = (g, x) => { const s = durum(x); return s === 'bakilmadi' ? 'boş' : s === 'yapamiyor' ? 'yapamıyor' : s !== 'deger' ? 'bilinmiyor' : g.tur === 'sayi' ? `${g.birim === 'yüzde' || g.birim === '%' ? '%' : ''}${x}${/^(MRC )?0-\d+$/.test(g.birim) ? '/' + g.birim.split('-')[1] : g.birim === 'derece' ? '°' : g.birim && !['puan', 'sayı', 'yüzde', '%'].includes(g.birim) ? ' ' + g.birim : ''}` : g.secenekAd?.[x] || String(x); };
 
 // Hangi yetinin hangi yanı sorulur: ağaçta yalnız hastanın yanı isteniyorsa öteki yan sorulmaz.
 export function yetiYanlari(v, h, id) {

@@ -1,0 +1,26 @@
+export default {
+  ad: 'Fibromiyalji ve miyofasiyal ağrı',
+  bolum: [
+    ['Tanım', 'İki ayrı tablo: biri yaygın, öbürü bölgesel. Aynı hastada birlikte olabilir [steen25]', ['Fibromiyalji: 3 ay ve üstü yaygın ağrı, yorgunluk, dinlendirmeyen uyku [kang22]', 'Miyofasiyal ağrı: gergin bant içindeki tetik noktadan çıkan bölgesel ağrı [steen25]', 'Fibromiyaljide ağrının işlenmesi değişmiştir, eklem ve kas yıkımı beklenmez']],
+    ['Nedenler ve risk', 'Fibromiyaljinin sıklığı toplumda yüzde 1-5 olarak bildirilir [kang22]', ['Tanı çoğu kez 2 yıldan geç konur [kang22]', 'Miyofasiyal ağrıda aşırı ve tekrarlı kas yüklenmesi [steen25]', 'Uzun süre bozuk duruş [steen25]', 'Uykusuzluk [steen25]', 'Demir eksikliği ve hipotiroidi katkı yapabilir [steen25]']],
+    ['Sınıflama ölçütleri', '', ['ACR 2016: beş bölgenin en az dördünde ağrı, en az 3 ay [kang22]', 'Başka hastalığın bulunması fibromiyaljiyi dışlamaz [kang22]', 'Eski hassas nokta sayımı artık zorunlu değildir', 'Miyofasiyal ağrı için herkesçe kabul edilmiş ölçüt yok [steen25]']],
+    ['Temel bulgular', '', ['Yaygın ağrı, yorgunluk, dikkat ve bellek güçlüğü', 'Dinlenmeden uyanma, sabah tutukluğu', 'Hafif dokunmada ağrı (allodini) olabilir', 'Tetik noktada gergin bant ve bastırınca yayılan ağrı [steen25]', 'Kas kuvveti sağlıklı kadınlara göre düşük bulundu [larsson15]']],
+    ['Yaygın ağrı ile tetik nokta ayrımı', 'Hassas nokta ile tetik nokta aynı şey değildir [steen25]', ['Hassas nokta gergin bant içinde değildir [steen25]', 'Hassas nokta uzağa ağrı yaymaz, seğirme yanıtı vermez [steen25]', 'Hassas nokta bölgesel tedaviye genellikle yanıtsızdır [steen25]', 'Tetik nokta muayenesinde uygulayıcılar arası uyum değişkendir [steen25]']],
+    ['Karışabilenler', '', ['İltihaplı romatizma: gerçekten şiş, kızarık eklem [aafp23]', 'Polimiyalji romatika: omuz-kalça tutukluğu 45 dakikayı aşar [nhs-pmr]', 'Hipotiroidi ve multipl skleroz [aafp23]', 'Statin seyrek olarak yaygın ağrı yapar [aafp23]', 'Kronik yorgunluk sendromu: efordan 12-48 saat sonra çökme [cdc-pem]', 'Radikülopati: dermatoma uyan duyu kaybı, refleks değişikliği']],
+    ['Temel fizyoterapi bozuklukları', '', ['Aerobik kapasitede ve bacak kuvvetinde azalma', 'Efor sonrası ağrı ve yorgunluk artışı', 'Hareket korkusu ve kaçınma', 'İyi günde aşırı yüklenme, sonra yatma döngüsü', 'Miyofasiyal ağrıda komşu eklemde ROM kaybı [steen25]']],
+    ['Özel testler ve ölçekler', 'Tek test tanı koydurmaz.', ['Beden çizimi: ağrılı bölge sayısı', '30 saniye otur-kalk: fibromiyaljili kadınlarda güvenilir [chair19]', '6 dakika yürüme testi: yürüyüş kapasitesi', 'FIQR: fibromiyaljinin günlük yaşama etkisi', 'Tampa ölçeği: hareket korkusu', 'Algometre: basınç ağrı eşiği']],
+    ['Seyir', '', ['Belirtiler dalgalanır, alevlenme olabilir', 'Tedavilerin etkisi çoğu kez küçük ya da ortadır [eular17]', 'Egzersizi bırakınca kazanç azalabilir: sürdürme planı gerekir', 'Dirençli egzersizin üstünlüğü 13-18 ay sonra görülmedi [larsson15]']],
+    ['Tedavi ilkeleri', 'Güçlü önerilen tek tedavi egzersizdir [eular17]', ['Önce eğitim ve ilaç dışı tedavi [eular17]', 'Aerobik, su içi ve kuvvet egzersizi benzer etkili sayılır [kang22]', 'Kapasitenin hemen altında başla, kademeli artır [kang22]', 'Hedef: 20-30 dakika, haftada 2-3 kez [kang22]', '20 dakika zorsa günde iki kez 10 dakika [varrassi23]', 'Kuvvet: 1 TM yüzde 40 ile başla, haftada 2 [larsson15]', 'Tai chi aerobik egzersize benzer ya da daha yararlı [wang18]', 'Basınç ağrı eşiğini artırır, ağrı puanında üstünlük yok [lu22]']],
+  ],
+  yildiz: [
+    ['Aerobik kapasite', ['Yürüyüş, kısa bölümlerle', 'Sabit bisiklet', 'Oturarak ritmik kol-bacak hareketi']],
+    ['Su içinde yükü azaltma', ['Suda ileri, geri ve yan yürüyüş', 'Kalça abdüksiyonu', 'Mini squat', 'Suya karşı itme ve çekme']],
+    ['Kuvvet, düşük yükten başlayarak', ['Otur-kalk', 'Topuk yükseltme', 'Diz ekstansiyonu', 'Bantla çekiş', 'Köprü']],
+    ['Meditatif hareket', ['Tai chi ağırlık aktarma', 'Nefesle eşlenen kol akışı', 'Yavaş yarım adım']],
+    ['Gevşeme ve uyku', ['Kademeli kas gevşetme', 'Sakin nefes', 'Akşam yavaşlama düzeni']],
+    ['Hareket korkusunu azaltma', ['Kaçınılan işleri sıralama', 'En kolay basamağı deneme', 'Beklenti ile sonucu karşılaştırma']],
+    ['Tetik nokta, bölgesel ağrıda', ['Ağrı eşiğinde sabit basınç', 'Üst trapez germe', 'Gluteal germe', 'Skapular retraksiyon']],
+  ],
+  hatirla: ['Yeni kas güçsüzlüğü ve şiş eklem fibromiyaljiyle açıklanmaz', 'Hassas nokta ile tetik noktayı karıştırma', 'Günler süren çökmede standart egzersiz artışı zarar verebilir [cdc-pem]', 'İyi günde dozu katlama, kötü günde bütünüyle bırakma', 'Yalnız masaj ve sıcak yetmez, temel tedavi egzersizdir'],
+  kaynaklar: { kang22: 'Kang ve ark., 2022', eular17: 'EULAR önerileri, 2017', varrassi23: 'Varrassi ve ark., 2023', aafp23: 'AAFP, 2023', 'cdc-pem': 'CDC efor sonrası kötüleşme, 2024', steen25: 'Steen ve ark., 2025', larsson15: 'Larsson ve ark., 2015', wang18: 'Wang ve ark., 2018', lu22: 'Lu ve ark., 2022', 'nhs-pmr': 'NHS polimiyalji romatika', chair19: 'Martín-Martínez ve ark., 2019' },
+};

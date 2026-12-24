@@ -1,22 +1,13 @@
-// Canlı üç boyutlu bacak. Model: BodyParts3D, CC BY 4.0. Sağ bacak modeli; sol için ayna görüntüsü.
-import * as T from '../uygulama/three/three.module.js?v=4f1a2bbb99';
-import { adres } from './depo.js?v=4f1a2bbb99';
+// Canlı üç boyutlu beden. Model: BodyParts3D, CC BY 4.0. Kas ve kemik yalnız sağ bacakta; sol taraf ayna görüntüsü.
+import * as T from '../uygulama/three/three.module.js?v=c48b0ca483';
+import { adres } from './depo.js?v=c48b0ca483';
+import { DUZ, EKLEM, N, agirliklar, uygula, nokta, ss } from './iskelet.js?v=c48b0ca483';
 
-const KAL = [78, 812, 71], DIZ = [74, 388, 74], BIL = [74, -8, 74], RAD = Math.PI / 180;
-const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-const don = (v, c, a) => { const x = v[0] - c[0], y = v[1] - c[1], s = Math.sin(a), k = Math.cos(a); return [c[0] + x * k - y * s, c[1] + x * s + y * k, v[2]]; };
-const yanaAc = (v, a) => { const y = v[1] - KAL[1], z = v[2] - KAL[2], s = Math.sin(a), k = Math.cos(a); return [v[0], KAL[1] + y * k + z * s, KAL[2] - y * s + z * k]; };
-// Açılar derece: b ayak bileği (yukarı artı), d diz (bükük artı), k kalça (bükük artı), y yana açma. w: eklem ağırlıkları.
-function uygula(v, w, p) {
-  v = don(v, BIL, p.b * RAD * w[0]); v = don(v, DIZ, -p.d * RAD * w[1]); v = don(v, KAL, p.k * RAD * w[2]);
-  return p.y ? yanaAc(v, p.y * RAD * w[2]) : v;
-}
-function agirlik(tur, x, y, z) {
-  if (tur === 'ten') { if (Math.abs(z) > 190 && y > 500) return [0, 0, 0]; const s = ss(-20, 20, z), g = agirlik('kas', x, y, z); return g.map((a) => a * s); }
-  const b = tur === 'ayak' ? 1 : ['uyluk', 'govde', 'baldir', 'patella'].includes(tur) ? 0 : 1 - ss(-34, 34, y - (x < 60 ? 0 : 6));
-  const d = ['ayak', 'baldir'].includes(tur) ? 1 : ['uyluk', 'govde'].includes(tur) ? 0 : tur === 'patella' ? 0.5 : 1 - ss(345, 431, y);
-  return [b, d, tur === 'govde' ? 0 : tur === 'uyluk' || d === 1 ? 1 : 1 - ss(770, 880, y)];
-}
+const RAD = Math.PI / 180;
+const YER_ETIKET = { b: 'ayak', d: 'diz', k: 'kalca', y: 'kalca', om: 'omuz', oa: 'omuz', or: 'omuz', di: 'dirsek', on: 'bilek', el: 'bilek', pa: 'parmak', bf: 'boyun', by: 'boyun', bd: 'boyun', cn: 'boyun', gf: 'bel', gy: 'bel', gd: 'bel' };
+// Vurgulanan bölge: eklem çevresindeki deri boyanır.
+const VURGU = { boyun: [[60, 1500, 0], 105], omuz: [[62, 1390, 180], 115], kurek: [[0, 1340, 75], 125], sirt: [[0, 1250, 0], 170], gogus: [[175, 1290, 0], 150], karin: [[180, 1080, 0], 135], bel: [[0, 1050, 0], 130], kalca: [[40, 830, 130], 125], dirsek: [[62, 1095, 225], 85], onkol: [[85, 975, 236], 110], bilek: [[105, 848, 248], 70], el: [[125, 775, 262], 95], uyluk: [[120, 600, 75], 150], diz: [[90, 390, 74], 100], baldir: [[45, 200, 74], 130], ayak: [[100, -20, 74], 110], cene: [[165, 1520, 0], 60] };
+const BACAK = /^(b|d|k|y)2?$/;
 const camsi = (renk, al, us) => {
   const m = new T.MeshStandardMaterial({ color: renk, transparent: true, depthWrite: false, roughness: 0.6 });
   m.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <dithering_fragment>', `#include <dithering_fragment>\nfloat fr=pow(1.-abs(dot(normalize(vNormal),normalize(vViewPosition))),${us.toFixed(1)});gl_FragColor.a=${al[0].toFixed(2)}+${(al[1] - al[0]).toFixed(2)}*fr;`); };
@@ -24,27 +15,32 @@ const camsi = (renk, al, us) => {
 };
 
 let veri = null;
+const getir = (ad) => fetch(adres(ad)).then((r) => r.arrayBuffer());
 function yukle() {
   return veri ??= (async () => {
-    const [bilgi, ham] = await Promise.all([fetch(adres('uc-boyut/model.json')).then((r) => r.json()), fetch(adres('uc-boyut/model.bin')).then((r) => r.arrayBuffer())]);
-    return bilgi.filter((p) => p.id !== 'el').map((p) => {
-      const ilk = Float32Array.from(new Int16Array(ham, p.p, p.n * 3), (a) => a / 16), sira = new (p.b32 ? Uint32Array : Uint16Array)(ham, p.i, p.y);
-      if (p.tur === 'ten') for (let k = 0; k < 6; k++) { // yüzey yumuşatma
-        const t = new Float32Array(ilk.length), n = new Uint16Array(p.n), l = k % 2 ? -0.53 : 0.5;
-        for (let i = 0; i < sira.length; i += 3) for (let e = 0; e < 3; e++) { const a = sira[i + e], b = sira[i + (e + 1) % 3]; for (let j = 0; j < 3; j++) { t[a * 3 + j] += ilk[b * 3 + j]; t[b * 3 + j] += ilk[a * 3 + j]; } n[a]++; n[b]++; }
-        for (let i = 0; i < p.n; i++) if (n[i]) for (let j = 0; j < 3; j++) ilk[i * 3 + j] += (t[i * 3 + j] / n[i] - ilk[i * 3 + j]) * l;
-      }
-      const w = new Float32Array(ilk.length); for (let i = 0; i < p.n; i++) w.set(agirlik(p.tur, ilk[i * 3], ilk[i * 3 + 1], ilk[i * 3 + 2]), i * 3);
-      return { ...p, ilk, sira, w };
-    });
+    const [bilgi, ham, bBilgi, bHam] = await Promise.all([fetch(adres('uc-boyut/model.json')).then((r) => r.json()), getir('uc-boyut/model.bin'), fetch(adres('uc-boyut/beden.json')).then((r) => r.json()), getir('uc-boyut/beden.bin')]);
+    const oku = (p, ham) => ({ ...p, ilk: Float32Array.from(new Int16Array(ham, p.p, p.n * 3), (a) => a / 16), sira: new (p.b32 ? Uint32Array : Uint16Array)(ham, p.i, p.y) });
+    const ic = bilgi.filter((p) => p.tur === 'kas' || p.tur === 'kemik' || (p.tur !== 'ten' && p.tur !== 'el')).map((p) => { const q = oku(p, ham); q.w = agirliklar(q.ilk); return q; });
+    const ten = bBilgi.map((p) => { const q = oku(p, bHam); q.tur = q.id === 'el' ? 'el' : 'ten'; q.w = Float32Array.from(new Uint8Array(bHam, p.w, p.n * N), (a) => a / 255); return q; });
+    return [...ic, ...ten];
   })();
 }
 export async function modeldeVar(kaslar) { return (await yukle()).some((p) => p.tur === 'kas' && kaslar.some((k) => p.id.includes(k))); }
 
-const DUZ = { b: 0, d: 0, k: 0, y: 0 };
+const RENK = { deri: new T.Color(0xe4bfac), sort: new T.Color(0x8a5266), vurgu: new T.Color(0xd9483b) };
+function boya(g, p, vurgu) {
+  const n = p.n, c = new Float32Array(n * 3), q = new T.Color(), bolge = (vurgu || []).map((a) => VURGU[a]).filter(Boolean);
+  for (let i = 0; i < n; i++) {
+    const x = p.ilk[i * 3], y = p.ilk[i * 3 + 1], z = p.ilk[i * 3 + 2];
+    q.copy(y > 620 && y < 962 && Math.abs(z) < 186 ? RENK.sort : RENK.deri);
+    for (const [m, r] of bolge) { const u = Math.hypot(x - m[0], y - m[1], Math.abs(z) - m[2]); if (u < r) q.lerp(RENK.vurgu, 0.72 * (1 - ss(r * 0.55, r, u))); }
+    c.set([q.r, q.g, q.b], i * 3);
+  }
+  g.setAttribute('color', new T.BufferAttribute(c, 3));
+}
 export class Sahne {
   constructor(kutu) {
-    this.kutu = kutu; this.r = new T.WebGLRenderer({ antialias: true, alpha: true }); this.r.setPixelRatio(Math.min(2, devicePixelRatio)); this.r.toneMapping = T.ACESFilmicToneMapping; this.r.toneMappingExposure = 1.15;
+    this.kutu = kutu; this.r = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: !!globalThis.__resim }); this.r.setPixelRatio(Math.min(2, devicePixelRatio)); this.r.toneMapping = T.ACESFilmicToneMapping; this.r.toneMappingExposure = 1.15;
     this.r.domElement.className = 'uc'; this.r.domElement.setAttribute('aria-hidden', 'true');
     this.svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); this.svg.setAttribute('class', 'ucyazi'); kutu.append(this.r.domElement, this.svg);
     this.s = new T.Scene(); this.kok = new T.Group(); this.s.add(this.kok, new T.HemisphereLight(0xffffff, 0xd9cfc6, 1.9));
@@ -61,20 +57,35 @@ export class Sahne {
     if (this.parca.length) return; const v = await yukle(); if (this.bitti) return;
     for (const p of v) {
       const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(p.ilk.slice(), 3)); g.setIndex(new T.BufferAttribute(p.sira, 1)); g.computeVertexNormals();
-      const m = p.tur === 'ten' ? camsi(0x9fb6c9, [0.04, 0.5], 2.2) : new T.MeshStandardMaterial({ color: p.tur === 'kas' ? 0xd9a79b : 0xf0e8da, roughness: p.tur === 'kas' ? 0.55 : 0.7 });
-      const n = new T.Mesh(g, m); n.renderOrder = p.tur === 'ten' ? 5 : p.tur === 'kas' ? 2 : 0; n.frustumCulled = false;
-      if (p.tur === 'ten') { const on = new T.Mesh(g, new T.MeshBasicMaterial({ colorWrite: false, transparent: true })); on.renderOrder = 4; on.frustumCulled = false; m.depthFunc = T.LessEqualDepth; this.kok.add(on); }
-      this.kok.add(n); if (p.id === 'right hip bone') { const e = n.clone(); e.scale.z = -1; this.kok.add(e); }
-      this.parca.push({ p, g, n, m, son: '' });
+      let m, on = null;
+      if (p.tur === 'ten' || p.tur === 'el') m = new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.72 });
+      else m = new T.MeshStandardMaterial({ color: p.tur === 'kas' ? 0xd9a79b : 0xf0e8da, roughness: p.tur === 'kas' ? 0.55 : 0.7 });
+      const n = new T.Mesh(g, m); n.frustumCulled = false; this.kok.add(n);
+      if (p.tur === 'ten') { this.cam_m = camsi(0x9fb6c9, [0.04, 0.5], 2.2); on = new T.Mesh(g, new T.MeshBasicMaterial({ colorWrite: false, transparent: true })); on.renderOrder = 4; on.frustumCulled = false; this.kok.add(on); }
+      const es = p.id === 'right hip bone' ? n.clone() : null; if (es) { es.scale.z = -1; this.kok.add(es); }
+      this.parca.push({ p, g, n, m, on, es, son: '' });
     }
+    this.destek = new T.Mesh(new T.BoxGeometry(1, 1, 1), new T.MeshStandardMaterial({ color: 0xf3cdd6, roughness: 0.9 })); this.destek.visible = false; this.s.add(this.destek);
   }
-  // o: { b,d,k,y, yat, yuz, yon, yakin, odak[], hedef, ten, taraf, etiket: [{ yer:'b'|'d'|'k', metin }], cizgi: [{ b, metin, renk, kesik }] }
+  // Görünüm: kas gösteriliyorsa deri cam gibi, yoksa düz deri ve vurgulu bölge. Yakın el görünümünde yalnız ince el modeli.
+  giydir(o) {
+    const odak = o.odak || [], kasli = odak.length && !o.duz && this.parca.some(({ p }) => p.tur === 'kas' && odak.some((x) => p.id.includes(x))), eller = o.yakin === 'el';
+    for (const x of this.parca) {
+      const { p, m, n, on, es, g } = x;
+      if (p.tur === 'el') { n.visible = eller; if (eller) boya(g, p, o.vurgu); continue; }
+      if (p.tur === 'ten') { n.visible = !eller; on.visible = !eller && kasli; n.material = kasli ? this.cam_m : m; n.renderOrder = kasli ? 5 : 0; this.cam_m.depthFunc = T.LessEqualDepth; if (!kasli) boya(g, p, o.vurgu); continue; }
+      n.visible = !!kasli; if (es) es.visible = !!kasli;
+      if (p.tur !== 'kas') continue; const od = odak.some((q) => p.id.includes(q)), ten = p.id.includes('calcaneal'); m.color.set(ten ? 0xefe6d8 : od ? 0xd9483b : 0xd9a79b); m.transparent = !od && !ten; m.opacity = od || ten ? 1 : 0.5; m.needsUpdate = true; n.renderOrder = od ? 1 : 2;
+    }
+    this.kasli = kasli; for (const x of this.parca) x.son = '';
+  }
+  tam(p) { return { ...DUZ, ...p }; }
+  // o: { b,d,k,y ve iskelet.js açıları, yat, yuz, yanyatis, yon, yakin, odak[], vurgu[], duz, koltuk, hedef, taraf, etiket: [{ yer, metin }], cizgi: [{ b, metin, renk, kesik }] }
   async goster(o) {
     await this.hazirla(); if (this.bitti) return;
-    const ayni = this.o && this.o.yon === o.yon && this.o.yat === o.yat && this.o.yuz === o.yuz && this.o.yakin === o.yakin; if (!ayni) this.sapma = [0, 0];
-    this.o = o; const odak = o.odak || [];
-    for (const { p, m, n } of this.parca) if (p.tur === 'kas') { const od = odak.some((x) => p.id.includes(x)), ten = p.id.includes('calcaneal'); m.color.set(ten ? 0xefe6d8 : od ? 0xd9483b : 0xd9a79b); m.transparent = !od && !ten; m.opacity = od || ten ? 1 : 0.5; m.needsUpdate = true; n.renderOrder = od ? 1 : 2; }
-    const hedef = { b: o.b || 0, d: o.d || 0, k: o.k || 0, y: o.y || 0 }, ilk = { ...this.poz }, sakin = matchMedia('(prefers-reduced-motion:reduce)').matches || !this.once; this.once = true; cancelAnimationFrame(this.kare);
+    const ayni = this.o && ['yon', 'yat', 'yuz', 'yakin', 'yanyatis'].every((a) => this.o[a] === o[a]); if (!ayni) this.sapma = [0, 0];
+    this.o = o; this.giydir(o);
+    const hedef = this.tam(Object.fromEntries(Object.keys(DUZ).map((a) => [a, o[a] || 0]))), ilk = { ...this.poz }, sakin = matchMedia('(prefers-reduced-motion:reduce)').matches || !this.once; this.once = true; cancelAnimationFrame(this.kare); this.sinir = [hedef];
     if (sakin) { this.poz = hedef; return this.ciz(); }
     const t0 = performance.now(), adim = (t) => { const x = ss(0, 1, (t - t0) / 380); for (const a in hedef) this.poz[a] = ilk[a] + (hedef[a] - ilk[a]) * x; this.ciz(); if (x < 1 && !this.bitti) this.kare = requestAnimationFrame(adim); };
     this.kare = requestAnimationFrame(adim);
@@ -82,8 +93,8 @@ export class Sahne {
   // Pozlar arasında gidip gelir, eklemin yanındaki derece canlı değişir. tur: kaç kez. Hareketi azalt ayarında son pozda durur.
   async oynat(o, poz, { yazi, tur = 3, sure = 1500, dongu = false, bitince } = {}) {
     await this.hazirla(); if (this.bitti) return; cancelAnimationFrame(this.kare); this.once = true;
-    const tam = poz.map((p) => ({ ...DUZ, ...p })), degisen = Object.keys(DUZ).filter((a) => tam.some((p) => Math.abs(p[a] - tam[0][a]) > 1)), yaz = () => { if (!yazi) { this.o.etiket = []; this.o.cizgi = []; return; } this.o.etiket = degisen.map((a) => ({ yer: a === 'y' ? 'k' : a, metin: yazi(a, this.poz[a]) })); if (o.cizgi?.length) this.o.cizgi = [...(o.sabit || []), { b: this.poz.b, metin: `${Math.round(this.poz.b)}°`, renk: '#430b22' }]; };
-    this.o = { ...o }; this.sapma = [0, 0]; const od = o.odak || []; for (const { p, m, n } of this.parca) if (p.tur === 'kas') { const x = od.some((q) => p.id.includes(q)), ten = p.id.includes('calcaneal'); m.color.set(ten ? 0xefe6d8 : x ? 0xd9483b : 0xd9a79b); m.transparent = !x && !ten; m.opacity = x || ten ? 1 : 0.5; m.needsUpdate = true; n.renderOrder = x ? 1 : 2; }
+    const tam = poz.map((p) => this.tam(p)), degisen = Object.keys(DUZ).filter((a) => !a.endsWith('2') && tam.some((p) => Math.abs(p[a] - tam[0][a]) > 1)).slice(0, 3), yaz = () => { if (!yazi) { this.o.etiket = []; this.o.cizgi = []; return; } this.o.etiket = degisen.map((a) => ({ yer: a, metin: yazi(a, this.poz[a]) })).filter((x) => x.metin); if (o.cizgi?.length) this.o.cizgi = [...(o.sabit || []), { b: this.poz.b, metin: `${Math.round(this.poz.b)}°`, renk: '#430b22' }]; };
+    this.o = { ...o }; this.sapma = [0, 0]; this.sinir = tam; this.giydir(o);
     const son = tam.at(-1); if (matchMedia('(prefers-reduced-motion:reduce)').matches) { this.poz = { ...son }; yaz(); this.ciz(); return bitince?.(); }
     const yol = dongu ? tam : [...tam, ...tam.slice(0, -1).reverse().slice(0, tam.length - 1)], adim = dongu ? 260 : sure, bekle = dongu ? 0 : 450, n = dongu ? yol.length : yol.length - 1, toplam = (adim + bekle) * n; let t0 = 0, once = 0;
     const kare = (t) => {
@@ -95,40 +106,62 @@ export class Sahne {
     };
     this.kare = requestAnimationFrame(kare);
   }
-  yer(n, w = [1, 1, 1]) { const v = new T.Vector3(...uygula(n, w, this.poz)); return this.kok.localToWorld(v); }
+  // Ayakta işlerde basan ayak yerde kalır: en alttaki parmak ucu sabit tutulur.
+  ofset(p, o = this.o) { if (!o?.zemin) return [0, 0]; const l = [1, -1].map((yan) => nokta([185, -70, 74], yan, p)), a = l[0][1] <= l[1][1] ? l[0] : l[1]; return [185 - a[0], -70 - a[1]]; }
+  yer(yer, yan = 1, p = this.poz) { const v = nokta(yer, yan, p), f = this.ofset(p); return this.kok.localToWorld(new T.Vector3(v[0] + f[0], v[1] + f[1], v[2])); }
   ekran(v) { const q = v.clone().project(this.cam); return [(q.x + 1) / 2 * this.w, (1 - q.y) / 2 * this.h]; }
+  // Kameranın kadrajı: bütün pozların birleşimi, böylece hareket ederken görüntü sallanmaz.
+  kadraj(o) {
+    const E = EKLEM, ay = [[235, -70, 74], [25, -78, 74]], el = [[150, 690, 270], [110, 640, 265]];
+    const l = { ayak: [E.ayak, ...ay], alt: [E.diz, E.ayak, ...ay], alt90: [E.diz, E.ayak, ...ay], bacak: [E.kalca, E.diz, E.ayak, ...ay, [0, 980, 0]], tum: [[95, 1640, 0], [235, -70, 74], [25, -78, 74], ...el, E.omuz],
+      ust: [[95, 1650, 0], [0, 850, 150], E.omuz, E.dirsek, ...el], boyun: [[95, 1650, 0], [0, 1280, 190], [0, 1280, -190], [200, 1500, 0]], govde: [[95, 1650, 0], [0, 780, 160], E.omuz], kol: [E.omuz, E.dirsek, E.bilek, ...el, [90, 1500, 0], [60, 1000, 60]], el: [[105, 920, 248], [150, 635, 270], [120, 700, 215], [120, 760, 300]] };
+    const bolge = o.yakin === true ? 'alt' : o.yakin || 'bacak', iki = !['ayak', 'alt', 'alt90', 'bacak', 'kol', 'el'].includes(bolge), kutu = new T.Box3();
+    for (const p of this.sinir?.length ? this.sinir : [this.poz]) for (const q of l[bolge] || l.tum) for (const yan of iki ? [1, -1] : [1]) kutu.expandByPoint(this.yer(q, yan, p));
+    return kutu.expandByScalar(bolge === 'ayak' ? 45 : bolge === 'el' ? 25 : 70);
+  }
   ciz() {
     const o = this.o; if (!o || !this.parca.length) return; this.w = this.kutu.clientWidth; this.h = this.kutu.clientHeight; if (!this.w || !this.h) return;
-    const im = JSON.stringify(this.poz);
-    for (const x of this.parca) { if (x.son === im) continue; x.son = im; const { p, g } = x, z = g.attributes.position.array; for (let i = 0; i < z.length; i += 3) z.set(uygula([p.ilk[i], p.ilk[i + 1], p.ilk[i + 2]], [p.w[i], p.w[i + 1], p.w[i + 2]], this.poz), i); g.attributes.position.needsUpdate = true; g.computeVertexNormals(); }
-    // Sol taraf ayna görüntüsüdür. Sırtüstü: baş solda, ayak ucu yukarı. Yüzüstü: ayak tabanı yukarı.
-    this.kok.scale.z = o.taraf === 'sol' ? -1 : 1; this.kok.rotation.set(0, 0, o.yat ? Math.PI / 2 : o.yuz ? -Math.PI / 2 : 0); this.kok.updateMatrixWorld(true);
-    const K = this.yer(KAL, [0, 0, 0]), D = this.yer(DIZ, [0, 0, 1]), B = this.yer(BIL, [0, 1, 1]), U = this.yer([235, -70, 74]), TO = this.yer([25, -78, 74]);
-    const n = o.yakin === 'ayak' ? [B, U, TO] : o.yakin ? [D, B, U, TO] : [K, D, B, U, TO, this.yer([0, 980, 0], [0, 0, 0])];
-    const kap = new T.Box3().setFromPoints(n).expandByScalar(o.yakin === 'ayak' ? 45 : 70), c = kap.getCenter(new T.Vector3()), b = kap.getSize(new T.Vector3());
+    const im = JSON.stringify(this.poz), P = this.poz, f = this.ofset(P);
+    for (const x of this.parca) {
+      if (x.son === im || !x.n.visible) continue; x.son = im; const { p, g } = x, z = g.attributes.position.array, v = [0, 0, 0];
+      for (let i = 0; i < p.n; i++) { v[0] = p.ilk[i * 3]; v[1] = p.ilk[i * 3 + 1]; v[2] = p.ilk[i * 3 + 2]; uygula(v, p.w, i * N, v[2] < 0 ? -1 : 1, P); z[i * 3] = v[0] + f[0]; z[i * 3 + 1] = v[1] + f[1]; z[i * 3 + 2] = v[2]; }
+      g.attributes.position.needsUpdate = true; g.computeVertexNormals();
+    }
+    // Sol taraf ayna görüntüsüdür. Sırtüstü: baş solda, yüz yukarı. Yüzüstü: yüz aşağı. Yan yatış: yüz bize dönük.
+    this.kok.scale.z = o.taraf === 'sol' ? -1 : 1; this.kok.rotation.set(o.yanyatis ? Math.PI / 2 : 0, 0, o.yat || o.yanyatis ? Math.PI / 2 : o.yuz ? -Math.PI / 2 : 0); this.kok.updateMatrixWorld(true);
+    const kap = this.kadraj(o), c = kap.getCenter(new T.Vector3()), b = kap.getSize(new T.Vector3());
     const taraf = o.taraf === 'sol' ? -1 : 1; let ya = this.sapma[0], yu = this.sapma[1] + 0.06;
-    if (o.yon === 'on') { if (o.yat) yu += 1.15; else ya += Math.PI / 2; } else if (o.yon === 'arka') { if (o.yuz) yu += 1.15; else ya -= Math.PI / 2; } else if (taraf < 0) ya += Math.PI;
+    if (o.yanyatis) { yu += 0.5; }
+    else if (o.yon === 'on') { if (o.yat) yu += 1.15; else ya += Math.PI / 2; } else if (o.yon === 'arka') { if (o.yuz) yu += 1.15; else ya -= Math.PI / 2; } else if (o.yon === 'capraz') { ya += taraf < 0 ? Math.PI - 0.7 : 0.7; yu += 0.12; } else if (o.yon === 'ust') { yu += 1.3; } else if (taraf < 0) ya += Math.PI;
+    this.destekle(o, P);
     const yon = new T.Vector3(Math.sin(ya) * Math.cos(yu), Math.sin(yu), Math.cos(ya) * Math.cos(yu));
     const sagV = new T.Vector3(Math.cos(ya), 0, -Math.sin(ya)), gen = Math.abs(sagV.x) * b.x + Math.abs(sagV.z) * b.z, yuk = b.y * Math.cos(yu) + b.z * Math.abs(Math.sin(yu)), tan = Math.tan(this.cam.fov * RAD / 2), en = this.w / this.h;
     const uz = Math.max(yuk / 2 / tan, gen / 2 / tan / en) * 1.24 + 80;
     this.cam.aspect = en; this.cam.position.copy(c).addScaledVector(yon, uz); this.cam.lookAt(c); this.cam.updateProjectionMatrix(); this.cam.updateMatrixWorld();
-    this.r.setSize(this.w, this.h); this.r.render(this.s, this.cam); this.yaz({ k: K, d: D, b: B });
+    this.r.setSize(this.w, this.h); this.r.render(this.s, this.cam); this.yaz();
   }
-  yaz(y) {
+  // Yatak, oturak ya da basamak: beden boşlukta durmasın.
+  destekle(o, P) {
+    const d = this.destek, tur = o.yat || o.yuz || o.yanyatis ? 'yatak' : o.koltuk ? 'oturak' : ''; d.visible = !!tur && o.yakin !== 'el'; if (!d.visible) return;
+    const k = new T.Box3(); for (const q of tur === 'yatak' ? [[95, 1600, 0], [-20, 1250, 0], [-20, 820, 70], [20, 390, 74], [40, -20, 74]] : [[0, 820, 90], [74, 560, 80]]) for (const yan of [1, -1]) k.expandByPoint(this.yer(q, yan, this.sinir?.[0] || P));
+    if (tur === 'yatak') { d.scale.set(k.max.x - k.min.x + 220, 40, 620); d.position.set((k.min.x + k.max.x) / 2, k.min.y - (o.yanyatis ? 170 : 70), (k.min.z + k.max.z) / 2); }
+    else { const h = k.min.y - 70; d.scale.set(330, 45, 420); d.position.set((k.min.x + k.max.x) / 2 - 10, h, (k.min.z + k.max.z) / 2); }
+  }
+  yaz() {
     const o = this.o, e = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`), p = []; this.svg.setAttribute('viewBox', `0 0 ${this.w} ${this.h}`);
-    const ic = (x, a, b) => Math.max(a, Math.min(b, x)), sag = (x, m) => x > this.w - m.length * 9 - 30;
+    const ic = (x, a, b) => Math.max(a, Math.min(b, x)), sag = (x, m) => x > this.w - m.length * 9 - 30, B = () => this.yer(EKLEM.ayak);
     if (o.cizgi?.length) { // ayak bileğinden geçen açı çizgileri: 0 derece ayağın bacağa dik olduğu yer
-      const m = this.ekran(y.b), R = Math.min(this.h * 0.52, 300), yonu = (a) => { const w0 = this.poz.b; this.poz.b = a; const q = this.ekran(this.yer([74 + 180, -8, 74])); this.poz.b = w0; const l = Math.hypot(q[0] - m[0], q[1] - m[1]) || 1; return [(q[0] - m[0]) / l, (q[1] - m[1]) / l]; };
-      const nokta = (a, r) => { const u = yonu(a); return [m[0] + u[0] * r, m[1] + u[1] * r]; }, yay = []; for (let a = -40; a <= 30; a += 2) yay.push(nokta(a, R).map((x) => x.toFixed(1)).join());
-      p.push(`<polyline class="yay" points="${yay.join(' ')}"/>`); for (let a = -40; a <= 30; a += 10) { const [a1, b1] = nokta(a, R - 6), [a2, b2] = nokta(a, R + 3), [a3, b3] = nokta(a, R + 20); p.push(`<path class="yay" d="M${a1} ${b1}L${a2} ${b2}"/><text class="olc" x="${a3}" y="${b3 + 5}" text-anchor="middle">${a}°</text>`); }
-      const l = o.cizgi; if (l.length > 1) { const u = []; const [a, b] = [Math.min(l[0].b, l[1].b), Math.max(l[0].b, l[1].b)]; for (let i = 0; i <= 12; i++) u.push(nokta(a + (b - a) * i / 12, R).join()); p.push(`<path class="pay" d="M${m.join()}L${u.join('L')}Z"/>`); }
-      l.forEach((x, i) => { const [a, b] = nokta(x.b, R), [c, d] = nokta(x.b, R + 44); p.push(`<path class="aci" style="stroke:${x.renk}" ${x.kesik ? 'stroke-dasharray="7 6"' : ''} d="M${m.join()}L${a} ${b}"/><circle cx="${a}" cy="${b}" r="8" fill="${x.renk}" stroke="#fff" stroke-width="2.5"/><text class="kalin" style="fill:${x.renk}" x="${ic(c, 46, this.w - 46)}" y="${ic(d, 18, this.h - 8) + (i ? 4 : -2)}" text-anchor="middle">${e(x.metin)}</text>`); });
+      const m = this.ekran(B()), R = Math.min(this.h * 0.52, 300), yonu = (a) => { const q = this.ekran(this.yer([74 + 180, -8, 74], 1, { ...this.poz, b: a })); const l = Math.hypot(q[0] - m[0], q[1] - m[1]) || 1; return [(q[0] - m[0]) / l, (q[1] - m[1]) / l]; };
+      const nk = (a, r) => { const u = yonu(a); return [m[0] + u[0] * r, m[1] + u[1] * r]; }, yay = []; for (let a = -40; a <= 30; a += 2) yay.push(nk(a, R).map((x) => x.toFixed(1)).join());
+      p.push(`<polyline class="yay" points="${yay.join(' ')}"/>`); for (let a = -40; a <= 30; a += 10) { const [a1, b1] = nk(a, R - 6), [a2, b2] = nk(a, R + 3), [a3, b3] = nk(a, R + 20); p.push(`<path class="yay" d="M${a1} ${b1}L${a2} ${b2}"/><text class="olc" x="${a3}" y="${b3 + 5}" text-anchor="middle">${a}°</text>`); }
+      const l = o.cizgi; if (l.length > 1) { const u = []; const [a, b] = [Math.min(l[0].b, l[1].b), Math.max(l[0].b, l[1].b)]; for (let i = 0; i <= 12; i++) u.push(nk(a + (b - a) * i / 12, R).join()); p.push(`<path class="pay" d="M${m.join()}L${u.join('L')}Z"/>`); }
+      l.forEach((x, i) => { const [a, b] = nk(x.b, R), [c, d] = nk(x.b, R + 44); p.push(`<path class="aci" style="stroke:${x.renk}" ${x.kesik ? 'stroke-dasharray="7 6"' : ''} d="M${m.join()}L${a} ${b}"/><circle cx="${a}" cy="${b}" r="8" fill="${x.renk}" stroke="#fff" stroke-width="2.5"/><text class="kalin" style="fill:${x.renk}" x="${ic(c, 46, this.w - 46)}" y="${ic(d, 18, this.h - 8) + (i ? 4 : -2)}" text-anchor="middle">${e(x.metin)}</text>`); });
       p.push(`<circle cx="${m[0]}" cy="${m[1]}" r="6" class="mafsal"/>`);
     }
-    const dolu = []; for (const x of o.etiket || []) { const [a, b] = this.ekran(y[x.yer]), s = sag(a + 60, x.metin), en = x.metin.length * 9.5, sol = s ? a - 52 - en : a + 52; let dy = -34; while (dolu.some(([x1, x2, y1]) => sol < x2 && sol + en > x1 && Math.abs(y1 - b - dy) < 26)) dy -= 30; dolu.push([sol, sol + en, b + dy]); // iki yazı üst üste binmez
-      p.push(`<path class="ok" d="M${a} ${b}L${a + (s ? -46 : 46)} ${b + dy}"/><circle cx="${a}" cy="${b}" r="6" class="mafsal"/><text class="kalin" x="${a + (s ? -52 : 52)}" y="${b + dy}" text-anchor="${s ? 'end' : 'start'}">${e(x.metin)}</text>`); }
-    if (o.hedef && o.odak?.length) { // hedef kasın ortası
-      const t = new T.Vector3(); let n = 0; for (const { p: q, g } of this.parca) if (q.tur === 'kas' && !q.id.includes('calcaneal') && o.odak.some((x) => q.id.includes(x))) { g.computeBoundingBox(); const kb = g.boundingBox.clone(); if (o.yakin === 'ayak' && kb.min.y < 40) kb.max.y = Math.min(kb.max.y, 70); t.add(kb.getCenter(new T.Vector3())); n++; } // ayağa yakın bakışta kasın ayaktaki parçası gösterilir
+    const dolu = []; for (const x of o.etiket || []) { const [a, b] = this.ekran(this.yer(EKLEM[YER_ETIKET[x.yer]] || EKLEM.diz)), s = sag(a + 60, x.metin), en = x.metin.length * 9.5, sol = s ? a - 52 - en : a + 52; let dy = -34; while (dolu.some(([x1, x2, y1]) => sol < x2 && sol + en > x1 && Math.abs(y1 - b - dy) < 26)) dy -= 30; dolu.push([sol, sol + en, b + dy]); // iki yazı üst üste binmez
+      p.push(`<path class="ok" d="M${a} ${b}L${a + (s ? -46 : 46)} ${b + dy}"/><circle cx="${a}" cy="${b}" r="6" class="mafsal"/><text class="kalin" x="${a + (s ? -52 : 52)}" y="${ic(b + dy, 16, this.h - 6)}" text-anchor="${s ? 'end' : 'start'}">${e(x.metin)}</text>`); }
+    if (o.hedef && o.odak?.length && this.kasli) { // hedef kasın ortası
+      const t = new T.Vector3(); let n = 0; for (const { p: q, g } of this.parca) if (q.tur === 'kas' && !q.id.includes('calcaneal') && o.odak.some((x) => q.id.includes(x))) { g.computeBoundingBox(); const kb = g.boundingBox.clone(); if (o.yakin === 'ayak' && kb.min.y < 40) kb.max.y = Math.min(kb.max.y, 70); t.add(kb.getCenter(new T.Vector3())); n++; }
       if (n) { const [a, b] = this.ekran(this.kok.localToWorld(t.divideScalar(n))), alt = ic(b + this.h * 0.2, 40, this.h - 60), yari = o.hedef.length * 4.6 + 10; if (!o.yat && !o.yuz && !(o.k > 45) && !(o.yakin === 'ayak' && o.yon === 'yan')) { const sx = a - 90; if (sx < yari * 2 + 12) p.push(`<path class="ok kas" d="M${a} ${b}V38"/><text class="kalin" x="${ic(a, yari, this.w - yari)}" y="28" text-anchor="middle">${e(o.hedef)}</text>`); else p.push(`<path class="ok kas" d="M${a} ${b}H${sx + 8}"/><text class="kalin" x="${sx}" y="${b + 6}" text-anchor="end">${e(o.hedef)}</text>`); } else p.push(`<path class="ok kas" d="M${a} ${b}V${alt - 20}"/><text class="kalin" x="${ic(a, yari, this.w - yari)}" y="${alt}" text-anchor="middle">${e(o.hedef)}</text>`); }
     }
     this.svg.innerHTML = p.join('');
