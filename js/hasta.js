@@ -1,0 +1,116 @@
+// Hasta kaydı ile ağaç arasındaki saf yardımcılar. Ekran bilmez, test edilir.
+import { durum, kararHasta, kosul } from './karar.js';
+export const TARAF = { sag: 'Sağ', sol: 'Sol' };
+export const taraflar = (h) => (h.taraf === 'iki' ? ['sag', 'sol'] : [h.taraf || 'sag']);
+export const ikiYanli = (g) => g?.taraf === 'bakilan-bacak' || g?.taraf === true;
+export const nesne = (d) => d && typeof d === 'object' && !('durum' in d);
+export const oku = (h, g, t) => { const d = h.girdiler[g.id]; return ikiYanli(g) ? (nesne(d) ? d[t] : undefined) : d; };
+export function yaz(h, g, t, x) {
+  if (ikiYanli(g)) { const d = nesne(h.girdiler[g.id]) ? h.girdiler[g.id] : {}; if (x === undefined) delete d[t]; else d[t] = x; h.girdiler[g.id] = d; }
+  else if (x === undefined) delete h.girdiler[g.id]; else h.girdiler[g.id] = x;
+}
+export const tarafGirdi = (v) => v.girdiler.find((g) => /\.girdi\.taraf$/.test(g.id));
+export function tarafYaz(v, h, x) { // "iki:sag": iki yan da yakınmalı, sağ daha ağrılı
+  const g = tarafGirdi(v), [a, b] = x.split(':'); h.taraf = b || a; if (g) h.girdiler[g.id] = a;
+}
+// Formda sorulanlar: yanlı ölçümler, taraf sorusu ve koşulu tutmayanlar dışında
+export const formAlanlari = (v, h) => v.form.map((id) => v.girdiler.find((g) => g.id === id)).filter((g) => g && !ikiYanli(g) && g !== tarafGirdi(v) && (!g.sorKosul || kosulTutar(g.sorKosul, h, h.taraf || 'sag')));
+export const yeniHasta = (konu, id, takma) => ({ id, takma, konu, surum: 1, taraf: null, guvenlik: {}, girdiler: {}, yetiler: {}, tanilar: [konu], ham: {}, seanslar: [] });
+
+// Sayı sınırını ve yuvarlamayı uygular. Dönen: { deger } ya da { hata }
+export function sayiOku(g, s) {
+  if (String(s).trim() === '') return { deger: undefined };
+  const x = Number(String(s).trim().replace(',', '.').replace('−', '-'));
+  if (!Number.isFinite(x)) return { hata: 'Sayı yaz' };
+  if (x < g.enaz || x > g.encok) return { hata: `${g.enaz} ile ${g.encok} arasında olmalı` };
+  if (typeof g.adim === 'string') return { deger: x }; // ham ölçümde adim muayene adımının adıdır, yuvarlanmaz
+  const a = g.adim || 1, y = { asagi: Math.floor, yukari: Math.ceil }[g.yuvarla] || Math.round;
+  return { deger: Number((y(Number((x / a).toFixed(6))) * a).toFixed(4)) };
+}
+export const bant = (g, x) => (typeof x === 'number' ? g.bantlar?.find((b) => x >= b.enaz && x <= b.encok) : null);
+export const deger = (g, x) => { const s = durum(x); return s === 'bakilmadi' ? 'boş' : s === 'yapamiyor' ? 'yapamıyor' : s !== 'deger' ? 'bilinmiyor' : g.tur === 'sayi' ? `${x}${g.birim === '0-10' ? '/10' : g.birim === 'derece' ? '°' : g.birim && g.birim !== 'puan' && g.birim !== 'sayı' ? ' ' + g.birim : ''}` : g.secenekAd?.[x] || String(x); };
+
+// Hangi yetinin hangi yanı sorulur: ağaçta yalnız hastanın yanı isteniyorsa öteki yan sorulmaz.
+export function yetiYanlari(v, h, id) {
+  const s = new Set(); JSON.stringify([v.kartlar, v.dugumler, v.girdiler, v.etkilesimler], (k, x) => { if (x?.yeti === id && x.taraf) s.add(x.taraf); return x; });
+  if (!s.size) return null;
+  return [...s].every((t) => t === 'hasta') ? taraflar(h) : ['sag', 'sol'];
+}
+// Hesabın üretebildiği girdiler. Ağaç yazarına sorulmaz, hesap örnek sayılarla çalıştırılıp bakılır.
+export function hesaplananlar(v, hesap) {
+  const s = new Set(); if (!hesap?.hesapla) return s; let c = 1; const r = () => (c = (c * 48271) % 2147483647) / 2147483647;
+  for (let i = 0; i < 150; i++) {
+    const g = Object.fromEntries(v.girdiler.map((x) => [x.id, x.tur === 'sayi' ? Math.round(x.enaz + r() * (x.encok - x.enaz)) : x.secenekler[Math.floor(r() * x.secenekler.length)]]));
+    const h = Object.fromEntries((hesap.HAM || []).map((x) => { const a = x.enaz ?? 0, b = Math.min(x.encok ?? 100, a + 400); return [x.id, Math.round(a + r() * (b - a))]; }));
+    for (const id of Object.keys(hesap.hesapla(h, g) || {})) s.add(id);
+  }
+  return s;
+}
+// Ham ölçümden bulunan değerleri yazar. Ham ölçüm silinirse ondan bulunan değer de silinir.
+export function hamHesapla(v, hesap, h) {
+  if (!hesap?.hesapla) return;
+  h.turetti ??= {};
+  for (const t of taraflar(h)) {
+    const al = (o) => Object.fromEntries(Object.entries(o || {}).map(([k, d]) => [k, nesne(d) ? d[t] : d])), son = hesap.hesapla(al(h.ham), al(h.girdiler)) || {}, bul = (id) => v.girdiler.find((x) => x.id === id);
+    for (const id of h.turetti[t] || []) if (!(id in son) && bul(id)) yaz(h, bul(id), t, undefined);
+    for (const [id, x] of Object.entries(son)) if (bul(id)) yaz(h, bul(id), t, x);
+    h.turetti[t] = Object.keys(son);
+    for (const [id, x] of Object.entries(hesap.guvenlikHesapla?.(al(h.girdiler)) || {})) if (x === 'evet' || (x === 'hayir' && durum(h.guvenlik[id]) === 'bakilmadi')) h.guvenlik[id] = x;
+  }
+}
+
+// Yanıtı ölçümden bulunan güvenlik sorusu ya da yeti beklemedeyse önce o ölçüm istenir.
+const olcumden = (v, h, sor, t) => {
+  const s = new Set();
+  for (const x of v.turetilen || []) if ((x.alan === 'guvenlik' || (x.alan === 'yetiler' && !x.yalnizBosken)) && sor.includes(x.id)) JSON.stringify(x.satirlar, (k, y) => { if (y?.girdi) s.add(y.girdi); return y; });
+  return [...s].filter((id) => { const q = v.girdiler.find((x) => x.id === id); return q && durum(oku(h, q, t)) === 'bakilmadi' && !(q.sorKosul && !kosulTutar(q.sorKosul, h, t)); });
+};
+// Sırada ne var? { ekran: 'form'|'guvenlik'|'muayene'|'tedavi', adim, taraf, yetiler, girdiler, r }
+export function sirada(v, h) {
+  const g = (id) => v.girdiler.find((x) => x.id === id), dolu = (id) => durum(h.girdiler[id]) !== 'bakilmadi';
+  const r = h.taraf ? kararHasta(v, h) : null, acil = r && v.guvenlik.some((x) => ['acil', 'bugun', 'beklet'].includes(x.sinif) && h.guvenlik[x.id] === 'evet');
+  if (acil && !r.sorulacak?.length) return { ekran: 'tedavi', r };
+  if (!acil && (!h.taraf || formAlanlari(v, h).some((x) => !x.yalnizNot && !dolu(x.id)) || v.girdiler.some((x) => x.ekDurum && !dolu(x.id)))) return { ekran: 'form', r };
+  if (v.guvenlik.some((x) => durum(h.guvenlik[x.id]) === 'bakilmadi')) return { ekran: 'guvenlik', r };
+  for (const t of [r, ...r.taraflar.filter((x) => x.taraf !== r.taraf)]) {
+    if (t.sonuc !== 'ortak.sonuc.eksik-bulgu') continue;
+    const sor = t.sorulacak || [], gi = [...sor.filter(g), ...olcumden(v, h, sor, t.taraf)], ye = sor.filter((x) => !g(x) && !v.guvenlik.some((y) => y.id === x));
+    const ad = v.adimlar.find((a) => gi.some((x) => a.girdiler.includes(x)));
+    if (ad) return { ekran: 'muayene', adim: ad.id, taraf: t.taraf, girdiler: gi, not: t.not, r };
+    if (gi.some((x) => v.form.includes(x) && x !== tarafGirdi(v)?.id)) return { ekran: 'form', r };
+    if (ye.length) return { ekran: 'muayene', adim: 'yeti', taraf: t.taraf, yetiler: ye, r };
+    return { ekran: 'tedavi', r };
+  }
+  // Yeni seansta, geçen işin ölçümleri karşılaştırma için bir kez daha alınır.
+  for (const id of h.yineleOlc || []) for (const t of taraflar(h)) { const q = g(id), a = v.adimlar.find((x) => x.girdiler.includes(id)); if (q && a && !q.yalnizNot && !(q.sorKosul && !kosulTutar(q.sorKosul, h, t)) && durum(oku(h, q, t)) === 'bakilmadi') return { ekran: 'muayene', adim: a.id, taraf: t, girdiler: [id], not: 'Geçen seansla karşılaştırmak için yeniden ölç.', r }; }
+  // "Beklerken" işi seçilmeden önce gereken ek ölçümler
+  const bak = (v.kartlar[r.sonuc] || v.sonuclar?.[r.sonuc])?.beklerkenBak || [];
+  for (const id of bak) for (const t of r.taraflar) { const a = v.adimlar.find((x) => x.id === id), bos = (a?.girdiler || []).filter((x) => { const q = g(x); return q && !q.yalnizNot && !(q.sorKosul && !kosulTutar(q.sorKosul, h, t.taraf)) && durum(oku(h, q, t.taraf)) === 'bakilmadi'; }); if (bos.length && !h.beklerkenAtla?.includes(id)) return { ekran: 'muayene', adim: id, taraf: t.taraf, girdiler: bos, beklerken: true, r }; }
+  return { ekran: 'tedavi', r };
+}
+// Aynı hastada birbirini yalanlayan iki yanıt: bulgu var ama seyri "Bulgu yok". Ağaç bununla işletilmez, önce düzeltilir.
+export function celiski(v, h) {
+  if (v.guvenlik.some((x) => ['acil', 'bugun', 'beklet'].includes(x.sinif) && h.guvenlik[x.id] === 'evet')) return null;
+  for (const c of v.celiskiler || []) for (const t of taraflar(h)) if (kosulTutar(c.eger, h, t)) { const a = v.adimlar.find((x) => x.girdiler.includes(c.girdi)); if (a) return { ekran: 'muayene', adim: a.id, taraf: t, girdiler: [c.girdi], not: c.metin }; }
+  return null;
+}
+// Yazım yanlışı olabilecek sayılar. Engellemez, yalnız "bir daha bak" der.
+export function tuhafSayi(h, yil = new Date().getFullYear()) {
+  const s = (id) => (typeof h.girdiler[id] === 'number' ? h.girdiler[id] : null), yas = s('ortak.girdi.yas'), boy = s('ortak.girdi.boy'), kilo = s('ortak.girdi.kilo'), l = [];
+  if (yas !== null && boy !== null) { if (yas < 16 && yas >= 2 && Math.abs(boy - (77 + 6 * yas)) > 32) l.push(`${yas} yaş için ${boy} cm boy beklenmedik.`); if (yas >= 16 && (boy < 120 || boy > 215)) l.push(`${boy} cm boy beklenmedik.`); }
+  if (boy && kilo) { const b = kilo / (boy / 100) ** 2; if (b < (yas !== null && yas < 18 ? 11 : 14) || b > 60) l.push(`${kilo} kg ve ${boy} cm birlikte beklenmedik.`); }
+  for (const [id, d] of Object.entries(h.ham || {})) { const y = nesne(d) ? d.sag ?? d.sol : d; if (/yil/.test(id) && typeof y === 'number' && (y > yil || (yas !== null && y < yil - yas - 1))) l.push(`${y} yılı hastanın yaşıyla uyuşmuyor.`); }
+  return l;
+}
+// Yeni seans: güvenlik ve son işin ölçümleri boşalır, eski sayı yeni ölçümmüş gibi karşılaştırılmaz.
+export function yeniSeans(v, hesap, h) {
+  const k = v.kartlar[h.seanslar.at(-1)?.kart], id = (k?.yenidenOlc || []).map((q) => q.girdi).filter((x) => v.adimlar.some((a) => a.girdiler.includes(x)) && !v.girdiler.find((g) => g.id === x)?.yalnizNot);
+  const turetilen = new Set(Object.values(h.turetti || {}).flat());
+  for (const x of id) { if (turetilen.has(x)) { const a = v.adimlar.find((y) => y.girdiler.includes(x)); for (const q of hesap?.HAM || []) if (q.adim === a.id) delete h.ham[q.id]; } delete h.girdiler[x]; }
+  h.guvenlik = {}; h.beklerkenAtla = []; h.yineleOlc = id; h.yeniSeans = true; hamHesapla(v, hesap, h);
+}
+// Koşullu soru: koşulu tutmuyorsa ekranda sorulmaz.
+export function kosulTutar(k, h, t) {
+  const y = {}; for (const [id, d] of Object.entries(h.girdiler)) y[id] = nesne(d) ? d[t] : d;
+  return kosul(k, { girdiler: y, yetiler: h.yetiler, guvenlik: h.guvenlik, hastaTaraf: t, tanilar: h.tanilar }) === true;
+}
