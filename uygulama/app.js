@@ -1,15 +1,15 @@
-import { durum, kararHasta, hastaYap, metinSuz } from '../js/karar.js?v=c48b0ca483';
-import { ILETISIM, ILETISIM_NOT, TEDAVI, gozlem, gozlemGoster, iletisimDurum, iletisimSorulur, iletisimYaz, komutGirdisi, muayeneNot } from '../js/iletisim.js?v=c48b0ca483';
-import { TARAF, taraflar, ikiYanli, nesne, oku, yaz, yeniHasta, sayiOku, bant, deger, yetiYanlari, hamHesapla, sirada, kosulTutar, tarafGirdi, tarafYaz, formAlanlari, hesaplananlar, celiski, tuhafSayi, yeniSeans } from '../js/hasta.js?v=c48b0ca483';
-import { YETI, KAS, EKIPMAN, BOLGE, SONUCLAR, SOZLUK } from '../kaynak/ortak.mjs?v=c48b0ca483';
-import { Sahne, modeldeVar } from '../js/uc.js?v=c48b0ca483';
-import * as depo from '../js/depo.js?v=c48b0ca483';
-import { anlat, sorular, adi, nerede, acan, ilkPlan } from '../js/pratik.js?v=c48b0ca483';
-import { latince, latinceYap, EK_SOZLUK } from '../js/terim.mjs?v=c48b0ca483'; import { kartAdla } from '../js/kart-ad.mjs?v=c48b0ca483';
-import { RESIM } from '../js/figur.js?v=c48b0ca483'; import KONU_EK from '../js/konu-ek.mjs?v=c48b0ca483';
-import { tedaviHareketi, muayeneHareketi, adimHareketi, eklemYazi } from '../js/hareket.js?v=c48b0ca483';
-import { notYap, sema } from '../js/not.js?v=c48b0ca483';
-import { LISTE, notOku } from '../kaynak/notlar.mjs?v=c48b0ca483';
+import { durum, kararHasta, hastaYap, metinSuz } from '../js/karar.js?v=d5dadd0574';
+import { ILETISIM, ILETISIM_NOT, TEDAVI, gozlem, gozlemGoster, iletisimDurum, iletisimSorulur, iletisimYaz, komutGirdisi, muayeneNot } from '../js/iletisim.js?v=d5dadd0574';
+import { TARAF, taraflar, ikiYanli, nesne, oku, yaz, yeniHasta, sayiOku, bant, deger, yetiYanlari, hamHesapla, sirada, kosulTutar, tarafGirdi, tarafYaz, formAlanlari, hesaplananlar, celiski, tuhafSayi, yeniSeans } from '../js/hasta.js?v=d5dadd0574';
+import { YETI, KAS, EKIPMAN, BOLGE, SONUCLAR, SOZLUK } from '../kaynak/ortak.mjs?v=d5dadd0574';
+import { Sahne, modeldeVar } from '../js/uc.js?v=d5dadd0574';
+import * as depo from '../js/depo.js?v=d5dadd0574';
+import { anlat, sorular, adi, nerede, acan, ilkPlan } from '../js/pratik.js?v=d5dadd0574';
+import { latince, latinceYap, EK_SOZLUK } from '../js/terim.mjs?v=d5dadd0574'; import { kartAdla } from '../js/kart-ad.mjs?v=d5dadd0574';
+import { RESIM } from '../js/figur.js?v=d5dadd0574'; import KONU_EK from '../js/konu-ek.mjs?v=d5dadd0574';
+import { tedaviHareketi, muayeneHareketi, adimHareketi, eklemYazi } from '../js/hareket.js?v=d5dadd0574';
+import { notYap, sema } from '../js/not.js?v=d5dadd0574';
+import { LISTE, notOku } from '../kaynak/notlar.mjs?v=d5dadd0574';
 
 const $ = (s, k = document) => k.querySelector(s), $$ = (s, k = document) => [...k.querySelectorAll(s)], ana = $('#ana');
 const e = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);

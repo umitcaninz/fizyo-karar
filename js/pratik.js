@@ -1,10 +1,10 @@
 // Vaka pratiği: kurgu hastayı anlatır, "ne yapardın" ve "böyle olsaydı ne yapardın" sorularını ağacın kendisinden üretir.
 // Hiçbir yanıt elle yazılmaz: hastada tek şey değiştirilir, doğru yanıt karar motorundan okunur.
 // Tek istisna iletişim sorusu (js/iletisim.js): orada tedavi değişmez, öğretme ve ağrı izleme yolu sorulur.
-import { durum, hastaYap, kapi, kararHasta, kosul, metinSuz } from './karar.js?v=c48b0ca483';
-import { celiski, hesaplananlar, nesne } from './hasta.js?v=c48b0ca483';
-import { klinikDoz, planSatiri } from './klinik-plan.mjs?v=c48b0ca483';
-import { iletisimSorulur, iletisimSorusu } from './iletisim.js?v=c48b0ca483';
+import { durum, hastaYap, kapi, kararHasta, kosul, metinSuz } from './karar.js?v=d5dadd0574';
+import { celiski, hesaplananlar, nesne } from './hasta.js?v=d5dadd0574';
+import { klinikDoz, planSatiri } from './klinik-plan.mjs?v=d5dadd0574';
+import { iletisimSorulur, iletisimSorusu } from './iletisim.js?v=d5dadd0574';
 const EKSIK = 'ortak.sonuc.eksik-bulgu';
 export const acan = (v, r) => { // Kararı açan son satırın bulguları
   const l = [], al = (x) => { for (const id of girdileri(x)) if (!/yonlendirme$/.test(id) && !l.includes(id)) l.push(id); };

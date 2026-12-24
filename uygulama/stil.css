@@ -202,7 +202,7 @@ h1,h2,h3{font-family:var(--bas);font-weight:500;letter-spacing:-.04em;line-heigh
 .yapilis dt{font-weight:600}.yapilis dd{margin:0}
 .yapilis .tirnak{font-family:var(--bas);font-weight:500;font-size:1.3em;letter-spacing:-.03em;line-height:1.12}
 .tsahne .sahne{min-height:420px}
-.tsahne .cizim{position:absolute;right:16px;bottom:12px;text-align:right;font-size:13px;color:var(--bordo2);max-width:24em}
+.tsahne .cizim{position:absolute;right:16px;bottom:12px;text-align:right;font-size:13px;color:var(--bordo2);max-width:24em;z-index:2}
 .olc2{position:sticky;bottom:0;z-index:15;background:var(--gul);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:center;padding:16px var(--pay);min-height:92px}
 .olc2 .olculer{display:flex;gap:.25em 1.3em;flex-wrap:wrap;font-family:var(--bas);font-size:1.3rem;letter-spacing:-.03em;font-weight:500;line-height:1.2}
 .olc2 .olculer small{font:400 15px/1.3 var(--govde);letter-spacing:0;color:var(--bordo2)}
