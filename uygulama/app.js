@@ -3,6 +3,9 @@ import { TARAF, taraflar, ikiYanli, nesne, oku, yaz, yeniHasta, sayiOku, bant, d
 import { YETI, KAS, EKIPMAN, BOLGE, SONUCLAR, SOZLUK } from '../kaynak/ortak.mjs';
 import { Sahne, modeldeVar } from '../js/uc.js';
 import * as depo from '../js/depo.js';
+import { anlat, sorular, adi } from '../js/pratik.js';
+import { notYap } from '../js/not.js';
+import { NOTLAR } from '../kaynak/notlar.mjs';
 
 const $ = (s, k = document) => k.querySelector(s), $$ = (s, k = document) => [...k.querySelectorAll(s)], ana = $('#ana');
 const e = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -67,7 +70,8 @@ async function ciz() {
       if (D.bellek?.id === b) D.h = D.bellek; else { await gonder(); const r = await depo.getir(b); if (!r) { duyur('Bu kayıt bulunamadı', 4000); return git('#giris'); } D.h = r; D.bellek = D.h; }
       await konuYukle(D.h.konu); return cizHasta(c, d);
     }
-    if (a === 'vaka') return await cizVaka(b);
+    if (a === 'vaka') return c !== undefined ? await cizPratik(b, Number(c)) : await cizVaka(b);
+    if (a === 'not') { await cizNotlar(); if (KONU[b]) await notAc(b); return; }
     if (a === 'kayit') return await cizKayit();
     cizGiris(); if (a === 'bul') $('#bulkutu').scrollIntoView();
   } catch (x) { console.error(x); ana.innerHTML = `<div class="iki"><div class="sol"><h1>Açılmadı</h1><p>${e(x.message)}</p><p><a class="alt" href="#giris">Hastalıklara dön</a></p></div><div class="sag"></div></div>`; }
@@ -82,7 +86,7 @@ function cizGiris() {
     <div class="ara"><input id="ara" type="search" placeholder="Tanı yaz" aria-label="Hastalık ara" autocomplete="off" spellcheck="false"><span id="arasay" aria-live="polite">${D.konular.length} hastalık</span></div>
     <div class="liste"><div>${G(['Kas ve iskelet']).join('')}</div><div>${G(['Sinir sistemi', 'Çocuk']).join('<br>')}</div><div>${G(['Kırık sonrası']).join('')}</div></div></div>
     <div class="kapiB" id="bulkutu"><div><h2 class="buyuk">Hastalık bul</h2><p>Hangi ağacı açacağını iki soruyla bul. Tanı koymaz.</p></div><div class="soru" id="soru" aria-live="polite"></div></div>
-    <div class="kapiC"><img class="fig" src="${depo.adres('tasarim/img/govde.png')}" alt=""><h2>Vaka pratiği</h2><p>Kurgu hastayı ölç. İlk işi önce sen söyle, sonra ağaçla karşılaştır.</p><a class="dugme" href="#vaka">Vaka seç</a></div></div>`);
+    <div class="kapiC"><img class="fig" src="${depo.adres('tasarim/img/govde.png')}" alt=""><h2>Vaka pratiği</h2><p>Kurgu hastayı oku. "Böyle olsaydı ne yapardın?" sorularını yanıtla.</p><a class="dugme" href="#vaka">Vaka seç</a></div></div>`);
   cizBul();
 }
 function cizBul() {
@@ -261,8 +265,8 @@ function karsilastir(v, o) {
 // ---------- vaka ----------
 async function cizVaka(konu) {
   const k = konu && D.konular.some((x) => x.id === konu) ? konu : D.konular.some((x) => x.id === 'cp') ? 'cp' : D.konular[0].id, { v } = await konuYukle(k); D.vakaKonu = k;
-  const l = v.testler.map((t, i) => ({ t, i, h: hastaYap(v, t) })).filter((x) => { const r = kararHasta(v, { ...x.h, taraf: x.h.hastaTaraf || 'sag' }); return r.sonuc !== 'ortak.sonuc.eksik-bulgu' && !v.guvenlik.some((g) => durum(x.h.guvenlik[g.id]) === 'bakilmadi') && !v.form.some((id) => { const g = v.girdiler.find((q) => q.id === id); return g && !g.ekDurum && !g.yalnizNot && !g.sorKosul && durum(x.h.girdiler[id]) === 'bakilmadi' && g !== tarafGirdi(v); }); }), sat = (h) => v.form.map((id) => v.girdiler.find((g) => g.id === id)).filter((g) => g && !/yonlendirme|boy$|taraf$/.test(g.id) && !/^(yok|hayir|evet|var|ayni|iki)$/.test(h.girdiler[g.id]) && durum(h.girdiler[g.id]) === 'deger').slice(0, 4).map((g) => (g.id === 'ortak.girdi.yas' ? `${h.girdiler[g.id]} yaşında` : g.id === 'ortak.girdi.kilo' ? `${deger(g, h.girdiler[g.id])}` : deger(g, h.girdiler[g.id]))).join(', ');
-  sayfa(`<div class="iki"><div class="sol"><h1>Vaka pratiği</h1><p>Hepsi kurgu hasta. Soruları sor, hastayı ölç. İlk işi önce sen söyle.</p><div class="secim">${D.konular.filter((x) => KONU[x.id]).map((x) => `<button type="button" data-vakakonu="${x.id}" aria-pressed="${x.id === k}">${KONU[x.id][0]}</button>`).join('')}</div></div><div class="sag"><h2>${KONU[k][0]}, ${l.length} vaka</h2><div class="vakalar">${l.map((x, n) => `<button type="button" data-vaka="${x.i}"><b>Vaka ${n + 1}</b>${e(sat(x.h))}</button>`).join('')}</div></div></div>`, 'Vaka pratiği');
+  const l = v.testler.map((t, i) => ({ t, i, h: hastaYap(v, t) })).filter((x) => { const r = kararHasta(v, { ...x.h, taraf: x.h.hastaTaraf || 'sag' }); return r.sonuc !== 'ortak.sonuc.eksik-bulgu' && ((D.v[k].say ??= {})[x.i] ??= sorular(v, D.v[k].hesap, x.i).length) > 3 && !v.guvenlik.some((g) => durum(x.h.guvenlik[g.id]) === 'bakilmadi') && !v.form.some((id) => { const g = v.girdiler.find((q) => q.id === id); return g && !g.ekDurum && !g.yalnizNot && !g.sorKosul && durum(x.h.girdiler[id]) === 'bakilmadi' && g !== tarafGirdi(v); }); }), sat = (h) => v.form.map((id) => v.girdiler.find((g) => g.id === id)).filter((g) => g && !/yonlendirme|boy$|taraf$/.test(g.id) && !/^(yok|hayir|evet|var|ayni|iki)$/.test(h.girdiler[g.id]) && durum(h.girdiler[g.id]) === 'deger').slice(0, 4).map((g) => (g.id === 'ortak.girdi.yas' ? `${h.girdiler[g.id]} yaşında` : g.id === 'ortak.girdi.kilo' ? `${deger(g, h.girdiler[g.id])}` : deger(g, h.girdiler[g.id]))).join(', ');
+  sayfa(`<div class="iki"><div class="sol"><h1>Vaka pratiği</h1><p>Hepsi kurgu hasta. Birini seç. Önce ne yapacağın, sonra "böyle olsaydı ne yapardın" sorulur.</p><div class="secim">${D.konular.filter((x) => KONU[x.id]).map((x) => `<button type="button" data-vakakonu="${x.id}" aria-pressed="${x.id === k}">${KONU[x.id][0]}</button>`).join('')}</div><div class="son"><button class="dugme bos" type="button" data-not="${k}">Ders notu</button></div></div><div class="sag"><h2>${KONU[k][0]}, ${l.length} vaka</h2><div class="vakalar">${l.map((x, n) => `<button type="button" data-vaka="${x.i}"><b>Vaka ${n + 1}</b>${e(sat(x.h))}</button>`).join('')}</div></div></div>`, 'Vaka pratiği');
 }
 function vakaAc(i) {
   const k = D.vakaKonu, v = D.v[k].v, g = hastaYap(v, v.testler[i]), h = yeniHasta(k, crypto.randomUUID(), 'Vaka'); h.taraf = g.hastaTaraf || 'sag'; if (tarafGirdi(v)) h.girdiler[tarafGirdi(v).id] = g.girdiler[tarafGirdi(v).id] ?? h.taraf; h.tanilar = g.tanilar || [k]; h.izlem = g.izlem; h.vaka = { gizli: g };
@@ -272,6 +276,60 @@ function vakaAc(i) {
 function vakaOlc(v) {
   const h = D.h, g = h.vaka.gizli; if (D.yetiler?.length && location.hash.endsWith('/yeti')) for (const id of D.yetiler) h.yetiler[id] = g.yetiler[id] ?? 'var';
   else for (const id of [...D.a.girdiler, ...(D.a.ek || [])]) { const q = v.girdiler.find((x) => x.id === id), d = g.girdiler[id]; if (q && durum(d) !== 'bakilmadi') yaz(h, q, D.taraf, nesne(d) ? d[D.taraf] : d); }
+}
+// ---------- vaka pratiği: ne yapardın, böyle olsaydı ne yapardın ----------
+async function cizPratik(k, i) {
+  const { v, hesap } = await konuYukle(k); if (!v.testler[i]) return git('#vaka/' + k); D.vakaKonu = k;
+  D.pr = { k, i, v, n: 0, yanit: [], a: anlat(v, i), l: sorular(v, hesap, i) }; if (!D.pr.l.length) return git('#vaka/' + k); cizSoru();
+}
+const prDeger = (g, x) => deger(g, x).replace(' MRC 0-5', '/5').replace(' puan', '');
+const prAd = (v, id) => v.girdiler.find((g) => g.id === id), yetiDurum = (x) => (nesne(x) ? ['sag', 'sol'].map((t) => `${TARAF[t].toLocaleLowerCase('tr')} ${yetiDurum(x[t])}`).join(', ') : { yok: 'yok', destekle: 'kısmen', var: 'var' }[x] || 'bilinmiyor');
+function prDegisen(v, s) {
+  if (s.tur === 'bulgu') { const g = prAd(v, s.id); return `<b>${e(g.uzunAd || g.ad)}</b><span><s>${e(prDeger(g, s.eski))}</s> ${e(prDeger(g, s.yeni))}</span>`; }
+  if (s.tur === 'yeti') return `<b>${e(yetiAd(s.id)[0])}</b><span><s>var</s> yok</span>`;
+  if (s.tur === 'guvenlik') return `<b>Aile ya da hasta "evet" dedi</b><span>${e(v.guvenlik.find((g) => g.id === s.id).soru)}</span>`;
+  return `<b>Aynı işi iki kez denedin</b><span>Yeniden ölçtün, değişim yok</span>`;
+}
+// Yanıtın nedeni ve yapılışı, o hastanın kendi hâliyle
+function prNeden(v, s) {
+  const r = s.r; D.s = { r }; D.h = { ...s.h, konu: D.pr.k, vaka: {}, taraf: s.h.hastaTaraf || 'sag' }; D.taraf = r.taraf;
+  const k = v.kartlar[r.sonuc] && metinSuz(v.kartlar[r.sonuc], r.h, r.bicim), o = v.sonuclar[r.sonuc], g = (r.nedenler || []).map((id) => v.guvenlik.find((x) => x.id === id)).filter(Boolean);
+  const eski = s.tur === 'bulgu' && s.r.sonuc === D.pr.a.r.sonuc ? '<p>Bu bulgu değişse de ilk iş değişmiyor. Kararı başka bulgular veriyor.</p>' : '';
+  const son = !k ? g.map((x) => `<p>${m(kimeSure(x.yap, x.kime, x.sure))}</p>`).join('') + (s.tur === 'izlem' ? '<p>Aynı iş iki kez işe yaramadıysa üçüncü kez verilmez. Ekiple yeniden bakılır.</p>' : g.length ? '' : (!o?.neden && o?.bugun ? `<p>${typeof o.bugun === 'string' ? m(o.bugun) : cumle(o.bugun)}</p>` : typeof o?.neden === 'string' ? `<p>${m(o.neden)}</p>` : `<p>${cumle([o?.neden].flat().filter(Boolean))}</p>`)) + (r.ekMetin ? `<p>${m(r.ekMetin)}</p>` : '') + (!g.length && o?.kime ? `<p>${m(kimeSure('', o.kime, o.sure))}</p>` : '') : `<p>${cumle(k.neden)}</p>`;
+  return bolum(() => `${eski}${s.tur === 'yeti' && r.sonuc === D.pr.a.r.sonuc ? `<p>İş aynı kalıyor, yapılışı hastanın yapabildiğine göre değişiyor.</p>` : son}${k ? `${bulgular(v, r)}<div class="prnasil">${yanIs(v, { kart: r.sonuc, bicim: r.bicim })}</div>` : ''}`);
+}
+function cizSoru() {
+  const { v, k, i, l, n, yanit, a } = D.pr, s = l[n]; D.gorulen = new Set(); $('#kim').textContent = `Vaka pratiği, ${KONU[k][0]}`;
+  if (!s) {
+    const d = l.filter((x, q) => yanit[q] === x.dogru).length;
+    return sayfa(`<div class="iki"><div class="sol"><h1>${d} / ${l.length}</h1><p>Yanıtların ağacın yoluyla karşılaştırıldı. Ağaç taslak, fizyoterapist onayı yok.</p><div class="son"><a class="dugme" href="#vaka/${k}">Başka hasta</a><button class="dugme bos" type="button" data-vakamuayene="${i}">Bu hastayı kendin muayene et</button><button class="dugme bos" type="button" data-not="${k}">Ders notu</button></div></div><div class="sag"><h2>Bu hastada ne değişti, ne yapıldı</h2><ul class="prozet">${l.map((x, q) => `<li class="${yanit[q] === x.dogru ? '' : 'yanlis'}"><div class="prd">${x.tur === 'ilk' ? '<b>Hastanın ilk hâli</b>' : prDegisen(v, x)}</div><div><b>${e(x.secenekler.find((y) => y.id === x.dogru).ad)}</b>${yanit[q] === x.dogru ? '' : `<p>Sen: ${e(x.secenekler.find((y) => y.id === yanit[q])?.ad)}</p>`}</div></li>`).join('')}</ul></div></div>`, 'Vaka bitti');
+  }
+  const y = yanit[n], sat = (id) => { const g = prAd(v, id), dg = s.tur === 'bulgu' && s.id === id; return `<li${dg ? ' class="deg"' : ''}><span>${e(id === 'ortak.girdi.yas' ? 'Yaş' : g.uzunAd || g.ad)}</span><b>${dg ? `<s>${e(prDeger(g, s.eski))}</s> ${e(prDeger(g, s.yeni))}` : e(id === 'ortak.girdi.yas' ? a.h.girdiler[id] : prDeger(g, a.h.girdiler[id]))}</b></li>`; }, ek = s.tur === 'bulgu' && !a.on.includes(s.id) ? sat(s.id) : '';
+  sayfa(`<div class="iki pratik"><div class="sol"><h1>Hasta</h1><ul class="prhasta">${ek}${a.on.map(sat).join('')}${a.yeti.map((id) => `<li><span>${e(yetiAd(id)[0])}</span><b>${yetiDurum(a.h.yetiler[id])}</b></li>`).join('')}<li><span>Güvenlik soruları</span><b>${a.evet.length ? e(a.evet.map((g) => g.soru).join(' ')) + ' Evet' : 'hepsi hayır'}</b></li></ul>${a.arka.length ? `<details><summary class="alt">Öteki bulgular, ${a.arka.length}</summary><ul class="prhasta">${a.arka.filter((x) => x !== s.id).map(sat).join('')}</ul></details>` : ''}</div>
+    <div class="sag"><p class="prsay">Soru ${n + 1} / ${l.length}</p>${s.tur === 'ilk' ? '<h2 class="prsoru">Bu hastada ilk iş ne olurdu?</h2>' : `<div class="prdeg"><p>Aynı hasta, tek fark:</p>${prDegisen(v, s)}</div><h2 class="prsoru">${s.bicimSor ? `"${e(adi(v, a.r.sonuc))}" işini nasıl yaptırırdın?` : 'Böyle olsaydı ne yapardın?'}</h2>`}
+    <div class="tahmin">${s.secenekler.map((x) => `<button type="button" data-prs="${e(x.id)}" ${y ? 'disabled' : ''} class="${y ? (x.id === s.dogru ? 'prdogru' : x.id === y ? 'prsecilen' : 'proteki') : ''}">${e(x.ad)}${y && x.id === s.dogru ? '<small>Ağacın yanıtı</small>' : y === x.id ? '<small>Senin yanıtın</small>' : ''}</button>`).join('')}</div>
+    <div id="prsonuc" aria-live="polite">${y ? `<h2>${y === s.dogru ? 'Doğru' : 'Ağaç başka diyor'}</h2>${prNeden(v, s)}<button class="dugme" type="button" data-is="pr-ileri">${n + 1 < l.length ? 'Sonraki soru' : 'Bitir'}</button>` : ''}</div></div></div>`, 'Vaka pratiği');
+}
+
+// ---------- ders notu ----------
+async function cizNotlar() {
+  sayfa(`<div class="iki"><div class="sol"><h1>Ders notu</h1><p>Hastalığın özeti, A4 düzeninde. Aç, oku, yazdır.</p><p>Genel bilgi bölümünü ve programdaki tedavileri henüz hiçbir fizyoterapist onaylamadı.</p></div><div class="sag"><h2>Hangi hastalık?</h2><div class="vakalar">${D.konular.filter((x) => KONU[x.id]).map((x) => `<button type="button" data-not="${x.id}"><b>${KONU[x.id][0]}</b>${e(NOTLAR[x.id].bolum.slice(1, 4).map((b) => b[0]).join(', '))}</button>`).join('')}</div></div></div>`, 'Ders notu');
+}
+async function notAc(k) {
+  const { v } = await konuYukle(k), l = notYap(v, NOTLAR[k]); await document.fonts?.ready; $('#dersnotu')?.remove();
+  const p = document.createElement('dialog'); p.id = 'dersnotu'; p.setAttribute('aria-label', `${KONU[k][0]} ders notu`);
+  p.innerHTML = `<style>@page{size:A4;margin:0}</style><div class="notust"><b>${e(KONU[k][0])}</b><span></span><button class="dugme bos" type="button" data-is="not-yazdir">Yazdır ya da PDF</button><button class="dugme" type="button" data-is="not-kapat">Kapat</button></div><div class="kagitlar"></div>`; document.body.append(p); p.addEventListener('close', () => p.remove()); p.showModal();
+  const yer = $('.kagitlar', p); let sayfaNo = 0, su = null, sutun = null;
+  const yeniSayfa = () => { const s = document.createElement('section'); s.className = 'kagit'; s.innerHTML = `${sayfaNo++ ? '' : `<h1>${e(KONU[k][0])}</h1>`}<div class="sutunlar"><div></div><div></div></div><footer><span>Taslak. Fizyoterapist onayı yok. Ders çalışmak içindir.</span><span class="no"></span></footer>`; yer.append(s); su = [...$$('.sutunlar>div', s)]; sutun = su.shift(); };
+  const tasti = () => sutun.scrollHeight > sutun.clientHeight + 1, ileri = () => { if (su.length) sutun = su.shift(); else yeniSayfa(); };
+  yeniSayfa();
+  // Bölüm sığmazsa madde madde bölünür. Başlık en az bir maddesiyle birlikte kalır.
+  for (const b of l) {
+    const kur = (ilk) => { const x = document.createElement('div'); x.className = 'nb ' + b.tur; x.innerHTML = ilk ? `${b.ust ? `<h2 class="buyuk">${e(b.ust)}</h2>` : ''}<h2>${e(b.baslik)}</h2>${b.giris ? `<p>${e(b.giris)}</p>` : ''}<ul></ul>` : '<ul></ul>'; sutun.append(x); return x; };
+    let x = kur(true), u = $('ul', x), n = 0; if (tasti()) { x.remove(); ileri(); x = kur(true); u = $('ul', x); }
+    for (const y of b.madde) { const s = document.createElement('li'); s.textContent = y; u.append(s); if (tasti()) { s.remove(); if (!n) { x.remove(); ileri(); x = kur(true); } else { ileri(); x = kur(false); } u = $('ul', x); u.append(s); } n++; }
+  }
+  $$('.no', p).forEach((x, i) => { x.textContent = `${i + 1} / ${sayfaNo}`; }); yer.scrollTop = 0; p.scrollTop = 0;
 }
 const ad2 = (v, id) => v.kartlar[id]?.baslik || v.sonuclar[id]?.baslik || id;
 function cizTahmin(v, r) {
@@ -309,7 +367,13 @@ document.addEventListener('click', (o) => {
   if (!x('#kutu')) kutuKapat();
   if ((d = x('[data-bul]'))) { const [a, ...b] = d.dataset.bul.split(':'); if (a === 'bas') D.bul = {}; else D.bul[a] = b.join(':'); return cizBul(); }
   if ((d = x('[data-vakakonu]'))) return git('#vaka/' + d.dataset.vakakonu);
-  if ((d = x('[data-vaka]'))) return vakaAc(Number(d.dataset.vaka));
+  if ((d = x('[data-vaka]'))) return git(`#vaka/${D.vakaKonu}/${d.dataset.vaka}`);
+  if ((d = x('[data-vakamuayene]'))) return vakaAc(Number(d.dataset.vakamuayene));
+  if ((d = x('[data-prs]'))) { const P = D.pr; P.yanit[P.n] = d.dataset.prs; cizSoru(); $('#prsonuc').scrollIntoView({ block: 'nearest' }); return $('[data-is=pr-ileri]').focus({ preventScroll: true }); }
+  if (x('[data-is=pr-ileri]')) { D.pr.n++; cizSoru(); scrollTo(0, 0); return; }
+  if ((d = x('[data-not]'))) return notAc(d.dataset.not);
+  if (x('[data-is=not-kapat]')) return $('#dersnotu').close();
+  if (x('[data-is=not-yazdir]')) return print();
   if ((d = x('[data-tahmin]'))) { D.h.vaka.tahmin = d.dataset.tahmin; return ciz(); }
   if ((d = x('[data-sil]'))) { if (confirm(`"${d.dataset.ad}" kaydı listeden kalksın mı?${depo.yerel ? ' Dosyası kayitlar/silinen klasörüne taşınır.' : ''}`)) depo.sil(d.dataset.sil).then(() => { if (D.bellek?.id === d.dataset.sil) D.bellek = null; ciz(); }); return; }
   if (!D.h) return; const h = D.h, { v } = D.v[h.konu], ek = ekranAdi();
