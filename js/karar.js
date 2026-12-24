@@ -139,7 +139,15 @@ const SURER = {
   bel: { 'bel.sonuc.kok-siddetli': [] }, boyun: { 'boyun.sonuc.kok-siddetli': [] }, 'diz-kireclenme': { 'diz-kireclenme.sonuc.orto': [] }, topuk: { 'topuk.sonuc.degismedi': [] },
 };
 // Ağaç bir işe varmadan biterse denenecek işler, sırayla
-const YEDEK = { cp: ['cp.kart.hedefe-yurume', 'cp.kart.oyunla-gorev', 'cp.kart.destekli-kalkma', 'cp.kart.agac-disi'] };
+const YEDEK = { cp: ['cp.kart.hedefe-yurume', 'cp.kart.oyunla-gorev', 'cp.kart.destekli-kalkma', 'cp.kart.ayakta-program', 'cp.kart.oturma-govde'] };
+// Yürümeyen çocuğa yürüme işi yedek olarak da yazılmaz
+const YURUMEYEN = { dugum: 'd32', liste: ['cp.kart.ayakta-program', 'cp.kart.oturma-govde'] };
+// Yalnız "görüş yaz" diyen kartlar kesintisiz akışta not olur, yerine aynı soruna yönelik tedavi gelir. kapat: beklerken yapılmayan biçimler.
+const GORUS = {
+  'cp.kart.seri-alci-gorusu': { liste: ['cp.kart.baldir-boyu', 'cp.kart.baldir-konum'], kapat: ['cp.kart.baldir-boyu/konum-ve-aktif', 'cp.kart.baldir-boyu/konum'] },
+  'cp.kart.grafo-gorusu': { liste: ['cp.kart.otur-kalk', 'cp.kart.destekli-kalkma'], kapat: [] },
+  'cp.kart.sert-diz': { liste: ['cp.kart.sert-diz'], kapat: ['cp.kart.sert-diz/yalniz-gorus'] },
+};
 const TANI = 'ortak.sonuc.tani-bekle', KAPSAM = 'ortak.sonuc.kapsam-disi', YAS = 'ortak.girdi.yas';
 // Bu yönlendirmeyle sürülür mü? Dönen: kapatılacak işler ya da null (dur).
 function surer(v, git, eger, h) {
@@ -178,10 +186,16 @@ export function karar(v, h0) {
   if (dur.length) return don({ sonuc: EKIP, sure: 'Bugün', nedenler: dur.map((x) => x.id) });
   const yol = []; let son = {};
   const isMi = (id) => v.kartlar[id] || v.dugumler[id];
-  const yedek = () => { for (const id of YEDEK[v.konu] || []) { const r = kapi(v, id, h, kapali, false); if (r.sonuc === id || r.sonuc === EKSIK) return r; } return null; };
+  const dene = (l) => { for (const id of l) { const r = kapi(v, id, h, kapali, false); if (r.sonuc === id || r.sonuc === EKSIK) return r; } return null; };
+  const yedek = () => { for (const id of (v.konu === 'cp' && yol.some((x) => x.dugum === YURUMEYEN.dugum) ? YURUMEYEN.liste : YEDEK[v.konu]) || []) { const r = kapi(v, id, h, kapali, false); if (r.sonuc === id || r.sonuc === EKSIK) return r; } return null; };
   const notEkle = (id, d) => { if (!notlar.some((x) => x.sonuc === id)) notlar.push({ sonuc: id, dugum: d }); };
   for (let id = v.kok; ;) {
     if (v.kartlar[id]) {
+      const g = akis && GORUS[id];
+      if (g && !kapali.has(id) && h.izlem?.[id] !== 'iki-kez-degismedi') {
+        g.kapat.forEach((x) => kapali.add(x)); notEkle(id, yol.at(-1)?.dugum);
+        const y = dene(g.liste) || yedek(); if (y) return don(y, yol);
+      }
       const r = kapi(v, id, h, kapali);
       if (akis && !v.kartlar[r.sonuc] && r.sonuc !== EKSIK && !r.nedenler) { const y = yedek(); if (y) return don(y, yol); }
       return don(r, yol);

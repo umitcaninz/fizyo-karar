@@ -305,3 +305,6 @@ h1,h2,h3{font-family:var(--bas);font-weight:500;letter-spacing:-.04em;line-heigh
 .mini td+td,.mini th+th{padding-left:12px}
 .girilen{padding:0 var(--pay) 40px}.girilen h2{font-size:1.45rem;margin-bottom:.4em}.girilen .bulgular{columns:3;column-gap:clamp(28px,3.4vw,64px)}.girilen .bulgular li{break-inside:avoid}
 .prsahne>.secim button{padding:.28em .6em}
+
+.eksikdoz { display: none }
+body.dayanakli .eksikdoz { display: block }
