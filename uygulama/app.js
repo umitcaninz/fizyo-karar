@@ -4,8 +4,8 @@ import { YETI, KAS, EKIPMAN, BOLGE, SONUCLAR, SOZLUK } from '../kaynak/ortak.mjs
 import { Sahne, modeldeVar } from '../js/uc.js';
 import * as depo from '../js/depo.js';
 import { anlat, sorular, adi } from '../js/pratik.js';
-import { notYap } from '../js/not.js';
-import { NOTLAR } from '../kaynak/notlar.mjs';
+import { notYap, sema } from '../js/not.js';
+import { LISTE, notOku } from '../kaynak/notlar.mjs';
 
 const $ = (s, k = document) => k.querySelector(s), $$ = (s, k = document) => [...k.querySelectorAll(s)], ana = $('#ana');
 const e = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -71,7 +71,7 @@ async function ciz() {
       await konuYukle(D.h.konu); return cizHasta(c, d);
     }
     if (a === 'vaka') return c !== undefined ? await cizPratik(b, Number(c)) : await cizVaka(b);
-    if (a === 'not') { await cizNotlar(); if (KONU[b]) await notAc(b); return; }
+    if (a === 'not') { cizNotlar(); if (LISTE.some((x) => x[0] === b)) await notAc(b); return; }
     if (a === 'kayit') return await cizKayit();
     cizGiris(); if (a === 'bul') $('#bulkutu').scrollIntoView();
   } catch (x) { console.error(x); ana.innerHTML = `<div class="iki"><div class="sol"><h1>Açılmadı</h1><p>${e(x.message)}</p><p><a class="alt" href="#giris">Hastalıklara dön</a></p></div><div class="sag"></div></div>`; }
@@ -266,7 +266,7 @@ function karsilastir(v, o) {
 async function cizVaka(konu) {
   const k = konu && D.konular.some((x) => x.id === konu) ? konu : D.konular.some((x) => x.id === 'cp') ? 'cp' : D.konular[0].id, { v } = await konuYukle(k); D.vakaKonu = k;
   const l = v.testler.map((t, i) => ({ t, i, h: hastaYap(v, t) })).filter((x) => { const r = kararHasta(v, { ...x.h, taraf: x.h.hastaTaraf || 'sag' }); return r.sonuc !== 'ortak.sonuc.eksik-bulgu' && ((D.v[k].say ??= {})[x.i] ??= sorular(v, D.v[k].hesap, x.i).length) > 3 && !v.guvenlik.some((g) => durum(x.h.guvenlik[g.id]) === 'bakilmadi') && !v.form.some((id) => { const g = v.girdiler.find((q) => q.id === id); return g && !g.ekDurum && !g.yalnizNot && !g.sorKosul && durum(x.h.girdiler[id]) === 'bakilmadi' && g !== tarafGirdi(v); }); }), sat = (h) => v.form.map((id) => v.girdiler.find((g) => g.id === id)).filter((g) => g && !/yonlendirme|boy$|taraf$/.test(g.id) && !/^(yok|hayir|evet|var|ayni|iki)$/.test(h.girdiler[g.id]) && durum(h.girdiler[g.id]) === 'deger').slice(0, 4).map((g) => (g.id === 'ortak.girdi.yas' ? `${h.girdiler[g.id]} yaşında` : g.id === 'ortak.girdi.kilo' ? `${deger(g, h.girdiler[g.id])}` : deger(g, h.girdiler[g.id]))).join(', ');
-  sayfa(`<div class="iki"><div class="sol"><h1>Vaka pratiği</h1><p>Hepsi kurgu hasta. Birini seç. Önce ne yapacağın, sonra "böyle olsaydı ne yapardın" sorulur.</p><div class="secim">${D.konular.filter((x) => KONU[x.id]).map((x) => `<button type="button" data-vakakonu="${x.id}" aria-pressed="${x.id === k}">${KONU[x.id][0]}</button>`).join('')}</div><div class="son"><button class="dugme bos" type="button" data-not="${k}">Ders notu</button></div></div><div class="sag"><h2>${KONU[k][0]}, ${l.length} vaka</h2><div class="vakalar">${l.map((x, n) => `<button type="button" data-vaka="${x.i}"><b>Vaka ${n + 1}</b>${e(sat(x.h))}</button>`).join('')}</div></div></div>`, 'Vaka pratiği');
+  sayfa(`<div class="iki"><div class="sol"><h1>Vaka pratiği</h1><p>Hepsi kurgu hasta. Birini seç. Önce ne yapacağın, sonra "böyle olsaydı ne yapardın" sorulur.</p><div class="secim">${D.konular.filter((x) => KONU[x.id]).map((x) => `<button type="button" data-vakakonu="${x.id}" aria-pressed="${x.id === k}">${KONU[x.id][0]}</button>`).join('')}</div><div class="son"><button class="dugme bos" type="button" data-not="${k}">Çalışma notu</button></div></div><div class="sag"><h2>${KONU[k][0]}, ${l.length} vaka</h2><div class="vakalar">${l.map((x, n) => `<button type="button" data-vaka="${x.i}"><b>Vaka ${n + 1}</b>${e(sat(x.h))}</button>`).join('')}</div></div></div>`, 'Vaka pratiği');
 }
 function vakaAc(i) {
   const k = D.vakaKonu, v = D.v[k].v, g = hastaYap(v, v.testler[i]), h = yeniHasta(k, crypto.randomUUID(), 'Vaka'); h.taraf = g.hastaTaraf || 'sag'; if (tarafGirdi(v)) h.girdiler[tarafGirdi(v).id] = g.girdiler[tarafGirdi(v).id] ?? h.taraf; h.tanilar = g.tanilar || [k]; h.izlem = g.izlem; h.vaka = { gizli: g };
@@ -302,7 +302,7 @@ function cizSoru() {
   const { v, k, i, l, n, yanit, a } = D.pr, s = l[n]; D.gorulen = new Set(); $('#kim').textContent = `Vaka pratiği, ${KONU[k][0]}`;
   if (!s) {
     const d = l.filter((x, q) => yanit[q] === x.dogru).length;
-    return sayfa(`<div class="iki"><div class="sol"><h1>${d} / ${l.length}</h1><p>Yanıtların ağacın yoluyla karşılaştırıldı. Ağaç taslak, fizyoterapist onayı yok.</p><div class="son"><a class="dugme" href="#vaka/${k}">Başka hasta</a><button class="dugme bos" type="button" data-vakamuayene="${i}">Bu hastayı kendin muayene et</button><button class="dugme bos" type="button" data-not="${k}">Ders notu</button></div></div><div class="sag"><h2>Bu hastada ne değişti, ne yapıldı</h2><ul class="prozet">${l.map((x, q) => `<li class="${yanit[q] === x.dogru ? '' : 'yanlis'}"><div class="prd">${x.tur === 'ilk' ? '<b>Hastanın ilk hâli</b>' : prDegisen(v, x)}</div><div><b>${e(x.secenekler.find((y) => y.id === x.dogru).ad)}</b>${yanit[q] === x.dogru ? '' : `<p>Sen: ${e(x.secenekler.find((y) => y.id === yanit[q])?.ad)}</p>`}</div></li>`).join('')}</ul></div></div>`, 'Vaka bitti');
+    return sayfa(`<div class="iki"><div class="sol"><h1>${d} / ${l.length}</h1><p>Yanıtların ağacın yoluyla karşılaştırıldı. Ağaç taslak, fizyoterapist onayı yok.</p><div class="son"><a class="dugme" href="#vaka/${k}">Başka hasta</a><button class="dugme bos" type="button" data-vakamuayene="${i}">Bu hastayı kendin muayene et</button><button class="dugme bos" type="button" data-not="${k}">Çalışma notu</button></div></div><div class="sag"><h2>Bu hastada ne değişti, ne yapıldı</h2><ul class="prozet">${l.map((x, q) => `<li class="${yanit[q] === x.dogru ? '' : 'yanlis'}"><div class="prd">${x.tur === 'ilk' ? '<b>Hastanın ilk hâli</b>' : prDegisen(v, x)}</div><div><b>${e(x.secenekler.find((y) => y.id === x.dogru).ad)}</b>${yanit[q] === x.dogru ? '' : `<p>Sen: ${e(x.secenekler.find((y) => y.id === yanit[q])?.ad)}</p>`}</div></li>`).join('')}</ul></div></div>`, 'Vaka bitti');
   }
   const y = yanit[n], sat = (id) => { const g = prAd(v, id), dg = s.tur === 'bulgu' && s.id === id; return `<li${dg ? ' class="deg"' : ''}><span>${e(id === 'ortak.girdi.yas' ? 'Yaş' : g.uzunAd || g.ad)}</span><b>${dg ? `<s>${e(prDeger(g, s.eski))}</s> ${e(prDeger(g, s.yeni))}` : e(id === 'ortak.girdi.yas' ? a.h.girdiler[id] : prDeger(g, a.h.girdiler[id]))}</b></li>`; }, ek = s.tur === 'bulgu' && !a.on.includes(s.id) ? sat(s.id) : '';
   sayfa(`<div class="iki pratik"><div class="sol"><h1>Hasta</h1><ul class="prhasta">${ek}${a.on.map(sat).join('')}${a.yeti.map((id) => `<li><span>${e(yetiAd(id)[0])}</span><b>${yetiDurum(a.h.yetiler[id])}</b></li>`).join('')}<li><span>Güvenlik soruları</span><b>${a.evet.length ? e(a.evet.map((g) => g.soru).join(' ')) + ' Evet' : 'hepsi hayır'}</b></li></ul>${a.arka.length ? `<details><summary class="alt">Öteki bulgular, ${a.arka.length}</summary><ul class="prhasta">${a.arka.filter((x) => x !== s.id).map(sat).join('')}</ul></details>` : ''}</div>
@@ -312,22 +312,36 @@ function cizSoru() {
 }
 
 // ---------- ders notu ----------
-async function cizNotlar() {
-  sayfa(`<div class="iki"><div class="sol"><h1>Ders notu</h1><p>Hastalığın özeti, A4 düzeninde. Aç, oku, yazdır.</p><p>Genel bilgi bölümünü ve programdaki tedavileri henüz hiçbir fizyoterapist onaylamadı.</p></div><div class="sag"><h2>Hangi hastalık?</h2><div class="vakalar">${D.konular.filter((x) => KONU[x.id]).map((x) => `<button type="button" data-not="${x.id}"><b>${KONU[x.id][0]}</b>${e(NOTLAR[x.id].bolum.slice(1, 4).map((b) => b[0]).join(', '))}</button>`).join('')}</div></div></div>`, 'Ders notu');
+function cizNotlar() {
+  const grup = {}; for (const [id, ad, g] of LISTE) (grup[g] ??= []).push([id, ad]);
+  sayfa(`<div class="iki"><div class="sol"><h1>Notlar</h1><p>Her hastalık için A4 çalışma notu. Aç, oku, PDF olarak indir.</p><p>${LISTE.length} not. Satır sonundaki sayı kaynağı gösterir, sayısız satır genel bilgi ya da programın önerisidir. Henüz hiçbir fizyoterapist onaylamadı.</p></div><div class="sag notliste">${Object.entries(grup).map(([g, l]) => `<h2>${g}</h2><ul>${l.map(([id, ad]) => `<li class="g-${GR[g]}"><button type="button" data-not="${id}">${sema(id)}<span>${e(ad)}</span></button><a href="notlar/${id}.pdf" download="${e(ad)} notu.pdf" aria-label="${e(ad)} notunu indir">PDF indir</a></li>`).join('')}</ul>`).join('')}</div></div>`, 'Notlar');
 }
+const GR = { 'Kas ve iskelet': 'kas', 'Sinir sistemi': 'sinir', Çocuk: 'cocuk', 'Ameliyat ve kırık': 'kirik', Solunum: 'solunum', 'Yaşlı sağlığı': 'yasli' };
 async function notAc(k) {
-  const { v } = await konuYukle(k), l = notYap(v, NOTLAR[k]); await document.fonts?.ready; $('#dersnotu')?.remove();
-  const p = document.createElement('dialog'); p.id = 'dersnotu'; p.setAttribute('aria-label', `${KONU[k][0]} ders notu`);
-  p.innerHTML = `<style>@page{size:A4;margin:0}</style><div class="notust"><b>${e(KONU[k][0])}</b><span></span><button class="dugme bos" type="button" data-is="not-yazdir">Yazdır ya da PDF</button><button class="dugme" type="button" data-is="not-kapat">Kapat</button></div><div class="kagitlar"></div>`; document.body.append(p); p.addEventListener('close', () => p.remove()); p.showModal();
-  const yer = $('.kagitlar', p); let sayfaNo = 0, su = null, sutun = null;
-  const yeniSayfa = () => { const s = document.createElement('section'); s.className = 'kagit'; s.innerHTML = `${sayfaNo++ ? '' : `<h1>${e(KONU[k][0])}</h1>`}<div class="sutunlar"><div></div><div></div></div><footer><span>Taslak. Fizyoterapist onayı yok. Ders çalışmak içindir.</span><span class="no"></span></footer>`; yer.append(s); su = [...$$('.sutunlar>div', s)]; sutun = su.shift(); };
+  const [, ad, grup] = LISTE.find((x) => x[0] === k), v = D.konular.some((x) => x.id === k) ? (await konuYukle(k)).v : null, l = notYap(v, await notOku(k)); await document.fonts?.ready; $('#dersnotu')?.remove();
+  const p = document.createElement('dialog'); p.id = 'dersnotu'; p.setAttribute('aria-label', `${ad} notu`);
+  p.innerHTML = `<style>@page{size:A4;margin:0}</style><div class="notust"><b>${e(ad)}</b><span></span><button class="alt" type="button" data-is="not-yazdir">Yazdır</button><a class="dugme" href="notlar/${k}.pdf" download="${e(ad)} notu.pdf">PDF indir</a><button class="dugme bos" type="button" data-is="not-kapat">Kapat</button></div><div class="kagitlar"></div>`; document.body.append(p); p.addEventListener('close', () => p.remove()); p.showModal();
+  const kalin = (t) => { const q = /^([^:]{2,42}): (.+)$/.exec(t); return q ? `<b>${e(q[1])}:</b> ${e(q[2])}` : e(t); }, us = (n) => (n.length ? `<sup>${n.join(',')}</sup>` : ''), yer = $('.kagitlar', p); let sayfaNo = 0, su = null, sutun = null;
+  const yeniSayfa = () => { const s = document.createElement('section'); s.className = 'kagit'; s.innerHTML = `${sayfaNo++ ? '' : `<header class="g-${GR[grup]}"><div><p>${e(grup)}</p><h1>${e(ad)}</h1><p>Fizyoterapi çalışma notu</p></div>${sema(k)}</header>`}<div class="sutunlar"><div></div><div></div></div><footer><span>Taslak. Fizyoterapist onayı yok. Çalışma notu, tedavi kararı için kullanılmaz.</span><span class="no"></span></footer>`; yer.append(s); su = [...$$('.sutunlar>div', s)]; sutun = su.shift(); };
   const tasti = () => sutun.scrollHeight > sutun.clientHeight + 1, ileri = () => { if (su.length) sutun = su.shift(); else yeniSayfa(); };
   yeniSayfa();
   // Bölüm sığmazsa madde madde bölünür. Başlık en az bir maddesiyle birlikte kalır.
   for (const b of l) {
-    const kur = (ilk) => { const x = document.createElement('div'); x.className = 'nb ' + b.tur; x.innerHTML = ilk ? `${b.ust ? `<h2 class="buyuk">${e(b.ust)}</h2>` : ''}<h2>${e(b.baslik)}</h2>${b.giris ? `<p>${e(b.giris)}</p>` : ''}<ul></ul>` : '<ul></ul>'; sutun.append(x); return x; };
-    let x = kur(true), u = $('ul', x), n = 0; if (tasti()) { x.remove(); ileri(); x = kur(true); u = $('ul', x); }
-    for (const y of b.madde) { const s = document.createElement('li'); s.textContent = y; u.append(s); if (tasti()) { s.remove(); if (!n) { x.remove(); ileri(); x = kur(true); } else { ileri(); x = kur(false); } u = $('ul', x); u.append(s); } n++; }
+    const ikili = b.tur === 'kaynakca' || b.madde.length >= 8 && b.madde.every((y) => y.t.length <= 30 && !y.n.length);
+    const kur = (ilk) => { const x = document.createElement('div'); x.className = `nb ${b.tur} r-${b.renk}${ilk ? '' : ' devam'}${ikili ? ' ikili' : ''}`; x.innerHTML = ilk ? `${b.ust ? `<h2 class="buyuk">${e(b.ust)}</h2>` : ''}<h2>${e(b.baslik)}</h2>${b.giris.t ? `<p>${kalin(b.giris.t)}${us(b.giris.n)}</p>` : ''}<ul></ul>` : '<ul></ul>'; sutun.append(x); return x; };
+    const ekle = (x, l) => { const u = $('ul', x); for (const y of l) { const s = document.createElement('li'); s.innerHTML = (b.tur === 'kaynakca' ? e : kalin)(y.t) + us(y.n); u.append(s); } }, sil = (x) => { x.remove(); };
+    const bos = !sutun.children.length, dolu = bos ? 0 : sutun.lastElementChild.getBoundingClientRect().bottom - sutun.getBoundingClientRect().top, kalan = 1 - dolu / sutun.clientHeight;
+    let x = kur(true); ekle(x, b.madde); if (!tasti()) continue; sil(x);
+    // Kısa bölüm ve sütunun sonu: bütünüyle yeni sütuna geçer. Uzun bölüm bölünür, iki yanda da en az iki madde kalır.
+    if (!bos && (kalan < 0.16 || (b.madde.length <= 7 && b.tur !== 'kaynakca' && kalan < 0.3))) { ileri(); x = kur(true); ekle(x, b.madde); if (!tasti()) continue; sil(x); }
+    let kal = b.madde, ilk = true;
+    while (kal.length || ilk) {
+      let n = kal.length; x = kur(ilk); ekle(x, kal); while (tasti() && n > 0) { $('ul', x).lastElementChild.remove(); n--; }
+      if (n < kal.length && kal.length - n === 1 && n > 2) { $('ul', x).lastElementChild.remove(); n--; }
+      if (n < Math.min(2, kal.length) && sutun.children.length > 1) { sil(x); ileri(); continue; }
+      if (!n && kal.length) { ekle(x, kal.slice(0, 1)); n = 1; }
+      kal = kal.slice(n); ilk = false; if (kal.length) ileri();
+    }
   }
   $$('.no', p).forEach((x, i) => { x.textContent = `${i + 1} / ${sayfaNo}`; }); yer.scrollTop = 0; p.scrollTop = 0;
 }
