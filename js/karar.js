@@ -109,7 +109,7 @@ export function metinSuz(x, h, bicim) {
     });
     return !l.length && x.length ? [{ metin: null, dayanak: 'yok' }] : l;
   }
-  if (x && typeof x === 'object') return Object.fromEntries(Object.entries(x).map(([a, y]) => [a, ['ister', 'herZamanIster', 'eger', 'yenidenOlc', 'kas'].includes(a) ? y : metinSuz(y, h, bicim)]));
+  if (x && typeof x === 'object') return Object.fromEntries(Object.entries(x).map(([a, y]) => [a, ['ister', 'herZamanIster', 'eger', 'yenidenOlc', 'kas', 'ekTablo'].includes(a) ? y : metinSuz(y, h, bicim)]));
   return x;
 }
 
@@ -147,6 +147,18 @@ const GORUS = {
   'cp.kart.seri-alci-gorusu': { liste: ['cp.kart.baldir-boyu', 'cp.kart.baldir-konum'], kapat: ['cp.kart.baldir-boyu/konum-ve-aktif', 'cp.kart.baldir-boyu/konum'] },
   'cp.kart.grafo-gorusu': { liste: ['cp.kart.otur-kalk', 'cp.kart.destekli-kalkma'], kapat: [] },
   'cp.kart.sert-diz': { liste: ['cp.kart.sert-diz'], kapat: ['cp.kart.sert-diz/yalniz-gorus'] },
+};
+// Komut izleyemeyen hastada asıl iş komut istiyorsa, aynı soruna yönelik ve komut istemeyen biçimi olan iş. Taslak, fizyoterapist onayı bekler.
+// Onarılmış menisküs, başka kırık ve ameliyat sınırı gibi durumlar bilerek yok: orada ekip karar verir.
+const D = (l, git) => Object.fromEntries(l.map((x) => [x, git]));
+const ANLAMAZ = {
+  bel: { 'dereceli-etkinlik': ['destekli-hareket'] },
+  'diz-kireclenme': D(['otur', 'guc-0', 'guc-1', 'guc-2', 'kilo', 'baston', 'denge', 'kuad', 'ondiz', 'su', 'ev'], ['hafif']),
+  meniskus: D(['otur', 'kuad', 'yuruyus', 'yuruyus-aracli', 'program-dej', 'program-trav', 'donus', 'donus-ev', 'guc-op'], ['bukme']),
+  topuk: { kuvvet: ['fasya-germe', 'baldir-germe'], 'asil-yukle': ['yuk-plani', 'ayakkabi'] },
+  boyun: D(['c1c2-kendi', 'derin-kas', 'derin-kas-bas-agrisi'], ['yatistir']),
+  inme: { ...D(['gercek-is', 'kisitlayici', 'kol-gorev-uyarim', 'omuz-agri-kaynagi'], ['kol-koruma']), ...D(['yurume-hizi', 'kondisyon', 'dusuk-ayak'], ['denge', 'destekli-yurume']), ...D(['kalkma', 'ayakta-durma'], ['cihazla-ayakta', 'oturma']), ...D(['bacak-gucu-ayakta', 'bacak-gucu-oturarak'], ['bacak-gucu-yercekimsiz']) },
+  'kirik-sonrasi': D(['ayak-denge', 'yuruyus-hedefi', 'darbe-donus', 'baldir-kuvvet'], ['ayak-bilegi-hareket']),
 };
 const TANI = 'ortak.sonuc.tani-bekle', KAPSAM = 'ortak.sonuc.kapsam-disi', YAS = 'ortak.girdi.yas';
 // Bu yönlendirmeyle sürülür mü? Dönen: kapatılacak işler ya da null (dur).
@@ -197,7 +209,10 @@ export function karar(v, h0) {
         const y = dene(g.liste) || yedek(); if (y) return don(y, yol);
       }
       const r = kapi(v, id, h, kapali);
-      if (akis && !v.kartlar[r.sonuc] && r.sonuc !== EKSIK && !r.nedenler) { const y = yedek(); if (y) return don(y, yol); }
+      if (akis && !v.kartlar[r.sonuc] && r.sonuc !== EKSIK && !r.nedenler) {
+        if (h.yetiler['anlama-komut'] === 'yok') { const y = dene((ANLAMAZ[v.konu]?.[id.split('.').pop()] || []).map((x) => `${v.konu}.kart.${x}`)); if (y) return don({ ...y, asilIs: id }, yol); }
+        const y = yedek(); if (y) return don(y, yol);
+      }
       return don(r, yol);
     }
     if (akis && !isMi(id) && surer(v, id, null, h)) { notEkle(id, yol.at(-1)?.dugum); const y = yedek(); if (y) return don(y, yol); }

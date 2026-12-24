@@ -33,6 +33,7 @@ const CP = [
   D('çömelmede', "crouch gait'te"), D('çömelme', 'crouch gait'), D('Çömelik', 'Crouch'), D('Hızlı germe', 'Modifiye Tardieu R1: hızlı germe'), T('Baldır sınıfı', 'Gastrosoleus uzunluğu'),
 ];
 const GENEL = [
+  T('Bütün iş, tek kas değil', 'Fonksiyonel görev: otur-kalk ve yürüme'),
   // Kart başlıkları: işin klinikteki adı
   T('Geriye yönle bacaktaki ağrıyı bele çek', 'Ekstansiyon yönlü egzersizle merkezileştir'), T('Öne yönle bacaktaki ağrıyı bele çek', 'Fleksiyon yönlü egzersizle merkezileştir'), T('Yana kaydırarak ağrıyı bele çek', 'Lateral shift düzeltmesiyle merkezileştir'), T('Katı bel segmentini itmesiz hareketlendir', 'Hipomobil lomber segmente itmesiz mobilizasyon'), T('Beli sabit tutarak gövde kaslarını çalıştır', 'Lomber stabilizasyon egzersizi'), T('Haftalık hedefle etkinliği artır', 'Dereceli aktivite (graded activity)'), T('Korkulan harekete küçük adımla dön', 'Dereceli maruz bırakma (graded exposure)'), T('Zorlandığı işi küçült, sonra yük ekle', 'İşe özgü kademeli yükleme'), T('Ağrıyı yatıştır: rahat duruş, küçük hareket', 'Semptom yatıştırma: pozisyonlama ve küçük ROM'), T('Kök ağrısında hareketi ağrıya göre artır', 'Radiküler ağrıda semptoma göre kademeli hareket'), T('Sinir kaydırma ve genel egzersiz', 'Nöral mobilizasyon ve genel egzersiz'), T('Boynu oynatmadan dört yöne bastır', 'Dört yönde servikal izometrik'), T('Koltuktan kalkmayı çalış', 'Otur-kalk eğitimi (sit-to-stand)'), T('Kolu uzanma göreviyle çalıştır', 'Görev odaklı uzanma eğitimi'), T('Manşete kademeli yük ver', 'Rotator manşete kademeli yükleme'), T('Ağrısız aralıkta kolu oynat', 'Ağrısız aralıkta omuz ROM egzersizi'), T('Kolu ağrısız aralıkta kullandır', 'Ağrısız aralıkta aktif yardımlı ROM ve izometrik'),
   D('kendi gücüyle kolu yana açma', 'aktif omuz abdüksiyonu'),
@@ -67,6 +68,8 @@ const GENEL = [
   D('Etkin ile edilgen', 'aktif ile pasif'), D('sırtüstüyken', 'supin pozisyonda'), D('Sırtüstü yatma', 'Supin yatış'), D('Yüzüstü yatma', 'Pron yatış'), D('sırtüstü', 'supin'), D('yüzüstü', 'pron'),
   D('Bir yanı ihmal', 'Unilateral neglect'), D('İhmal ve görme alanı', 'Neglect ve hemianopsi'), D('Görme alanı kaybı', 'Hemianopsi'), D('İtme, Burke toplamı', 'Lateropulsiyon (pusher), Burke toplamı'), D('İten hastada', 'Lateropulsiyonda'), D('Omuz boşluğu', 'Omuz sublüksasyonu'), D('Doğrulma tansiyonu', 'Ortostatik tansiyon'), D('kemik erimesi', 'osteoporoz'), D('Tek bacak çömelme', 'Tek bacak squat'), D('Tek bacak sıçrama', 'Tek bacak hop'), D('Topuk yükseltme', 'heel raise'), D('topuk kaldırma', 'heel raise'),
   D('(?<!yukarı )bükme sınırı', 'fleksiyon sınırı'), D('(?<!yukarı )Bükmenin', 'Fleksiyonun'), D('(?<!yukarı )Bükmeyi', 'Fleksiyonu'),
+  T('30 altı: çocuk ortopedisi', '30 altı: kısıtlı'), T('Bu ağaçta sorun değil', 'Yeterli'), T('30 altı: güç dalı', '30 altı'), T('30 ve üstü: egzersiz ve kilo birlikte', '30 ve üstü'), T('0-20: denge çalışması', '0-20: düşük'), T('21-40: denge çalışması', '21-40: orta'), T('41-56: bu ağaçta sorun değil', '41-56: yüksek'),
+  T('Kırmızı bant', 'Belirgin kısıtlı'), T('Sarı bant', 'Kısıtlı'), T('Yeşil bant', 'Yeterli'),
 ];
 const BALDIR = [
   [R('baldır(ını|ı|a|da|dan|ın)?(?![\\p{L}])'), (t, ek = '') => harf(t, 'gastrosoleus' + ({ ını: 'unu', ı: 'u', a: 'a', da: 'ta', dan: 'tan', ın: 'un' }[ek] ?? ''))],
@@ -75,7 +78,7 @@ const SECIM = { hepsi: GENEL, cp: [...CP, ...GENEL, ...BALDIR] };
 export function latince(s, konu) {
   if (typeof s !== 'string' || !s) return s; let y = s;
   for (const [d, f] of SECIM[konu === 'cp' ? 'cp' : 'hepsi']) y = y.replace(d, f);
-  return y;
+  return y.replace(/(plantar fasya) \(plantar fasya\)/i, '$1');
 }
 // Yalnız gösterilen alanlar. Kimlik, kaynak künyesi ve hastaya söylenen cümle olduğu gibi kalır.
 const ALAN = new Set(['ad', 'uzunAd', 'metin', 'nasil', 'baslik', 'yanilt', 'hedef', 'not', 'ekMetin', 'ekibeIlet', 'neden', 'yerine', 'uyari']), DUR = new Set(['kaynaklar', 'testler', 'komut', 'sozluk', 'eger', 'ister', 'guvenlik', 'kas', 'odak']);
