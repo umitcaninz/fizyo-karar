@@ -79,6 +79,22 @@ export class Sahne {
     const t0 = performance.now(), adim = (t) => { const x = ss(0, 1, (t - t0) / 380); for (const a in hedef) this.poz[a] = ilk[a] + (hedef[a] - ilk[a]) * x; this.ciz(); if (x < 1 && !this.bitti) this.kare = requestAnimationFrame(adim); };
     this.kare = requestAnimationFrame(adim);
   }
+  // Pozlar arasında gidip gelir, eklemin yanındaki derece canlı değişir. tur: kaç kez. Hareketi azalt ayarında son pozda durur.
+  async oynat(o, poz, { yazi, tur = 3, sure = 1500, dongu = false, bitince } = {}) {
+    await this.hazirla(); if (this.bitti) return; cancelAnimationFrame(this.kare); this.once = true;
+    const tam = poz.map((p) => ({ ...DUZ, ...p })), degisen = Object.keys(DUZ).filter((a) => tam.some((p) => Math.abs(p[a] - tam[0][a]) > 1)), yaz = () => { if (!yazi) { this.o.etiket = []; this.o.cizgi = []; return; } this.o.etiket = degisen.map((a) => ({ yer: a === 'y' ? 'k' : a, metin: yazi(a, this.poz[a]) })); if (o.cizgi?.length) this.o.cizgi = [...(o.sabit || []), { b: this.poz.b, metin: `${Math.round(this.poz.b)}°`, renk: '#430b22' }]; };
+    this.o = { ...o }; this.sapma = [0, 0]; const od = o.odak || []; for (const { p, m, n } of this.parca) if (p.tur === 'kas') { const x = od.some((q) => p.id.includes(q)), ten = p.id.includes('calcaneal'); m.color.set(ten ? 0xefe6d8 : x ? 0xd9483b : 0xd9a79b); m.transparent = !x && !ten; m.opacity = x || ten ? 1 : 0.5; m.needsUpdate = true; n.renderOrder = x ? 1 : 2; }
+    const son = tam.at(-1); if (matchMedia('(prefers-reduced-motion:reduce)').matches) { this.poz = { ...son }; yaz(); this.ciz(); return bitince?.(); }
+    const yol = dongu ? tam : [...tam, ...tam.slice(0, -1).reverse().slice(0, tam.length - 1)], adim = dongu ? 260 : sure, bekle = dongu ? 0 : 450, n = dongu ? yol.length : yol.length - 1, toplam = (adim + bekle) * n; let t0 = 0, once = 0;
+    const kare = (t) => {
+      if (this.bitti) return; t0 ||= t; this.kare = requestAnimationFrame(kare); if (t - once < 32) return; once = t;
+      const g = t - t0, bit = g >= toplam * tur - (dongu ? 0 : adim + bekle); // gidip gelen hareket son pozda durur
+      if (bit) { cancelAnimationFrame(this.kare); this.poz = { ...(dongu ? tam[0] : son) }; yaz(); this.ciz(); return bitince?.(); }
+      const z = g % toplam, i = Math.floor(z / (adim + bekle)), x = dongu ? Math.min(1, (z - i * adim) / adim) : ss(0, 1, (z - i * (adim + bekle)) / adim), a = yol[i], b = yol[(i + 1) % yol.length];
+      for (const e in DUZ) this.poz[e] = a[e] + (b[e] - a[e]) * x; yaz(); this.ciz();
+    };
+    this.kare = requestAnimationFrame(kare);
+  }
   yer(n, w = [1, 1, 1]) { const v = new T.Vector3(...uygula(n, w, this.poz)); return this.kok.localToWorld(v); }
   ekran(v) { const q = v.clone().project(this.cam); return [(q.x + 1) / 2 * this.w, (1 - q.y) / 2 * this.h]; }
   ciz() {

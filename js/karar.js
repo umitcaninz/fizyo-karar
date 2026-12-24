@@ -128,12 +128,34 @@ export function kapi(v, id, h, kapali, yedek = true) {
   return yedek && k.yedekKart ? (v.kartlar[k.yedekKart] ? kapi(v, k.yedekKart, h, kapali, false) : { sonuc: k.yedekKart }) : { sonuc: EKIP };
 }
 
+// Kesintisiz akış (h.akis): güvenlik soruları sorulmaz, "görüş iste" türü sonuçlar ağacı durdurmaz, not olarak eklenir.
+// Yalnız aşağıdaki listede olanlar sürer. Listede olmayan yönlendirme (açık yara, yeni ameliyat, izin yok) yine durdurur.
+// Taslak kararıdır, fizyoterapist onayı bekler.
+const SURER = {
+  cp: { 'cp.sonuc.kalca-ortopedi': [], 'cp.sonuc.diz-kalca-ortopedi': [], 'cp.sonuc.yuruyus-analizi': [], [EKIP]: [],
+    'cp.sonuc.ortez-cilt': ['cp.kart.ortez-ve-yurume', 'cp.kart.seri-alci-gorusu', 'cp.kart.grafo-gorusu', 'cp.kart.baldir-konum', 'cp.kart.baldir-boyu'],
+    'cp.sonuc.degisken-kasilma': ['cp.kart.baldir-boyu', 'cp.kart.baldir-konum', 'cp.kart.seri-alci-gorusu'],
+    'cp.sonuc.baldir-ortopedi': ['cp.kart.baldir-boyu', 'cp.kart.baldir-konum', 'cp.kart.seri-alci-gorusu'] },
+  bel: { 'bel.sonuc.kok-siddetli': [] }, boyun: { 'boyun.sonuc.kok-siddetli': [] }, 'diz-kireclenme': { 'diz-kireclenme.sonuc.orto': [] }, topuk: { 'topuk.sonuc.degismedi': [] },
+};
+// Ağaç bir işe varmadan biterse denenecek işler, sırayla
+const YEDEK = { cp: ['cp.kart.hedefe-yurume', 'cp.kart.oyunla-gorev', 'cp.kart.destekli-kalkma', 'cp.kart.agac-disi'] };
+const TANI = 'ortak.sonuc.tani-bekle', KAPSAM = 'ortak.sonuc.kapsam-disi', YAS = 'ortak.girdi.yas';
+// Bu yönlendirmeyle sürülür mü? Dönen: kapatılacak işler ya da null (dur).
+function surer(v, git, eger, h) {
+  if (git === TANI) return [];
+  if (git === KAPSAM) return eger && typeof h.girdiler[YAS] === 'number' && kosul(eger, { ...h, girdiler: { ...h.girdiler, [YAS]: v.konu === 'cp' ? 8 : 40 } }) !== true ? [] : null; // tek neden yaşsa sürer
+  return SURER[v.konu]?.[git] || null;
+}
+
 export function karar(v, h0) {
+  const akis = !!h0.akis, notlar = [];
+  if (akis) h0 = { ...h0, guvenlik: { ...Object.fromEntries(v.guvenlik.map((x) => [x.id, 'hayir'])), ...Object.fromEntries(Object.entries(h0.guvenlik || {}).filter(([, x]) => x === 'evet')) } };
   const h = turet(v, h0);
   const g = v.guvenlik.map((x) => ({ ...x, c: h.guvenlik[x.id] })), evet = g.filter((x) => x.c === 'evet');
   // Ağaçta sorulan güvenlik işareti zaten biliniyorsa en başta işlenir.
   for (const x of v.guvenlikAgacta || []) if (kosul(x.eger, h) === true) evet.push(x);
-  const bos = g.filter((x) => durum(x.c) === 'bakilmadi'), olmaz = g.filter((x) => !['bakilmadi', 'deger'].includes(durum(x.c)));
+  const bos = akis ? [] : g.filter((x) => durum(x.c) === 'bakilmadi'), olmaz = akis ? [] : g.filter((x) => !['bakilmadi', 'deger'].includes(durum(x.c)));
   const agir = SINIF.find((s) => evet.some((x) => x.sinif === s));
   const kapali = new Set(evet.flatMap((x) => x.yasakIs || [])), uyarilar = [], sor = [];
   for (const e of v.etkilesimler || []) {
@@ -142,7 +164,7 @@ export function karar(v, h0) {
     else if (e.etki === 'sor') sor.push(...e.hedef.filter((x) => durum(h.girdiler[x]) === 'bakilmadi'));
     if (e.metin) uyarilar.push(e.metin);
   }
-  const ek = { kapali, h, bildir: evet.filter((x) => x.sinif === 'bildir').map((x) => x.id), sorulamadi: olmaz.filter((x) => x.sinif === 'bildir').map((x) => x.id), uyarilar, simdilikYapma: [...kapali] };
+  const ek = { notlar, kapali, h, bildir: evet.filter((x) => x.sinif === 'bildir').map((x) => x.id), sorulamadi: olmaz.filter((x) => x.sinif === 'bildir').map((x) => x.id), uyarilar, simdilikYapma: [...kapali] };
   const don = (r, yol = []) => {
     const olcum = (r.sorulacak || []).map((id) => (v.girdiler || []).find((x) => x.id === id)).filter((x) => x?.yapamazsa && (x.ister || []).some((i) => yetiVar(i, h) === false));
     return { ...r, ...ek, yol, ...(olcum.length ? { yerineOlc: Object.fromEntries(olcum.map((x) => [x.id, x.yapamazsa.metin])) } : {}) };
@@ -155,8 +177,16 @@ export function karar(v, h0) {
   const dur = olmaz.filter((x) => x.sinif !== 'bildir');
   if (dur.length) return don({ sonuc: EKIP, sure: 'Bugün', nedenler: dur.map((x) => x.id) });
   const yol = []; let son = {};
+  const isMi = (id) => v.kartlar[id] || v.dugumler[id];
+  const yedek = () => { for (const id of YEDEK[v.konu] || []) { const r = kapi(v, id, h, kapali, false); if (r.sonuc === id || r.sonuc === EKSIK) return r; } return null; };
+  const notEkle = (id, d) => { if (!notlar.some((x) => x.sonuc === id)) notlar.push({ sonuc: id, dugum: d }); };
   for (let id = v.kok; ;) {
-    if (v.kartlar[id]) return don(kapi(v, id, h, kapali), yol);
+    if (v.kartlar[id]) {
+      const r = kapi(v, id, h, kapali);
+      if (akis && !v.kartlar[r.sonuc] && r.sonuc !== EKSIK && !r.nedenler) { const y = yedek(); if (y) return don(y, yol); }
+      return don(r, yol);
+    }
+    if (akis && !isMi(id) && surer(v, id, null, h)) { notEkle(id, yol.at(-1)?.dugum); const y = yedek(); if (y) return don(y, yol); }
     if (id.startsWith('ortak.sonuc.') || v.sonuclar?.[id]) return don({ sonuc: id, ...(son.sor ? { sorulacak: son.sor } : {}), ...(son.not ? { not: son.not } : {}), ...(son.ekMetin ? { ekMetin: son.ekMetin } : {}) }, yol);
     const d = v.dugumler[id];
     if (!d || yol.some((x) => x.dugum === id)) throw new Error('Ağaç bozuk: ' + id);
@@ -171,7 +201,15 @@ export function karar(v, h0) {
       }
       git = r === true ? s.git : d.yapamiyor; yol.push({ dugum: id, satir: r === true ? i : 'yapamiyor' }); son = r === true ? s : {}; break;
     }
+    if (!git && akis) { const y = yedek(); if (y) return don(y, yol); }
     if (!git) throw new Error('Hiçbir satır uymadı: ' + id);
+    if (akis && !isMi(git)) {
+      const k = surer(v, git, son.eger, h), i = yol.at(-1).satir, kalan = typeof i === 'number' ? [...d.satirlar.slice(i + 1), ...(Object.keys(d.satirlar[i].eger).length ? [] : d.satirlar.slice(0, i).reverse())] : [...d.satirlar].reverse();
+      // Ara düğümde varsayılan yoldan sürülür. Son düğümde (yalnız işe açılan) koşulu tutmayan işe atlanmaz, yedek işe geçilir.
+      const s = kalan.find((x) => v.dugumler[x.git]);
+      if (k && s) { k.forEach((x) => kapali.add(x)); notEkle(git, id); git = s.git; }
+      else if (k) k.forEach((x) => kapali.add(x));
+    }
     id = git;
   }
 }
@@ -188,7 +226,7 @@ const ikili = (d) => d && typeof d === 'object' && !('durum' in d);
 export function tarafGorunum(v, k, taraf) {
   const girdiler = {};
   for (const g of v.girdiler) { const d = k.girdiler?.[g.id]; girdiler[g.id] = ikili(d) ? d[taraf] : d; }
-  return { guvenlik: k.guvenlik || {}, girdiler, yetiler: k.yetiler || {}, tanilar: k.tanilar || [v.konu], hastaTaraf: taraf, izlem: k.izlem || izlemHesap(k.seanslar) };
+  return { guvenlik: k.guvenlik || {}, girdiler, yetiler: k.yetiler || {}, tanilar: k.tanilar || [v.konu], hastaTaraf: taraf, izlem: k.izlem || izlemHesap(k.seanslar), akis: k.akis };
 }
 // Üst üste iki kez değişmeyen kart: DEVIR bölüm 10, izlem.
 export function izlemHesap(seanslar = []) {

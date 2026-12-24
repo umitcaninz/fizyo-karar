@@ -1,4 +1,5 @@
 // Ders notu: elle yazılan bölümler + ağacı olan konularda ağaçtan üretilen değerlendirme, güvenlik ve tedavi. Ekran bilmez, test edilir.
+import { latince } from './terim.mjs';
 const kisalt = (s) => String(s).replace(/ var mı\?.*$/, '').replace(/( m[ıiuü])?\?.*$/, '').trim();
 // "Metin [id1,id2]" -> { t: 'Metin', k: ['id1', 'id2'] }
 export const ayir = (s) => { const k = [], t = String(s).replace(/\s*\[([a-z0-9][a-z0-9,. -]*)\]/gi, (x, l) => { k.push(...l.split(',').map((y) => y.trim())); return ''; }); return { t: t.trim(), k: [...new Set(k)] }; };
@@ -8,7 +9,7 @@ export const renkBul = (baslik) => RENK.find(([d]) => d.test(baslik.toLocaleLowe
 export function notYap(v, n) {
   const g = (s) => (v ? v.guvenlik.filter((x) => x.sinif === s).map((x) => kisalt(x.soru)) : n[s] || []), kart = v ? Object.values(v.kartlar).filter((k) => k.tur === 'tedavi') : [];
   const metin = (l) => (l || []).filter((p) => p.metin).map((p) => p.metin).join(' '), no = [], numara = (id) => { if (!no.includes(id)) no.push(id); return no.indexOf(id) + 1; };
-  const coz = (s, isaret) => { if (!isaret) return { t: String(s), n: [] }; const x = ayir(s); return { t: x.t, n: x.k.map(numara) }; };
+  const coz = (s, isaret) => { if (!isaret) return { t: String(s), n: [] }; const x = ayir(s); return { t: latince(x.t), n: x.k.map(numara) }; };
   const b = [
     ...n.bolum.map(([baslik, giris, madde]) => ({ baslik, giris, madde, tur: 'genel', renk: renkBul(baslik), isaret: true })),
     { baslik: 'Değerlendirme', giris: v ? 'Programın sorduğu sıra' : '', madde: v ? [...new Set(v.adimlar.map((a) => a.ad))] : n.olcum || [], tur: 'genel', renk: 'olcum', isaret: !v },

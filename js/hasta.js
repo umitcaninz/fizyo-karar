@@ -70,8 +70,8 @@ export function sirada(v, h) {
   const g = (id) => v.girdiler.find((x) => x.id === id), dolu = (id) => durum(h.girdiler[id]) !== 'bakilmadi';
   const r = h.taraf ? kararHasta(v, h) : null, acil = r && v.guvenlik.some((x) => ['acil', 'bugun', 'beklet'].includes(x.sinif) && h.guvenlik[x.id] === 'evet');
   if (acil && !r.sorulacak?.length) return { ekran: 'tedavi', r };
-  if (!acil && (!h.taraf || formAlanlari(v, h).some((x) => !x.yalnizNot && !dolu(x.id)) || v.girdiler.some((x) => x.ekDurum && !dolu(x.id)))) return { ekran: 'form', r };
-  if (v.guvenlik.some((x) => durum(h.guvenlik[x.id]) === 'bakilmadi')) return { ekran: 'guvenlik', r };
+  if (!acil && (!h.taraf || formAlanlari(v, h).some((x) => !x.yalnizNot && !dolu(x.id)) || (!h.akis && v.girdiler.some((x) => x.ekDurum && !dolu(x.id))))) return { ekran: 'form', r };
+  if (!h.akis && v.guvenlik.some((x) => durum(h.guvenlik[x.id]) === 'bakilmadi')) return { ekran: 'guvenlik', r };
   for (const t of [r, ...r.taraflar.filter((x) => x.taraf !== r.taraf)]) {
     if (t.sonuc !== 'ortak.sonuc.eksik-bulgu') continue;
     const sor = t.sorulacak || [], gi = [...sor.filter(g), ...olcumden(v, h, sor, t.taraf)], ye = sor.filter((x) => !g(x) && !v.guvenlik.some((y) => y.id === x));
