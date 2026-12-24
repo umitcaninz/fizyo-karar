@@ -7,4 +7,4 @@ export const LISTE = [
   ['cp', 'Serebral palsi', 'Çocuk'], ['tortikolis', 'Doğuştan tortikolis', 'Çocuk'], ['kirik-sonrasi', 'Kırık sonrası', 'Ameliyat ve kırık'], ['kalca-kirigi', 'Kalça kırığı', 'Ameliyat ve kırık'], ['diz-protezi', 'Diz protezi', 'Ameliyat ve kırık'],
   ['koah', 'KOAH', 'Solunum'], ['dusme', 'Yaşlıda düşme', 'Yaşlı sağlığı'],
 ];
-export const notOku = async (k) => (await import(`./notlar/${k}.mjs`)).default;
+export const notOku = async (k) => (await import(`./notlar/${k}.mjs?v=4f1a2bbb99`)).default;

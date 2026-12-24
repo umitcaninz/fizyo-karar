@@ -1,6 +1,6 @@
 // Canlı üç boyutlu bacak. Model: BodyParts3D, CC BY 4.0. Sağ bacak modeli; sol için ayna görüntüsü.
-import * as T from '../uygulama/three/three.module.js';
-import { adres } from './depo.js';
+import * as T from '../uygulama/three/three.module.js?v=4f1a2bbb99';
+import { adres } from './depo.js?v=4f1a2bbb99';
 
 const KAL = [78, 812, 71], DIZ = [74, 388, 74], BIL = [74, -8, 74], RAD = Math.PI / 180;
 const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };

@@ -1,15 +1,15 @@
-import { durum, kararHasta, hastaYap, metinSuz } from '../js/karar.js';
-import { ILETISIM, ILETISIM_NOT, TEDAVI, gozlem, gozlemGoster, iletisimDurum, iletisimSorulur, iletisimYaz, komutGirdisi, muayeneNot } from '../js/iletisim.js';
-import { TARAF, taraflar, ikiYanli, nesne, oku, yaz, yeniHasta, sayiOku, bant, deger, yetiYanlari, hamHesapla, sirada, kosulTutar, tarafGirdi, tarafYaz, formAlanlari, hesaplananlar, celiski, tuhafSayi, yeniSeans } from '../js/hasta.js';
-import { YETI, KAS, EKIPMAN, BOLGE, SONUCLAR, SOZLUK } from '../kaynak/ortak.mjs';
-import { Sahne, modeldeVar } from '../js/uc.js';
-import * as depo from '../js/depo.js';
-import { anlat, sorular, adi, nerede, acan, ilkPlan } from '../js/pratik.js';
-import { latince, latinceYap, EK_SOZLUK } from '../js/terim.mjs'; import { kartAdla } from '../js/kart-ad.mjs';
-import { RESIM } from '../js/figur.js'; import KONU_EK from '../js/konu-ek.mjs';
-import { tedaviHareketi, muayeneHareketi, eklemYazi } from '../js/hareket.js';
-import { notYap, sema } from '../js/not.js';
-import { LISTE, notOku } from '../kaynak/notlar.mjs';
+import { durum, kararHasta, hastaYap, metinSuz } from '../js/karar.js?v=4f1a2bbb99';
+import { ILETISIM, ILETISIM_NOT, TEDAVI, gozlem, gozlemGoster, iletisimDurum, iletisimSorulur, iletisimYaz, komutGirdisi, muayeneNot } from '../js/iletisim.js?v=4f1a2bbb99';
+import { TARAF, taraflar, ikiYanli, nesne, oku, yaz, yeniHasta, sayiOku, bant, deger, yetiYanlari, hamHesapla, sirada, kosulTutar, tarafGirdi, tarafYaz, formAlanlari, hesaplananlar, celiski, tuhafSayi, yeniSeans } from '../js/hasta.js?v=4f1a2bbb99';
+import { YETI, KAS, EKIPMAN, BOLGE, SONUCLAR, SOZLUK } from '../kaynak/ortak.mjs?v=4f1a2bbb99';
+import { Sahne, modeldeVar } from '../js/uc.js?v=4f1a2bbb99';
+import * as depo from '../js/depo.js?v=4f1a2bbb99';
+import { anlat, sorular, adi, nerede, acan, ilkPlan } from '../js/pratik.js?v=4f1a2bbb99';
+import { latince, latinceYap, EK_SOZLUK } from '../js/terim.mjs?v=4f1a2bbb99'; import { kartAdla } from '../js/kart-ad.mjs?v=4f1a2bbb99';
+import { RESIM } from '../js/figur.js?v=4f1a2bbb99'; import KONU_EK from '../js/konu-ek.mjs?v=4f1a2bbb99';
+import { tedaviHareketi, muayeneHareketi, eklemYazi } from '../js/hareket.js?v=4f1a2bbb99';
+import { notYap, sema } from '../js/not.js?v=4f1a2bbb99';
+import { LISTE, notOku } from '../kaynak/notlar.mjs?v=4f1a2bbb99';
 
 const $ = (s, k = document) => k.querySelector(s), $$ = (s, k = document) => [...k.querySelectorAll(s)], ana = $('#ana');
 const e = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);

@@ -2,7 +2,7 @@
 const YEREL = typeof location !== 'undefined' && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) && !new URLSearchParams(location.search).has('yayin');
 const ON = 'fizyo-karar:', SIL = 'fizyo-karar-silinen:';
 export const yerel = YEREL;
-export const adres = (p) => new URL('../' + p, import.meta.url).href;
+export const adres = (p) => new URL('../' + p, import.meta.url).href + new URL(import.meta.url).search; // yayındaki sürüm damgası (?v=) veri dosyalarına da geçer
 const oku = (id) => JSON.parse(localStorage.getItem(ON + id));
 export async function konular() { const r = await fetch(YEREL ? '/api/konular' : adres('konular.json')); if (!r.ok) throw new Error('Konu listesi yok'); return r.json(); }
 export async function liste() {
