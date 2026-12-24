@@ -95,7 +95,7 @@ h1,h2,h3{font-family:var(--bas);font-weight:500;letter-spacing:-.04em;line-heigh
 .satirlar .secim{flex-wrap:nowrap}
 .uyari{background:var(--bordo);color:var(--kar);padding:1rem 1.2rem;margin-bottom:1.4rem}
 .uyari b{font-family:var(--bas);font-size:1.5rem;letter-spacing:-.03em;display:block;line-height:1.1;margin-bottom:.25em}
-.kayitlar{width:100%;border-collapse:collapse}
+.kayitlar{width:100%;border-collapse:collapse}.kayitlar [data-seanslar]{white-space:nowrap}
 .kayitlar td,.kayitlar th{text-align:left;padding:.7em .6em .7em 0;border-top:1.5px solid var(--cizgi);font-weight:400}
 .kayitlar th{color:var(--bordo2);border:0}
 .kayitlar a{font-weight:600;font-size:1.15rem}
@@ -142,7 +142,7 @@ body:has(.muayene) .ust,body:has(.hform) .ust{background:#fff;border-bottom:1px 
 .ucyazi .ok{fill:none;stroke:var(--bordo);stroke-width:2}.ucyazi .ok.kas{stroke:#C22F24}.ucyazi .mafsal{fill:#fff;stroke:var(--bordo);stroke-width:2.5}
 .oynatma{flex:none;display:flex;align-items:center;justify-content:space-between;gap:20px;background:#fff;border-top:1px solid var(--cizgi);padding:8px 24px}
 .oynatma .dugme{flex:none;padding:.55em 1.2em;font-weight:600}
-.oynatma p{color:var(--soluk);font-size:11px;line-height:1.35;text-align:right}
+.oynatma p{color:var(--soluk);font-size:11px;line-height:1.35;text-align:right}.oynatma p:only-child{margin-left:auto}
 .orta>.yanilt{flex:none;background:#fff;border-top:1px solid var(--cizgi);padding:8px 24px 10px;font-size:.87rem;line-height:1.35;color:var(--bordo2)}
 .orta>.yanilt b{color:var(--bordo)}
 .sahne.yazili{display:flex;flex-direction:column;gap:14px;padding-bottom:20px}
@@ -231,7 +231,7 @@ body:has(.muayene) .ust,body:has(.hform) .ust{background:#fff;border-bottom:1px 
 
 /* vaka pratiği soruları */
 .prhasta li{display:flex;justify-content:space-between;gap:18px;border-top:1.5px solid var(--gok2);padding:.42em 0;line-height:1.25}
-.prhasta li span{flex:1 1 55%}.prhasta li b{flex:0 1 45%;text-align:right;font-weight:600}
+.prhasta li span{flex:1 1 0}.prhasta li b{flex:0 1 auto;max-width:50%;text-align:right;font-weight:600}
 .prhasta .deg{background:var(--gul);box-shadow:-10px 0 0 var(--gul),10px 0 0 var(--gul)}
 .pratik s,.prozet s{opacity:.55;font-weight:400;margin-right:.35em}
 .prsay{color:var(--bordo2);margin-bottom:.9rem}
@@ -318,6 +318,7 @@ body:has(.muayene) .ust,body:has(.hform) .ust{background:#fff;border-bottom:1px 
 .gir.tarih input[type=date]{font-family:var(--govde);font-size:1.2rem;color:var(--bordo);background:#fff;border:1px solid var(--cizgi2);border-radius:5px;padding:.45em .7em;margin-top:8px;width:16rem}
 .gir.tarih.dolu>.et::before{content:"\2713";background:#2f7d5b;box-shadow:none;color:#fff}
 .olcum .fark output.yok{font:400 14px/1.35 var(--govde);letter-spacing:0;color:var(--soluk);text-align:right}
+.olcum .fark output.ters{font:600 14px/1.35 var(--govde);letter-spacing:0;color:var(--bordo);background:var(--gul);border-radius:6px;padding:8px 12px}
 .olcum .alt2 .uyari{margin:0;background:var(--gul);color:var(--bordo);border-radius:6px;padding:8px 12px;font-size:14px;font-weight:600;line-height:1.3}
 .kartlar button{position:relative}.kartlar button[aria-pressed=true]::after{content:"\2713";position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:50%;background:var(--bordo);color:#fff;font:600 12px/20px var(--govde);text-align:center}
 .kartlar>button:last-child:nth-child(odd){grid-column:1/-1}
@@ -388,6 +389,9 @@ body.dayanakli .eksikdoz { display: block }
 .dur{background:var(--gul);padding:9px 14px 10px;line-height:1.34}.tana .dur h2,.tana .yapma h2{font-size:var(--b);margin-bottom:.25em}
 .yapma{border-left:5px solid #9b1230;padding:1px 0 1px 12px;line-height:1.34}
 .yapma li+li{margin-top:.15em}
+.kapali{margin-top:.5em}.kapali[open]{padding-bottom:.3em}.kapali p{margin:.5em 0 .1em;font-size:15px}.kapali p b{font-weight:600}.kapali li{font-size:15px;line-height:1.3}
+.karsila:focus{outline:0}.eksikseans:empty{display:none}.eksikseans{margin-top:.6em;font-weight:600;color:#9b1230}
+.seanslar{display:grid;gap:12px;max-width:62em}.seanslar p{line-height:1.35}#kutu .seanslar{max-height:46vh;overflow:auto;gap:10px;font-size:15px}#kutu .seanslar b{font-family:inherit;font-size:1rem;letter-spacing:0;line-height:1.3;margin:0}
 .tmodel{position:sticky;top:10px;background:var(--gok);padding-bottom:8px}
 .tmodel .sahne{height:420px}
 .tmodel .sahne[data-kirp] .uc{-webkit-mask-image:linear-gradient(transparent 58px,#000 112px);mask-image:linear-gradient(transparent 58px,#000 112px)}
@@ -406,6 +410,7 @@ body.dayanakli .eksikdoz { display: block }
 .sonuc.uyarili .tbas{background:var(--gul)}
 .tplan.sonuc h1{font-size:clamp(44px,5.4vw,92px)}
 .sonuc .ozet{margin-top:16px;max-width:62rem;font-size:var(--g);line-height:1.36;display:grid;gap:.55em}
+.sonuc .ozet .veren{font-weight:600}
 .sonuc .ozet .engel{font-family:var(--bas);font-size:var(--b);letter-spacing:-.03em;line-height:1.1;font-weight:500}
 .sonuc .tuyari{padding-top:16px}
 .tplan .s{font-size:var(--k)}
@@ -498,3 +503,4 @@ body:has(#ana>.ek) .ust{background:var(--gok);border-bottom:1.5px solid var(--go
 .ek .vakalar b span{display:block;font-size:1rem;line-height:1.3;margin-bottom:.3em}
 .ek .vakalar b span:first-child{font-size:1.12rem}
 #dersnotu:focus,#dersnotu:focus-visible{outline:0}
+.ucbekle{position:absolute;inset:0;margin:0;display:grid;place-items:center;color:var(--bordo2);font-size:1rem;pointer-events:none}

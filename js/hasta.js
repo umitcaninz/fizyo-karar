@@ -1,5 +1,5 @@
 // Hasta kaydı ile ağaç arasındaki saf yardımcılar. Ekran bilmez, test edilir.
-import { durum, kararHasta, kosul } from './karar.js?v=3ee0bae1aa';
+import { durum, kararHasta, kosul } from './karar.js?v=61158e1409';
 export const TARAF = { sag: 'Sağ', sol: 'Sol' };
 export const taraflar = (h) => (h.taraf === 'iki' ? ['sag', 'sol'] : [h.taraf || 'sag']);
 export const ikiYanli = (g) => g?.taraf === 'bakilan-bacak' || g?.taraf === true;
@@ -45,6 +45,11 @@ export function hesaplananlar(v, hesap) {
     for (const id of Object.keys(hesap.hesapla(h, g) || {})) s.add(id);
   }
   return s;
+}
+// Birbiriyle çelişen ham ölçümler (elle açılan, kendi açtığından küçük): bakılan taraf için uyarı listesi.
+export function terslikler(hesap, h, t) {
+  const al = (o) => Object.fromEntries(Object.entries(o || {}).map(([k, d]) => [k, nesne(d) ? d[t] : d]));
+  return hesap?.terslik?.(al(h.ham), al(h.girdiler)) || [];
 }
 // Ham ölçümden bulunan değerleri yazar. Ham ölçüm silinirse ondan bulunan değer de silinir.
 export function hamHesapla(v, hesap, h) {
@@ -103,11 +108,13 @@ export function tuhafSayi(h, yil = new Date().getFullYear()) {
   return l;
 }
 // Yeni seans: güvenlik ve son işin ölçümleri boşalır, eski sayı yeni ölçümmüş gibi karşılaştırılmaz.
+// Aynı adımdaki eşlik eden sorular da (ağrı yüzünden erken mi durdu) boşalır: eski yanıt seçili gelmez, yeniden sorulur.
 export function yeniSeans(v, hesap, h) {
   const k = v.kartlar[h.seanslar.at(-1)?.kart], id = (k?.yenidenOlc || []).map((q) => q.girdi).filter((x) => v.adimlar.some((a) => a.girdiler.includes(x)) && !v.girdiler.find((g) => g.id === x)?.yalnizNot);
-  const turetilen = new Set(Object.values(h.turetti || {}).flat());
-  for (const x of id) { if (turetilen.has(x)) { const a = v.adimlar.find((y) => y.girdiler.includes(x)); for (const q of hesap?.HAM || []) if (q.adim === a.id) delete h.ham[q.id]; } delete h.girdiler[x]; }
-  h.guvenlik = {}; h.beklerkenAtla = []; h.yineleOlc = id; h.yeniSeans = true; hamHesapla(v, hesap, h);
+  const g = (x) => v.girdiler.find((q) => q.id === x), adim = v.adimlar.filter((a) => id.some((x) => v.adimlar.find((y) => y.girdiler.includes(x)) === a)), eslik = [...new Set(adim.flatMap((a) => a.girdiler))].filter((x) => !id.includes(x) && g(x) && !v.form.includes(x) && !g(x).ekDurum && x !== tarafGirdi(v)?.id && h.girdiler[x] !== undefined), turetilen = new Set(Object.values(h.turetti || {}).flat());
+  for (const q of hesap?.HAM || []) if (adim.some((a) => a.id === q.adim)) delete h.ham[q.id];
+  for (const x of [...id, ...eslik]) { delete h.girdiler[x]; delete h.yaklasik?.[x]; }
+  h.guvenlik = {}; h.beklerkenAtla = []; delete h.gecilen; h.yineleOlc = [...id, ...eslik.filter((x) => !g(x).yalnizNot && !turetilen.has(x))]; h.yeniSeans = true; hamHesapla(v, hesap, h);
 }
 // Koşullu soru: koşulu tutmuyorsa ekranda sorulmaz.
 export function kosulTutar(k, h, t) {

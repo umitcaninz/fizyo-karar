@@ -1,7 +1,7 @@
 // Ekrandan açı seçme: açı sorulan her yerde uzuv 3B modelin üstünde tutulup çevrilir, değer kutuya yazılır.
 // Kadran modelin kendisinden üretilir: enaz..encok her derece için poz hesaplanır, uzvun ucu ekrana izdüşürülür.
 // İşaretler js/iskelet.js geometrisinden ölçülerek seçildi (x öne, y yukarı, z sağa). Yönler anatomiktir (test/aci-model.test.js).
-import { EKLEM } from './iskelet.js?v=3ee0bae1aa';
+import { EKLEM } from './iskelet.js?v=61158e1409';
 
 const FARK = (sahne, sifir, arti, eksi = '') => ({ sahne, sifir, arti, eksi, fark: true });
 
@@ -43,15 +43,17 @@ export const ESLEME = [
   [/uzatma-karsi/, 'dirsek', 'karsi'],
   [/dirsek-uzatma-kaybi|uzatma-hasta|^dirsek-(yavas|hizli)/, 'dirsek'],
   // omuz
-  [/yana-oteki/, 'omuzYana', 'oteki'],
-  [/omuz-aktif-acma|yana-bakilan/, 'omuzYana'],
-  [/one-oteki/, 'omuzOne', 'oteki'],
-  [/one-bakilan|one-kaldirma/, 'omuzOne'],
+  [/yana-oteki/, 'omuzYanaYat', 'oteki'],
+  [/yana-bakilan|edilgen-yana/, 'omuzYanaYat'],
+  [/omuz-aktif-acma/, 'omuzYana'],
+  [/one-oteki/, 'omuzOneYat', 'oteki'],
+  [/one-bakilan|one-kaldirma/, 'omuzOneYat'],
   [/dis-oteki|disa-donus-obur/, 'omuzDis', 'oteki'],
   [/omuz-edilgen-dis-donus|omuz-disa-donus$|disa-donus-etkilenen|^omuz-(yavas|hizli)/, 'omuzDis'],
   [/ic-oteki/, 'omuzIc', 'oteki'],
   [/ic-bakilan/, 'omuzIc'],
-  [/^acik-(45|90)/, 'omuzDisAcik'],
+  [/^acik-45/, 'omuzDisAcik45'],
+  [/^acik-90/, 'omuzDisAcik'],
   // önkol, bilek, parmak
   [/avuc-yukari|aci-yukari/, 'onkolSup'],
   [/avuc-asagi|aci-asagi/, 'onkolPro'],
@@ -60,7 +62,7 @@ export const ESLEME = [
   [/pasif-aci|germe-ilk|germe-simdi/, 'yonAci'],
   [/pasif-pif|aktif-pif/, 'pif'],
   [/pasif-dif|aktif-dif/, 'dif'],
-  [/pif-kayip/, 'pifKayip'],
+  [/pif-kayip/, 'pif'],
   [/eks-lag/, 'mkfLag'],
   [/parmak-acma/, 'parmakAc'],
   [/^tam-karsi/, 'parmakToplam', 'karsi'],
@@ -74,13 +76,13 @@ export const ESLEME = [
   [/^lat-kisa/, 'boyunEg'],
   [/^lat-karsi/, 'boyunEg', 'karsi'],
   [/one-egilme/, 'govde'],
-  [/girdi\.cobb/, 'cobb'],
   [/girdi\.atr/, 'atr'],
 ];
 
 // ---------- model karşılıkları: poz(değer, yön), görünüm, uzvun ucu, ekleminin merkezi, ipucu ----------
-const { ayak, diz, kalca, omuz, dirsek, bilek, parmak, boyun, bel } = EKLEM;
-const AYAK = [235, -70, 74], EL = [150, 640, 265], YAN = { yon: 'yan' }, YAT = { yon: 'yan', yat: true }, ON = { yon: 'on' }, UST = { yon: 'arka', egim: 1.2 };
+const { ayak, diz, kalca, omuz, dirsek, bilek, parmak, pif, dif, boyun, bel } = EKLEM;
+const AYAK = [235, -70, 74], EL = [150, 640, 265], YAN = { yon: 'yan' }, YAT = { yon: 'yan', yat: true }, ON = { yon: 'on' }, YUZ = { yon: 'yan', yuz: true }, UST = { yat: true, yon: 'yan', don: -1.15, egim: 0.45 }; // UST: sırtüstü, baş ucundan bakış
+const UC = [180, 655, 268]; // parmak ucu
 const m = (poz, goru, yakin, uc, kok, ipucu, ek = {}) => ({ poz, goru: { ...goru, yakin }, uc, kok, ipucu, ...ek });
 export const MODEL = {
   ayakAyakta: m((v) => ({ b: v }), YAN, 'alt', AYAK, ayak, 'Ayağı tutup çevir'),
@@ -89,16 +91,24 @@ export const MODEL = {
   dizAyakta: m((v) => ({ d: v }), YAN, 'bacak', ayak, diz, 'Alt bacağı tutup bük'),
   dizEksik: m((v) => ({ d: v, k: v / 2 }), YAT, 'alt', diz, kalca, 'Dizi tutup kaldır'),
   dizBukme: m((v) => ({ d: v, k: 90 }), YAT, 'bacak', ayak, diz, 'Alt bacağı tutup bük'),
-  kalcaEksik: m((v) => ({ k: v, d: v, k2: 110, d2: 120 }), YAT, 'bacak', diz, kalca, 'Uyluğu tutup kaldır'),
+  kalcaEksik: m((v) => ({ k: v, k2: 80, d2: 80 }), { ...YUZ, yatakAlt: 790 }, 'bacak', diz, kalca, 'Uyluğu tutup getir'),
   bacakKaldir: m((v) => ({ k: v }), YAT, 'bacak', ayak, kalca, 'Bacağı tutup kaldır'),
   bacakIndir: m((v) => ({ k: v, k2: v }), YAT, 'bacak', ayak, kalca, 'Bacakları tutup indir'),
   kalcaYana: m((v) => ({ y: v }), ON, 'bacak', ayak, kalca, 'Bacağı tutup yana aç'),
   dirsek: m((v) => ({ di: v }), YAN, 'kol', bilek, dirsek, 'Ön kolu tutup bük'),
   omuzYana: m((v) => ({ oa: v }), ON, 'ust', bilek, omuz, 'Kolu tutup yana kaldır'),
+  omuzYanaYat: m((v) => ({ oa: v }), { ...YAT, yon: 'on' }, 'ust', bilek, omuz, 'Kolu tutup yana aç'),
+  omuzOneYat: m((v) => ({ om: v }), YAT, 'ust', bilek, omuz, 'Kolu tutup öne kaldır'),
   omuzOne: m((v) => ({ om: v }), YAN, 'ust', bilek, omuz, 'Kolu tutup öne kaldır'),
   omuzDis: m((v) => ({ di: 90, or: v }), UST, 'ust', bilek, dirsek, 'Ön kolu tutup dışa çevir'),
-  omuzIc: m((v) => ({ di: 90, or: -v }), UST, 'ust', bilek, dirsek, 'Ön kolu tutup içe çevir'),
-  omuzDisAcik: m((v) => ({ oa: 90, di: 90, or: v }), YAN, 'ust', bilek, dirsek, 'Ön kolu tutup çevir'),
+  omuzIc: m((v) => ({ oa: 85, di: 90, or: -v }), YAT, 'ust', bilek, dirsek, 'Ön kolu tutup içe çevir'),
+  omuzDisAcik: m((v) => ({ oa: 90, di: 90, or: v }), YAT, 'ust', bilek, dirsek, 'Ön kolu tutup çevir'),
+  omuzDisAcik45: m((v) => ({ oa: 45, di: 90, or: v }), { ...YAT, don: -0.7, egim: 0.25 }, 'ust', bilek, dirsek, 'Ön kolu tutup çevir'),
+  kalcaIcYuzustu: m((v) => ({ d: 90, kd: -v }), { ...YUZ, don: -1.3, egim: 0.35 }, 'bacak', ayak, diz, 'Alt bacağı tutup dışa devir'),
+  kalcaIcSirtustu: m((v) => ({ k: 90, d: 90, kd: -v }), { ...YAT, yon: 'on' }, 'bacak', ayak, diz, 'Alt bacağı tutup dışa çevir'),
+  pif: m((v) => ({ di: 90, on: 180, pa: 45, pi: v }), YAN, 'el', UC, pif, 'Parmak ucunu tutup götür'),
+  dif: m((v) => ({ di: 90, on: 180, du: v }), YAN, 'el', UC, dif, 'Parmak ucunu tutup götür'),
+  parmakToplam: m((v) => ({ di: 90, on: 180, pa: v * 85 / 260, pi: v * 105 / 260, du: v * 70 / 260 }), YAN, 'el', UC, parmak, 'Parmak ucunu tutup kapat'),
   onkolSup: m((v) => ({ di: 90, on: 90 - v }), ON, 'kol', [122, 750, 315], [122, 750, 258], 'Başparmağı tutup çevir', { buyut: 2.4 }),
   onkolPro: m((v) => ({ di: 90, on: 90 + v }), ON, 'kol', [122, 750, 315], [122, 750, 258], 'Başparmağı tutup çevir', { buyut: 2.4 }),
   bilekBuk: m((v) => ({ di: 90, on: 180, el: -v }), YAN, 'el', EL, bilek, 'Eli tutup bük'),
@@ -107,14 +117,17 @@ export const MODEL = {
   parmakAc: m((v) => ({ di: 90, on: 180, pa: -v }), YAN, 'el', EL, parmak, 'Parmakları tutup kaldır'),
   boyunDon: m((v, y) => ({ bd: v * y }), { yon: 'on', egim: 0.55 }, 'boyun', [200, 1540, 0], [0, 1540, 0], 'Başı tutup çevir', { eksen: true }),
   boyunEg: m((v, y) => ({ by: v * y }), ON, 'boyun', [40, 1660, 0], boyun, 'Başı tutup eğ', { eksen: true }),
+  uylukAyak: m((v) => ({ d: 90, ti: v }), { ...YUZ, yon: 'arka' }, 'bacak', AYAK, ayak, 'Ayak ucunu tutup çevir'),
+  atr: m((v, y) => ({ gf: 85, bf: 20, oa: 90, oa2: 90, or: -90, or2: -90, om: 98 + v * y, om2: 98 - v * y, gd: v * y }), { yon: 'on', egim: 0.35 }, 'ust', [0, 1250, 165], [0, 1250, 0], 'Sırtın yükselen yanını tutup kaldır', { eksen: true, ayna: true, buyut: 1.7 }),
   govde: m((v) => ({ gf: v }), YAN, 'tum', [95, 1640, 0], bel, 'Gövdeyi tutup öne eğ', { eksen: true }),
 };
-// Sorunun modeldeki karşılığı. Farklar ve iskelette anahtarı olmayan açılar (kalça dönmesi, uyluk-ayak, PİF, DİF, toplam parmak, Cobb, skolyometre) null: yalnız kutu.
-export function sahneBul(id, taraf = 'sag') {
+const YONU = { 'geri-bukme': 'bilekGeri', bukme: 'bilekBuk', 'avuc-yukari': 'onkolSup', 'avuc-asagi': 'onkolPro' };
+// Sorunun modeldeki karşılığı. Farklar hesaplanır, Cobb filmden okunur: ikisi de null, yalnız kutu. yonu: 'en çok eksik yön' sorularında hangi hareket olduğu.
+export function sahneBul(id, taraf = 'sag', yonu) {
   const e = ESLEME.find(([d]) => d.test(id)); if (!e) return null;
-  const [, ad, t] = e; if (typeof ad === 'object' || !MODEL[ad]) return null;
+  const [, ad0, t] = e, ad = ad0 === 'yonAci' ? YONU[yonu] : ad0; if (typeof ad === 'object' || !MODEL[ad]) return null;
   const yan = t === 'sag' || t === 'sol' ? t : t ? (taraf === 'sol' ? 'sag' : 'sol') : taraf, md = MODEL[ad], isaret = md.eksen && yan === 'sol' ? -1 : 1;
-  return { ...md, ad, yan, poz: (v) => md.poz(v, isaret), taraf: md.eksen ? 'sag' : yan };
+  return { ...md, ...(md.ayna && yan === 'sol' ? { uc: [md.uc[0], md.uc[1], -md.uc[2]] } : {}), ad, yan, poz: (v) => md.poz(v, isaret), taraf: md.eksen ? 'sag' : yan };
 }
 export const sinirla = (v, enaz, encok) => Math.max(enaz, Math.min(encok, Math.round(v))) || 0; // || 0: eksi sıfır yazılmasın
 // Fareye en yakın derece; önceki değere yakın olan hafifçe kayrılır, kapalı yolda sıçramasın.
@@ -133,7 +146,7 @@ function baglan() {
 
   let secili = null, gizli = false, sur = null, ogrendi = false, sahne = null, svg = null, bizim = null, simdi = null, son = '', bekliyor = false, kuruluyor = false;
   const $ = (q, k = document) => k.querySelector(q);
-  const tara = (g) => sahneBul(g.dataset.g, g.dataset.yan || 'sag');
+  const tara = (g) => sahneBul(g.dataset.g, g.dataset.yan || 'sag', g.dataset.yonu);
   const girler = () => [...document.querySelectorAll('.muayene .olcum .gir[data-g]')].filter((g) => $('input[type=number]', g));
   const etkin = () => { const l = girler(); return l.find((g) => g.dataset.g === secili) || l.find((g) => tara(g) && $('input[type=number]', g).value === '') || l.find(tara); };
   const bilgi = () => {
@@ -163,7 +176,7 @@ function baglan() {
     const [ux, uy] = svg.uc, [tx, ty] = dis(svg.uc, 46);
     for (const d of [...new Set([b.enaz, sinirla(0, b.enaz, b.encok), b.encok])]) { const [, x, y] = yol[d - b.enaz], [a, c] = dis([x, y], 20); k += `<circle class="cent${d ? '' : ' sifirc'}" cx="${x}" cy="${y}" r="5"/>`; if (Math.hypot(a - tx, c - ty) > 48 && Math.hypot(x - ux, y - uy) > 34) k += `<text class="${d ? '' : 'sifirt'}" x="${a}" y="${c + 5}">${d}°</text>`; }
     k += `<line class="tut kol" x1="${svg.piv[0]}" y1="${svg.piv[1]}" x2="${ux}" y2="${uy}"/><circle class="tut tutamac" cx="${ux}" cy="${uy}" r="15"/><text class="deger" x="${tx}" y="${ty + 10}">${b.bos ? '?' : b.v + '°'}</text>`;
-    if (!ogrendi) k += `<text class="ipucu" x="${ic(tx, 100, W - 100)}" y="${ty > H - 60 ? ty - 30 : ty + 36}">${b.s.ipucu}</text>`;
+    if (!ogrendi) { const ust = [[ux, uy], [tx, ty], ...yol.filter(([d]) => !d || d === b.enaz || d === b.encok).map(([, x, y]) => [x, y])].some(([x, y]) => Math.abs(x - W / 2) < 170 && y > H - 62); k += `<text class="ipucu" x="${W / 2}" y="${ust ? 24 : H - 14}">${b.s.ipucu}</text>`; } // ipucu sabit yerde: tutamacın üstüne binmez
     svg.innerHTML = k;
   }
   const bagla = (sh) => {

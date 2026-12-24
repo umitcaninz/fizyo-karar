@@ -1,13 +1,13 @@
 // [ad, nasıl bakılır, tür]
 const T = 1;
 export const YETI = {
-  'el-kavrama': ['El kavrama', 'Havluyu tutup çekince bırakmıyor mu? Ağrıdan tutamıyorsa "yok".', T], 'iki-el': ['İki eli birlikte kullanma', 'İki eliyle havluyu birlikte tutup çekebiliyor mu?'],
-  'kol-kaldirma': ['Kol kaldırma', 'Kolunu omuz hizasına kaldırabiliyor mu?', T], 'oturma-dengesi': ['Oturma dengesi', 'Desteksiz 30 saniye oturuyorsa "var", tutunarak oturuyorsa "kısmen".'],
-  'ayakta-durma': ['Ayakta durma', 'Tutunmadan 10 saniye duruyorsa "var", tutunarak duruyorsa "kısmen".'], yurume: ['Yürüme', 'Kendi başına yürüyorsa "var", araç ya da kişiyle yürüyorsa "kısmen".'],
-  'yuk-verme:bacak': ['Bacağa yük verme izni', 'Hekim sınırı yoksa "var", kısmi yükse "kısmen", yasaksa "yok".', T], 'yuk-verme:kol': ['Kola yük verme izni', 'Hekim sınırı yoksa "var", kısmi yükse "kısmen", yasaksa "yok".', T],
-  'nmes-uygun': ['Elektrik uyarımına uygunluk', 'Kalp pili gibi bir engel yok mu?'], 'on-kol-yuk': ['Ön kola yaslanma', 'Ön koluna yaslanabiliyor mu?', T], gorme: ['Görme', 'Gösterileni alabiliyor mu?'], isitme: ['İşitme', 'Söyleneni alabiliyor mu?'],
+  'el-kavrama': ['El kavrama', 'Havluyu tutup çekince bırakmıyor mu? Ağrıdan tutamıyorsa "Yok".', T], 'iki-el': ['İki eli birlikte kullanma', 'İki eliyle havluyu birlikte tutup çekebiliyor mu?'],
+  'kol-kaldirma': ['Kol kaldırma', 'Kolunu omuz hizasına kaldırabiliyor mu?', T], 'oturma-dengesi': ['Oturma dengesi', 'Desteksiz 30 saniye oturuyorsa "Var", tutunarak oturuyorsa "Kısmen".'],
+  'ayakta-durma': ['Ayakta durma', 'Tutunmadan 10 saniye duruyorsa "Var", tutunarak duruyorsa "Kısmen".'], yurume: ['Yürüme', 'Kendi başına yürüyorsa "Var", araç ya da kişiyle yürüyorsa "Kısmen".'],
+  'yuk-verme:bacak': ['Bacağa yük verme izni', 'Hekim sınırı yoksa "Var", kısmi yükse "Kısmen", yasaksa "Yok".', T], 'yuk-verme:kol': ['Kola yük verme izni', 'Hekim sınırı yoksa "Var", kısmi yükse "Kısmen", yasaksa "Yok".', T],
+  'nmes-uygun': ['Elektrik uyarımına uygunluk', 'Kalp pili ya da elektrik uyarımına başka bir engel var mı?', 0, 1, { var: 'Engel yok', yok: 'Engel var' }], 'on-kol-yuk': ['Ön kola yaslanma', 'Ön koluna yaslanabiliyor mu?', T], gorme: ['Görme', 'Gösterileni alabiliyor mu?'], isitme: ['İşitme', 'Söyleneni alabiliyor mu?'],
   'anlama-komut': ['Komut izleme', 'Tek basamaklı komutu ya da gösterileni yapıyor mu?'], 'efor-nefes': ['Efor ve nefes', 'Hekimin efor kısıtı yok ve işi konuşarak sürdürebiliyor mu?'],
-  'agri-tahammul': ['Ağrı sınırda kalıyor mu', 'Denerken ağrı kartın sınırının altında kalıyorsa "var", yalnız en hafif biçimde kalıyorsa "kısmen".'], 'tansiyon-dik': ['Ayağa kalkınca tansiyon', 'Ayağa kalkınca belirtili tansiyon düşmesi yok mu?'],
+  'agri-tahammul': ['Ağrı sınırda kalıyor mu', 'Ağrı sınırın altında kalıyorsa "Evet, sınırın altında", ancak kısmen, en hafif biçimde kalıyorsa "Yalnız en hafif biçimde".', 0, 0, { var: 'Evet, sınırın altında', destekle: 'Yalnız en hafif biçimde', yok: 'Hayır' }], 'tansiyon-dik': ['Ayağa kalkınca tansiyon', 'Ayağa kalkınca tansiyonu düşüp belirti veriyor mu?', 0, 1, { var: 'Hayır', yok: 'Evet' }],
   'yatis:sirtustu': ['Sırtüstü yatma', 'Bu duruşta kalabiliyor mu?'], 'yatis:yuzustu': ['Yüzüstü yatma', 'Bu duruşta kalabiliyor mu?'], 'yatis:yan': ['Yan yatma', 'Bu duruşta kalabiliyor mu?'], 'yardimci-kisi': ['Evde yardımcı kişi', 'Öğrenip evde yaptırabilecek biri var mı?'],
 };
 export const KAS = { kuadriseps: 'dizi açan kas (kuadriseps)', 'tibialis-anterior': 'ayağı kaldıran kas (tibialis anterior)', baldir: 'baldır', 'gluteus-maksimus': 'kalçayı açan kas (gluteus maksimus)', 'bilek-ekstansor': 'el bileğini kaldıran kas', 'bilek-fleksor': 'el bileğini büken kas', 'parmak-fleksor': 'parmak büken kas', 'parmak-ekstansor': 'parmak açan kas', triseps: 'dirseği açan kas (triseps)', biseps: 'dirseği büken kas (biseps)', deltoid: 'kolu kaldıran kas (deltoid)', 'dis-dondurucu': 'omzu dışa döndüren kas', 'erektor-spina': 'sırt kasları', karin: 'karın kasları', hamstring: 'uyluk arkası (hamstring)', iliopsoas: 'kalçayı büken kas (iliopsoas)', 'boyun-fleksorleri': 'boynu öne eğen kaslar' };
@@ -28,3 +28,98 @@ export const SOZLUK = {
   botoks: ['Botulinum toksini iğnesi. Kasın aşırı kasılmasını geçici olarak azaltır.', ['Botoks', 'botulinum']], 'seri alçı': ['Kası uzatmak için belli aralıkla değiştirilen alçılar.', ['Seri alçı']], ekin: ['Basarken ayak bileğinin aşağıda kalması, parmak ucuna basma.', ['Ekin']], 'yalancı ekin': ['Topuk kalkık görünür ama ayak bileği ortadadır. Nedeni dizin bükük kalmasıdır.', ['Yalancı ekin']], çömelme: ['Basmada diz bükük, ayak bileği fazla yukarı.', ['Çömelme', 'Çömelik']], salınım: ['Yürürken ayağın havada öne gittiği dönem.', ['Salınım']], 'basma ortası': ['Yürürken öbür bacağın yandan geçtiği an.', ['basma ortası']],
   baklofen: ['Kas kasılmasını azaltan ilaç. Ağızdan ya da karın altına konan pompayla verilir.', ['Baklofen']], şant: ['Beyin sıvısını boşaltan ince boru.'], 'uyluk-ayak açısı': ['Yüzüstü, diz bükükken uyluk ile ayağın yönü arasındaki açı. Kaval kemiği burulmasını gösterir.'], Staheli: ['Kalça açılma eksiğini yüzüstü ölçen test.'], 'Thomas testi': ['Kalça açılma eksiğini sırtüstü ölçen test.'], PBS: ['Çocuklar için Berg denge ölçeği. Toplam 0-56 puan.', ['Pediatrik Berg']], FMS: ['Evde, okulda ve dışarıda yürüme düzeyini puanlayan ölçek.'], MHRS: ['Merkezi Hekim Randevu Sistemi.'], 'bacak itme': ['Oturur ya da yatarken ayakla platformu itme makinesi.'], 'leğen kemeri': ['Leğene takılan, tutma yeri olan destek kemeri.'], 'G80.3': ['Diskinetik tip: istemsiz, değişken kasılmaların öne çıktığı serebral palsi.'], 'G80.4': ['Ataksik tip: denge ve eşgüdüm sorununun öne çıktığı serebral palsi.'],
 };
+
+// Yaygın adlar: ilk sayfadaki arama bunlarla da bulur.
+export const ESANLAM = {
+  'ayak-bilegi': 'burkulma, bilek burkulması, ATFL', bel: 'bel fıtığı, fıtık, siyatik, disk, lumbago, dar kanal', boyun: 'boyun fıtığı, servikal, boyun düzleşmesi', cp: 'CP, spastik, beyin felci, serebral palsi',
+  dirsek: 'tenisçi dirseği, golfçü dirseği, lateral epikondilit, medial epikondilit', 'diz-kireclenme': 'gonartroz, osteoartrit, kireçlenme', 'diz-protezi': 'TDP, total diz, artroplasti', dusme: 'denge kaybı, yaşlı',
+  'el-tendon': 'fleksör tendon, ekstansör tendon, kiriş kesiği', fibromiyalji: 'yaygın ağrı', inme: 'felç, strok, hemipleji, SVO, beyin kanaması', 'karpal-tunel': 'KTS, median sinir', 'kirik-sonrasi': 'alçı sonrası, kırık',
+  koah: 'KOAH, nefes darlığı, amfizem', meniskus: 'menisküs yırtığı', ms: 'MS, multipl skleroz', omurilik: 'paraparezi, tetraparezi, SCI, felç', omuz: 'donuk omuz, adeziv kapsülit, rotator manşet, sıkışma sendromu',
+  'on-capraz': 'ACL, ÖÇB, ön çapraz bağ', parkinson: 'PH, titreme', skolyoz: 'omurga eğriliği', topuk: 'topuk dikeni, plantar fasiit, aşil', tortikolis: 'eğri boyun', vestibuler: 'baş dönmesi, vertigo, BPPV, kristal',
+};
+
+// Ölçülen ya da önce yanıtlanan şey yeniden sorulmaz. Ağaç yazarken muayene.mjs duzelt içinden çağrılır.
+const BILINMEZ = ['bakilmadi', 'bilinmiyor', 'yapamiyor'];
+// onceki yanıtı `gizli` koşuluna uyuyorsa `id` sorulmaz (formda da adımda da) ve yanıtı `deger` sayılır.
+// kesin: gizlenen soruya elle yazılmış değer olsa da sayılmaz (erkekte gebelik, başka kemiğin sorusu).
+export function sorma(v, id, onceki, gizli, deger, kesin) {
+  const g = v.girdiler.find((x) => x.id === id); if (!g) throw new Error(`sorulmayacak girdi yok: ${id}`);
+  const bilinmez = { girdi: onceki, durum: BILINMEZ };
+  g.sorKosul = { biri: [bilinmez, { degil: { girdi: onceki, ...gizli } }] }; g.sorma = true; // form, gizlenen soruda kalan eski yanıtı siler
+  if (deger !== undefined) v.turetilen = [{ alan: 'girdiler', id, satirlar: [{ eger: { hepsi: [{ degil: bilinmez }, { girdi: onceki, ...gizli }, ...(kesin ? [] : [{ girdi: id, durum: ['bakilmadi'] }])] }, deger }], dayanak: 'bizim' }, ...(v.turetilen || [])];
+}
+// "Bunu yapabilir mi?" ekranı ölçümden belli olanı sormaz: yalnız sorulmamış yetiyi doldurur.
+export function yetiOlcumden(v, id, satirlar, taraf) {
+  v.turetilen = [...(v.turetilen || []), { alan: 'yetiler', id, ...(taraf ? { taraf } : {}), yalnizBosken: true, satirlar, dayanak: 'bizim' }];
+}
+
+// Yönerge düzeltmeleri: [aranan, yerine]. Adımın nasil/yanilt ve sorunun "yapamazsa" metnine uygulanır; boşa giden satır hatadır.
+// Akışta güvenlik sorusu sorulmaz; metin olmayan soruya göndermez. Tırnaktaki düğme adı ekrandakiyle birebir aynıdır (test/yonerge.test.js).
+export const YONERGE = {
+  'ayak-bilegi': [['"var", yanıt yoksa "yok" gir', '"Her noktada var", yanıt yoksa "En az bir noktada yok" gir'], ['"yok" seç', '"En az bir noktada yok" seç'], ['"Üst-ön" seç', '"Üst-ön: sindesmoz, sıkma ya da dış rotasyon ağrılı" seç'], ['"İlk ölçüm" seç', '"İlk ölçüm, karşılaştırma yok" seç']],
+  bel: [['Durmayan gece ağrısı aynı zamanda güvenlik sorusudur, oraya da yaz.', 'Kanser öyküsü olan hastada durmayan ya da gece uyandıran ağrı: 24 saat içinde onkoloji, ulaşılamazsa acil servis.']],
+  boyun: [['"bağ yok" seç', '"Başlatmıyor" seç']],
+  dirsek: [['"ağır" seç', '"Sürekli uyuşma, zayıf güç ya da erime" seç'], ['Düşükse "yok", değilse "var" seç', 'Düşükse "Kasılma yok", değilse "Kasılma var" seç'], ['Hiç bükülmüyorsa "yok", bükülüyorsa "var" seç', 'Hiç bükülmüyorsa "Kasılma yok", bükülüyorsa "Kasılma var" seç'],
+    ['Gözlemle girilen puana "gözlendi" yaz.', 'Gözlemle girilen puan yaklaşıktır.'], [' "Gözlendi" diye işaretle.', '']],
+  'diz-kireclenme': [[' Güvenlik sorularını yanıtlamadan önce yap.', ''], ['Güvenlik sorularını yanıtlamadan önce yap. ', '']],
+  'diz-protezi': [['Tutuyorsa "diz düz kalkıyor", diz bükülerek düşüyorsa "diz bükülüyor" gir', 'Tutuyorsa "Diz düz kalkıyor", diz bükülerek düşüyorsa "Kalkıyor, diz bükülüyor (ekstansör lag)" gir'], ['"yok ya da 2 saatten kısa" gir', '"Yok ya da 2 saatten kısa" gir']],
+  'el-tendon': [['"azalmış" yaz', '"Azalmış, ameliyattan beri aynı" seç'], ['emin değilsen "yazmıyor" gir', 'emin değilsen "Ameliyat notunda yazmıyor" gir'], ['"düşüyor" yaz', '"Parmak ucu düşüyor" seç']],
+  fibromiyalji: [['"aşırı" gir', '"Hafif dokunma bile dayanılmaz" gir']],
+  inme: [['Emin değilsen "tutmuyor" yaz.', 'Emin olamadığın eli tutmuyor say.']],
+  'karpal-tunel': [['başparmak avuçtan öne açılmıyorsa "belirgin", açılıyorsa "tam" seç', 'başparmak avuçtan öne açılmıyorsa "3 ve altı: direnci tutamıyor", açılıyorsa "5: tam dirence karşı tutuyor" seç'], ['"koruyucu duyu yok" seç', '"4,31 da hissedilmiyor" seç'], [' "Gözlendi" diye yaz.', '']],
+  'kirik-sonrasi': [['"başlamadı" seç', '"Germe daha başlamadı" seç'], ['"yok" gir', '"Yok, en az bir noktada" gir']],
+  koah: [['"tedavisi sürüyor" yaz', '"Kötüleşti, hekim gördü, tedavisi sürüyor" seç']],
+  ms: [['"azalmış" gir', '"Azalmış ya da yok" gir']],
+  omuz: [['"izlendi" yaz', 'gördüğün açıyı yaz'], [' "Gözlendi" diye işaretle.', ''], ['o zaman "azalıyor" yaz', 'o zaman "Azalıyor ya da aynı" seç'], ['"açılmıyor" seç', '"Kol 45 dereceye açılmıyor" seç']],
+  'on-capraz': [['Üçü yazılıysa "yazılı" seç.', 'Üçü yazılıysa ve sınır sürüyorsa "Sınır sürüyor, yazılı" seç.'], ['"başlamadı" seç', '"Başlamadı, ağrılı ya da ertesi gün efüzyon oldu" seç']],
+  parkinson: [['"geri düşüyor", yine kalkamıyorsa "gücü yetmiyor" seç', '"Geri düşüyor, gövdesi öne gelince kalkıyor", yine kalkamıyorsa "Gövdesi öne gelse de kalkamıyor" seç'], ['"tek" seç', '"Sırayı karıştırıyor ya da yarıda bırakıyor" seç']],
+  skolyoz: [['"refleks farkı" seç', '"Refleks farkı ya da klonus" seç'], ['“stabil” seç', '“Fark 5 derece ve altı, ya da tek film” seç']],
+  topuk: [['"yok" seç', '"En az bir noktada yok" seç'], ['"yok" gir', '"En az bir noktada yok" gir'], ['Bildiği ağrı gelirse güvenlik sorusunu "evet" yap.', 'Bildiği ağrı gelirse "Var" seç.'], [' Nabız yoksa ya da ısı farkı varsa güvenlik sorularını yeniden sor.', '']],
+  vestibuler: [['Retina dekolmanı ve yeni göz ameliyatında da "ciddi" seç.', 'Retina dekolmanı ve yeni göz ameliyatı da ciddi engel sayılır.'], ['"kayıyor" seç', '"Kayıyor, bulanıyor ya da düzeltici göz sıçraması var" seç']],
+};
+// Kalp pili olana elektrik uyarımı hiçbir cümlede önerilmez: ekleme öneren kart cümlelerine engel koşulu yazılır.
+export const UYARIM_METNI = {
+  'diz-protezi': [['elektrik uyarımı ekle', 'elektrik uyarımı ekle (kalp pili gibi engel varsa ekleme)']],
+  koah: [['elektrik uyarımını ekle', 'elektrik uyarımını ekle (kalp pili gibi engel varsa ekleme)']],
+  'kirik-sonrasi': [['Ağrı için elektrik uyarımı zayıf öneridir', 'Ağrı için elektrik uyarımı zayıf öneridir; kalp pili varsa uygulanmaz'], ['ya da uyluk önüne elektrik uyarımı', 'ya da kalp pili gibi engel yoksa uyluk önüne elektrik uyarımı']],
+  dirsek: [['TENS (derec', 'kalp pili yoksa TENS (derec']],
+  omurilik: [['Cihaz varsa kuadriseps ve baldıra elektrik uyarımı ekle', 'Cihaz varsa ve kalp pili gibi engel yoksa kuadriseps ve baldıra elektrik uyarımı ekle']],
+  meniskus: [['Elektrikle uyarım, açık ve kapalı zincir birlikte kullanılabilir', 'Açık ve kapalı zincir birlikte kullanılabilir; engel yoksa elektrikle uyarım da eklenebilir']],
+};
+// Güvenlik ekranı akıştan kalktı; kart ve sonuç metinleri olmayan sorulara göndermez.
+const EKRANSIZ = [
+  [/(dur|kes|bitir), güvenlik sorularına dön/g, '$1, yeniden değerlendirmeden sürdürme'],
+  [/güvenlik sorularına dön/g, 'yeniden muayene et'], [/güvenlik sorularından başla/g, 'muayeneye baştan başla'],
+  [/güvenlik sorularını baştan sor/g, 'yeniden muayene et'], [/Güvenlik sorularını yeniden sor/g, 'Yeniden muayene et'], [/ ve omuzun güvenlik soruları/g, ''],
+  [/ ?Güvenlik sorusu eksikse bu bilgiyi de verme, önce soruyu tamamla\.?/g, ''], [/Herkes; güvenlik soruları tamamsa/g, 'Herkes'], [/Güvenlik soruları tamamsa herkese/g, 'Herkese'], [/ ?Güvenlik soruları temiz\./g, ''],
+];
+const dugmeAdlari = (g) => {
+  const s = (g.secenekler || []).map((o) => g.secenekAd?.[o] || o);
+  if (!g.yalnizNot) { s.push('Ölçemedim'); if ((g.ister || g.tur === 'sayi') && !g.secenekler?.includes('yapamiyor')) s.push('Yapamıyor'); }
+  return s;
+};
+const kucukHarf = (s) => s.toLocaleLowerCase('tr');
+export function yonergeDuzelt(v) {
+  const G = Object.fromEntries(v.girdiler.map((g) => [g.id, g]));
+  const uygula = (liste, ne) => {
+    const kullanilan = new Set();
+    return {
+      duz: (s) => liste.reduce((x, [a, b], i) => { if (!x.includes(a)) return x; kullanilan.add(i); return x.replaceAll(a, b); }, s),
+      denetle: () => { const i = liste.findIndex((_, n) => !kullanilan.has(n)); if (i >= 0) throw new Error(`${ne} boşa: ${v.konu} ${liste[i][0]}`); },
+    };
+  };
+  // Kalan tırnaklı düğme adları yalnız büyük-küçük harfte ayrışıyorsa ekrandaki yazılışa çevrilir ("yapamıyor" -> "Yapamıyor", "bilinmiyor" -> "Ölçemedim").
+  const dugmeYaz = (s, adlar) => s.replace(/(["“])([^"“”]{1,60})(["”])(?=(?:\s+diye)?\s+(?:yaz|seç|gir|işaretle))/gu, (t, ac, q, kapa) => {
+    const d = adlar.find((x) => x === q) || adlar.find((x) => kucukHarf(x) === kucukHarf(q)) || (kucukHarf(q) === 'bilinmiyor' && adlar.includes('Ölçemedim') ? 'Ölçemedim' : null); return d ? ac + d + kapa : t;
+  });
+  const y = uygula(YONERGE[v.konu] || [], 'yönerge düzeltmesi');
+  for (const a of v.adimlar || []) { const adlar = a.girdiler.flatMap((i) => (G[i] ? dugmeAdlari(G[i]) : [])); for (const alan of ['nasil', 'yanilt']) if (typeof a[alan] === 'string') a[alan] = dugmeYaz(y.duz(a[alan]), adlar); }
+  for (const g of v.girdiler) if (g.yapamazsa?.metin) g.yapamazsa = { ...g.yapamazsa, metin: dugmeYaz(y.duz(g.yapamazsa.metin), dugmeAdlari(g)) };
+  y.denetle();
+  const u = uygula(UYARIM_METNI[v.konu] || [], 'uyarım metni');
+  const gez = (x) => (typeof x === 'string' ? EKRANSIZ.reduce((s, [a, b]) => s.replace(a, b), u.duz(x)) : Array.isArray(x) ? x.map(gez) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([a, b]) => [a, gez(b)])) : x);
+  for (const k of Object.keys(v)) if (!['testler', 'sorular', 'turetilen', 'adimlar', 'girdiler'].includes(k)) v[k] = gez(v[k]);
+  u.denetle();
+  // Elle uyarım engeli sorulan konuda "eklenirse" dozu engeli olmayana (ve henüz sorulmamışsa hiç) gösterilmez.
+  if (G['ortak.girdi.nmes-engeli']) for (const k of Object.values(v.kartlar)) for (const d of k.dozlar || []) if (/uyarım eklenirse/i.test(d.ad || '')) d.eger = { girdi: 'ortak.girdi.nmes-engeli', deger: ['yok'] };
+}

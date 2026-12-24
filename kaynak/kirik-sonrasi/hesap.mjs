@@ -20,12 +20,17 @@ export function enEksikYon(girdi) {
   if (!hepsi(YON.map((y) => girdi[y[1]]))) return null;
   return YON.reduce((a, y) => (girdi[y[1]] / y[2] < girdi[a[1]] / a[2] ? y : a));
 }
+// Elle açılan, hastanın kendi açtığından küçük olamaz: biri yanlış ölçülmüştür, fark yazılmaz.
+export function terslik(ham, girdi) {
+  const acilar = hesapla({ ...ham, 'pasif-aci': null }, girdi), g = { ...girdi, ...acilar }, yon = enEksikYon(g), elle = ham['pasif-aci'];
+  return yon && sayi(elle) && elle < g[yon[1]] ? [{ sonuc: K + 'pasif-aktif-fark', ham: ['pasif-aci'], metin: `Elle açılan (${elle}°), kendi açtığından (${g[yon[1]]}°) küçük olamaz. İkisini yeniden ölç.` }] : [];
+}
 // ham ve girdi: bakılan hastanın değerleri, yeti: isteğe bağlı yeti kaydı. Dönen değerler girdilere yazılır; eksik ölçümde alan dönmez.
 export function hesapla(ham, girdi, yeti = {}) {
   const r = {}, g = { ...girdi }, yaz = (id, x) => { r[id] = x; g[id] = x; };
   for (const [k, id] of [['bukme', 'bilek-bukme'], ['geri', 'bilek-geri-bukme'], ['yukari', 'avuc-yukari'], ['asagi', 'avuc-asagi']]) { const l = [ham[`aci-${k}-1`], ham[`aci-${k}-2`]]; if (hepsi(l)) yaz(K + id, asagi(ort(l))); }
   const yon = enEksikYon(g);
-  if (yon) { yaz(K + 'en-eksik-yon', yon[0]); if (sayi(ham['pasif-aci'])) yaz(K + 'pasif-aktif-fark', sinirla(asagi(ham['pasif-aci'] - g[yon[1]]), -10, 90)); }
+  if (yon) { yaz(K + 'en-eksik-yon', yon[0]); if (sayi(ham['pasif-aci']) && ham['pasif-aci'] >= g[yon[1]]) yaz(K + 'pasif-aktif-fark', sinirla(asagi(ham['pasif-aci'] - g[yon[1]]), -10, 90)); }
   const hafta = ham['germe-hafta'];
   if (sayi(hafta)) {
     if (hafta === 0) yaz(K + 'germe-4-hafta-kazanc', 'ilk-seans'); else if (hafta < 4) yaz(K + 'germe-4-hafta-kazanc', '4-hafta-dolmadi');

@@ -12,6 +12,12 @@ export function hesapla(ham, girdi) {
   for (const [y, enc] of [['ust', 120], ['alt', 80]]) if (sayi(girdi[P + 'dinlenme-' + y]) && sayi(ham['dogrulunca-' + y])) c[P + 'dusus-' + y] = Math.min(enc, Math.max(0, girdi[P + 'dinlenme-' + y] - ham['dogrulunca-' + y]));
   return c;
 }
+// Doğrulma tansiyonu sayılarıyla: ekranın üstünde ve hekime giden notta aynı cümle durur
+export function olcumYazi(id, ham, girdi) {
+  const y = /^parkinson\.girdi\.dusus-(ust|alt)$/.exec(id)?.[1], d = girdi[id]; if (!y || !sayi(d) || d <= 0) return null;
+  const once = girdi[P + 'dinlenme-' + y], son = ham['dogrulunca-' + y];
+  return `Doğrulunca ${y === 'ust' ? 'büyük' : 'küçük'} tansiyon ${d} mmHg düştü${sayi(once) && sayi(son) && once - son === d ? ` (dinlenirken ${once}, doğrulunca ${son})` : ''}`;
+}
 // Metronom: rahat temposu ve dışarıda çıkılacak en yüksek tempo (%10 üstü, donması olmayan hasta)
 export function yuk(ad, girdi, bicim) {
   const x = girdi[P + 'kadans'];

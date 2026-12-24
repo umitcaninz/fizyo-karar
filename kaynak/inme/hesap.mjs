@@ -35,6 +35,13 @@ export function hesapla(ham, girdi) {
   for (const x of ['omuz', 'dirsek', 'bilek-parmak']) if (sayi(ham[x + '-yavas']) && sayi(ham[x + '-hizli'])) c[F + x] = sinir(Math.floor(Math.abs(ham[x + '-yavas'] - ham[x + '-hizli'])), 0, 180);
   return c;
 }
+// Kararı veren tansiyon ölçümü sayılarıyla: ekranın üstünde ve hekime giden notta aynı cümle durur
+export function olcumYazi(id, ham, girdi) {
+  const d = girdi['inme.girdi.dogrulma-dusus']; if (id !== 'inme.girdi.dogrulma-dusus' || !sayi(d) || d <= 0) return null;
+  const y = ham['tansiyon-yatarken'], en = [['oturunca', 1], ['oturunca', 3], ['ayakta', 1], ['ayakta', 3]].map(([p, n]) => ({ p, n, x: ham[`tansiyon-${p}-${n}`] })).filter((q) => sayi(q.x)).sort((a, b) => a.x - b.x)[0];
+  if (!sayi(y) || !en || Math.ceil(y - en.x) !== d) return `Doğrulunca büyük tansiyon ${d} mmHg düştü`;
+  return `${en.p === 'ayakta' ? 'Ayağa kalkınca' : 'Oturunca'} büyük tansiyon ${d} mmHg düştü (yatarken ${y}, ${en.n}. dakikada ${en.x})`;
+}
 // Askının taşıyacağı en çok ağırlık: kilonun %40'ı (KNGF 2014)
 export function yuk(ad, girdi, bicim) {
   const kilo = girdi['ortak.girdi.kilo'];

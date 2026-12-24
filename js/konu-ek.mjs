@@ -2013,6 +2013,56 @@ export default {
   }
  },
  "omuz": {
+  "pratikCeliski": [
+   {
+    "hepsi": [
+     {
+      "girdi": "omuz.girdi.acma-durduran",
+      "deger": [
+       "sertlik"
+      ]
+     },
+     {
+      "girdi": "omuz.girdi.yana-acma-kaybi",
+      "encok": 25
+     }
+    ]
+   },
+   {
+    "hepsi": [
+     {
+      "girdi": "omuz.girdi.acma-durduran",
+      "deger": [
+       "engel-yok"
+      ]
+     },
+     {
+      "girdi": "omuz.girdi.yana-acma-kaybi",
+      "enaz": 26
+     }
+    ]
+   },
+   {
+    "hepsi": [
+     {
+      "girdi": "omuz.girdi.acma-durduran",
+      "deger": [
+       "engel-yok"
+      ]
+     },
+     {
+      "girdi": "omuz.girdi.taraf",
+      "deger": [
+       "iki"
+      ]
+     },
+     {
+      "girdi": "ortak.girdi.omuz-edilgen-one-kaldirma",
+      "encok": 119
+     }
+    ]
+   }
+  ],
   "yedek": [
    "manset-agrili",
    "donuk-agrili"

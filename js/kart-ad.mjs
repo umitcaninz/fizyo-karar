@@ -1,4 +1,4 @@
-import { klinikHedef } from './klinik-plan.mjs?v=3ee0bae1aa';
+import { klinikHedef } from './klinik-plan.mjs?v=61158e1409';
 // Kart başlıklarının klinik adı. Ekranda her yerde bu ad görünür, ağaç dosyası değişmez.
 // Ad yalnız işi söyler, hastadaki bulguyu söylemez: vaka pratiğinde şık yanıtı ele vermesin.
 const A = {
@@ -16,11 +16,11 @@ const A = {
 const ESYA = 'Aktivite modifikasyonu ve ağrısız dirsek ROM';
 const BICIM = {
   'bel.kart.dar-kanal': { bisiklet: 'Fleksiyonda bisiklet programı', 'yatar-bisiklet': 'Yatar bisiklet programı', 'oturarak-yuruyus': 'Oturarak yürüyüş programı' }, 'bel.kart.kok-kronik': { 'genel-yuruyus': 'Genel egzersiz: yürüyüş', 'genel-oturarak': 'Genel egzersiz: oturarak' }, 'bel.kart.onleme': { bisiklet: 'Düzenli bisiklet programı ve eğitim', oturarak: 'Oturarak egzersiz programı ve eğitim' },
-  'boyun.kart.kok-kronik': { 'izometrik-oturarak': 'Servikal izometrik, oturarak', 'izometrik-sirtustu': 'Servikal izometrik, supin' }, 'cp.kart.destekli-kalkma': { 'oturarak-diz-acma': 'Oturarak diz ekstansiyonu' },
+  'boyun.kart.kok-kronik': { 'izometrik-oturarak': 'Servikal izometrik, oturarak', 'izometrik-sirtustu': 'Servikal izometrik, supin' }, 'cp.kart.destekli-kalkma': { 'oturarak-diz-acma': 'Oturarak diz ekstansiyonu' }, 'cp.kart.baldir-boyu': { aktif: 'Aktif dorsifleksiyon (ortez beklerken)' },
   'dirsek.kart.dis-orta': { f: ESYA }, 'dirsek.kart.dis-hafif': { f: ESYA }, 'dirsek.kart.ic-orta': { f: ESYA }, 'dirsek.kart.ic-hafif': { f: ESYA },
   'inme.kart.yurume-hizi': { 'olagan-iki-kisi': 'Olağan tempoda yürüme, iki kişi desteğiyle' }, 'inme.kart.kondisyon': { 'hafif-yurume': 'Hafif günlük yürüme ve hekim görüşü' },
   'kirik-sonrasi.kart.crps-el': { resim: 'Kademeli motor imgeleme: el' }, 'kirik-sonrasi.kart.crps-ayak': { resim: 'Kademeli motor imgeleme: ayak' }, 'kirik-sonrasi.kart.kismi-yuk': { oturarak: 'Yük vermeden oturarak egzersiz, cerrah görüşü', 'oturarak-pasif': 'Yük vermeden pasif ROM, cerrah görüşü' },
-  'omuz.kart.donuk-orta': { f: 'Düşük dereceli glenohumeral mobilizasyon' }, 'omuz.kart.kas-kisiti': { f: 'Ağrısız aralıkta pasif omuz ROM' }, 'omuz.kart.manset-orta': { f: 'Ağrısız aralıkta pasif omuz ROM' }, 'omuz.kart.manset-hafif': { f: 'Ağrısız aralıkta pasif omuz ROM' }, 'topuk.kart.ayakkabi': { bosta: 'Topuk basısını kaldırma' },
+  'omuz.kart.donuk-orta': { f: 'Düşük dereceli glenohumeral mobilizasyon' }, 'omuz.kart.kas-kisiti': { f: 'Ağrısız aralıkta pasif omuz ROM' }, 'omuz.kart.kismi-kisitli': { f: 'Ağrısız aralıkta pasif omuz ROM' }, 'omuz.kart.manset-orta': { f: 'Ağrısız aralıkta pasif omuz ROM' }, 'omuz.kart.manset-hafif': { f: 'Ağrısız aralıkta pasif omuz ROM' }, 'topuk.kart.ayakkabi': { bosta: 'Topuk basısını kaldırma' },
 };
 export function kartAdla(v, konu = v.konu) {
   for (const [id, ad] of Object.entries(A[konu] || {})) if (v.kartlar[`${konu}.kart.${id}`]) v.kartlar[`${konu}.kart.${id}`].baslik = ad;

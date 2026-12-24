@@ -1,11 +1,12 @@
 // Vaka pratiği: kurgu hastayı anlatır, "ne yapardın" ve "böyle olsaydı ne yapardın" sorularını ağacın kendisinden üretir.
 // Hiçbir yanıt elle yazılmaz: hastada tek şey değiştirilir, doğru yanıt karar motorundan okunur.
 // Tek istisna iletişim sorusu (js/iletisim.js): orada tedavi değişmez, öğretme ve ağrı izleme yolu sorulur.
-import { durum, hastaYap, kapi, kararHasta, kosul, metinSuz } from './karar.js?v=3ee0bae1aa';
-import { BOLGE, EKIPMAN, KAS, YETI } from '../kaynak/ortak.mjs?v=3ee0bae1aa';
-import { celiski, deger, hesaplananlar, nesne, tarafGirdi } from './hasta.js?v=3ee0bae1aa';
-import { klinikDoz, planSatiri } from './klinik-plan.mjs?v=3ee0bae1aa';
-import { iletisimSorulur, iletisimSorusu } from './iletisim.js?v=3ee0bae1aa';
+import { durum, hastaYap, kapi, kararHasta, kosul, metinSuz } from './karar.js?v=61158e1409';
+import { BOLGE, EKIPMAN, KAS, YETI } from '../kaynak/ortak.mjs?v=61158e1409';
+import { celiski, deger, hesaplananlar, nesne, tarafGirdi } from './hasta.js?v=61158e1409';
+import { klinikDoz, planSatiri } from './klinik-plan.mjs?v=61158e1409';
+import { iletisimSorulur, iletisimSorusu } from './iletisim.js?v=61158e1409';
+import KONU_EK from './konu-ek.mjs?v=61158e1409';
 const EKSIK = 'ortak.sonuc.eksik-bulgu';
 export const acan = (v, r) => { // Kararı açan son satırın bulguları
   const l = [], al = (x) => { for (const id of girdileri(x)) if (!/yonlendirme$/.test(id) && !l.includes(id)) l.push(id); };
@@ -25,7 +26,29 @@ export function anlat(v, i) {
   const kim = v.form.filter((id) => bul(id)?.tur === 'secim' && !/^(yok|hayir|evet|var|ayni|iki|sag|sol)$/.test(h.girdiler[id])).slice(0, 3);
   const on = [...new Set(['ortak.girdi.yas', ...kim, ...Object.keys(t.degisen.girdiler || {})])].filter(gor), arka = yolGirdileri(v, r).filter((id) => gor(id) && !on.includes(id));
   if (on.length < 4) on.push(...arka.splice(-(4 - on.length)));
-  return { h, r, on, arka, yeti: Object.keys(t.degisen.yetiler || {}).filter((id) => ['yok', 'destekle', 'var'].includes(h.yetiler[id]) || nesne(h.yetiler[id])), evet: v.guvenlik.filter((g) => h.guvenlik[g.id] === 'evet') };
+  // Ekranda kararı açan bulgular ve normal olmayan her bulgu açık durur, yalnız "Yok" ve normal çıkanlar kapalı listede kalır.
+  const ac = acan(v, r), olagan = (id) => { const g = bul(id), x = h.girdiler[id]; return OLUMSUZ.test(x) || (typeof x === 'number' && (g.bantlar || []).find((b) => x >= b.enaz && x <= b.encok)?.renk === 'y'); };
+  // "İlk seans", "Hiç çekilmedi", "Başlamadı" gibi boş geçmiş, kararı o açmadıysa kapalı listeye iner.
+  const bosGecmis = (id) => v.form.includes(id) && !ac.includes(id) && !(id in (t.degisen.girdiler || {})) && (olagan(id) || /^(ilk-seans|baslamadi|cekilmedi|yapilmadi|gorus-istenmedi|sinirsiz|saglam|yuruyordu)$/.test(h.girdiler[id]));
+  const acikta = [...new Set([...on, ...ac.filter((id) => gor(id) && !v.form.includes(id)), ...arka.filter((id) => !olagan(id))])].filter((id) => id === 'ortak.girdi.yas' || !bosGecmis(id)), kapali = [...new Set([...on, ...arka])].filter((id) => !acikta.includes(id));
+  return { h, r, on, arka, acikta, kapali, yeti: Object.keys(t.degisen.yetiler || {}).filter((id) => ['yok', 'destekle', 'var'].includes(h.yetiler[id]) || nesne(h.yetiler[id])), evet: v.guvenlik.filter((g) => h.guvenlik[g.id] === 'evet') };
+}
+
+// Tek bulgu değişince hastanın öteki bulgularıyla çelişen hâl sorulmaz:
+// 1) değişen ölçümden hesaplanan bir değer (kayıp yüzdesi, fark) eski hâliyle kalıyorsa, 2) konunun kendi çelişki listesi tutuyorsa (kaynak/<konu>/uygulama.mjs, pratikCeliski).
+const BAGLI = new WeakMap(), SERBEST = /germe-farki|dusus-(ust|alt)$|ilk-adim-azalma$/; // farkın öbür ölçümü ekranda yazmıyor: tek ölçüm değişince görünen bir çelişki doğmaz
+function bagli(v, hesap) {
+  if (!hesap?.hesapla) return {}; if (BAGLI.has(hesap)) return BAGLI.get(hesap);
+  const c = {}, cikan = hesaplananlar(v, hesap); let k = 7; const r = () => (k = (k * 48271) % 2147483647) / 2147483647, deg = (g) => (g.tur === 'sayi' ? Math.round(g.enaz + r() * (g.encok - g.enaz)) : g.secenekler[Math.floor(r() * g.secenekler.length)]);
+  for (let n = 0; n < 25; n++) {
+    const g = Object.fromEntries(v.girdiler.map((x) => [x.id, deg(x)])), h = Object.fromEntries((hesap.HAM || []).map((x) => { const a = x.enaz ?? 0, b = Math.min(x.encok ?? 100, a + 400); return [x.id, Math.round(a + r() * (b - a))]; })), once = hesap.hesapla(h, g) || {};
+    for (const x of v.girdiler) if (!cikan.has(x.id)) { const son = hesap.hesapla(h, { ...g, [x.id]: deg(x) }) || {}; for (const id of cikan) if (id !== x.id && son[id] !== once[id] && !(c[x.id] ??= []).includes(id)) c[x.id].push(id); }
+  }
+  BAGLI.set(hesap, c); return c;
+}
+export function uyumsuz(v, hesap, h, y, id) {
+  const yeniden = hesap?.hesapla?.({}, y.girdiler) || {}; if ((bagli(v, hesap)[id] || []).some((o) => !SERBEST.test(o) && durum(h.girdiler[o]) === 'deger' && !(o in yeniden))) return true;
+  return (KONU_EK[v.konu]?.pratikCeliski || []).some((k) => kosul(k, y) === true && kosul(k, h) !== true);
 }
 
 export function sorular(v, hesap, i) {
@@ -37,9 +60,9 @@ export function sorular(v, hesap, i) {
   const hesapla = (y) => { if (!hesap?.hesapla) return; const once = hesap.hesapla({}, h.girdiler) || {}, son = hesap.hesapla({}, y.girdiler) || {}; for (const k of Object.keys(son)) if (son[k] !== once[k]) y.girdiler[k] = son[k]; };
   const yol = new Set(yolGirdileri(v, r)), bulgu = [], ayni = [];
   if (guvenli) for (const g of v.girdiler) {
-    if (!yol.has(g.id) || turemis.has(g.id) || g.yalnizNot || v.form.includes(g.id) || nesne(h.girdiler[g.id]) || durum(h.girdiler[g.id]) !== 'deger' || (g.sorKosul && kosul(g.sorKosul, r.h) !== true)) continue;
+    if (!yol.has(g.id) || turemis.has(g.id) || g.yalnizNot || v.form.includes(g.id) || /celiski|ikinci-ziyaret/.test(g.id) || nesne(h.girdiler[g.id]) || durum(h.girdiler[g.id]) !== 'deger' || (g.sorKosul && kosul(g.sorKosul, r.h) !== true)) continue;
     const d = [...new Set([...(g.secenekler || []), ...v.testler.map((t) => t.degisen.girdiler?.[g.id]).filter((x) => durum(x) === 'deger' && !nesne(x))])].filter((x) => x !== h.girdiler[g.id]);
-    for (const x of d) { const s = dene({ tur: 'bulgu', id: g.id, eski: h.girdiler[g.id], yeni: x }, (y) => { y.girdiler[g.id] = x; hesapla(y); }); if (s) (s.r.sonuc === r.sonuc ? ayni : bulgu).push(s); }
+    for (const x of d) { const s = dene({ tur: 'bulgu', id: g.id, eski: h.girdiler[g.id], yeni: x }, (y) => { y.girdiler[g.id] = x; hesapla(y); }); if (s && !uyumsuz(v, hesap, h, s.h, g.id)) (s.r.sonuc === r.sonuc ? ayni : bulgu).push(s); }
   }
   const sec = [], gorulen = new Set([r.sonuc]);
   // Tedaviyi değiştiren fark önce, yönlendirme en çok bir kez sorulur.
@@ -167,7 +190,7 @@ function degistir(v, hesap, { h, r }, g) {
   const d = [...new Set([...(g.secenekler || [g.enaz, g.encok, ...(g.bantlar || []).flatMap((b) => [b.enaz, b.encok])]), ...v.testler.map((t) => t.degisen.girdiler?.[g.id])])].filter((x) => x != null && !nesne(x) && durum(x) === 'deger' && x !== h.girdiler[g.id]), l = []; if (g.tur === 'sayi') d.sort((a, b) => Math.abs(a - h.girdiler[g.id]) - Math.abs(b - h.girdiler[g.id])); // en yakın değer önce
   for (const x of d) {
     const y = structuredClone(h), once = hesap?.hesapla?.({}, h.girdiler) || {}; y.girdiler[g.id] = x; const son = hesap?.hesapla?.({}, y.girdiler) || {}; for (const k of Object.keys(son)) if (son[k] !== once[k]) y.girdiler[k] = son[k];
-    if (celiski(v, { ...y, taraf: h.hastaTaraf || 'sag' })) continue; try { const q = karar(v, y); l.push({ id: g.id, eski: h.girdiler[g.id], yeni: x, r: q, eksik: q.sonuc === EKSIK, ayni: q.sonuc === r.sonuc && q.bicim === r.bicim }); } catch { l.push({ eksik: true }); }
+    if (celiski(v, { ...y, taraf: h.hastaTaraf || 'sag' }) || uyumsuz(v, hesap, h, y, g.id)) continue; try { const q = karar(v, y); l.push({ id: g.id, eski: h.girdiler[g.id], yeni: x, r: q, eksik: q.sonuc === EKSIK, ayni: q.sonuc === r.sonuc && q.bicim === r.bicim }); } catch { l.push({ eksik: true }); }
   }
   return l;
 }
@@ -183,7 +206,7 @@ function belirleyen(v, hesap, x, yol, tohum) {
     if (f.length && !dogru) dogru = { g, f: f.find((y) => tedaviMi(v, y.r.sonuc)) || f[0] }; else if (d.length && d.every((y) => !y.eksik && y.ayni) && yanlis.length < 3) yanlis.push(g);
   }
   if (!dogru || yanlis.length < 2) return null;
-  return { tur: 'belirleyen', h: x.h, r: x.r, dogru: dogru.g.id, olurdu: dogru.f, secenekler: karistir([dogru.g, ...yanlis], tohum + 'c', (g) => g.id).map((g) => ({ id: g.id, ad: g.uzunAd || g.ad, girdi: g.id })) };
+  return { tur: 'belirleyen', h: x.h, r: x.r, dogru: dogru.g.id, olurdu: dogru.f, secenekler: karistir([dogru.g, ...yanlis], tohum + 'c', (g) => g.id).map((g) => ({ id: g.id, ad: (g.uzunAd || g.ad).replace(/\s*\(S\d+[^)]*\)/, ''), girdi: g.id })) };
 }
 // Yanlış seçeneğin yeri: bu hastada hangi tek bulgu farklı olsaydı ilk iş o olurdu. Yanıttan sonra hesaplanır.
 export function nerede(v, hesap, s) {

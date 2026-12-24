@@ -1,8 +1,8 @@
 // 3B modelin oynattığı hareketler. Poz harfleri js/iskelet.js başında.
 // Tedavi hareketleri yönü gösterir, açı hedefi ya da doz değildir. Fizyoterapist onayı bekler.
-import EK from './konu-ek.mjs?v=3ee0bae1aa';
-import KARTLAR from './hareket-kart.js?v=3ee0bae1aa';
-import { TARAFLI } from './iskelet.js?v=3ee0bae1aa';
+import EK from './konu-ek.mjs?v=61158e1409';
+import KARTLAR from './hareket-kart.js?v=61158e1409';
+import { AYAK_YERI, TARAFLI } from './iskelet.js?v=61158e1409';
 const OTUR = { b: 10, d: 90, k: 90 }, AYAKTA = { b: 0, d: 0, k: 0 };
 export const YURUYUS = [{ k: 28, d: 3, b: 0 }, { k: 22, d: 14, b: -6 }, { k: 8, d: 6, b: 5 }, { k: -10, d: 5, b: 11 }, { k: -4, d: 34, b: -14 }, { k: 20, d: 58, b: -4 }, { k: 30, d: 28, b: 0 }];
 const ikiB = (p) => ({ ...p, ...Object.fromEntries(Object.entries(p).map(([a, x]) => [a + '2', x])) });
@@ -17,7 +17,7 @@ const HAZIR = {
   yuru: { ad: 'Yürüyüş döngüsü', poz: ADIMLAR, yon: 'yan', dongu: 1, zemin: 1, yakin: 'tum' }, dizkilit: { ad: 'Dizi geriye kaçırmadan ekstansiyon', poz: [{ b: 5, d: 20, k: 10 }, { b: 0, d: 2, k: 0 }], yon: 'yan', zemin: 1 }, sehpa: { ad: 'Ayakta, kalça abdüksiyonu', poz: [{ ...AYAKTA, y: 0 }, { ...AYAKTA, y: 25 }], yon: 'on', zemin: 1 }, abd: { ad: 'Kalça abdüksiyonu', poz: [{ ...AYAKTA, y: 0 }, { ...AYAKTA, y: 25 }], yon: 'on', zemin: 1 },
 };
 // Üst beden ve bütün vücut. iki(): aynı hareket iki yanda birden.
-const iki = (p) => Object.fromEntries(Object.entries(p).flatMap(([a, x]) => (TARAFLI.includes(a) ? [[a, x], [a + '2', x]] : [[a, x]])));
+const iki = (p) => Object.fromEntries(Object.entries(p).flatMap(([a, x]) => (TARAFLI.includes(a) || AYAK_YERI.includes(a) ? [[a, x], [a + '2', x]] : [[a, x]])));
 const sirt = (ad, a, b, ek = {}) => ({ ad, poz: [a, b], yon: 'yan', yat: 1, yakin: 'tum', ...ek }), ayak = (ad, a, b, ek = {}) => ({ ad, poz: [a, b], yon: 'capraz', yakin: 'ust', ...ek });
 const OT = iki({ d: 90, k: 90 }), otur = (ad, a, b, ek = {}) => ({ ad, poz: [{ ...OT, ...a }, { ...OT, ...b }], yon: 'capraz', koltuk: 1, yakin: 'tum', ...ek }), K90 = { om: 0, di: 90 };
 Object.assign(HAZIR, {
@@ -128,7 +128,7 @@ Object.assign(HAZIR, {
   yuzKalca: yuz('Yüzüstü kalça ekstansiyonu', { k: 0 }, { k: -18 }, { yakin: 'bacak', vurgu: ['kalca'] }),
   instabilite: yuz('Yüzüstü ayakları yerden hafif kaldırma', iki({ k: 0 }), iki({ k: -10 }), { vurgu: ['bel'] }),
   // yan yatış
-  yanKonum: sabit(yanY, 'Yan yatışta destekli konum', { d: 50, k: 35, d2: 30, k2: 20, om: 30, di: 50, om2: 20, di2: 60 }),
+  yanKonum: sabit(yanY, 'Yan yatışta destekli konum', { d: 50, k: 35, d2: 30, k2: 20, om: 30, di: 50, om2: 55, di2: 120 }),
   yanKalcaDiz: yanY('Yan yatışta kalça ve diz bükme-açma', { k: 5, d: 10, k2: 30, d2: 45 }, { k: 70, d: 80, k2: 30, d2: 45 }),
   yanAyakCek: yanY('Yan yatışta ayağı yukarı çekme (dorsifleksiyon)', { b: -25, k: 20, d: 30 }, { b: 15, k: 20, d: 30 }, { yakin: 'bacak', vurgu: ['ayak'] }),
   yanSolunum: yanY('Yan yatışta solunum', { k: 40, d: 60, k2: 40, d2: 60, om: 25, di: 80 }, { k: 40, d: 60, k2: 40, d2: 60, om: 34, di: 84, gy: -3 }, { vurgu: ['gogus'] }),
@@ -185,15 +185,127 @@ Object.assign(HAZIR, {
   barbeku: sirt('Baş ve gövdeyi basamak basamak çevirme (barbekü)', { bf: 30 }, { bd: -85, bf: 20 }),
   gufoni: { ad: 'Oturmadan yana yatıp başı çevirme', poz: [iki({ k: 90, d: 90 }), { ...iki({ k: 90, d: 90 }), gy: -80 }, { ...iki({ k: 90, d: 90 }), gy: -80, bd: -45, bf: 15 }, iki({ k: 90, d: 90 })], yon: 'on', koltuk: 1, yakin: 'tum', vurgu: ['boyun'] },
 });
-HAZIR.epleyYat = { ...HAZIR.barbeku, ad: 'Sırtüstü baş ve gövdeyi birlikte çevirme (Epley)' };
-HAZIR.barbeku.poz = [{ bf: 30 }, { bd: -85, bf: 20 }, { gd: -60, bd: -85 }, { gd: -85, bd: -85, bf: -20 }];
-HAZIR.epleyYat.poz = [{ bd: 45, bf: -20 }, { bd: -45, bf: -20 }, { gd: -45, bd: -80 }];
+// Ayağı ya da eli yerinde kalan, bütün bedeni dönen hareketler. Harfler js/iskelet.js başında: ik ayağın yerini sabitler, ty yuvarlanma, tv yana devrilme, tg kalça kalkışı.
+const YATTABAN = (iy = 270) => iki({ ix: 22, iy, it: -90 }), YERDE = iki({ ix: 74, iy: -8, it: 0 }), OTYERDE = { ...OT, ...iki({ ix: 498, iy: 416, it: 0 }) };
+const KARINDA = { om: -22, or: -57, di: 102, oa: 25, om2: -29, or2: -52, di2: 128, oa2: 2 }, CAPRAZ = { om: 41, or: -85, di: 108, oa: 23, om2: 1, or2: -71, di2: 101, oa2: 2 }; // eller karında ve göğüste; kollar göğüste çapraz
+const YANOTUR = { ...iki({ k: 90, d: 90 }), ...CAPRAZ }, YANYAT = iki({ k: 45, d: 65, om: 55, di: 125 }); // yan yatışta eller yüzün önünde
+const taban = (ad, a, b, ek = {}) => ({ ad, poz: [{ ...YATTABAN(), ...a }, { ...YATTABAN(), ...b }], yon: 'yan', yat: 1, ik: 'iki', yakin: 'tum', ...ek });
+const dik = (ad, a, b, ek = {}) => ({ ad, poz: [{ ...YERDE, ...a }, { ...YERDE, ...b }], yon: 'yan', ik: 'iki', yakin: 'tum', ...ek });
+const KOL_AYAK = { om: 35, or: -60, di: 62, oa: 8, om2: 8, or2: -38, di2: 85, oa2: 20 };
+const PARMAK = { yon: 'yan', yakin: 'el', vurgu: ['el'] }, KANCA = { pi: 90, du: 55 }, MASA = { pa: 85 }, DUZYUMRUK = { pa: 80, pi: 90 }, YUMRUK = { pa: 80, pi: 95, du: 55 };
+Object.assign(HAZIR, {
+  // sırtüstü, ayak tabanı yatakta
+  bridge: taban('Köprü (bridge)', { tg: 0 }, { tg: 17 }, { vurgu: ['kalca', 'bel'], sus: ['b', 'd'] }),
+  pelvikTilt: taban('Pelvik tilt', { gf: -5, tg: -5 }, { gf: 9, tg: 9 }, { vurgu: ['bel', 'karin'], sus: ['b', 'd', 'k', 'gf'] }),
+  basKaldir: taban('Gövde fleksiyonu (curl-up)', { gf: 0 }, { gf: 25, bf: 10, ...iki({ om: 40 }) }, { vurgu: ['karin'] }),
+  dizYuvarla: taban('Dizler bükük, ayak tabanları yatakta, dizleri sağa sola sallama', { kr: 32, kr2: -32 }, { kr: -32, kr2: 32 }, { yon: 'on', vurgu: ['bel'] }),
+  // yatakta dönme ve kenara oturma
+  yuvarlan: { ad: 'Yatakta yan yatışa dönme: omuz ve leğen birlikte', poz: [{ ...iki({ d: 60, k: 35 }), ...CAPRAZ }, { ...YANYAT, ty: 90 }], yon: 'on', yat: 1, yakin: 'tum', sus: ['k', 'd', 'b', 'om', 'or', 'oa', 'di'], oyna: 1 },
+  yataktanKalk: { ad: 'Yan dönüp yatak kenarına oturma', poz: [{ ...iki({ d: 60, k: 35 }), ...CAPRAZ }, { ...YANYAT, ty: 90 }, { ...iki({ d: 90, k: 90 }), ...iki({ om: 5, oa: 12, di: 15 }), ty: 90, tv: -90 }], yon: 'yan', yat: 1, yakin: 'tum', sus: ['om', 'oa', 'or', 'di', 'k', 'd'], oyna: 1 },
+  yatakBasi: sirt('Yatak başını basamakla yükseltme', iki({ om: 0, di: 10 }), { ...iki({ om: 0, di: 25 }), gf: 50 }, { basli: 1 }),
+  bakisYat: sirt('Bakış sabitleme: yatak başı yüksek, baş küçük açıda döner', { bd: -22, om: 60, gf: 40 }, { bd: 22, om: 60, gf: 40 }, { basli: 1, vurgu: ['boyun'] }),
+  bukuluDon: sirt('Boyun tam fleksiyondayken rotasyon', { bf: 45, bd: -40 }, { bf: 45, bd: 40 }, { yon: 'capraz', yakin: 'boyun', vurgu: ['boyun'] }),
+  yatSolunum: sirt('Sırtüstü solunum: bir el karında, bir el göğüste', { ...KARINDA, ...iki({ d: 25, k: 15 }), nf: 0 }, { ...KARINDA, ...iki({ d: 25, k: 15 }), nf: 45, om: -16 }, { vurgu: ['karin', 'gogus'], sus: ['om'] }),
+  diyafram: otur('Karın solunumu: bir el karında, bir el göğüste', { ...KARINDA, nf: 0 }, { ...KARINDA, nf: 45, om: -16 }, { yakin: 'ust', vurgu: ['karin', 'gogus'], sus: ['om'] }),
+  solunumOne: otur('Öne eğik rahatlama pozisyonu: dirsekler uylukta', { gf: 5, ...iki({ om: 20, di: 60 }) }, { gf: 55, bf: 8, ...iki({ om: 71, di: 30 }) }, { yon: 'yan', vurgu: ['sirt'], sus: ['om', 'di'] }),
+  solunumMasa: otur('Masaya öne eğik rahatlama: baş ve ön kollar yastıkta', { gf: 5, ...iki({ om: 40, di: 55 }) }, { gf: 38, bf: 25, ...iki({ om: 95, di: 33 }) }, { yon: 'yan', masa: [[430, 1000], 1125], vurgu: ['sirt'], sus: ['om', 'di'] }),
+  yatOmuzIc: sirt('Sırtüstü, kol 90 derece açık: omuz iç rotasyonu', { oa: 90, di: 90, or: 0 }, { oa: 90, di: 90, or: -60 }, { yon: 'capraz', vurgu: ['omuz'] }),
+  yatOmuzDisAcik: sirt('Sırtüstü, kol açık: omuz dış rotasyonu', { oa: 80, di: 90, or: 0 }, { oa: 80, di: 90, or: 75 }, { yon: 'capraz', vurgu: ['omuz'] }),
+  otOmuzIt: otur('Dirsek gövdede, ön kolu dirence karşı dışa itme', { di: 90, or: 0 }, { di: 90, or: 12 }, { yon: 'on', vurgu: ['omuz'] }),
+  // sinir kaydırma: bir uç gerilirken öbürü gevşer
+  yatSinir: sirt('Sırtüstü median sinir kaydırma: dirsek açılırken bilek bükülür', { oa: 85, or: 80, di: 95, el: 40 }, { oa: 85, or: 80, di: 10, el: -30 }, { yon: 'on', vurgu: ['dirsek', 'bilek'] }),
+  sinirKaydir: otur('Median sinir kaydırma, kol gövde yanında: dirsek açılırken bilek bükülür', { di: 90, el: 35 }, { di: 45, el: -25 }, { yakin: 'kol', vurgu: ['dirsek', 'bilek'] }),
+  yatUlnt: sirt('Median sinir germe testi: bilek geride, dirsek açılır', { oa: 90, or: 85, di: 95, el: 55 }, { oa: 90, or: 85, di: 5, el: 55 }, { yon: 'on', vurgu: ['dirsek', 'bilek'] }),
+  slumpTest: otur('Slump testi: sırt ve boyun bükülü, diz açılır, sonra baş kalkar', { gf: 34, bf: 35 }, { gf: 34, bf: 35, d: 12, b: 12 }, { yon: 'yan', vurgu: ['bel'], sus: ['gf'] }),
+  // boyun germe: kısa yandan karşı yana, son açıda durur
+  boyunYanGer: otur('Boynu kısa kasın karşı yanına eğerek germe', { by: 15, bd: -8 }, { by: -32, bd: 0 }, { yon: 'on', yakin: 'boyun', vurgu: ['boyun'] }),
+  yatBoyunYanGer: sirt('Sırtüstü boynu kısa kasın karşı yanına eğerek germe', { by: 15, bd: -8 }, { by: -32, bd: 0 }, { yon: 'on', yakin: 'boyun', vurgu: ['boyun'] }),
+  yatBoyunDonGer: sirt('Sırtüstü çeneyi kısa kasın yanına döndürme', { bd: -20 }, { bd: 65 }, { yon: 'capraz', yakin: 'boyun', vurgu: ['boyun'] }),
+  boyunDogrult: otur('Gövde kısa kas yanına eğilirken başı dik tutma', { gy: 0, by: 0 }, { gy: 22, by: -22 }, { yon: 'on', vurgu: ['boyun'] }),
+  // gövdeyi yana kaydırma ve leğeni yükseltme (eğrinin konveks yanı sağ kabul edilir)
+  yanKay: dur('Leğen sabit, göğüs kafesini yana kaydırarak düzeltme', { gk: 55 }, { gk: -20 }, { yon: 'arka', vurgu: ['sirt'], oyna: 1 }),
+  otKay: otur('Oturarak göğüs kafesini yana kaydırma, omuzlar düz', { gk: 55 }, { gk: -20 }, { yon: 'arka', vurgu: ['sirt'], oyna: 1 }),
+  yatKayma: sirt('Sırtüstü göğüs kafesini yana kaydırma, baş ve kalça sabit', { gk: 55 }, { gk: -20 }, { yon: 'on', vurgu: ['sirt'], oyna: 1 }),
+  tekTopuk: dur('Topuğu kaldırıp o yan leğeni yükseltme', { lp: 0, b: 0 }, { lp: 9, b: -26 }, { yon: 'arka', vurgu: ['bel', 'kalca'] }),
+  otLegen: otur('Oturarak bir kalçayı hafif kaldırma, omuzlar düz', { lp: 0 }, { lp: 10 }, { yon: 'arka', vurgu: ['bel', 'kalca'], oyna: 1 }),
+  yatLegen: sirt('Sırtüstü bir kalçayı omza doğru çekme, diz düz', { lp: 0 }, { lp: 10 }, { yon: 'on', vurgu: ['bel', 'kalca'], oyna: 1 }),
+  kaymaTopuk: dur('Karşı topuğu kaldırırken göğsü yana kaydırma', { gk: 45, lp: 0, b2: 0 }, { gk: -20, lp: -9, b2: -26 }, { yon: 'arka', vurgu: ['sirt', 'bel'], oyna: 1 }),
+  otKaymaLegen: otur('Oturarak karşı kalçayı kaldırırken göğsü yana kaydırma', { gk: 45, lp: 0 }, { gk: -20, lp: -10 }, { yon: 'arka', vurgu: ['sirt', 'bel'], oyna: 1 }),
+  yatKaymaLegen: sirt('Sırtüstü karşı kalçayı çekerken göğsü yana kaydırma', { gk: 45, lp: 0 }, { gk: -20, lp: -10 }, { yon: 'on', vurgu: ['sirt', 'bel'], oyna: 1 }),
+  yatKonkav: sirt('Göğüs kafesini konveks yana hafif eğerek konkav yanı açma', { gy: 0 }, { gy: 14 }, { yon: 'on', vurgu: ['sirt'] }),
+  ortaHat: otur('Etkilenen yandan orta hatta, sonra öbür yana ağırlık aktarma', { gy: 16 }, { gy: -10 }, { yon: 'on', vurgu: ['sirt'] }),
+  // yüzüstü
+  pressUp: yuz('Yüzüstü press-up: eller iterken göğüs kalkar', iki({ om: -36, di: 140, on: 175, el: 35, b: -50 }), { ...iki({ om: -43, di: 100, on: 175, el: 85, b: -50 }), gf: -45, bf: -8 }, { vurgu: ['bel'], sus: ['om', 'di', 'el'] }),
+  yuzGogus: yuz('Yüzüstü göğüs kaldırma', { ...EL_YAN, ...iki({ b: -50 }) }, { ...iki({ b: -50, om: -20, di: 5 }), gf: -16, bf: -6 }, { vurgu: ['sirt'] }),
+  instabilite: yuz('Gövde masada, ayakları yerden hafif kaldırma', { ...iki({ k: 62, d: 8, om: 35, di: 60 }) }, { ...iki({ k: 4, d: 0, b: -20, om: 35, di: 60 }) }, { vurgu: ['bel'], yatakAlt: 760, yatakEn: 165 }),
+  yanKopru: { ad: 'Yan köprü: ön kol ve ayak kenarında, kalça kalkar', poz: [{ gy: 36, kk: -25, oa2: 54, di2: 90, om: 0 }, { gy: 0, tv: 15.5, kk: 132, oa2: 75, di2: 90 }], yanyatis: 1, serbest: 1, yakin: 'tum', vurgu: ['karin', 'kalca'], sus: ['gy'] },
+  // oturarak
+  otTopuk: otur('Oturarak topuk yükseltme: ayak ucu yerde', OTYERDE, { ...OTYERDE, ...iki({ ix: 537, iy: 449, it: -28 }) }, { ik: 'iki', yon: 'yan', vurgu: ['baldir'], sus: ['k', 'd'] }),
+  otElTopuk: otur('Ayak öteki dizin üstünde, parmakları ve ayağı yukarı çekme', { k: 104, d: 95, kd: 90, y: -6, b: -12, gf: 22, ...KOL_AYAK }, { k: 104, d: 95, kd: 90, y: -6, b: 16, gf: 22, ...KOL_AYAK }, { yon: 'on', vurgu: ['ayak'] }),
+  geriyeYatir: otur('Sandalyeyi bütün hâlinde geriye yatırıp basınç alma', { tg: 0, ...iki({ om: 10, di: 70 }) }, { tg: 35, ...iki({ om: 10, di: 70 }) }, { yon: 'yan', arkalik: 1, yatarSandalye: 1, havada: 1, vurgu: ['kalca'], oyna: 1 }),
+  dizSabit60: { ad: 'Oturarak, diz 60 derecede sabit', poz: [{ ...OT, d: 60 }, { ...OT, d: 60, cn: 1.5 }], yon: 'capraz', koltuk: 1, arkalik: 1, sabit: 1, yakin: 'bacak' },
+  aynaKol: otur('Ayna çalışması: sağlam ön kol döner, etkilenen kol durur', { ...iki({ om: 12, di: 85 }), on2: -10 }, { ...iki({ om: 12, di: 85 }), on2: 150 }, { yakin: 'ust', masa: [[210, 700], 1040], oyna: 1 }),
+  parmakBurun: otur('Parmak-burun: koordinasyon', { om: 85, di: 5 }, { om: 19, or: -63, di: 137, oa: 10 }, { yakin: 'ust', sus: ['or', 'oa'] }),
+  // yakın el
+  yumruk: { ad: 'Tam yumruk ve açma', poz: [{ pa: 0 }, YUMRUK], ...PARMAK }, tendon: { ad: 'Tendon kaydırma: masa üstü, düz yumruk, kanca, tam yumruk', poz: [{ pa: 0 }, MASA, DUZYUMRUK, KANCA, YUMRUK], ...PARMAK },
+  kademeYumruk: { ad: 'Masa, kanca, tam yumruk', poz: [{ pa: 0 }, MASA, KANCA, YUMRUK], ...PARMAK }, kancaMasa: { ad: 'Kanca, masa üstü, gevşek yumruk', poz: [{ pa: 0 }, KANCA, MASA, { pa: 60, pi: 70, du: 35 }], ...PARMAK },
+  difBuk: { ad: 'Orta boğum düz, yalnız uç boğum fleksiyonu (DIF)', poz: [{ du: 0 }, { du: 55 }], ...PARMAK }, difAz: { ad: 'Uç boğumu küçük açıda bükme (DIF)', poz: [{ du: 0 }, { du: 12 }], ...PARMAK },
+  blok: { ad: 'Bloklama: önce uç boğum (DIF), sonra orta boğum (PIF)', poz: [{ du: 0 }, { du: 50 }, { du: 0 }, { pi: 80 }], ...PARMAK },
+  parmakPasif: { ad: 'Atel içinde orta ve uç boğum fleksiyonu, kök boğum bükülü', poz: [{ pa: 50 }, { pa: 60, pi: 80, du: 45 }], ...PARMAK }, atelKullan: { ad: 'Atel takılıyken parmakları hafif bükme ve açma', poz: [{ pa: 5 }, { pa: 35, pi: 55, du: 30 }], ...PARMAK },
+  pifAc: { ad: 'Kök boğum bükülü, orta boğumu düzeltme (PIF ekstansiyonu)', poz: [{ pa: 50, pi: 50 }, { pa: 50, pi: 0 }], ...PARMAK }, parmakAc: { ad: 'Parmak ekstansiyonu', poz: [{ pa: 40, pi: 60, du: 30 }, { pa: -5, pi: 0, du: 0 }], ...PARMAK },
+  eksAktif: { ad: 'Bilek atelde geride: parmakları kaldırma, sonra uç boğumları bükme', poz: [{ el: 35, pa: 40 }, { el: 35, pa: 0 }, { el: 35, pa: 0, pi: 70, du: 40 }], ...PARMAK },
+  tenodez: { ad: 'Tenodez: bilek kalkınca parmaklar kapanır', poz: [{ el: -30, pa: 5, pi: 5 }, { el: 40, pa: 45, pi: 55, du: 25 }], yon: 'yan', yakin: 'el', vurgu: ['bilek'] },
+  kavra: otur('Kavrama', { om: 25, di: 70 }, { om: 25, di: 70, pa: 65, pi: 75, du: 35 }, { yakin: 'kol', vurgu: ['el'] }), elKaldir: otur('Eli yukarıda tutup pompalama (ödem)', { om: 95, di: 75 }, { om: 95, di: 75, pa: 75, pi: 90, du: 45 }, { yakin: 'kol', vurgu: ['el'] }),
+  // ayakta, ayaklar yerde
+  mentese: dik('Kalçadan eğilme (kalça menteşesi)', {}, { xk: -115, yk: -22, gf: 55, ...iki({ om: 55 }) }, { vurgu: ['kalca'], sus: ['d', 'b', 'om'] }),
+  ayaktaOne: dik('Ayakta öne eğilme', iki({ om: 5 }), { xk: -75, gf: 75, bf: 10, ...iki({ om: 75 }) }, { vurgu: ['bel'], sus: ['b', 'd', 'om'] }),
+  agirlik: dur('Ayakta ağırlık aktarma', { y: -7, y2: 7 }, { y: 7, y2: -7 }, { yon: 'on', oyna: 1, sus: ['y'] }),
+  dizOne: dik('Ayak basamakta, topuk kalkmadan dizi öne götürme', { ix: 330, iy: 142, ix2: -60 }, { ix: 330, iy: 142, ix2: -60, iy2: 10, it2: -18, xk: 110, yk: -30 }, { basamak: [[240, 620], 72], vurgu: ['ayak'], sus: ['k', 'd'] }),
+  dizDuvar: dik('Topuk yerde, dizi duvara yaklaştırma', { ix: 90, ix2: -160 }, { ix: 90, ix2: -160, iy2: 25, it2: -30, xk: 30, yk: -95 }, { duvar: 274, vurgu: ['ayak'], sus: ['k', 'd'] }),
+  merdiven: dik('Basamağa çıkma: önce sağlam bacak', {}, { ix2: 374, iy2: 152, xk: 90, yk: -12 }, { basamak: [[250, 700], 82], yon: 'yan', sus: ['b'], sonra: [{ ...YERDE, ix2: 374, iy2: 152, ix: 150, iy: 215, it: -20, xk: 270, yk: 130 }, { ...YERDE, ix2: 374, iy2: 152, ix: 374, iy: 152, xk: 300, yk: 160 }] }),
+  // vestibüler manevralar: tedavi edilecek kulak sağ kabul edilir, sol hastada ayna görüntüsü
+  dixTest: { ad: 'Dix-Hallpike: uzun oturuştan sırtüstüne, baş 45 derece dönük', poz: [{ gf: 85, bd: 45, ...CAPRAZ }, { bd: 45, bf: -20, ...CAPRAZ }], yon: 'capraz', yat: 1, yatakUst: 1430, yakin: 'tum', vurgu: ['boyun'], sus: ['om', 'di'] },
+  dixEpley: { ad: 'Epley: sırtüstü, baş karşı yana, beden yana, oturma', poz: [{ gf: 85, bd: 45, ...CAPRAZ }, { bd: 45, bf: -20, ...CAPRAZ }, { bd: -45, bf: -20, ...CAPRAZ }, { ty: -90, bd: -45, ...YANYAT }, { ty: -90, tv: 90, bf: 20, ...YANOTUR }], yon: 'karsi', yat: 1, yatakUst: 1430, yakin: 'tum', vurgu: ['boyun'], sus: ['k', 'd', 'om', 'or', 'oa', 'di', 'gf'] },
+  epleyYat: { ad: 'Epley, blok: sırtüstünden baş ve gövde birlikte döner', poz: [{ ty: 40, bf: -10, ...CAPRAZ }, { ty: -45, bf: -10, ...CAPRAZ }, { ty: -130, ...YANYAT }], yon: 'karsi', yat: 1, yakin: 'tum', vurgu: ['boyun'], sus: ['k', 'd', 'om', 'or', 'oa', 'di'], oyna: 1 },
+  barbeku: { ad: 'Lempert: baş ve gövde birlikte, çeyrek çeyrek sağlam yana döner', poz: [{ bf: 25 }, { ty: -90, bf: 20 }, { ty: -180, bf: 5 }, { ty: -270, bf: 20 }], yon: 'karsi', yat: 1, yakin: 'tum', vurgu: ['boyun'], oyna: 1 },
+  semont: { ad: 'Semont: baş 45 derece dönük, bir yana, sonra tek harekette öbür yana', poz: [{ ...YANOTUR, bd: -45 }, { ...YANYAT, tv: 90, bd: -45 }, { ...YANYAT, tv: -90, bd: -45 }, YANOTUR], yon: 'on', koltuk: 1, devril: 1, yakin: 'tum', vurgu: ['boyun'], sus: ['k', 'd', 'om', 'or', 'oa', 'di'] },
+  gufoni: { ad: 'Gufoni: sağlam yana yat, sonra burnu yere çevir', poz: [YANOTUR, { ...YANYAT, tv: -90 }, { ...YANYAT, tv: -90, bd: -45 }, YANOTUR], yon: 'on', koltuk: 1, devril: 1, yakin: 'tum', vurgu: ['boyun'], sus: ['k', 'd', 'om', 'or', 'oa', 'di'], oyna: 1 },
+  gufoniHasta: { ad: 'Gufoni: hasta yana yat, sonra burnu tavana çevir', poz: [YANOTUR, { ...YANYAT, tv: 90 }, { ...YANYAT, tv: 90, bd: -45 }, YANOTUR], yon: 'on', koltuk: 1, devril: 1, yakin: 'tum', vurgu: ['boyun'], sus: ['k', 'd', 'om', 'or', 'oa', 'di'], oyna: 1 },
+  zuma: { ad: 'Zuma: hasta yana yat, başı tavana çevir, sırtüstü baş sağlam yana, otur', poz: [{ ty: 90, tv: -90, ...YANOTUR }, { ty: 90, ...YANYAT }, { ty: 90, bd: -80, ...YANYAT }, { bd: -80, ...iki({ d: 20, k: 10 }), ...CAPRAZ }, { ty: 90, tv: -90, bf: 20, ...YANOTUR }], yon: 'yan', yat: 1, yakin: 'tum', vurgu: ['boyun'], sus: ['k', 'd', 'om', 'or', 'oa', 'di'] },
+});
+// ikinci denetimin bulguları: yazının sınırını aşmayan, duruşu yazıyla aynı hareketler
+Object.assign(HAZIR, {
+  destekliAbd45: otur('Destekli omuz abdüksiyonu, yaklaşık 45 dereceye kadar', { oa: 5, di: 85, or: 0 }, { oa: 45, di: 85, or: 15 }, { yon: 'on', yakin: 'ust', vurgu: ['omuz'], sus: ['or'] }),
+  bitisik: { ad: 'Ayaklar bitişik duruş, eller tezgâhta', poz: [0, 1].map(() => ({ ...iki({ y: -2, om: 25, di: 48 }) })), yon: 'capraz', zemin: 1, sabit: 1, yakin: 'tum', masa: [[290, 640], 990] },
+  elIzo: { ad: 'Dirence karşı izometrik tutma: el kımıldamaz', poz: [{ pa: 12, pi: 10 }, { pa: 12, pi: 10 }], yon: 'yan', yakin: 'el', sabit: 1, vurgu: ['el'] },
+  yatOmuzDisBuk: taban('Sırtüstü, dizler bükük: omuz dış rotasyonu, dirsek gövdede', { ...iki({ di: 90, or: -20 }) }, { ...iki({ di: 90, or: 45 }) }, { yon: 'capraz', yakin: 'ust', vurgu: ['omuz'] }),
+  postur: dur('Öne eğik gövdeyi doğrultma', { gf: 24, bf: 6, ...iki({ om: 12, di: 20 }) }, { gf: -2, bf: 0, cn: 6, ...iki({ om: 0, di: 5 }) }, { vurgu: ['sirt'], sus: ['om', 'di'] }),
+  ikiKisi: sabit(otur, 'İki kişi kaldırır: kollar göğüste çapraz', CAPRAZ, { yon: 'capraz' }),
+  yatOmuzFleks85: sirt('Sırtüstü omuz fleksiyonu, 90 derecenin altında', { om: 5, di: 10 }, { om: 80, di: 10 }, { vurgu: ['omuz'] }),
+  dizac45: otur('Oturarak diz ekstansiyonu, 90 ile 45 derece arası', {}, { d: 45 }, { yakin: 'bacak' }),
+  ruloUzat45: sirt('Rulo üstünde diz ekstansiyonu, 90 ile 45 derece arası', { k: 45, d: 90 }, { k: 45, d: 45 }, { yakin: 'bacak', vurgu: ['uyluk'] }),
+  otDizCek: otur('Dizi düz sıkma, sonra göğse çekme', { d: 5, k: 90 }, { d: 85, k: 108 }, { yakin: 'bacak' }),
+  otOmuzDisGer: otur('Oturarak omuz dış rotasyonu, dirsek gövdede', { di: 90, or: 0 }, { di: 90, or: 40 }, { yon: 'on', vurgu: ['omuz'] }),
+});
+// Alttaki yan çalışır: beden etkilenen yanın üstüne yatar. altta: 1 ile app modeli ayna görüntüsüne çevirir.
+for (const [y, e] of [['konkavAcAlt', 'konkavAc'], ['yanSolunumAlt', 'yanSolunum'], ['yanKonumAlt', 'yanKonum'], ['yanAyakCekAlt', 'yanAyakCek']]) HAZIR[y] = { ...HAZIR[e], altta: 1 };
+HAZIR.konkavPasif = { ...HAZIR.konkavAcAlt, ad: 'Yan yatışta üst kaburgaları başa doğru taşıma', poz: [{ ...HAZIR.konkavAc.poz[0], gy: 2 }, { ...HAZIR.konkavAc.poz[0], gy: -14 }] };
+HAZIR.yanAyakCekAlt = { ...HAZIR.yanAyakCekAlt, poz: HAZIR.yanAyakCek.poz.map(({ b, b2 = 0, ...p }) => ({ ...p, b: b2, b2: b })) };
+HAZIR.slumpTest.poz.push({ ...HAZIR.slumpTest.poz[1], bf: -5 });
+// Ayağı yerde kalan işler: beden kayar, ayak ve el yerinde durur.
+Object.assign(HAZIR, {
+  duvarGerme: dik('Duvarda baldır germe', { ix: -190, ix2: 230, xk: -20, yk: -31, gf: 4, ...iki({ om: 63, di: 23, on: 175, el: 85 }) }, { ix: -190, ix2: 230, xk: 80, yk: -62, gf: 6, ...iki({ om: 47, di: 62, on: 175, el: 85 }) }, { duvar: 645, vurgu: ['baldir'], sus: ['k', 'd', 'om', 'di', 'on', 'el'] }),
+  yerdenKalk: dik('Yarım diz çökmeden ayağa kalkma', { ix: -302, iy: 90, it: -68, ix2: 502, yk: -408, gf: 8 }, { ix: -302, iy: 120, it: -70, ix2: 502, xk: 250, yk: -190, gf: 30, ...iki({ om: 25 }) }, { sus: ['b', 'om'], sonra: [{ ...YERDE, ix: 502, ix2: 502, xk: 424 }] }),
+  transfer: { ad: 'Öne eğilip kalçayı kaldırma, yana geçiş', poz: [OTYERDE, { ...OTYERDE, xk: 70, yk: 90, gf: 45, ...iki({ om: 30 }) }], yon: 'yan', koltuk: 1, ik: 'iki', yakin: 'tum', vurgu: ['kalca'], sus: ['b', 'd', 'om'] },
+  basinc: { ad: 'Kollarla yükselip basınç kaldırma', poz: [{ ...OTYERDE, ...iki({ om: -29, di: 45, on: 60 }) }, { ...OTYERDE, yk: 70, gf: 8, ...iki({ om: -8, di: 13, on: 60 }) }], yon: 'yan', koltuk: 1, ik: 'iki', yakin: 'tum', vurgu: ['omuz', 'dirsek'], sus: ['b', 'd', 'k', 'on'] },
+});
+for (const h of Object.values(HAZIR)) if (h.sonra) { h.poz.push(...h.sonra); delete h.sonra; }
 // "konu.kart/biçim" ya da "konu.kart"
 const KART = {
   'cp.ayakta-program': 'sehpa',
   'cp.secici-ayak': 'cekme', 'cp.ayak-kaldirma': 'cekme', 'cp.ayak-kaldirma-yan': 'cekme', 'cp.baldir-gucu/basamakta': 'topuk', 'cp.baldir-gucu/masa-onunde': 'topuk', 'cp.baldir-gucu': 'itme', 'cp.secici-diz': 'dizac', 'cp.otur-kalk': 'kalk', 'cp.destekli-kalkma/oturarak-diz-acma': 'dizac', 'cp.destekli-kalkma': 'kalk', 'cp.baldir-boyu': 'germe', 'cp.baldir-konum': 'germe', 'cp.diz-geriye-kacma': 'dizkilit', 'cp.hedefe-yurume': 'yuru', 'cp.ortez-ve-yurume': 'yuru', 'cp.denge': 'adim', 'cp.sert-diz/engel': 'adim', 'cp.oyunla-gorev': 'kalk',
   'diz-kireclenme.uzatma': 'uzat', 'diz-kireclenme.kuad': 'slr', 'diz-kireclenme.otur': 'dizac', 'diz-kireclenme.guc-0': 'kalk', 'diz-kireclenme.guc-1': 'kalk', 'diz-kireclenme.guc-2': 'kalk', 'diz-kireclenme.ev': 'kalk', 'diz-kireclenme.ondiz': 'squat', 'diz-kireclenme.baston': 'yuru', 'diz-kireclenme.denge': 'adim',
-  'meniskus.uzatma': 'uzat', 'meniskus.kuad': 'slr', 'meniskus.bukme': 'buk', 'meniskus.yuruyus': 'yuru', 'meniskus.yuruyus-aracli': 'yuru', 'meniskus.guc-op': 'squat', 'meniskus.program-dej': 'squat', 'meniskus.program-trav': 'squat', 'meniskus.donus': 'squat', 'meniskus.donus-ev': 'squat',
+  'meniskus.uzatma': 'uzat', 'meniskus.kuad': 'slr', 'meniskus.bukme': 'buk', 'meniskus.yuruyus': 'yuru', 'meniskus.yuruyus-aracli': 'yuru', 'meniskus.guc-op': 'squat', 'meniskus.program-dej': 'squat', 'meniskus.program-trav': 'squat', 'meniskus.donus': 'kosu', 'meniskus.donus-ev': 'squat',
   'inme.kalkma': 'kalk', 'inme.cihazla-ayakta': 'kalk', 'inme.baldir-kisa': 'germe', 'inme.dusuk-ayak': 'cekme', 'inme.bacak-gucu-oturarak': 'dizac', 'inme.bacak-gucu-ayakta': 'adim', 'inme.destekli-yurume': 'yuru', 'inme.yurume-hizi': 'yuru', 'inme.denge': 'adim', 'inme.kondisyon': 'yuru',
   'topuk.baldir-germe': 'germe', 'topuk.kuvvet': 'topuk', 'topuk.asil-yukle': 'topuk', 'topuk.spastik': 'germe',
   'kirik-sonrasi.baldir-kuvvet': 'topuk', 'kirik-sonrasi.ayak-bilegi-hareket': 'germe', 'kirik-sonrasi.yurume': 'yuru', 'kirik-sonrasi.yuruyus-hedefi': 'yuru', 'kirik-sonrasi.kalca-kalkma': 'kalk', 'kirik-sonrasi.kalca-yurume': 'yuru', 'kirik-sonrasi.kalca-direnc': 'dizac',
@@ -201,33 +313,54 @@ const KART = {
 for (const [k, x] of [...Object.entries(EK), ['', { hareket: KARTLAR }]]) for (const [a, y] of Object.entries(x.hareket || {})) { if (!HAZIR[y]) throw new Error(`hareket yok: ${k} ${y}`); KART[k ? `${k}.${a}` : a] = y; }
 export const HAREKETLER = HAZIR;
 // Yalnız duruş (konumlama, atel, dik durma) oynatılmaz: gözle görülür fark yoktur, düğme de çıkmaz.
-export const oynar = (h) => !!h && !h.sabit && [...new Set(h.poz.flatMap(Object.keys))].some((a) => { const l = h.poz.map((p) => p[a] || 0); return Math.max(...l) - Math.min(...l) >= 4; });
+export const oynar = (h) => !!h && !h.sabit && (h.oyna || !!h.ik) || !!h && !h.sabit && [...new Set(h.poz.flatMap(Object.keys))].some((a) => { const l = h.poz.map((p) => p[a] || 0); return Math.max(...l) - Math.min(...l) >= 4; });
 // Hareketi adım sahnesinden çıkmayan bacak muayeneleri. Görünüm ve kas boyaması sahneninkidir, yön gösterir, derece yazmaz.
-const DF = [{ b: -20 }, { b: 18 }], PF = [{ b: 5 }, { b: -30 }], DIZ_IT = [{ d: 90, k: 90 }, { d: 20, k: 90 }], DUVAR = [{ b: 0, d: 10, k: 10 }, { b: 25, d: 45, k: 30 }];
+const DF = [{ b: -20 }, { b: 18 }], PF = [{ b: 5 }, { b: -30 }], DIZ_IT = [{ d: 90, k: 90 }, { d: 20, k: 90 }];
 const POZ = {
-  'ayak-bilegi.ayak-bakisi': DF, 'ayak-bilegi.thompson': PF, 'ayak-bilegi.duvar': DUVAR, 'ayak-bilegi.topuk-yukseltme': PF,
+  'ayak-bilegi.ayak-bakisi': DF, 'ayak-bilegi.thompson': PF, 'ayak-bilegi.topuk-yukseltme': PF,
   'bel.bacak-kuvveti': [{ b: -20, d: 90, k: 90 }, { b: 18, d: 40, k: 90 }], 'cp.distoni': [{ d: 10 }, { d: 70, k: 45 }], 'cp.komut': [{ b: -20, d: 90, k: 90 }, { b: 18, d: 90, k: 90 }],
   'diz-kireclenme.agri-yeri': [{}, { b: 10, d: 35, k: 30 }], 'diz-protezi.ayak-kaldirma': DF, 'meniskus.guc': DIZ_IT, 'omurilik.aciklik': [{}, { b: 12, d: 85, k: 65 }],
-  'on-capraz.uyari': DF, 'on-capraz.kuvvet': DIZ_IT, 'topuk.sinir': DF, 'topuk.thompson': PF, 'topuk.yakalama': DF, 'topuk.duvar-testi': DUVAR,
+  'on-capraz.uyari': DF, 'on-capraz.kuvvet': DIZ_IT, 'topuk.sinir': DF, 'topuk.thompson': PF, 'topuk.yakalama': DF,
 };
 // Sahnede yürüme çizilse de adımda yapılan iş soru sormaktır.
 const SORU = ['cp.hedef', 'kirik-sonrasi.onceki-yurume', 'kirik-sonrasi.kosu'];
 // Sahnesi olmayan muayene adımı: "konu.muayene.adım"
 export const adimHareketi = (konu, adim) => HAZIR[KART[`${konu}.muayene.${adim}`]] || null;
-export function tedaviHareketi(kart, bicim) { const a = String(kart).replace('.kart.', '.'); return HAZIR[KART[`${a}/${bicim}`] || KART[a]] || null; }
+// Hastanın bulgusuna göre değişen hareketler. r: karar sonucu.
+const OMUZ_YON = { one: ['yatOmuzFleks', 'otOmuzFleks'], yana: ['yatOmuzAbd', 'otOmuzAbd'], dis: ['yatOmuzDis', 'otOmuzDisGer'], ic: ['yatOmuzIc', 'yatOmuzIc'] };
+const SEC = {
+  'vestibuler.uzun-yatis': (g) => (g['vestibuler.girdi.roll'] === 'ageotropik' ? 'yanKonumAlt' : null),
+  'omuz.kismi-kisitli': (g, bicim) => (bicim === 'c' && g['omuz.turetilen.kisitli-yon'] === 'one' ? null : OMUZ_YON[g['omuz.turetilen.kisitli-yon']]?.[bicim === 'c' ? 1 : 0]),
+};
+export function tedaviHareketi(kart, bicim, r) { const a = String(kart).replace('.kart.', '.'), s = r?.h && SEC[a]?.(r.h.girdiler || {}, bicim); return HAZIR[s || KART[`${a}/${bicim}`] || KART[a]] || null; }
 // Muayene adımında modelin yaptığı hareket: başlangıç pozundan sahnenin kendi pozuna (hastanın ölçümüne).
 const BAS = { scale: { b: -20, d: 90 }, 'ayak-kaldiran': { b: -25 }, 'baldir-guc': { b: 5 }, 'topuk-yukselt': { b: 5 }, 'diz-kalca-guc': { d: 90 }, 'bacak-gucu': { d: 90 }, 'diz-guc': { d: 90 }, kalkma: { b: 0, d: 0, k: 0 }, 'otur-kalk': { b: 0, d: 0, k: 0 }, comelme: { b: 0, d: 0, k: 0 }, uyarim: { k: 0 }, 'on-uyluk': { k: 0 }, 'duz-bacak': { k: 0 } };
 const EL = { b: 'Ayak bileği', d: 'Diz', k: 'Kalça', y: 'Abdüksiyon' };
 const YURU_ADIM = /^(yuruyus|salinim|fac|hiz|yurume-hizi|onceki-yurume|hedef|tug|kosu)$/, ORNEK = { b: 8, d: 90, k: 60, y: 30 };
 // Dönen: { poz, dongu, yazisiz }. Ölçüm girilmediyse örnek hareket oynar ve derece yazmaz.
 export function muayeneHareketi(adim, o, olculdu = true, konu = '') {
-  const ad = `${konu}.${adim.id}`; if (SORU.includes(ad)) return null; if (POZ[ad]) return { poz: POZ[ad], yazisiz: true };
+  const ad = `${konu}.${adim.id}`, ek = Object.fromEntries(OTEKI.filter((a) => o[a]).map((a) => [a, o[a]])); if (SORU.includes(ad)) return null; if (POZ[ad]) return { poz: POZ[ad].map((p) => ({ ...ek, ...p })), yazisiz: true };
+  if (KALKMA.test(adim.id)) return { poz: HAZIR.kalk.poz, yazisiz: true }; if (COMEL[ad]) return { poz: [{}, COMEL[ad]], yazisiz: true };
   const s = adim.sahne, olcum = (x) => typeof x === 'string', son = {}, bas = {};
   if (YURU_ADIM.test(adim.id)) { const p = YURUYUS.map((x) => ({ ...x })); if (olculdu && olcum(s.b)) { const n = adim.id === 'salinim' ? 5 : 2; p[n] = { ...p[n], b: o.b, d: o.d }; } return { poz: p, dongu: true, yazisiz: true }; }
   for (const a of ['b', 'd', 'k', 'y']) { const eksik = olcum(s[a]) && /uzatma-eksigi/.test(s[a]); son[a] = olcum(s[a]) && !olculdu ? (eksik ? 5 : ORNEK[a]) : o[a] || 0; bas[a] = !olcum(s[a]) ? son[a] : eksik ? son[a] + 40 : a === 'b' ? -30 : 0; }
   Object.assign(bas, BAS[adim.id]);
-  if (['b', 'd', 'k', 'y'].some((a) => Math.abs(bas[a] - son[a]) >= 8)) return { poz: [bas, son], yazisiz: !olculdu };
+  if (['b', 'd', 'k', 'y'].some((a) => Math.abs(bas[a] - son[a]) >= 8)) return { poz: [{ ...ek, ...bas }, { ...ek, ...son }], yazisiz: !olculdu };
   return olculdu ? muayeneHareketi(adim, o, false, konu) : null; // ölçülen açı başlangıca çok yakınsa hareket görünmez: örnek hareket oynar, derece yazmaz
+}
+// Muayene sahnesinin eksik yarısı: öteki bacak, oturak, duvar, basamak. Sahne yalnız etkilenen bacağın açısını verir.
+const KALKMA = /^(kalkma|otur-kalk|bes-kalk|bes-kalkma|kalk-yuru|cas)$/, OTEKI = ['b2', 'd2', 'k2', 'gf', 'om', 'om2'];
+const COMEL = { 'on-capraz.comelme': { ...ikiB({ b: 20, d: 60, k: 50 }), gf: 18, ...iki({ om: 50 }) }, 'meniskus.comelme': { b: 20, d: 60, k: 50, d2: 80, k2: 30, gf: 14, ...iki({ om: 45 }) } };
+const HEDEF_YER = { 'topuk.arka-baslangic': [[18, 25, 74]], 'topuk.ayak-durusu': [[40, -55, 74], [130, -45, 60]], 'diz-kireclenme.sislik': [[105, 388, 74]], 'dusme.denge-durusu': [[20, 850, 140], [5, 200, 74]] };
+export function sahneTam(konu, adim, o) {
+  const ad = `${konu}.${adim.id}`, s = adim.sahne; if (HEDEF_YER[ad]) o.hedefYer = HEDEF_YER[ad]; if (s.yat || s.yuz) return o;
+  if (KALKMA.test(adim.id)) return Object.assign(o, HAZIR.kalk.poz[0], { koltuk: 1, zemin: 1, yakin: 'tum' });
+  if (COMEL[ad]) return Object.assign(o, COMEL[ad], { zemin: 1, yakin: 'tum' });
+  if (/duvar/.test(adim.id)) return Object.assign(o, HAZIR.dizDuvar.poz[1], { ik: 'iki', duvar: HAZIR.dizDuvar.duvar, yakin: 'tum' });
+  if (ad === 'diz-protezi.merdiven') return Object.assign(o, HAZIR.merdiven.poz[1], { ik: 'iki', basamak: HAZIR.merdiven.basamak, yakin: 'tum' });
+  if (/sicrama/.test(adim.id)) return Object.assign(o, { d2: 75, k2: 25, zemin: 1 });
+  if (s.k === 90) return Object.assign(o, { k2: 90, d2: 90, koltuk: 1 });
+  return o;
 }
 // Muayene adımında 'Hareketi oynat' düğmesi çıkar mı: soru, gözlem ve duruş adımında çıkmaz.
 export function adimOynar(konu, a) {
@@ -236,7 +369,9 @@ export function adimOynar(konu, a) {
 }
 // Hareket ederken eklemin yanında duran derece yazısı: 0'ın altı ve üstü klinik adıyla. Ölçülmeyen yönlerde yazı yok.
 const IKI_AD = { om: ['Omuz ekstansiyonu', 'Omuz fleksiyonu'], oa: ['Omuz addüksiyonu', 'Omuz abdüksiyonu'], or: ['Omuz iç rotasyonu', 'Omuz dış rotasyonu'], di: ['Dirsek ekstansiyonu', 'Dirsek fleksiyonu'], el: ['El bileği fleksiyonu', 'El bileği ekstansiyonu'], pa: ['Parmak ekstansiyonu', 'Parmak fleksiyonu'], bf: ['Boyun ekstansiyonu', 'Boyun fleksiyonu'], bd: ['Sola rotasyon', 'Sağa rotasyon'], by: ['Sola eğme', 'Sağa eğme'], gf: ['Gövde ekstansiyonu', 'Gövde fleksiyonu'], gy: ['Sola eğme', 'Sağa eğme'], gd: ['Sola dönme', 'Sağa dönme'] };
-export function eklemYazi(a, x) {
+const AYNA = new Set(['bd', 'by', 'gd', 'gy']); // sol hastada model ayna görüntüsüdür, sağ ve sol yazısı yer değiştirir
+export function eklemYazi(a, x, taraf) {
+  if (taraf === 'sol' && AYNA.has(a)) x = -x;
   const n = Math.round(x); if (IKI_AD[a]) return `${IKI_AD[a][n < 0 ? 0 : 1]} ${Math.abs(n)}°`; if (!EL[a]) return '';
   return a === 'b' ? (n < 0 ? `Plantar fleksiyon ${-n}°` : `Dorsifleksiyon ${n}°`) : a === 'y' ? `Kalça abdüksiyonu ${n}°` : `${EL[a]} ${n < 0 ? (a === 'd' ? 'hiperekstansiyonu' : 'ekstansiyonu') : 'fleksiyonu'} ${Math.abs(n)}°`;
 }
