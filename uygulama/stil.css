@@ -33,7 +33,7 @@ h1,h2,h3{font-family:var(--bas);font-weight:500;letter-spacing:-.04em;line-heigh
 #kutu{position:absolute;z-index:50;background:var(--bordo);color:var(--kar);padding:14px 17px 15px;width:330px;line-height:1.4;font-size:1rem}
 #kutu b{display:block;font-family:var(--bas);font-size:1.3rem;letter-spacing:-.03em;font-weight:600;line-height:1.1;margin-bottom:.3em}
 #kutu a{color:inherit;overflow-wrap:anywhere}
-#duyuru{position:fixed;left:50%;top:0;min-height:calc(var(--ust) - 6px);display:grid;align-items:center;max-width:46vw;transform:translateX(-50%);z-index:60;background:var(--bordo);color:var(--kar);padding:.7em 1.1em;font-weight:500}
+#duyuru{position:fixed;left:50%;bottom:92px;display:grid;align-items:center;max-width:46vw;transform:translateX(-50%);z-index:60;pointer-events:none;border-radius:5px;background:var(--bordo);color:var(--kar);padding:.7em 1.1em;font-weight:500}
 #duyuru:empty{display:none}
 .yok{color:var(--soluk)}
 .day{display:none;font:600 11.5px/1 var(--govde);letter-spacing:0;padding:3px 5px;margin-left:.4em;vertical-align:.15em;background:var(--gok);color:var(--bordo);white-space:nowrap}
@@ -505,3 +505,16 @@ body:has(#ana>.ek) .ust{background:var(--gok);border-bottom:1.5px solid var(--go
 .ek .vakalar b span:first-child{font-size:1.12rem}
 #dersnotu:focus,#dersnotu:focus-visible{outline:0}
 .ucbekle{position:absolute;inset:0;margin:0;display:grid;place-items:center;color:var(--bordo2);font-size:1rem;pointer-events:none}
+
+/* Menü iki renge binmez; kapalı bölüm soluk ama tıklanır: ilk boş soruya götürür */
+body:has(#ana>.iki) .ust{background:#fff;border-bottom:1px solid var(--cizgi)}
+.ust .kim a.kapali{color:var(--bordo2);opacity:.75}
+.gir input.isadi{width:100%;margin-top:6px;padding:.3em 0;outline:0;border-bottom:1.5px solid var(--cizgi2);font-weight:600}.gir input.isadi:focus{border-color:var(--bordo)}.gir input.isadi::placeholder{font-weight:400}
+.secildi{margin-top:.6em}
+/* Yapabildikleri: soru solda, yanıt sağda; on soru tek ekrana sığar */
+.gir[data-yeti]{display:grid;grid-template-columns:minmax(0,1fr) 21rem;column-gap:26px;padding:9px 0 10px 12px;align-items:center}
+.gir[data-yeti]>.et,.gir[data-yeti]>.ne{grid-column:1}.gir[data-yeti]>.ne{padding-left:30px}.gir[data-yeti] .isa{font-size:14px;line-height:1.35}
+.gir[data-yeti]>.secim{grid-column:2;grid-row:1/span 2;margin:0;flex-wrap:nowrap}.gir[data-yeti]>.secim button{padding:.3em .5em;min-height:36px;font-size:15px;line-height:1.15}
+.adimbas .hepsi{margin-top:8px}
+/* Kâğıtta düğme ve boş model sütunu yer tutmaz */
+@media print{.tedavi .dugme,.bulgular a,[data-is=dayanak],.tmodel,.tplan .atif{display:none!important}.tana{grid-template-columns:1fr 1fr!important}.karsila .secim,.eksikseans{display:none!important}.tplan section{break-inside:avoid}}

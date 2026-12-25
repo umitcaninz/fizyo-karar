@@ -1,6 +1,6 @@
 // Yapılışı sesli okur. Ses önceden üretildi (TurboTürk videolarındaki ses): her cümlenin bir dosyası var, ses/<özet>.m4a.
 // Bir bölümün tek cümlesinin bile dosyası yoksa o bölümü tarayıcının sesi okur, yarısı bir sesle yarısı öbürüyle okunmaz.
-import { cumleler, ozet } from './ses-metin.mjs?v=551014387e';
+import { cumleler, ozet } from './ses-metin.mjs?v=c148fc01ce';
 const YER = new URL('../ses/', import.meta.url).href;
 let simdiki = null, calan = null, dizin = null;
 const bekle = (ms) => new Promise((r) => setTimeout(r, ms));

@@ -1,5 +1,5 @@
 // Hasta kaydı ile ağaç arasındaki saf yardımcılar. Ekran bilmez, test edilir.
-import { durum, kararHasta, kosul } from './karar.js?v=551014387e';
+import { durum, kararHasta, kosul } from './karar.js?v=c148fc01ce';
 export const TARAF = { sag: 'Sağ', sol: 'Sol' };
 export const taraflar = (h) => (h.taraf === 'iki' ? ['sag', 'sol'] : [h.taraf || 'sag']);
 export const ikiYanli = (g) => g?.taraf === 'bakilan-bacak' || g?.taraf === true;
@@ -14,7 +14,12 @@ export function tarafYaz(v, h, x) { // "iki:sag": iki yan da yakınmalı, sağ d
   const g = tarafGirdi(v), [a, b] = x.split(':'); h.taraf = b || a; if (g) h.girdiler[g.id] = a;
 }
 // Formda sorulanlar: yanlı ölçümler, taraf sorusu ve koşulu tutmayanlar dışında
-export const formAlanlari = (v, h) => v.form.map((id) => v.girdiler.find((g) => g.id === id)).filter((g) => g && !ikiYanli(g) && g !== tarafGirdi(v) && (!g.sorKosul || kosulTutar(g.sorKosul, h, h.taraf || 'sag')));
+export function formAlanlari(v, h) {
+  const t = h.taraf || 'sag'; let istenen;
+  // Koşulu ölçülemeyen soru (ameliyatı bilinmeyen hastada hekim izni) yalnız ağaç onu isterse görünür; yoksa form kaydedilmez ve nedeni görünmezdi.
+  const ister = (g) => durum(h.girdiler[g.id]) !== 'bakilmadi' || (istenen ??= new Set(h.taraf ? kararHasta(v, h).taraflar.flatMap((x) => x.sorulacak || []) : [])).has(g.id);
+  return v.form.map((id) => v.girdiler.find((g) => g.id === id)).filter((g) => { if (!g || ikiYanli(g) || g === tarafGirdi(v)) return false; const s = sorulur(g, h, t); return s === true || (s === 'belirsiz' && ister(g)); });
+}
 export const yeniHasta = (konu, id, takma) => ({ id, takma, konu, surum: 1, taraf: null, guvenlik: {}, girdiler: {}, yetiler: {}, tanilar: [konu], ham: {}, seanslar: [] });
 
 // Sayı sınırını ve yuvarlamayı uygular. Dönen: { deger } ya da { hata }
@@ -31,8 +36,9 @@ export const bant = (g, x) => (typeof x === 'number' ? g.bantlar?.find((b) => x 
 export const deger = (g, x) => { const s = durum(x); return s === 'bakilmadi' ? 'boş' : s === 'yapamiyor' ? 'yapamıyor' : s !== 'deger' ? 'bilinmiyor' : g.tur === 'sayi' ? `${g.birim === 'yüzde' || g.birim === '%' ? '%' : ''}${x}${/^(MRC )?0-\d+$/.test(g.birim) ? '/' + g.birim.split('-')[1] : g.birim === 'derece' ? '°' : g.birim && !['puan', 'sayı', 'yüzde', '%'].includes(g.birim) ? ' ' + g.birim : ''}` : g.secenekAd?.[x] || String(x); };
 
 // Hangi yetinin hangi yanı sorulur: ağaçta yalnız hastanın yanı isteniyorsa öteki yan sorulmaz.
+const yanBellek = new WeakMap();
 export function yetiYanlari(v, h, id) {
-  const s = new Set(); JSON.stringify([v.kartlar, v.dugumler, v.girdiler, v.etkilesimler], (k, x) => { if (x?.yeti === id && x.taraf) s.add(x.taraf); return x; });
+  let b = yanBellek.get(v); if (!b) yanBellek.set(v, b = {}); let s = b[id]; if (!s) { s = b[id] = new Set(); JSON.stringify([v.kartlar, v.dugumler, v.girdiler, v.etkilesimler], (k, x) => { if (x?.yeti === id && x.taraf) s.add(x.taraf); return x; }); }
   if (!s.size) return null;
   return [...s].every((t) => t === 'hasta') ? taraflar(h) : ['sag', 'sol'];
 }
@@ -70,6 +76,11 @@ const olcumden = (v, h, sor, t) => {
   for (const x of v.turetilen || []) if ((x.alan === 'guvenlik' || (x.alan === 'yetiler' && !x.yalnizBosken)) && sor.includes(x.id)) JSON.stringify(x.satirlar, (k, y) => { if (y?.girdi) s.add(y.girdi); return y; });
   return [...s].filter((id) => { const q = v.girdiler.find((x) => x.id === id); return q && durum(oku(h, q, t)) === 'bakilmadi' && !(q.sorKosul && !kosulTutar(q.sorKosul, h, t)); });
 };
+// Formda yanıtlanması gereken sorular. Karara girmeyen not sorusu, ötekiler dolduktan sonra ağaç yine de isterse zorunlu olur (belde boy kısalması).
+export function formZorunlu(v, h) {
+  const l = formAlanlari(v, h), z = l.filter((g) => !g.yalnizNot); if (!h.taraf || z.length === l.length || z.some((g) => durum(h.girdiler[g.id]) === 'bakilmadi')) return z;
+  const s = new Set(kararHasta(v, h).taraflar.flatMap((x) => x.sorulacak || [])); return l.filter((g) => !g.yalnizNot || s.has(g.id));
+}
 // Sırada ne var? { ekran: 'form'|'guvenlik'|'muayene'|'tedavi', adim, taraf, yetiler, girdiler, r }
 export function sirada(v, h) {
   const g = (id) => v.girdiler.find((x) => x.id === id), dolu = (id) => durum(h.girdiler[id]) !== 'bakilmadi';
@@ -108,16 +119,20 @@ export function tuhafSayi(h, yil = new Date().getFullYear()) {
   return l;
 }
 // Yeni seans: güvenlik ve son işin ölçümleri boşalır, eski sayı yeni ölçümmüş gibi karşılaştırılmaz.
+// O gün hiç ölçülmemiş (ya da ölçülememiş) olan yeniden sorulmaz: karşılaştıracak değeri yok.
 // Aynı adımdaki eşlik eden sorular da (ağrı yüzünden erken mi durdu) boşalır: eski yanıt seçili gelmez, yeniden sorulur.
 export function yeniSeans(v, hesap, h) {
-  const k = v.kartlar[h.seanslar.at(-1)?.kart], id = (k?.yenidenOlc || []).map((q) => q.girdi).filter((x) => v.adimlar.some((a) => a.girdiler.includes(x)) && !v.girdiler.find((g) => g.id === x)?.yalnizNot);
+  const son = h.seanslar.at(-1), k = v.kartlar[son?.kart], olculmus = (x) => [son.olcumler?.[x], h.girdiler[x]].some((d) => (nesne(d) ? [d.sag, d.sol] : [d]).some((y) => ['deger', 'yapamiyor'].includes(durum(y)))), id = (k?.yenidenOlc || []).map((q) => q.girdi).filter((x) => olculmus(x) && v.adimlar.some((a) => a.girdiler.includes(x)) && !v.girdiler.find((g) => g.id === x)?.yalnizNot);
   const g = (x) => v.girdiler.find((q) => q.id === x), adim = v.adimlar.filter((a) => id.some((x) => v.adimlar.find((y) => y.girdiler.includes(x)) === a)), eslik = [...new Set(adim.flatMap((a) => a.girdiler))].filter((x) => !id.includes(x) && g(x) && !v.form.includes(x) && !g(x).ekDurum && x !== tarafGirdi(v)?.id && h.girdiler[x] !== undefined), turetilen = new Set(Object.values(h.turetti || {}).flat());
   for (const q of hesap?.HAM || []) if (adim.some((a) => a.id === q.adim)) delete h.ham[q.id];
   for (const x of [...id, ...eslik]) { delete h.girdiler[x]; delete h.yaklasik?.[x]; }
   h.guvenlik = {}; h.beklerkenAtla = []; delete h.gecilen; h.yineleOlc = [...id, ...eslik.filter((x) => !g(x).yalnizNot && !turetilen.has(x))]; h.yeniSeans = true; hamHesapla(v, hesap, h);
 }
 // Koşullu soru: koşulu tutmuyorsa ekranda sorulmaz.
-export function kosulTutar(k, h, t) {
+const kosulSonuc = (k, h, t) => {
   const y = {}; for (const [id, d] of Object.entries(h.girdiler)) y[id] = nesne(d) ? d[t] : d;
-  return kosul(k, { girdiler: y, yetiler: h.yetiler, guvenlik: h.guvenlik, hastaTaraf: t, tanilar: h.tanilar }) === true;
-}
+  return kosul(k, { girdiler: y, yetiler: h.yetiler, guvenlik: h.guvenlik, hastaTaraf: t, tanilar: h.tanilar });
+};
+export const kosulTutar = (k, h, t) => kosulSonuc(k, h, t) === true;
+// true: sorulur. 'belirsiz': koşulun baktığı bulgu ölçülemedi, soru yalnız ağaç isterse sorulur. false: bu hastada sorulmaz.
+export function sorulur(g, h, t) { if (!g.sorKosul) return true; const r = kosulSonuc(g.sorKosul, h, t); return r === true || (r !== false && !r.bakilmadi.length && 'belirsiz'); }

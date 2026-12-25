@@ -1,8 +1,8 @@
 // 3B modelin oynattığı hareketler. Poz harfleri js/iskelet.js başında.
 // Tedavi hareketleri yönü gösterir, açı hedefi ya da doz değildir. Fizyoterapist onayı bekler.
-import EK from './konu-ek.mjs?v=551014387e';
-import KARTLAR from './hareket-kart.js?v=551014387e';
-import { AYAK_YERI, TARAFLI } from './iskelet.js?v=551014387e';
+import EK from './konu-ek.mjs?v=c148fc01ce';
+import KARTLAR from './hareket-kart.js?v=c148fc01ce';
+import { AYAK_YERI, TARAFLI } from './iskelet.js?v=c148fc01ce';
 const OTUR = { b: 10, d: 90, k: 90 }, AYAKTA = { b: 0, d: 0, k: 0 };
 export const YURUYUS = [{ k: 28, d: 3, b: 0 }, { k: 22, d: 14, b: -6 }, { k: 8, d: 6, b: 5 }, { k: -10, d: 5, b: 11 }, { k: -4, d: 34, b: -14 }, { k: 20, d: 58, b: -4 }, { k: 30, d: 28, b: 0 }];
 const ikiB = (p) => ({ ...p, ...Object.fromEntries(Object.entries(p).map(([a, x]) => [a + '2', x])) });
