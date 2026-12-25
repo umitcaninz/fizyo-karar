@@ -1,17 +1,17 @@
-import { durum, kararHasta, hastaYap, metinSuz } from '../js/karar.js?v=cf6b0bc5bb';
-import { ILETISIM, ILETISIM_NOT, TEDAVI, gozlem, gozlemGoster, iletisimDurum, iletisimSorulur, iletisimYaz, komutGirdisi, muayeneNot } from '../js/iletisim.js?v=cf6b0bc5bb';
-import { TARAF, taraflar, ikiYanli, nesne, oku, yaz, yeniHasta, sayiOku, bant, deger, yetiYanlari, hamHesapla, sirada, kosulTutar, sorulur, teyit, celiskiSorusu, formZorunlu, tutan, bayrakIsleri, tarafGirdi, tarafYaz, formAlanlari, hesaplananlar, celiski, tuhafSayi, yeniSeans, terslikler } from '../js/hasta.js?v=cf6b0bc5bb';
-import { YETI, KAS, EKIPMAN, BOLGE, SONUCLAR, SOZLUK, ESANLAM } from '../kaynak/ortak.mjs?v=cf6b0bc5bb';
-import { Sahne, modeldeVar } from '../js/uc.js?v=cf6b0bc5bb';
-import * as depo from '../js/depo.js?v=cf6b0bc5bb';
-import { anlat, sorular, adi, ilkPlan, vakaListesi, kartMetinleri, yetiBaslik } from '../js/pratik.js?v=cf6b0bc5bb';
-import { bulguAd, bulguDeger, gerekceler } from '../js/gerekce.js?v=cf6b0bc5bb'; import { BOLGE_GORUNUM, adimBolge, vakaAdimlari } from '../js/vaka-sahne.js?v=cf6b0bc5bb';
-import { latince, latinceYap, EK_SOZLUK, isaretle, basIsaretle, kacis as e } from '../js/terim.mjs?v=cf6b0bc5bb'; import { kartAdla } from '../js/kart-ad.mjs?v=cf6b0bc5bb';
-import { seslendir } from '../js/ses.js?v=cf6b0bc5bb'; import { RESIM } from '../js/figur.js?v=cf6b0bc5bb'; import KONU_EK from '../js/konu-ek.mjs?v=cf6b0bc5bb';
-import { tedaviHareketi, muayeneHareketi, adimHareketi, adimOynar, eklemYazi, oynar, sahneTam } from '../js/hareket.js?v=cf6b0bc5bb';
-import { notYap, sema } from '../js/not.js?v=cf6b0bc5bb';
-import { LISTE, notOku } from '../kaynak/notlar.mjs?v=cf6b0bc5bb';
-import { sahneBul } from '../js/aci-sec.js?v=cf6b0bc5bb'; // açıyı ekrandan sürükleyerek seçme
+import { durum, kararHasta, hastaYap, metinSuz } from '../js/karar.js?v=f3c2591a0a';
+import { ILETISIM, ILETISIM_NOT, TEDAVI, gozlem, gozlemGoster, iletisimDurum, iletisimSorulur, iletisimYaz, komutGirdisi, muayeneNot } from '../js/iletisim.js?v=f3c2591a0a';
+import { TARAF, taraflar, ikiYanli, nesne, oku, yaz, yeniHasta, sayiOku, bant, deger, yetiYanlari, hamHesapla, sirada, kosulTutar, sorulur, teyit, celiskiSorusu, formZorunlu, tutan, bayrakIsleri, tarafGirdi, tarafYaz, formAlanlari, hesaplananlar, celiski, tuhafSayi, yeniSeans, terslikler } from '../js/hasta.js?v=f3c2591a0a';
+import { YETI, KAS, EKIPMAN, BOLGE, SONUCLAR, SOZLUK, ESANLAM } from '../kaynak/ortak.mjs?v=f3c2591a0a';
+import { Sahne, modeldeVar } from '../js/uc.js?v=f3c2591a0a';
+import * as depo from '../js/depo.js?v=f3c2591a0a';
+import { anlat, sorular, adi, ilkPlan, vakaListesi, kartMetinleri, yetiBaslik } from '../js/pratik.js?v=f3c2591a0a';
+import { bulguAd, bulguDeger, gerekceler } from '../js/gerekce.js?v=f3c2591a0a'; import { BOLGE_GORUNUM, adimBolge, vakaAdimlari } from '../js/vaka-sahne.js?v=f3c2591a0a';
+import { latince, latinceYap, EK_SOZLUK, isaretle, basIsaretle, kacis as e } from '../js/terim.mjs?v=f3c2591a0a'; import { kartAdla } from '../js/kart-ad.mjs?v=f3c2591a0a';
+import { seslendir } from '../js/ses.js?v=f3c2591a0a'; import { RESIM } from '../js/figur.js?v=f3c2591a0a'; import KONU_EK from '../js/konu-ek.mjs?v=f3c2591a0a';
+import { tedaviHareketi, muayeneHareketi, adimHareketi, adimOynar, eklemYazi, oynar, sahneTam } from '../js/hareket.js?v=f3c2591a0a';
+import { notYap, sema } from '../js/not.js?v=f3c2591a0a';
+import { LISTE, notOku } from '../kaynak/notlar.mjs?v=f3c2591a0a';
+import { sahneBul } from '../js/aci-sec.js?v=f3c2591a0a'; // açıyı ekrandan sürükleyerek seçme
 
 const $ = (s, k = document) => k.querySelector(s), $$ = (s, k = document) => [...k.querySelectorAll(s)], ana = $('#ana');
 // [ad, giriş grubu, hasta bul: kim (ikisi: çocukta da yetişkinde de), hasta bul: nerede]
@@ -168,7 +168,7 @@ const bulguListe = (v) => { const l = v.adimlar.map((a) => [a, adimBulgu(v, a)])
 const bulguKesit = (v) => { const l = bulguListe(v); return l ? `<section class="girilen"><h2>Girdiğin bulgular</h2>${l}</section>` : ''; };
 // Aralık olarak seçilen ölçüm sayı gibi yazılmaz: "Sarı bant (1-9°)"
 const yaklasik = (h, id, t) => !!h.yaklasik?.[id]?.[t], birimKisa = (g) => (g.birim === 'derece' ? '°' : !g.birim || /puan|sayı|0-\d+$/.test(g.birim) ? '' : ' ' + g.birim);
-const aralikAd = (g, s) => `${s.enaz === g.enaz && s.encok === 0 && /eksigi|kaybi/.test(g.id) ? `0${birimKisa(g)}` : s.enaz === g.enaz ? `${s.encok}${birimKisa(g)} ve altı` : s.encok === g.encok ? `${s.enaz}${birimKisa(g)} ve üstü` : s.enaz === s.encok ? `${s.enaz}${birimKisa(g)}` : `${s.enaz} ile ${s.encok}${birimKisa(g)}`}`;
+const aralikAd = (g, s) => `${(s.enaz === g.enaz && s.encok === 0 && /eksigi|kaybi/.test(g.id)) || s.enaz === s.encok ? `${s.encok}${birimKisa(g)}` : s.enaz === g.enaz ? `${s.encok}${birimKisa(g)} ve altı` : s.encok === g.encok ? `${s.enaz}${birimKisa(g)} ve üstü` : `${s.enaz} ile ${s.encok}${birimKisa(g)}`}`;
 // Hastanın seçtiği işin adı puanla birlikte saklanır; ikinci seansta aynı iş yeniden puanlanır.
 const IS_ADI = { 'psfs-1': '1. iş', 'psfs-2': '2. iş', 'psfs-3': '3. iş', 'boyun.girdi.secilmis-is': 'İşin adı' };
 const isEki = (h, g) => { if (!/\.secilmis-is$/.test(g.id) || !h.isAdlari) return ''; const p = ['psfs-1', 'psfs-2', 'psfs-3'].filter((k) => typeof h.ham?.[k] === 'number').sort((a, b) => h.ham[a] - h.ham[b])[0], ad = (h.isAdlari[g.id] || h.isAdlari[p] || '').trim(); return ad ? ` (${ad})` : ''; };
@@ -374,7 +374,7 @@ function girdiHTML(g, x, isaret) {
   const s = durum(x), dg = s === 'deger', b = bant(g, x), ad = `<div class="et" id="l-${g.id}">${mBas(g.ad)}</div>${isaret ? `<div class="isa">${e(isaret)}</div>` : ''}`;
   const olmaz = g.ham || g.yalnizNot ? '' : olmazHTML(g, x);
   const ar = g.ham ? null : araliklar(g), rs = RESIM[g.id], secili = ar && dg && ikiYanli(g) !== undefined && yaklasik(D.h, g.id, ikiYanli(g) ? D.taraf : 'tek');
-  const arHTML = ar ? `<p class="isa arb${g.yalnizAralik ? '' : ' olcmedi'}">${g.yalnizAralik ? 'Gördüğünü seç' : 'Açıyı ölçmediysen gördüğünü seç'}</p><div class="kartlar${rs ? '' : ' duz'}">${ar.map((q, i) => `<button type="button" data-aralik="${i}" aria-pressed="${!!(dg && x >= q.enaz && x <= q.encok)}">${rs ? kartResmi(rs[i]) : ''}<b>${e(q.ad)}</b><small>${e(aralikAd(g, q))}</small></button>`).join('')}</div>` : '';
+  const arHTML = ar ? `<p class="isa arb${g.yalnizAralik ? '' : ' olcmedi'}">${g.yalnizAralik ? 'Gördüğünü seç' : g.birim === 'derece' ? 'Açıyı ölçmediysen gördüğünü seç' : 'Sayıyı bilmiyorsan aralığı seç'}</p><div class="kartlar${rs ? '' : ' duz'}">${ar.map((q, i) => `<button type="button" data-aralik="${i}" aria-pressed="${!!(dg && x >= q.enaz && x <= q.encok)}">${rs ? kartResmi(rs[i]) : ''}<b>${e(q.ad)}</b><small>${e(aralikAd(g, q))}</small></button>`).join('')}</div>` : '';
   const resimli = rs && !Array.isArray(rs) && g.secenekler ? `<div class="kartlar">${g.secenekler.map((q) => `<button type="button" data-deger="${e(q)}" aria-pressed="${x === q}">${rs[q] ? kartResmi(rs[q]) : ''}<b>${e(g.secenekAd?.[q] || q)}</b></button>`).join('')}</div>` : '';
   const ic = resimli || (g.yalnizAralik ? arHTML : '') || (g.puanlar ? `<div class="puan" role="group" aria-labelledby="l-${g.id}">${g.puanlar.map(([a, n], i) => `<button type="button" data-sayi="${g.enaz + i}" aria-pressed="${dg && x === g.enaz + i}"><i>${g.enaz + i}</i><span><b>${m(a)}</b><small>${e(n)}</small></span></button>`).join('')}</div>`
     : g.tur === 'sayi' ? `<div class="adet"><button type="button" data-ad="-1" aria-label="Azalt">−</button><div><input type="number" step="any" inputmode="decimal" min="${g.enaz}" max="${g.encok}" aria-labelledby="l-${g.id}" value="${dg ? x : ''}"><span>${e(g.birim === 'puan' ? '' : g.birim || '')}</span></div><button type="button" data-ad="1" aria-label="Artır">+</button></div>${ar ? arHTML : g.bantlar ? `<div class="bant">${g.bantlar.map((q) => `<i class="b${q.renk || ''}${q === b ? ' var' : ''}"></i>`).join('')}</div><p class="bantad">${e(b?.ad || '')}</p>` : ''}<p class="hata" hidden></p>`

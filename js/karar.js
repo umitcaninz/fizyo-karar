@@ -1,7 +1,7 @@
 // Karar motoru, ağaç biçimi 2. Kurallar docs/DEVIR.md bölüm 5-10. Eski motor (js/motor.js) ayrıdır.
 // Tarayıcıda ve node'da aynı dosya çalışır; dosya okumaz, saat okumaz.
 
-import EK from './konu-ek.mjs?v=cf6b0bc5bb';
+import EK from './konu-ek.mjs?v=f3c2591a0a';
 const SINIF = ['acil', 'bugun', 'beklet', 'bildir'];
 const SONUC = { acil: 'ortak.sonuc.acil', bugun: 'ortak.sonuc.bugun-hekim', beklet: 'ortak.sonuc.beklet' };
 const EKSIK = 'ortak.sonuc.eksik-bulgu', EKIP = 'ortak.sonuc.ekip-karar';

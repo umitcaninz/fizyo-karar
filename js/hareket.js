@@ -1,8 +1,8 @@
 // 3B modelin oynattığı hareketler. Poz harfleri js/iskelet.js başında.
 // Tedavi hareketleri yönü gösterir, açı hedefi ya da doz değildir. Fizyoterapist onayı bekler.
-import EK from './konu-ek.mjs?v=cf6b0bc5bb';
-import KARTLAR from './hareket-kart.js?v=cf6b0bc5bb';
-import { AYAK_YERI, TARAFLI } from './iskelet.js?v=cf6b0bc5bb';
+import EK from './konu-ek.mjs?v=f3c2591a0a';
+import KARTLAR from './hareket-kart.js?v=f3c2591a0a';
+import { AYAK_YERI, TARAFLI } from './iskelet.js?v=f3c2591a0a';
 const OTUR = { b: 10, d: 90, k: 90 }, AYAKTA = { b: 0, d: 0, k: 0 };
 export const YURUYUS = [{ k: 28, d: 3, b: 0 }, { k: 22, d: 14, b: -6 }, { k: 8, d: 6, b: 5 }, { k: -10, d: 5, b: 11 }, { k: -4, d: 34, b: -14 }, { k: 20, d: 58, b: -4 }, { k: 30, d: 28, b: 0 }];
 const ikiB = (p) => ({ ...p, ...Object.fromEntries(Object.entries(p).map(([a, x]) => [a + '2', x])) });
@@ -78,6 +78,7 @@ Object.assign(HAZIR, {
   basinc: otur('Kollarla yükselip basınç kaldırma', iki({ om: -25, di: 70 }), { ...iki({ om: -5, di: 5, k: 75 }), gf: 12 }, { yon: 'yan', vurgu: ['omuz', 'dirsek'] }),
   transfer: { ad: 'Öne eğilip yan transfer', poz: [{ ...OT }, { ...iki({ k: 75, d: 90 }), gf: 40, ...iki({ om: 30 }) }], yon: 'yan', koltuk: 1, yakin: 'tum', vurgu: ['kalca'] },
   tekAyak: ayak('Tek ayak üstünde denge', { gy: 0 }, { k2: 45, d2: 85, oa: 20, oa2: 20 }, { yon: 'capraz', yakin: 'tum', zemin: 1, vurgu: ['ayak'] }),
+  tekAyakKalca: ayak('Tek ayakta pelvis kontrolü', { gy: 0 }, { k2: 45, d2: 85, oa: 20, oa2: 20 }, { yon: 'arka', yakin: 'tum', zemin: 1, vurgu: ['kalca'], vurguTek: 1 }),
   agirlik: ayak('Ayakta ağırlık aktarma', { gy: -6, y: 6, y2: -2 }, { gy: 6, y: -2, y2: 6 }, { yon: 'on', yakin: 'tum', zemin: 1 }),
   tandem: ayak('Tandem duruş', { k: 14, d: 4, y: -5 }, { k: 14, d: 4, y: -5, oa: 12, oa2: 12 }, { yon: 'capraz', yakin: 'tum', zemin: 1, sabit: 1 }),
   bakisSabit: otur('Bakış sabitleme: göz hedefte, baş döner (VOR x1)', { bd: -25, om: 75, om2: 0 }, { bd: 25, om: 75 }, { yakin: 'ust', vurgu: ['boyun'] }),
@@ -405,6 +406,7 @@ const POZ = {
   'ayak-bilegi.ayak-bakisi': DF, 'ayak-bilegi.thompson': PF, 'ayak-bilegi.topuk-yukseltme': PF,
   'bel.bacak-kuvveti': [{ b: -20, d: 90, k: 90 }, { b: 18, d: 40, k: 90 }], 'cp.distoni': [{ d: 10 }, { d: 70, k: 45 }], 'cp.komut': [{ b: -20, d: 90, k: 90 }, { b: 18, d: 90, k: 90 }],
   'diz-kireclenme.agri-yeri': [{}, { b: 10, d: 35, k: 30 }], 'diz-protezi.ayak-kaldirma': DF, 'meniskus.guc': DIZ_IT, 'omurilik.aciklik': [{}, { b: 12, d: 85, k: 65 }],
+  'bel.kalca-ic-donme': [{ d: 90, kd: 0 }, { d: 90, kd: -35 }], 'diz-kireclenme.kalca': [{ d: 90, k: 90, kd: 0 }, { d: 90, k: 90, kd: -30 }], 'cp.uyluk-ayak': [{ d: 90, ti: -15 }, { d: 90, ti: 20 }],
   'on-capraz.uyari': DF, 'on-capraz.kuvvet': DIZ_IT, 'topuk.sinir': DF, 'topuk.thompson': PF, 'topuk.yakalama': DF,
 };
 // Sahnede yürüme çizilse de adımda yapılan iş soru sormaktır.

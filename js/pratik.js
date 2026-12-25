@@ -1,12 +1,12 @@
 // Vaka pratiği: kurgu hastayı anlatır, "ne yapardın" ve "böyle olsaydı ne yapardın" sorularını ağacın kendisinden üretir.
 // Hiçbir yanıt elle yazılmaz: hastada tek şey değiştirilir, doğru yanıt karar motorundan okunur.
 // Tek istisna iletişim sorusu (js/iletisim.js): orada tedavi değişmez, öğretme ve ağrı izleme yolu sorulur.
-import { durum, hastaYap, kapi, kararHasta, kosul, metinSuz } from './karar.js?v=cf6b0bc5bb';
-import { BOLGE, EKIPMAN, KAS, YETI } from '../kaynak/ortak.mjs?v=cf6b0bc5bb';
-import { celiski, deger, hesaplananlar, nesne, tarafGirdi } from './hasta.js?v=cf6b0bc5bb';
-import { klinikDoz, planSatiri } from './klinik-plan.mjs?v=cf6b0bc5bb';
-import { iletisimSorulur, iletisimSorusu } from './iletisim.js?v=cf6b0bc5bb';
-import KONU_EK from './konu-ek.mjs?v=cf6b0bc5bb';
+import { durum, hastaYap, kapi, kararHasta, kosul, metinSuz } from './karar.js?v=f3c2591a0a';
+import { BOLGE, EKIPMAN, KAS, YETI } from '../kaynak/ortak.mjs?v=f3c2591a0a';
+import { celiski, deger, hesaplananlar, nesne, tarafGirdi } from './hasta.js?v=f3c2591a0a';
+import { klinikDoz, planSatiri } from './klinik-plan.mjs?v=f3c2591a0a';
+import { iletisimSorulur, iletisimSorusu } from './iletisim.js?v=f3c2591a0a';
+import KONU_EK from './konu-ek.mjs?v=f3c2591a0a';
 const EKSIK = 'ortak.sonuc.eksik-bulgu';
 export const acan = (v, r) => { // Kararı açan son satırın bulguları
   const l = [], al = (x) => { for (const id of girdileri(x)) if (!/yonlendirme$/.test(id) && !l.includes(id)) l.push(id); };

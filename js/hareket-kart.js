@@ -264,7 +264,8 @@ const K = {
 };
 // Bacak sahnesinde kendi hareketi olmayan muayene adımları (hareket: 'konu.adım ...').
 const BACAK = {
-  tekAyak: 'ayak-bilegi.tek-ayak diz-kireclenme.legen diz-protezi.denge kirik-sonrasi.tek-ayak on-capraz.denge',
+  tekAyakKalca: 'diz-kireclenme.legen',
+  tekAyak: 'ayak-bilegi.tek-ayak diz-protezi.denge kirik-sonrasi.tek-ayak on-capraz.denge',
   yuru: 'ayak-bilegi.yuk dusme.dort-metre ms.duzey omurilik.yurume topuk.bant-yaniti',
   sicra: 'ayak-bilegi.sicrama meniskus.sicrama on-capraz.sicrama',
   kalk: 'diz-kireclenme.kalk-yuru kirik-sonrasi.cas', kalkCapraz: 'dusme.bes-kalk parkinson.bes-kalkma',

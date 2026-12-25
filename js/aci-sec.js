@@ -1,8 +1,8 @@
 // Ekrandan açı seçme: açı sorulan her yerde uzuv 3B modelin üstünde tutulup çevrilir, değer kutuya yazılır.
 // Kadran modelin kendisinden üretilir: enaz..encok her derece için poz hesaplanır, uzvun ucu ekrana izdüşürülür.
 // İşaretler js/iskelet.js geometrisinden ölçülerek seçildi (x öne, y yukarı, z sağa). Yönler anatomiktir (test/aci-model.test.js).
-import { EKLEM } from './iskelet.js?v=cf6b0bc5bb';
-import { eklemYazi } from './hareket.js?v=cf6b0bc5bb';
+import { EKLEM } from './iskelet.js?v=f3c2591a0a';
+import { eklemYazi } from './hareket.js?v=f3c2591a0a';
 
 const FARK = (sahne, sifir, arti, eksi = '') => ({ sahne, sifir, arti, eksi, fark: true });
 
@@ -69,20 +69,21 @@ export const ESLEME = [
   [/^tam-karsi/, 'parmakToplam', 'karsi'],
   [/^tam-hasta/, 'parmakToplam'],
   // boyun, gövde, omurga
-  [/donme-agrili-yan|frt-kucuk-yan/, 'boyunDon'],
-  [/^frt-sag/, 'boyunDon', 'sag'],
-  [/^frt-sol/, 'boyunDon', 'sol'],
-  [/^rot-kisa/, 'boyunDon'],
-  [/^rot-karsi/, 'boyunDon', 'karsi'],
-  [/^lat-kisa/, 'boyunEg'],
-  [/^lat-karsi/, 'boyunEg', 'karsi'],
+  [/donme-agrili-yan/, 'boyunDon'],
+  [/frt-kucuk-yan/, 'boyunDonBuk'],
+  [/^frt-sag/, 'boyunDonBuk', 'sag'],
+  [/^frt-sol/, 'boyunDonBuk', 'sol'],
+  [/^rot-kisa/, 'boyunDonYat'],
+  [/^rot-karsi/, 'boyunDonYat', 'karsi'],
+  [/^lat-kisa/, 'boyunEgYat'],
+  [/^lat-karsi/, 'boyunEgYat', 'karsi'],
   [/one-egilme/, 'govde'],
   [/girdi\.atr/, 'atr'],
 ];
 
 // ---------- model karşılıkları: poz(değer, yön), görünüm, uzvun ucu, ekleminin merkezi, ipucu ----------
 const { ayak, diz, kalca, omuz, dirsek, bilek, parmak, pif, dif, boyun, bel } = EKLEM;
-const AYAK = [235, -70, 74], EL = [150, 640, 265], YAN = { yon: 'yan' }, YAT = { yon: 'yan', yat: true }, ON = { yon: 'on' }, YUZ = { yon: 'yan', yuz: true }, UST = { yat: true, yon: 'yan', don: -1.15, egim: 0.45 }; // UST: sırtüstü, baş ucundan bakış
+const AYAK = [235, -70, 74], EL = [150, 640, 265], YAN = { yon: 'yan' }, YAT = { yon: 'yan', yat: true }, ON = { yon: 'on' }, YUZ = { yon: 'yan', yuz: true }, UST = { yat: true, yon: 'yan', don: -1.15, egim: 0.45 }, UST_BOYUN = { yat: true, yon: 'yan', don: -0.7, egim: 0.75 }; // UST: sırtüstü, baş ucundan bakış. UST_BOYUN: baş ucundan çapraz, tutamak burnun önünde
 const UC = [180, 655, 268]; // parmak ucu
 const m = (poz, goru, yakin, uc, kok, ipucu, ek = {}) => ({ poz, goru: { ...goru, yakin }, uc, kok, ipucu, ...ek });
 // Adams testi: kollar aşağı sarkar, avuçlar orta hatta birleşik. a: göğüs kafesinin o yandaki yükselmesi (derece). Gövde dönünce eller ortada kalsın diye iki kol ayrı düzeltilir.
@@ -97,7 +98,7 @@ export const MODEL = {
   kalcaEksik: m((v) => ({ k: v, k2: 80, d2: 80 }), { ...YUZ, yatakAlt: 790 }, 'bacak', diz, kalca, 'Uyluğu tutup getir'),
   bacakKaldir: m((v) => ({ k: v }), YAT, 'bacak', ayak, kalca, 'Bacağı tutup kaldır'),
   bacakIndir: m((v) => ({ k: v, k2: v }), YAT, 'bacak', ayak, kalca, 'Bacakları tutup indir'),
-  kalcaYana: m((v) => ({ y: v }), ON, 'bacak', ayak, kalca, 'Bacağı tutup yana aç'),
+  kalcaYana: m((v) => ({ y: v }), { ...YAT, yon: 'on' }, 'bacak', ayak, kalca, 'Bacağı tutup yana aç'),
   dirsek: m((v) => ({ di: v }), YAN, 'kol', bilek, dirsek, 'Ön kolu tutup bük'),
   omuzYana: m((v) => ({ oa: v }), ON, 'ust', bilek, omuz, 'Kolu tutup yana kaldır'),
   omuzYanaYat: m((v) => ({ oa: v }), { ...YAT, yon: 'on' }, 'ust', bilek, omuz, 'Kolu tutup yana aç'),
@@ -120,6 +121,10 @@ export const MODEL = {
   parmakAc: m((v) => ({ di: 90, on: 180, pa: -v }), YAN, 'el', EL, parmak, 'Parmakları tutup kaldır'),
   boyunDon: m((v, y) => ({ bd: v * y }), { yon: 'on', egim: 0.55 }, 'boyun', [200, 1540, 0], [0, 1540, 0], 'Başı tutup çevir', { eksen: true }),
   boyunEg: m((v, y) => ({ by: v * y }), ON, 'boyun', [40, 1660, 0], boyun, 'Başı tutup eğ', { eksen: true }),
+  // Sırtüstü ölçülenler: dönme baş ucundan, eğme yukarıdan görünür. Buk: fleksiyon-rotasyon testi, boyun tam bükülü.
+  boyunDonBuk: m((v, y) => ({ bf: 45, bd: v * y }), UST_BOYUN, 'boyun', [320, 1540, 0], [0, 1540, 0], 'Başı tutup çevir', { eksen: true }),
+  boyunDonYat: m((v, y) => ({ bd: v * y }), UST_BOYUN, 'boyun', [320, 1540, 0], [0, 1540, 0], 'Başı tutup çevir', { eksen: true }),
+  boyunEgYat: m((v, y) => ({ by: v * y }), { ...ON, yat: true }, 'boyun', [40, 1660, 0], boyun, 'Başı tutup eğ', { eksen: true }),
   uylukAyak: m((v) => ({ d: 90, ti: v }), { ...YUZ, yon: 'arka' }, 'bacak', AYAK, ayak, 'Ayak ucunu tutup çevir'),
   atr: m((v, y) => ({ gf: 85, bf: 20, ...adamsKol(v * y), ...ikinci(adamsKol(-v * y)), gd: v * y }), { yon: 'on', egim: 0.35 }, 'ust', [0, 1250, 165], [0, 1250, 0], 'Sırtın yükselen yanını tutup kaldır', { eksen: true, ayna: true, buyut: 1.7 }),
   govde: m((v) => ({ gf: v }), YAN, 'tum', [95, 1640, 0], bel, 'Gövdeyi tutup öne eğ', { eksen: true }),
@@ -134,7 +139,7 @@ export function sahneBul(id, taraf = 'sag', yonu) {
 }
 // 'Hareketi oynat': kutuda değer varsa hareket ölçülen açıda biter. Eksik ölçülen eklem önce bükülür, sonra kaldığı yere açılır (sayı: ne kadar bükükten başlar).
 const ACILAN = { dizEksik: 45, kalcaEksik: 35, dirsek: 70, mkfLag: 50, bacakIndir: 60 }, KAYIP = /kayip/;
-const TERS = { omuzDis: 40, omuzIc: 40, omuzDisAcik: 40, omuzDisAcik45: 40, bilekGeri: 40, bilekBuk: 40, onkolSup: 40, onkolPro: 40, boyunDon: 40, boyunEg: 20, kalcaIcYuzustu: 25, kalcaIcSirtustu: 25, uylukAyak: 20 }; // ölçüm sıfıra yakınsa öteki yönden başlar
+const TERS = { omuzDis: 40, omuzIc: 40, omuzDisAcik: 40, omuzDisAcik45: 40, bilekGeri: 40, bilekBuk: 40, onkolSup: 40, onkolPro: 40, boyunDon: 40, boyunDonBuk: 40, boyunDonYat: 40, boyunEg: 20, boyunEgYat: 20, kalcaIcYuzustu: 25, kalcaIcSirtustu: 25, uylukAyak: 20 }; // ölçüm sıfıra yakınsa öteki yönden başlar
 const ORNEK = { dizEksik: 5, kalcaEksik: 5, dirsek: 5, mkfLag: 5, parmakAc: 15 };
 // Derece yazısı: [pozdaki harf, yazı]. Burada yoksa js/hareket.js eklemYazi.
 const ONKOL = ['on', (x) => `${x > 90 ? 'Pronasyon' : 'Supinasyon'} ${Math.round(Math.abs(90 - x))}°`], IC_KALCA = ['kd', (x) => `Kalça ${x > 0 ? 'dış' : 'iç'} rotasyonu ${Math.round(Math.abs(x))}°`];
