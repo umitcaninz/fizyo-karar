@@ -1,5 +1,5 @@
 // Hasta kaydı ile ağaç arasındaki saf yardımcılar. Ekran bilmez, test edilir.
-import { durum, kararHasta, kosul } from './karar.js?v=f3c2591a0a';
+import { durum, kararHasta, kosul } from './karar.js?v=7bbdb675c3';
 export const TARAF = { sag: 'Sağ', sol: 'Sol' };
 export const taraflar = (h) => (h.taraf === 'iki' ? ['sag', 'sol'] : [h.taraf || 'sag']);
 export const ikiYanli = (g) => g?.taraf === 'bakilan-bacak' || g?.taraf === true;

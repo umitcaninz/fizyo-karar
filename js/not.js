@@ -1,5 +1,5 @@
 // Ders notu: elle yazılan bölümler + ağacı olan konularda ağaçtan üretilen değerlendirme, güvenlik ve tedavi. Ekran bilmez, test edilir.
-import { latince } from './terim.mjs?v=f3c2591a0a';
+import { latince } from './terim.mjs?v=7bbdb675c3';
 const kisalt = (s) => String(s).replace(/ var mı\?.*$/, '').replace(/( m[ıiuü])?\?.*$/, '').trim();
 // "Metin [id1,id2]" -> { t: 'Metin', k: ['id1', 'id2'] }
 export const ayir = (s) => { const k = [], t = String(s).replace(/\s*\[([a-z0-9][a-z0-9,. -]*)\]/gi, (x, l) => { k.push(...l.split(',').map((y) => y.trim())); return ''; }); return { t: t.trim(), k: [...new Set(k)] }; };
