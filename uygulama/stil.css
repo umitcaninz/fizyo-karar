@@ -535,3 +535,23 @@ body:has(#ana>.iki) .ust{background:#fff;border-bottom:1px solid var(--cizgi)}
 /* Kâğıtta düğme ve boş model sütunu yer tutmaz */
 @media print{.tedavi .dugme,.bulgular a,[data-is=dayanak],.tmodel,.tplan .atif{display:none!important}.tana{grid-template-columns:1fr 1fr!important}.karsila .secim,.eksikseans{display:none!important}.tplan section{break-inside:avoid}}
 .giris .liste ul+h2{margin-top:1.3em}.kapiB .soru h2{margin-bottom:.45em;line-height:1.05}
+
+/* takip */
+.takip .sag section{margin-bottom:2.2rem;max-width:58rem}
+.kararsatiri{background:var(--gul);padding:16px 20px}.kararsatiri h2{margin-bottom:.3em}.kararsatiri li{line-height:1.4;padding:.15em 0}
+.halan{display:grid;grid-template-columns:2fr 2fr 1fr 1fr;gap:12px;align-items:end}
+.takip label{display:flex;flex-direction:column;gap:5px;font-size:.95rem;color:var(--bordo2)}
+.takip .halan input,.takip .halan select,.takip textarea{border:1.5px solid var(--cizgi2);background:#fff;padding:.55em .7em;min-width:0;width:100%;color:var(--bordo)}
+.takip .hedef p{margin-top:.7em}
+.grafik{margin:0 0 1.4rem}.grafik figcaption{font-weight:600;margin-bottom:.3em}.grafik small{font-weight:400;color:var(--bordo2);margin-left:.6em}
+.grafik small i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin:0 .35em 0 .6em;background:var(--bordo)}.grafik small i.c2{background:var(--mavi)}
+.grafik svg{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--cizgi);overflow:visible}
+.grafik text{font:600 13px var(--govde);text-anchor:middle;fill:var(--bordo)}.grafik .eks{font-weight:400;fill:var(--bordo2)}
+.grafik polyline{fill:none;stroke:var(--bordo);stroke-width:2.5}.grafik circle{fill:var(--bordo);stroke:var(--bordo);stroke-width:2}.grafik circle.yak{fill:#fff}
+.grafik .c2 polyline,.grafik .c2 circle{stroke:var(--mavi)}.grafik .c2 circle{fill:var(--mavi)}.grafik .c2 circle.yak{fill:#fff}.grafik .c2 text{fill:var(--mavi)}
+.grafik .hedefc{stroke:#b4325a;stroke-width:1.5;stroke-dasharray:7 5}.grafik .hedefy{fill:#b4325a;text-anchor:end}
+.kayit{display:grid;gap:14px}.kayit>li{border-top:1.5px solid var(--bordo);padding-top:12px}.kayit h3{font-size:1.2rem;margin-bottom:.25em}
+.salan{display:grid;grid-template-columns:9em 1fr;gap:10px 12px;align-items:center;margin-top:.7em}.salan .et{font-size:.95rem;color:var(--bordo2)}
+.takip .secim{display:flex;flex-wrap:wrap;gap:6px}.takip .secim button{border:1.5px solid var(--cizgi2);background:#fff;padding:.4em .85em;text-align:center}
+.takip .secim.agri button{min-width:2.5em;padding:.4em 0}.takip .secim button[aria-pressed=true]{background:var(--bordo);border-color:var(--bordo);color:var(--kar)}
+.thedef b{font-weight:600}.takip textarea{font:inherit;resize:vertical}
