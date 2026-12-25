@@ -410,9 +410,10 @@ body.dayanakli .eksikdoz { display: block }
 .sonuc .tbas{background:var(--gok);padding-bottom:26px}
 .sonuc.uyarili .tbas{background:var(--gul)}
 .tplan.sonuc h1{font-size:clamp(44px,5.4vw,92px)}
-.sonuc .ozet{margin-top:16px;max-width:62rem;font-size:var(--g);line-height:1.36;display:grid;gap:.55em}
-.sonuc .ozet .veren{font-weight:600}
-.sonuc .ozet .engel{font-family:var(--bas);font-size:var(--b);letter-spacing:-.03em;line-height:1.1;font-weight:500}
+.sonuc .ozet{margin:18px 0 0;max-width:66rem;font-size:var(--g);line-height:1.36;display:grid;gap:.7em}
+.sonuc .ozet>div{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:0 18px;align-items:baseline}
+.sonuc .ozet dt{font-weight:600}.sonuc .ozet dd{margin:0;display:grid;gap:.25em}.sonuc .ozet p{margin:0}
+.sonuc .ozet .ilk dd{font-family:var(--bas);font-size:var(--b);letter-spacing:-.02em;line-height:1.22;font-weight:500}
 .sonuc .tuyari{padding-top:16px}
 .tplan .s{font-size:var(--k)}
 .tplan .ucyazi .kalin{font-size:1rem}

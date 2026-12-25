@@ -1,5 +1,5 @@
 // Hasta kaydı ile ağaç arasındaki saf yardımcılar. Ekran bilmez, test edilir.
-import { durum, kararHasta, kosul } from './karar.js?v=c148fc01ce';
+import { durum, kararHasta, kosul } from './karar.js?v=d60b4f3146';
 export const TARAF = { sag: 'Sağ', sol: 'Sol' };
 export const taraflar = (h) => (h.taraf === 'iki' ? ['sag', 'sol'] : [h.taraf || 'sag']);
 export const ikiYanli = (g) => g?.taraf === 'bakilan-bacak' || g?.taraf === true;
@@ -136,3 +136,12 @@ const kosulSonuc = (k, h, t) => {
 export const kosulTutar = (k, h, t) => kosulSonuc(k, h, t) === true;
 // true: sorulur. 'belirsiz': koşulun baktığı bulgu ölçülemedi, soru yalnız ağaç isterse sorulur. false: bu hastada sorulmaz.
 export function sorulur(g, h, t) { if (!g.sorKosul) return true; const r = kosulSonuc(g.sorKosul, h, t); return r === true || (r !== false && !r.bakilmadi.length && 'belirsiz'); }
+// Koşulun bu hastada tutan parçaları: "ya da" seçeneklerinden tutmayanlar ve "değilse" koşulları gerekçe sayılmaz
+export const tutan = (k, h, t) => (!k ? [] : k.hepsi ? k.hepsi.flatMap((x) => tutan(x, h, t)) : k.biri ? k.biri.filter((x) => kosulTutar(x, h, t)).flatMap((x) => tutan(x, h, t)) : k.degil || !(k.girdi || k.yeti) ? [] : [k]);
+// Kararı "acil" ya da "bugün hekim" diye bitiren muayene bulgusunun yapılacak işi, kime ve ne zaman (kaynak/bayrak.mjs)
+export function bayrakIsleri(v, r) {
+  const y = r.yol?.at(-1), s = y && v.dugumler[y.dugum]?.satirlar[y.satir], l = [];
+  if (!v.bayrak || !/\.(acil|bugun-hekim|beklet)$/.test(r.sonuc)) return l;
+  for (const k of tutan(s?.eger, r.h, r.taraf)) { const b = v.bayrak[k.girdi || 'yeti:' + k.yeti], d = k.yeti ? r.h.yetiler[k.yeti] : r.h.girdiler[k.girdi], x = b && (b[d && typeof d === 'object' ? d[r.taraf] : d] ?? b['*']), is = typeof x === 'string' ? v.guvenlik.find((q) => q.id === x) : x; if (is && !l.some((q) => q.yap === is.yap)) l.push(is); }
+  return l.slice(0, 2);
+}

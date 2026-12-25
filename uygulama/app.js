@@ -1,16 +1,16 @@
-import { durum, kararHasta, hastaYap, metinSuz } from '../js/karar.js?v=c148fc01ce';
-import { ILETISIM, ILETISIM_NOT, TEDAVI, gozlem, gozlemGoster, iletisimDurum, iletisimSorulur, iletisimYaz, komutGirdisi, muayeneNot } from '../js/iletisim.js?v=c148fc01ce';
-import { TARAF, taraflar, ikiYanli, nesne, oku, yaz, yeniHasta, sayiOku, bant, deger, yetiYanlari, hamHesapla, sirada, kosulTutar, sorulur, formZorunlu, tarafGirdi, tarafYaz, formAlanlari, hesaplananlar, celiski, tuhafSayi, yeniSeans, terslikler } from '../js/hasta.js?v=c148fc01ce';
-import { YETI, KAS, EKIPMAN, BOLGE, SONUCLAR, SOZLUK, ESANLAM } from '../kaynak/ortak.mjs?v=c148fc01ce';
-import { Sahne, modeldeVar } from '../js/uc.js?v=c148fc01ce';
-import * as depo from '../js/depo.js?v=c148fc01ce';
-import { anlat, sorular, adi, nerede, acan, ilkPlan, vakaListesi, kartMetinleri, yetiBaslik } from '../js/pratik.js?v=c148fc01ce';
-import { latince, latinceYap, EK_SOZLUK, isaretle, basIsaretle, kacis as e } from '../js/terim.mjs?v=c148fc01ce'; import { kartAdla } from '../js/kart-ad.mjs?v=c148fc01ce';
-import { seslendir } from '../js/ses.js?v=c148fc01ce'; import { RESIM } from '../js/figur.js?v=c148fc01ce'; import KONU_EK from '../js/konu-ek.mjs?v=c148fc01ce';
-import { tedaviHareketi, muayeneHareketi, adimHareketi, adimOynar, eklemYazi, oynar, sahneTam } from '../js/hareket.js?v=c148fc01ce';
-import { notYap, sema } from '../js/not.js?v=c148fc01ce';
-import { LISTE, notOku } from '../kaynak/notlar.mjs?v=c148fc01ce';
-import { sahneBul } from '../js/aci-sec.js?v=c148fc01ce'; // açıyı ekrandan sürükleyerek seçme
+import { durum, kararHasta, hastaYap, metinSuz } from '../js/karar.js?v=d60b4f3146';
+import { ILETISIM, ILETISIM_NOT, TEDAVI, gozlem, gozlemGoster, iletisimDurum, iletisimSorulur, iletisimYaz, komutGirdisi, muayeneNot } from '../js/iletisim.js?v=d60b4f3146';
+import { TARAF, taraflar, ikiYanli, nesne, oku, yaz, yeniHasta, sayiOku, bant, deger, yetiYanlari, hamHesapla, sirada, kosulTutar, sorulur, formZorunlu, tutan, bayrakIsleri, tarafGirdi, tarafYaz, formAlanlari, hesaplananlar, celiski, tuhafSayi, yeniSeans, terslikler } from '../js/hasta.js?v=d60b4f3146';
+import { YETI, KAS, EKIPMAN, BOLGE, SONUCLAR, SOZLUK, ESANLAM } from '../kaynak/ortak.mjs?v=d60b4f3146';
+import { Sahne, modeldeVar } from '../js/uc.js?v=d60b4f3146';
+import * as depo from '../js/depo.js?v=d60b4f3146';
+import { anlat, sorular, adi, nerede, acan, ilkPlan, vakaListesi, kartMetinleri, yetiBaslik } from '../js/pratik.js?v=d60b4f3146';
+import { latince, latinceYap, EK_SOZLUK, isaretle, basIsaretle, kacis as e } from '../js/terim.mjs?v=d60b4f3146'; import { kartAdla } from '../js/kart-ad.mjs?v=d60b4f3146';
+import { seslendir } from '../js/ses.js?v=d60b4f3146'; import { RESIM } from '../js/figur.js?v=d60b4f3146'; import KONU_EK from '../js/konu-ek.mjs?v=d60b4f3146';
+import { tedaviHareketi, muayeneHareketi, adimHareketi, adimOynar, eklemYazi, oynar, sahneTam } from '../js/hareket.js?v=d60b4f3146';
+import { notYap, sema } from '../js/not.js?v=d60b4f3146';
+import { LISTE, notOku } from '../kaynak/notlar.mjs?v=d60b4f3146';
+import { sahneBul } from '../js/aci-sec.js?v=d60b4f3146'; // açıyı ekrandan sürükleyerek seçme
 
 const $ = (s, k = document) => k.querySelector(s), $$ = (s, k = document) => [...k.querySelectorAll(s)], ana = $('#ana');
 // [ad, giriş grubu, hasta bul: kim (ikisi: çocukta da yetişkinde de), hasta bul: nerede]
@@ -322,7 +322,7 @@ function cizMuayene(v, s, alt, tazele) {
   const gizli = hepsi.filter((g) => !hes.has(g.id)).length - gos.length; for (const g of gos) D.ekranda.idler.add(g.id);
   const dogru = HAM.length ? gos.filter((g) => g.tur === 'sayi') : []; // elle girilen asıl ölçüm, hesaba giren öteki ölçümlerden önce durur
   D.a = a; D.gos = gos;
-  const yanli = taraflar(h).length > 1 && (a.girdiler.some((x) => ikiYanli(bul(x))) || HAM.some((x) => x.taraf)), ekg = (a.ek || []).map(bul).filter(Boolean), sonra = !s.adim || s.ekran === 'tedavi';
+  const yanli = taraflar(h).length > 1 && (a.girdiler.some((x) => ikiYanli(bul(x))) || HAM.some((x) => x.taraf)), ekg = a.ekEger && !kosulTutar(a.ekEger, h, D.taraf) ? [] : (a.ek || []).map(bul).filter(Boolean), sonra = !s.adim || s.ekran === 'tedavi';
   const not = (s.taraf === D.taraf && s.not) || r.taraflar.find((x) => x.taraf === D.taraf)?.not, notVar = s.adim === a.id && not;
   // Geçilen adıma dönüş yalnız sonraki yanıt yeni bir soru gerektirdiyse olur; nedeni bir cümleyle yazılır.
   const yeniGerek = h.gecilen?.[`${a.id}/${D.taraf}`] && s.adim === a.id && !notVar ? gos.filter((g) => (s.girdiler || []).includes(g.id) && durum(oku(h, g, D.taraf)) === 'bakilmadi') : [];
@@ -433,10 +433,12 @@ const kimeSure = (yap, kime, sure) => {
   if (/^(\d+|birkaç) (gün|hafta)$/i.test(b)) b += ' içinde'; if (b && !a && y && /^(\d|birkaç)/i.test(b)) b = `Süre: ${k(b)}`; // yalnız başına kalan "Birkaç gün" cümle değil
   return [y, [a, b && a ? k(b) : b].filter(Boolean).join(', ')].filter(Boolean).join(/[?!…]$/.test(y) ? ' ' : '. ');
 };
+// Aynı söz iki satırda yinelenmesin: b'nin sözcüklerinin çoğu a'da geçiyorsa b yeniden yazılmaz
+const kokler = (x) => String(x || '').toLocaleLowerCase('tr').split(/[^\p{L}\d+]+/u).filter((w) => w.length > 2 || /\d/.test(w)).map((w) => w.slice(0, 5));
+const kapsar = (a, b) => { const k = new Set(kokler(a)), l = kokler(b); return l.length > 0 && l.filter((w) => k.has(w)).length / l.length >= 0.75; };
+const yeniSoz = (l, soylenen) => [l].flat().map((p) => (typeof p === 'string' ? { metin: p } : p)).filter((p) => p?.metin && !(soylenen && kapsar(soylenen, p.metin)));
 // Kararı veren son bulgular, bu hastanın kendi sayılarıyla
 const OLAGAN = /^(yok|hayir|normal|temiz|negatif|uygun|oynuyor|sozle|komutla|iki-basamak|tutunmadan|simetrik-desteksiz|olagan)$/;
-// Koşulun bu hastada tutan parçaları: "ya da" seçeneklerinden tutmayanlar ve "değilse" koşulları gerekçe sayılmaz
-const tutan = (k, h, t) => (!k ? [] : k.hepsi ? k.hepsi.flatMap((x) => tutan(x, h, t)) : k.biri ? k.biri.filter((x) => kosulTutar(x, h, t)).flatMap((x) => tutan(x, h, t)) : k.degil || !(k.girdi || k.yeti) ? [] : [k]);
 // Tedavi kartında: kartı açan satırın bu hastada tutan bulguları önce, ona götüren daha önceki satırların yalnız olağan dışı bulguları sonra.
 const OLAGAN_YAZI = /^(yok( |$)|normal|sağlam|temiz|etkili|rahat|kendi, rahat|tutuyor|[iİ]ki el de tutuyor|yapıyor|yürüyordu|var, yazılı|sınırsız|kendisi, elsiz|en az bir ön kol|sözle ya da gösterince|0: |5 (normal|tam güç))/i;
 function kartBulgu(v, r) {
@@ -542,7 +544,10 @@ function cizTedavi(v, s) {
     // Kararı veren ölçüm en üstte ve hekime giden notun ilk satırında, aynı cümleyle
     const veren = g.length || v.kartlar[r.nedenler?.[0]] || r.sonuc === 'ortak.sonuc.eksik-bulgu' ? [] : bolum(() => kararBulgu(v, r)), agacta = (v.guvenlikAgacta || []).filter((x) => r.nedenler?.includes(x.id)).flatMap((x) => girdilerinden({ satirlar: [x.eger] })), ekMetin = r.ekMetin || (agacta.length ? Object.values(v.dugumler).flatMap((d) => d.satirlar).find((q) => q.ekMetin && q.git === r.sonuc && girdilerinden({ satirlar: [q.eger] }).some((id) => agacta.includes(id)) && kosulTutar(q.eger, r.h, r.taraf))?.ekMetin : ''), notL = [...(veren.length && (son.kime || uyarili) ? [`${/hekim/i.test(son.kime || son.baslik) ? 'Hekime yaz' : 'Nota yaz'}: ${bolum(() => kararBulgu(v, r)).join('; ')}`] : []), ...ekip];
     const dikkat = `${uy}${yapma ? `<section class="kirmizi"><h2>Şimdilik yapma</h2>${yapma}</section>` : ''}${kesit('Ekibe ilet', [dz2(son.ekip), notL.length ? `<ul>${notL.map((x) => `<li>${x}</li>`).join('')}</ul>` : ''].join(''))}`;
-    sayfa(bolum(() => `<div class="tedavi tplan sonuc${uyarili ? ' uyarili' : ''}"><div class="tbas"><h1>${m(son.baslik)}</h1><div class="ozet">${veren.length ? `<p class="${uyarili ? 'engel' : 'veren'}">${veren.join('; ')}</p>` : ''}${g.length ? g.map((x) => `<p class="engel">${e(kimeSure(x.yap, x.kime, x.sure))}</p><p>Neden: ${e(soruAc(x.soru))}</p>`).join('') : dz2(son.neden)}${ekMetin ? `<p>${m(ekMetin)}</p>` : ''}${r.not ? `<p>${m(r.not)}</p>` : ''}${v.kartlar[r.nedenler?.[0]] ? `<p>"${m(v.kartlar[r.nedenler[0]].baslik)}" iki kez denendi, değişim olmadı. ${cumle(v.kartlar[r.nedenler[0]].degismezse.map((p) => (p.metin ? { ...p, metin: p.metin.split(/(?<=\.) /).filter((c) => !/[İi]lk kez|aynı iş çıkarsa/.test(c)).join(' ') } : p)))}</p>` : ''}${dz2(son.bugun)}${son.kime ? `<p>${m(kimeSure('', son.kime, sureli(r.ekMetin || '') ? '' : son.sure || r.sure))}</p>` : ''}</div></div>
+    const denendi = v.kartlar[r.nedenler?.[0]], ogren = !g.length && !r.ekMetin && r.sonuc === 'ortak.sonuc.bugun-hekim' && r.yol?.at(-1)?.satir === 'yapamiyor', isler = ogren ? [{ yap: 'Bu bulgu öğrenilmeden egzersiz ve elle tedavi yok. Yakınına, dosyaya ya da servise sor, yeniden bak, sonra "Bulguyu değiştir" ile yaz.', kime: 'Yine öğrenilemezse hekim', sure: 'bugün' }] : g.length ? g : bayrakIsleri(v, r), soylenen = [...isler.map((x) => x.yap), ekMetin].filter(Boolean).join(' '), satir = (ad, ic, sinif = '') => (ic ? `<div class="${sinif}"><dt>${ad}</dt><dd>${ic}</dd></div>` : '');
+    sayfa(bolum(() => `<div class="tedavi tplan sonuc${uyarili ? ' uyarili' : ''}"><div class="tbas"><h1>${ogren ? 'Önce bu bulguyu öğren' : m(son.baslik)}</h1><dl class="ozet">${satir('Bugün yap', `${isler.map((x) => `<p>${m(x.yap)}</p>`).join('')}${ekMetin && !kapsar(isler.map((x) => x.yap).join(' ') + veren.join(' '), ekMetin) ? `<p>${m(ekMetin)}</p>` : ''}${denendi && r.sonuc === 'ortak.sonuc.ekip-karar' ? `<p>"${m(denendi.baslik)}" son güvenli biçimiyle sürer, yük artırılmaz. Ağrı varsa durur.</p>` : ogren ? '' : dz2(yeniSoz(son.bugun, soylenen))}`, 'ilk')}
+      ${satir('Neden', `${veren.length ? `<p><b>${veren.join('; ')}</b></p>` : ''}${g.length ? g.map((x) => `<p>${e(soruAc(x.soru))}</p>`).join('') : dz2(yeniSoz(son.neden, ekMetin))}${r.not ? `<p>${m(r.not)}</p>` : ''}${denendi ? `<p>"${m(denendi.baslik)}" iki kez denendi, değişim olmadı. ${cumle(denendi.degismezse.map((p) => (p.metin ? { ...p, metin: p.metin.split(/(?<=\.) /).filter((c) => !/[İi]lk kez|aynı iş çıkarsa|ekiple karar/.test(c)).join(' ') } : p)))}</p>` : ''}`)}
+      ${satir('Kime', isler.length ? [...new Set(isler.map((x) => `<p>${m(kimeSure('', x.kime, x.sure))}</p>`))].join('') : son.kime && !kapsar(son.baslik, son.kime) ? `<p>${m(kimeSure('', son.kime, sureli(r.ekMetin || '') ? '' : son.sure || r.sure))}</p>` : uyarili && !/112|acil|hekim|cerrah|ekib|ekip|doğum birimi|nöroloji|ortopedi/i.test(ekMetin || '') ? `<p>${r.sonuc.endsWith('.acil') ? '112 ya da hastanenin acil ekibi, hemen' : 'Hekim, hastane dışında acil servis, bugün'}</p>` : '')}</dl></div>
       ${tahmin}<div class="tuyari">${dikkat}${kesit('Beklerken yapılabilir', dz2(son.beklerken))}${bek}</div>${oteki}
       <div class="tek">${acilir('Sonra ne olacak', kesit('Sonra', dz2(son.sonra)))}${acilir('Bulgu değişseydi', kesit('Bulgu değişseydi', yaOlsaydi(v, r)))}${acilir('Girdiğin bulgular', bulguKesit(v))}${seanslar}</div>${kay}
       <div class="olc2"><p>${kimlik(v, h)}</p><div class="dgm"><a class="dugme bos" href="${yol('muayene/' + (sonAdim(v, r) || ''))}">Bulguyu değiştir</a><a class="dugme bos" href="${yol('form')}">Hasta bilgisi</a>${!h.vaka && v.kartlar[r.nedenler?.[0]] ? `<button class="dugme" type="button" data-is="ekip-gordu" data-kart="${e(r.nedenler[0])}">Ekip karar verdi, yeniden başla</button>` : h.vaka ? `<a class="dugme" href="#vaka/${h.konu}">Başka vaka</a>` : ''}</div></div></div>`), son.baslik); basDuzelt(); return;

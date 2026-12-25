@@ -1,8 +1,8 @@
 // Anlamayan ve konuşamayan hasta. Tek form sorusu her konuda aynıdır; yanıtı konunun kendi komut sorusunu ve "komut izleme" yetisini doldurur.
 // Konuşamamak tedaviyi değiştirmez, soruş ve izleme biçimini değiştirir. Komut izleyememek komut isteyen işi kapatır.
 // Metinlerin hepsi programın önerisidir (taslak), fizyoterapist onayı bekler.
-import { durum } from './karar.js?v=c148fc01ce';
-import EK from './konu-ek.mjs?v=c148fc01ce';
+import { durum } from './karar.js?v=d60b4f3146';
+import EK from './konu-ek.mjs?v=d60b4f3146';
 export const ILETISIM = [
   ['konusuyor', 'Anlıyor, konuşuyor'],
   ['konusamiyor', 'Anlıyor, konuşamıyor'],

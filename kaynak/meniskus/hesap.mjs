@@ -30,7 +30,7 @@ export function hesapla(ham, girdi, bugun = simdi()) {
     if (kalkti === 'evet') s[M + 'cerrah-siniri'] = 'kalkti';
     else if (kalkti === 'hayir' && !DORT.some((x) => bakilmadi(girdi[x]))) s[M + 'cerrah-siniri'] = DORT.some((x) => typeof girdi[x] === 'object') ? 'yazi-eksik' : 'suruyor-tam-yazili';
     // Sınır sürerken yük izni cerrahın yazdığı yükten okunur, ayrıca sorulmaz.
-    if (s[M + 'cerrah-siniri'] === 'suruyor-tam-yazili') s[O + 'yuk-izni'] = { yok: 'yasak', kismi: 'kismi', tam: 'sinirsiz' }[girdi[M + 'cerrah-yuk']];
+    if ((s[M + 'cerrah-siniri'] ?? girdi[M + 'cerrah-siniri']) === 'suruyor-tam-yazili' && typeof girdi[M + 'cerrah-yuk'] === 'string') s[O + 'yuk-izni'] = { yok: 'yasak', kismi: 'kismi', tam: 'sinirsiz' }[girdi[M + 'cerrah-yuk']];
   }
   // Uzatma eksiği: karşı dize göre. Karşı diz hastaysa 0 dereceye göre. İki ölçümden büyük eksik geçer.
   const h = [ham['acilma-hasta-1'], ham['acilma-hasta-2']].filter(sayi), k = girdi[O + 'oteki-diz'] === 'hasta' ? 0 : ham['acilma-oteki'];
