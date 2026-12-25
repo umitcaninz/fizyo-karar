@@ -1,5 +1,5 @@
 // Hasta kaydı ile ağaç arasındaki saf yardımcılar. Ekran bilmez, test edilir.
-import { durum, kararHasta, kosul } from './karar.js?v=d60b4f3146';
+import { durum, kararHasta, kosul } from './karar.js?v=cf6b0bc5bb';
 export const TARAF = { sag: 'Sağ', sol: 'Sol' };
 export const taraflar = (h) => (h.taraf === 'iki' ? ['sag', 'sol'] : [h.taraf || 'sag']);
 export const ikiYanli = (g) => g?.taraf === 'bakilan-bacak' || g?.taraf === true;
@@ -82,6 +82,9 @@ export function formZorunlu(v, h) {
   const s = new Set(kararHasta(v, h).taraflar.flatMap((x) => x.sorulacak || [])); return l.filter((g) => !g.yalnizNot || s.has(g.id));
 }
 // Sırada ne var? { ekran: 'form'|'guvenlik'|'muayene'|'tedavi', adim, taraf, yetiler, girdiler, r }
+// Çelişki teyidi ("ikinci ölçümde de aynı mı"): ancak çelişkiyi doğuran ölçümlerin hepsi girilince ekrana gelir.
+export const teyit = (g) => /-yinelendi$/.test(g.id) && !g.sorKosul;
+export const celiskiSorusu = (v, h, g, t) => { const q = structuredClone(h); delete q.girdiler[g.id]; return kararHasta(v, q).taraflar.some((x) => x.taraf === t && x.sorulacak?.includes(g.id) && !x.sorulacak.some((id) => id !== g.id && v.girdiler.some((y) => y.id === id && !teyit(y)))); };
 export function sirada(v, h) {
   const g = (id) => v.girdiler.find((x) => x.id === id), dolu = (id) => durum(h.girdiler[id]) !== 'bakilmadi';
   const r = h.taraf ? kararHasta(v, h) : null, acil = r && v.guvenlik.some((x) => ['acil', 'bugun', 'beklet'].includes(x.sinif) && h.guvenlik[x.id] === 'evet');
@@ -90,7 +93,7 @@ export function sirada(v, h) {
   if (!h.akis && v.guvenlik.some((x) => durum(h.guvenlik[x.id]) === 'bakilmadi')) return { ekran: 'guvenlik', r };
   for (const t of [r, ...r.taraflar.filter((x) => x.taraf !== r.taraf)]) {
     if (t.sonuc !== 'ortak.sonuc.eksik-bulgu') continue;
-    const sor = t.sorulacak || [], gi = [...sor.filter(g), ...olcumden(v, h, sor, t.taraf)], ye = sor.filter((x) => !g(x) && !v.guvenlik.some((y) => y.id === x));
+    const sor = t.sorulacak || [], hepsi = [...sor.filter(g), ...olcumden(v, h, sor, t.taraf)], olcum = hepsi.filter((x) => !teyit(g(x))), gi = olcum.length ? olcum : hepsi, ye = sor.filter((x) => !g(x) && !v.guvenlik.some((y) => y.id === x));
     const ad = v.adimlar.find((a) => gi.some((x) => a.girdiler.includes(x)));
     if (ad) return { ekran: 'muayene', adim: ad.id, taraf: t.taraf, girdiler: gi, not: t.not, r };
     if (gi.some((x) => v.form.includes(x) && x !== tarafGirdi(v)?.id)) return { ekran: 'form', r };

@@ -1,12 +1,13 @@
 // Canlı üç boyutlu beden. Model: BodyParts3D, CC BY 4.0. Kas ve kemik yalnız sağ bacakta; sol taraf ayna görüntüsü.
-import * as T from '../uygulama/three/three.module.js?v=d60b4f3146';
-import { adres } from './depo.js?v=d60b4f3146';
-import { AYAK_YERI, DUZ, EKLEM, N, agirliklar, ayakCoz, uygula, nokta, ss } from './iskelet.js?v=d60b4f3146';
+import * as T from '../uygulama/three/three.module.js?v=cf6b0bc5bb';
+import { adres } from './depo.js?v=cf6b0bc5bb';
+import { AYAK_YERI, DUZ, EKLEM, N, agirliklar, ayakCoz, uygula, nokta, ss } from './iskelet.js?v=cf6b0bc5bb';
 
 const RAD = Math.PI / 180;
-const YER_ETIKET = { b: 'ayak', d: 'diz', k: 'kalca', y: 'kalca', om: 'omuz', oa: 'omuz', or: 'omuz', di: 'dirsek', on: 'bilek', el: 'bilek', pa: 'parmak', pi: 'pif', du: 'dif', bf: 'boyun', by: 'boyun', bd: 'boyun', cn: 'boyun', gf: 'bel', gy: 'bel', gd: 'bel' };
-// Vurgulanan bölge: eklem çevresindeki deri boyanır.
-const VURGU = { boyun: [[60, 1500, 0], 105], omuz: [[62, 1390, 180], 115], kurek: [[0, 1340, 75], 125], sirt: [[0, 1250, 0], 170], gogus: [[175, 1290, 0], 150], karin: [[180, 1080, 0], 135], bel: [[0, 1050, 0], 130], kalca: [[40, 830, 130], 125], dirsek: [[62, 1095, 225], 85], onkol: [[85, 975, 236], 110], bilek: [[105, 848, 248], 70], el: [[125, 775, 262], 95], uyluk: [[120, 600, 75], 150], diz: [[90, 390, 74], 100], baldir: [[45, 200, 74], 130], ayak: [[100, -20, 74], 110], cene: [[165, 1520, 0], 60] };
+const YER_ETIKET = { b: 'ayak', d: 'diz', k: 'kalca', y: 'kalca', om: 'omuz', oa: 'omuz', or: 'omuz', di: 'dirsek', on: 'bilek', el: 'bilek', ti: 'ayak', kd: 'diz', pa: 'parmak', pi: 'pif', du: 'dif', bf: 'boyun', by: 'boyun', bd: 'boyun', cn: 'boyun', gf: 'bel', gy: 'bel', gd: 'bel' };
+// Vurgulanan bölge: eklem çevresindeki deri boyanır. [orta, yarıçap, öne arkaya ezme]: avuçta ince el modelinin deri açıklığından görünen iç yüz de boyansın diye derinlik 0,3 sayılır.
+const VURGU = { boyun: [[60, 1500, 0], 105], omuz: [[60, 1322, 196], 95], kurek: [[0, 1340, 75], 125], sirt: [[0, 1250, 0], 170], gogus: [[175, 1290, 0], 150], karin: [[180, 1080, 0], 135], bel: [[0, 1050, 0], 130], kalca: [[40, 830, 130], 125], dirsek: [[62, 1048, 220], 85], onkol: [[84, 940, 236], 110], bilek: [[108, 828, 252], 70], el: [[125, 775, 262], 95], uyluk: [[120, 600, 75], 150], diz: [[90, 390, 74], 100], baldir: [[45, 200, 74], 130], ayak: [[100, -20, 74], 110], cene: [[165, 1520, 0], 60], sakrum: [[-70, 950, 0], 95], topuk: [[15, -40, 74], 75], ayakBas: [[232, -62, 100], 44],
+  disDirsek: [[62, 1052, 262], 42], icDirsek: [[66, 1052, 176], 42], karpal: [[146, 797, 256], 26, 0.3], tenar: [[165, 770, 300], 34, 0.3], hipotenar: [[165, 772, 236], 30, 0.3], isaretUcu: [[196, 670, 309], 26], ortaUcu: [[204, 655, 280], 24], yuzukUcu: [[204, 664, 250], 24], serceUcu: [[190, 680, 222], 24] };
 // Gövdenin yatağa değebilecek noktaları (baş ve kollar dışında): beden döner ya da kalkarken en alttaki nokta yatakta kalır.
 const GOVDE = [[62, 1095, 240], [-45, 1290, 90], [-42, 780, 80], [200, 1290, 70], [225, 1130, 0], [180, 690, 70], [62, 1370, 215], [60, 830, 175]];
 // Görüntüde yazılmayan harfler: bütün bedenin dönüşü, kayması ve ayağın yeri.
@@ -32,15 +33,31 @@ function yukle() {
     return [...ic, ...ten];
   })();
 }
+// Gövde korsesi: gövde derisinin kalça ile koltuk altı arasındaki bölümü, 14 mm dışarıda sert bir kabuk. Yalnız korse gösterilen işte kurulur.
+const KORSE_PAY = 14, korsede = (p, i) => { const x = p.ilk[i * 3], y = p.ilk[i * 3 + 1], z = Math.abs(p.ilk[i * 3 + 2]); return p.w[i * N + 7] < 0.02 && y > 862 + 50 * ss(90, 170, x) * (1 - ss(60, 150, z)) && y < (x > 60 ? 1235 : 1275) - 45 * ss(110, 165, z); };
+function korseKabugu(p) {
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(p.ilk, 3)); g.setIndex(new T.BufferAttribute(p.sira, 1)); g.computeVertexNormals(); const n = g.attributes.normal.array, yeni = new Map(), sira = [];
+  for (let i = 0; i < p.y; i += 3) { const u = [p.sira[i], p.sira[i + 1], p.sira[i + 2]]; if (u.every((a) => korsede(p, a))) for (const a of u) { if (!yeni.has(a)) yeni.set(a, yeni.size); sira.push(yeni.get(a)); } }
+  const q = { id: 'korse', tur: 'korse', n: yeni.size, ilk: new Float32Array(yeni.size * 3), w: new Float32Array(yeni.size * N), sira: new Uint32Array(sira) };
+  for (const [a, b] of yeni) { for (let e = 0; e < 3; e++) q.ilk[b * 3 + e] = p.ilk[a * 3 + e] + n[a * 3 + e] * KORSE_PAY; q.w.set(p.w.subarray(a * N, a * N + N), b * N); q.w[b * N + 2] = 0; } // kabuk uylukla bükülmez
+  g.dispose(); return q;
+}
 export async function modeldeVar(kaslar) { return (await yukle()).some((p) => p.tur === 'kas' && kaslar.some((k) => p.id.includes(k))); }
 
 const RENK = { deri: new T.Color(0xe4bfac), sort: new T.Color(0x8a5266), vurgu: new T.Color(0xd9483b) };
-function boya(g, p, vurgu) {
-  const n = p.n, c = new Float32Array(n * 3), q = new T.Color(), bolge = (vurgu || []).map((a) => VURGU[a]).filter(Boolean);
+// Kol ve bacakta yalnız çalışan yan boyanır: açısı değişen yan. İkisi de duruyorsa ikisi, vurguTek verilmişse yalnız etkilenen yan (modelin sağı).
+const UZUV = { kol: ['om', 'oa', 'or', 'di', 'on', 'el', 'pa', 'pi', 'du'], bacak: ['k', 'y', 'd', 'b', 'kd', 'kr', 'ti'] };
+const UZVU = { ayakBas: 'bacak', disDirsek: 'kol', icDirsek: 'kol', omuz: 'kol', kurek: 'kol', dirsek: 'kol', onkol: 'kol', bilek: 'kol', el: 'kol', kalca: 'bacak', uyluk: 'bacak', diz: 'bacak', baldir: 'bacak', ayak: 'bacak', topuk: 'bacak' };
+export function vurguYani(ad, o, pozlar = []) {
+  const l = UZUV[UZVU[ad]]; if (!l) return [1, 1]; if (o.vurguTek) return [1, 0];
+  const oy = (s) => l.some((a) => { const x = pozlar.map((p) => p[a + s] || 0); return Math.max(...x) - Math.min(...x) > 3; }), sag = oy(''), sol = oy('2'); return sag || sol ? [+sag, +sol] : [1, 1];
+}
+function boya(g, p, vurgu, yan = () => [1, 1]) {
+  const n = p.n, c = new Float32Array(n * 3), q = new T.Color(), bolge = (vurgu || []).filter((a) => VURGU[a]).map((a) => [VURGU[a][0], VURGU[a][1], yan(a), VURGU[a][2] ?? 1]);
   for (let i = 0; i < n; i++) {
     const x = p.ilk[i * 3], y = p.ilk[i * 3 + 1], z = p.ilk[i * 3 + 2];
     q.copy(y > 620 && y < 962 && Math.abs(z) < 186 && !(p.w[i * N + 7] > 0.5) ? RENK.sort : RENK.deri);
-    for (const [m, r] of bolge) { const u = Math.hypot(x - m[0], y - m[1], Math.abs(z) - m[2]); if (u < r) q.lerp(RENK.vurgu, 0.72 * (1 - ss(r * 0.55, r, u))); }
+    for (const [m, r, yn, on] of bolge) { if (!yn[z < 0 ? 1 : 0]) continue; const u = Math.hypot((x - m[0]) * on, y - m[1], Math.abs(z) - m[2]); if (u < r) q.lerp(RENK.vurgu, 0.72 * (1 - ss(r * 0.55, r, u))); }
     c.set([q.r, q.g, q.b], i * 3);
   }
   g.setAttribute('color', new T.BufferAttribute(c, 3));
@@ -78,12 +95,15 @@ export class Sahne {
 this.mobilya = new T.Group(); this.kok.add(this.mobilya); this.tahta = new T.MeshStandardMaterial({ color: 0xf3cdd6, roughness: 0.9 }); this.zeminRenk = new T.MeshStandardMaterial({ color: 0xd3e2ef, roughness: 1 });
   }
   // Görünüm: kas gösteriliyorsa deri cam gibi, yoksa düz deri ve vurgulu bölge. Yakın el görünümünde yalnız ince el modeli.
-  giydir(o) {
+  giydir(o, pozlar) {
+    if (o.korse && !this.parca.some(({ p }) => p.tur === 'korse')) { const p = korseKabugu(this.parca.find((x) => x.p.tur === 'ten').p), g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(p.ilk.slice(), 3)); g.setIndex(new T.BufferAttribute(p.sira, 1)); const m = new T.MeshStandardMaterial({ color: 0x5b8db8, roughness: 0.45, side: T.DoubleSide, transparent: true }), n = new T.Mesh(g, m); n.frustumCulled = false; n.renderOrder = 6; this.kok.add(n); this.parca.push({ p, g, n, m, on: null, es: null, son: '' }); }
+    const yan = (a) => vurguYani(a, o, pozlar);
     const odak = o.odak || [], kasli = odak.length && !o.duz && this.parca.some(({ p }) => p.tur === 'kas' && odak.some((x) => p.id.includes(x))), eller = o.yakin === 'el';
     for (const x of this.parca) {
       const { p, m, n, on, es, g } = x;
-      if (p.tur === 'el') { n.visible = eller; if (eller) boya(g, p, o.vurgu); continue; }
-      if (p.tur === 'ten') { n.visible = !eller; on.visible = !eller && kasli; n.material = kasli ? this.cam_m : m; n.renderOrder = kasli ? 5 : 0; this.cam_m.depthFunc = T.LessEqualDepth; if (!kasli) boya(g, p, o.vurgu); continue; }
+      if (p.tur === 'korse') { n.visible = !!o.korse && !eller; m.opacity = o.korse || 1; continue; }
+      if (p.tur === 'el') { n.visible = eller; if (eller) boya(g, p, o.vurgu, yan); continue; }
+      if (p.tur === 'ten') { n.visible = !eller; on.visible = !eller && kasli; n.material = kasli ? this.cam_m : m; n.renderOrder = kasli ? 5 : 0; this.cam_m.depthFunc = T.LessEqualDepth; if (!kasli) boya(g, p, o.vurgu, yan); continue; }
       n.visible = !!kasli; if (es) es.visible = !!kasli;
       if (p.tur !== 'kas') continue; const od = odak.some((q) => p.id.includes(q)), ten = p.id.includes('calcaneal'); m.color.set(ten ? 0xefe6d8 : od ? 0xd9483b : 0xd9a79b); m.transparent = !od && !ten; m.opacity = od || ten ? 1 : 0.5; m.needsUpdate = true; n.renderOrder = od ? 1 : 2;
     }
@@ -104,10 +124,13 @@ this.mobilya = new T.Group(); this.kok.add(this.mobilya); this.tahta = new T.Mes
     this.kare = requestAnimationFrame(adim);
   }
   // Pozlar arasında gidip gelir, eklemin yanındaki derece canlı değişir. tur: kaç kez. Hareketi azalt ayarında son pozda durur.
-  async oynat(o, poz, { yazi, tur = 3, sure = 1500, dongu = false, bitince, zorla } = {}) {
+  // o.tekYaz: aynı eklemin birkaç yönü sırayla oynuyorsa yalnız o anki yön yazılır. o.yaz: derecesi yazılacak eklemler. Verilmemişse en az 5 derece değişenler.
+  async oynat(o, poz, ek = {}) {
     await this.hazirla(); if (this.bitti) return; cancelAnimationFrame(this.kare); this.once = true;
-    const tam = poz.map((p) => this.tam(p, o)), oyn = (a) => Math.max(...tam.map((p) => p[a])) - Math.min(...tam.map((p) => p[a])), degisen = Object.keys(DUZ).filter((a) => !a.endsWith('2') && !SESSIZ.has(a) && !(UST.has(a) && ALT.includes(o.yakin)) && !(o.sus || []).includes(a) && tam.some((p) => Math.abs(p[a] - tam[0][a]) > 1)).sort((a, b) => (o.ozet ? oyn(b) - oyn(a) : 0)).slice(0, o.ozet ? 2 : 3), yaz = () => { if (!yazi) { this.o.etiket = []; this.o.cizgi = []; return; } this.o.etiket = degisen.map((a) => ({ yer: a, metin: yazi(a, this.poz[a], o.taraf) })).filter((x) => x.metin && (!o.ozet || Math.round(this.poz[x.yer]))); if (o.cizgi?.length) this.o.cizgi = [...(o.sabit || []), { b: this.poz.b, metin: `${Math.round(this.poz.b)}°`, renk: '#430b22' }]; };
-    this.o = { ...o, hedef: null, hedefYer: null }; this.sapma = [0, 0]; this.sinir = tam; /* oynarken kas adı gizlenir: derece yazılarıyla çakışmasın */ this.giydir(o);
+    [o, poz, ek] = this.oynatDonustur?.(o, poz, ek) || [o, poz, ek]; // ölçüm kutusunda değer varsa ölçülen açıya oynar (js/aci-sec.js)
+    const { yazi, tur = 3, sure = 1500, dongu = false, bitince, zorla } = ek;
+    const tam = poz.map((p) => this.tam(p, o)), oyn = (a) => Math.max(...tam.map((p) => p[a])) - Math.min(...tam.map((p) => p[a])), degisen = (o.yaz || Object.keys(DUZ).filter((a) => !a.endsWith('2') && !SESSIZ.has(a) && !(UST.has(a) && ALT.includes(o.yakin)) && !(o.sus || []).includes(a) && oyn(a) >= 5).sort((a, b) => (o.ozet ? oyn(b) - oyn(a) : 0))).slice(0, o.ozet ? 2 : 3), yaz = () => { if (!yazi) { this.o.etiket = []; this.o.cizgi = []; return; } this.o.etiket = degisen.map((a) => ({ yer: a, metin: yazi(a, this.poz[a], o.taraf) })).filter((x) => x.metin && (!o.ozet || Math.round(this.poz[x.yer]))); if (o.tekYaz) { const en = degisen.reduce((a, c) => (Math.abs(this.poz[c]) > Math.abs(this.poz[a]) ? c : a)); this.o.etiket = this.o.etiket.filter((x) => x.yer === en && Math.abs(this.poz[en]) >= 5); } if (o.cizgi?.length) this.o.cizgi = [...(o.sabit || []), { b: this.poz.b, metin: `${Math.round(this.poz.b)}°`, renk: '#430b22' }]; };
+    this.o = { ...o, hedef: null, hedefYer: null }; this.sapma = [0, 0]; this.sinir = o.sinir || tam; /* oynarken kas adı gizlenir: derece yazılarıyla çakışmasın */ this.giydir(o, tam);
     const son = tam.at(-1); if (!zorla && matchMedia('(prefers-reduced-motion:reduce)').matches) { this.poz = { ...son }; yaz(); this.ciz(); return bitince?.(); }
     this.bildir(true);
     const yol = dongu ? tam : [...tam, ...tam.slice(0, -1).reverse().slice(0, tam.length - 1)], adim = dongu ? 260 : sure, bekle = dongu ? 0 : 450, n = dongu ? yol.length : yol.length - 1, toplam = (adim + bekle) * n; let t0 = 0, once = 0;
@@ -141,9 +164,9 @@ this.mobilya = new T.Group(); this.kok.add(this.mobilya); this.tahta = new T.Mes
   }
   ciz() {
     const o = this.o; if (!o || !this.parca.length) return; this.w = this.kutu.clientWidth; this.h = this.kutu.clientHeight; if (!this.w || !this.h) return; this.ust = o.ozet ? 58 : 0; // üstte açı yazılarının yeri, model oraya girmez
-    const im = JSON.stringify(this.poz), P = this.poz, f = this.ofset(P);
+    const im = JSON.stringify(this.poz), f = this.ofset(this.poz);
     for (const x of this.parca) {
-      if (x.son === im || !x.n.visible) continue; x.son = im; const { p, g } = x, z = g.attributes.position.array, v = [0, 0, 0];
+      if (x.son === im || !x.n.visible) continue; x.son = im; const { p, g } = x, z = g.attributes.position.array, v = [0, 0, 0], P = p.tur === 'korse' ? { ...this.poz, nf: 0, gk: 0 } : this.poz; // sert kabuk: beden içinde kayar, korse yerinde kalır
       for (let i = 0; i < p.n; i++) { v[0] = p.ilk[i * 3]; v[1] = p.ilk[i * 3 + 1]; v[2] = p.ilk[i * 3 + 2]; uygula(v, p.w, i * N, v[2] < 0 ? -1 : 1, P); z[i * 3] = v[0] + f[0]; z[i * 3 + 1] = v[1] + f[1]; z[i * 3 + 2] = v[2] + f[2]; }
       g.attributes.position.needsUpdate = true; g.computeVertexNormals();
     }
@@ -154,7 +177,7 @@ this.mobilya = new T.Group(); this.kok.add(this.mobilya); this.tahta = new T.Mes
     if (o.yanyatis) { yu += 0.5; if (taraf > 0) ya += Math.PI; } // çalışan yan (sağ) üstte, yüzü bize dönük
    
     else if (o.yon === 'karsi') { yu += 0.95; ya += Math.PI; } else if (o.yon === 'on') { if (o.yat) yu += 1.15; else ya += Math.PI / 2; } else if (o.yon === 'arka') { if (o.yuz) yu += 1.15; else ya -= Math.PI / 2; } else if (o.yon === 'capraz') { ya += taraf < 0 ? Math.PI - 0.7 : 0.7; yu += 0.12; } else if (o.yon === 'ust') { yu += 1.3; } else if (taraf < 0) ya += Math.PI; if (o.don) ya += taraf * o.don;
-    this.destekle(o, P);
+    this.destekle(o, this.poz);
     const yon = new T.Vector3(Math.sin(ya) * Math.cos(yu), Math.sin(yu), Math.cos(ya) * Math.cos(yu));
     const sagV = new T.Vector3(Math.cos(ya), 0, -Math.sin(ya)), gen = Math.abs(sagV.x) * b.x + Math.abs(sagV.z) * b.z, yuk = b.y * Math.cos(yu) + b.z * Math.abs(Math.sin(yu)), tan = Math.tan(this.cam.fov * RAD / 2), en = this.w / (this.h - this.ust);
     const uz = Math.max(yuk / 2 / tan, gen / 2 / tan / en) * (o.siki ? 1.08 : 1.24) + (o.siki ? 30 : 80); // tedavide model kutuyu doldurur
@@ -195,7 +218,7 @@ this.mobilya = new T.Group(); this.kok.add(this.mobilya); this.tahta = new T.Mes
       l.forEach((x, i) => { const [a, b] = nk(x.b, R), [c, d] = nk(x.b, R + 44); p.push(`<path class="aci" style="stroke:${x.renk}" ${x.kesik ? 'stroke-dasharray="7 6"' : ''} d="M${m.join()}L${a} ${b}"/><circle cx="${a}" cy="${b}" r="8" fill="${x.renk}" stroke="#fff" stroke-width="2.5"/><text class="kalin" style="fill:${x.renk}" x="${ic(c, 46, this.w - 46)}" y="${ic(d, 18, this.h - 8) + (i ? 4 : -2)}" text-anchor="middle">${e(x.metin)}</text>`); });
       p.push(`<circle cx="${m[0]}" cy="${m[1]}" r="6" class="mafsal"/>`);
     }
-    const nerede = (ad) => (YER_ETIKET[ad] === 'omuz' ? [62, 1340, 172] : EKLEM[YER_ETIKET[ad]] || EKLEM.diz); // yazı noktası omuz ekleminde, boyun hizasında değil
+    const nerede = (ad) => (EKLEM[YER_ETIKET[ad]] || EKLEM.diz); // yazı noktası omuz ekleminde, boyun hizasında değil
     if (o.ozet) (o.etiket || []).forEach((x, i) => { const [a, b] = this.ekran(this.yer(nerede(x.yer))), renk = i ? '#1b5a86' : '#430b22', y = 22 + i * 24; p.push(`<circle cx="${a}" cy="${b}" r="7" fill="${renk}" stroke="#fff" stroke-width="2.5"/><circle cx="14" cy="${y - 5}" r="6" fill="${renk}"/><text class="kalin" x="26" y="${y}">${e(x.metin)}</text>`); });
     const dolu = [], yazilar = []; for (const x of o.ozet ? [] : o.etiket || []) { const [a, b] = this.ekran(this.yer(nerede(x.yer))), s = sag(a + 60, x.metin), en = x.metin.length * 9.5, sol = s ? a - 52 - en : a + 52; const carpar = (d) => dolu.some(([x1, x2, y1, y2]) => sol < x2 && sol + en > x1 && b + d - 18 < y2 && b + d + 6 > y1), dy = [-34, 46, -64, 76, -94, 106, -124].find((d) => !carpar(d) && b + d > 20 && b + d < this.h - 8) ?? -34; dolu.push([sol, sol + en, b + dy - 18, b + dy + 6], [Math.min(a, a + (s ? -46 : 46)), Math.max(a, a + (s ? -46 : 46)), Math.min(b, b + dy), Math.max(b, b + dy)]); // yazı ne başka yazıya ne de onun çizgisine biner
       p.push(`<path class="ok" d="M${a} ${b}L${a + (s ? -46 : 46)} ${b + dy}"/><circle cx="${a}" cy="${b}" r="6" class="mafsal"/>`); yazilar.push(`<text class="kalin" x="${a + (s ? -52 : 52)}" y="${ic(b + dy, 16, this.h - 6)}" text-anchor="${s ? 'end' : 'start'}">${e(x.metin)}</text>`); }

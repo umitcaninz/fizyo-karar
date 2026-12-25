@@ -26,6 +26,7 @@ const K = {
   'onleme/yuruyus': 'yuru', 'onleme/bisiklet': 'otBisiklet', 'onleme/oturarak': 'otYuruyus',
   'destekli-hareket': 'buk', 'ek-dusuk-derece-salinim/yuzustu': 'yuzKonum', 'ek-dusuk-derece-salinim/yan-yatis': 'yanKonum',
   'muayene.slump': 'slumpTest', 'muayene.yon': 'ayaktaEks', 'muayene.anormal-hareket': 'ayaktaOne', 'muayene.instabilite': 'instabilite', 'muayene.sirt-dayanikliligi': 'yuzGogus', 'muayene.cift-bacak': 'ciftBacak',
+  'muayene.alevlenme': 'ayaktaOne', 'muayene.yuruyunce': 'yuru', 'muayene.korku': 'yerdenAl', 'muayene.segment': 'belSegment', 'muayene.hareket-kontrolu': 'mentese',
 },
 'boyun': {
   'yatistir/sirtustu': 'yatBoyunDon', 'yatistir/yari-oturur': 'yatBoyunDon', 'yatistir/yalniz-durus': 'yatKonum',
@@ -42,6 +43,7 @@ const K = {
   'ek-aerobik/yuruyus': 'yuru', 'ek-aerobik/bisiklet': 'otBisiklet', 'ek-aerobik/oturarak': 'otYuruyus', 'ek-elle-secenek/oturarak': 'boyunDon', 'ek-elle-secenek/sirtustu': 'yatKonum',
   'ek-boyunluk-sorusu': 'otKonum',
   'muayene.donme': 'boyunDon', 'muayene.bukulu-donme': 'bukuluDon', 'muayene.bas-sallama': 'derinBoyun', 'muayene.on-kas': 'derinBoyun', 'muayene.kol-sinir': 'yatUlnt',
+  'muayene.omurilik': 'yuru', 'muayene.kol-kuvveti': 'kolGucu', 'muayene.kol-duyu': 'kolDuyu', 'muayene.kol-sikma': 'kolSikma', 'muayene.alevlenme': 'boyunHepsi', 'muayene.spurling': 'spurling', 'muayene.cekme': 'boyunCekme', 'muayene.segment': 'boyunSegment',
 },
 'cp': {
   'baldir-boyu/konum-ve-aktif': 'cekme', 'baldir-boyu/aktif': 'cekme', 'baldir-boyu/konum': 'otKonum', 'baldir-konum': 'otKonum',
@@ -59,7 +61,7 @@ const K = {
   'eklem-rom/a': 'dirsek', 'eklem-rom/d eklem-rom/e': 'yatDirsek',
   'boyun-kol/a': 'boyunDon', 'boyun-kol/d': 'yatBoyunDon', 'boyun-kol/e': 'yatOmuzAbd',
   'el-prom': 'yumruk', 'komsu-eklem/a': 'otOmuzFleks', 'komsu-eklem/e': 'yatOmuzFleks',
-  'muayene.uzatma-testi': 'dirsek', 'muayene.parmak-acma': 'parmakAc', 'muayene.bilek-kaldirma': 'bilekEks', 'muayene.bilek-bukme': 'bilekFleks', 'muayene.cozen': 'bilekEks', 'muayene.maudsley': 'parmakAc', 'muayene.mill': 'bilekFleks', 'muayene.ic-direnc': 'bilekFleks', 'muayene.uzatma-kaybi': 'dirsek', 'muayene.agrisiz-kavrama': 'kavra',
+  'muayene.uzatma-testi': 'dirsekUzat', 'muayene.boyun': 'boyunHepsi', 'muayene.eklem-belirti': 'dirsek20', 'muayene.dokunma-dis': 'dirsekDis', 'muayene.dokunma-ic': 'dirsekIc', 'muayene.parmak-acma': 'parmakAc', 'muayene.bilek-kaldirma': 'bilekEks', 'muayene.bilek-bukme': 'bilekFleks', 'muayene.cozen': 'bilekEks', 'muayene.maudsley': 'parmakAc', 'muayene.mill': 'bilekFleks', 'muayene.ic-direnc': 'bilekFleks', 'muayene.uzatma-kaybi': 'dirsek', 'muayene.agrisiz-kavrama': 'kavra',
 },
 'diz-kireclenme': {
   'hafif': 'buk', 'hafif/diz-duz': 'ayakPompa', 'hafif/yukseltme': 'yukseltKonum',
@@ -72,19 +74,22 @@ const K = {
   'ilk-kaldirma/yatak-kenari': 'yataktanKalk', 'ilk-kaldirma/yatakta': 'yatakBasi',
   'odem': 'ayakPompa', 'koruyucu': 'ayakPompa', 'kuad': 'uzat', 'uzatma/oturarak': 'dizac',
   'bukme/oturarak': 'otBuk', 'guc-yatak/oturarak': 'dizac', 'merdiven': 'merdiven', 'donus/bisiklet': 'otBisiklet', 'diz-cokme': 'yerdenKalk',
+  'otur-kalk/elsiz': 'kalkCapraz',
   'muayene.dogrulma': 'yataktanKalk',
 },
 'dusme': {
   'yatakta-hareket': 'buk', 'oturarak-guc': 'dizac', 'tansiyon-uyum/ogretilen': 'dizac', 'tansiyon-uyum/yaptirilan': 'ayakPompa',
   'denge-destekli': 'bitisik', 'denge-dinamik': 'yanAdim', 'gunluk-is/otururken': 'uzanOtur', 'ileri-denge': 'adim',
-  'yerden-kalkma': 'yerdenKalk', 'endise-maruz': 'agirlik',
+  'yerden-kalkma': 'yerdenKalk', 'endise-maruz': 'agirlik', 'otur-kalk/elsiz otur-kalk/onden-destek': 'kalkCapraz',
   'muayene.yerden-kalkma': 'yerdenKalk', 'muayene.cihaz': 'yuru', 'muayene.donme': 'yuvarlan',
+  'muayene.ani-bulgu': 'ikiKolOnde', 'muayene.tansiyon': 'yataktanKalk',
 },
 'el-tendon': {
   'atel-koruma': 'otOmuzFleks', 'odem': 'otElYuk', 'fleks-pasif': 'parmakPasif', 'fleks-aktif': 'parmakPasif', 'fleks-gecis': 'tenodez',
   'blok': 'blok', 'pif-ekstansiyon': 'pifAc', 'eks-aktif': 'eksAktif', 'eks-goreli': 'atelKullan', 'eks-pif': 'difBuk', 'eks-gecis': 'kancaMasa',
   'cekic': 'parmakDuz', 'cekic-gecis': 'difAz', 'cekic-gecis/gozetimli': 'parmakDuz', 'kavrama': 'kavra',
   'muayene.pasif-aktif': 'blok', 'muayene.pif-ekstansiyon': 'pifAc', 'muayene.eks-lag': 'parmakAc', 'muayene.dif-tutma': 'parmakDuz', 'muayene.toplam-aktif': 'yumruk',
+  'muayene.ani-kayip': 'elDinlenme', 'muayene.dolasim muayene.duyu': 'elUclar',
 },
 'fibromiyalji': {
   'hafif-rom/oturarak': 'otOmuzFleks', 'hafif-rom/yatarak': 'buk', 'hafif-rom/pasif': 'yatOmuzFleks',
@@ -96,7 +101,8 @@ const K = {
   'tetik-ust/oturarak': 'otGeriGerme', 'tetik-ust/yari': 'otGeriGerme', 'tetik-ust/terapist': 'yatBoyunYan',
   'tetik-kalca/yan': 'yanKonum', 'tetik-kalca/yan-terapist': 'yanKonum', 'tetik-kalca/yuzustu': 'yuzKonum',
   'bolge-yuk/kendi bolge-yuk/terapist': 'boyunIzo', 'bolge-yuk/yatarak': 'derinBoyun',
-  'muayene.yurume': 'yuru', 'muayene.otur-kalk': 'kalk',
+  'muayene.yurume': 'yuru', 'muayene.otur-kalk': 'kalkCapraz',
+  'muayene.guc': 'otMiyotom', 'muayene.eklem': 'elEklem', 'muayene.sinir': 'slr',
 },
 'inme': {
   'itme': 'ortaHat', 'oturma': 'uzanOtur', 'oturma/elle-yonlendirme': 'govdeYan',
@@ -110,6 +116,7 @@ const K = {
   'gevsek-omuz': 'destekliAbd45', 'el-sis/aktif el-sis/pasif': 'elKaldir', 'el-sis/yalniz-yukseltme': 'otElYuk',
   'sert-omuz': 'yatOmuzDis', 'kisitli-omuz': 'yatOmuzDis', 'omuz-agri-kaynagi': 'masaKaydir',
   'muayene.oturma': 'govdeDik', 'muayene.el-aciklik': 'parmakAc', 'muayene.kol-gucu': 'uzan', 'muayene.bilek-parmak': 'parmakAc',
+  'muayene.dogrulma': 'yataktanKalk', 'muayene.eller': 'kavra', 'muayene.omuz-oyku': 'omuzBak', 'muayene.el-sislik': 'ellerMasada', 'muayene.omuz-tonusu': 'kolBirak', 'muayene.omuz-boslugu': 'omuzBosluk', 'muayene.omuz-hiz muayene.omuz-aciklik': 'yatOmuzDis', 'muayene.itme': 'ortaHatGetir', 'muayene.kol-hiz': 'kolAc',
 },
 'karpal-tunel': {
   'gece-atel': 'bilekNotr', 'tam-gun-atel': 'bilekNotr', 'mkf-atel': 'bilekNotr', 'gebelik-atel': 'bilekNotr', 'agir-koru': 'bilekNotr',
@@ -117,9 +124,10 @@ const K = {
   'karpal-mob': 'bilekEks', 'tenar-guc': 'kavra', 'tenar-guc/izometrik': 'elIzo', 'proksimal/oturarak': 'boyunDon', 'proksimal/yatarak': 'yatBoyunDon', 'proksimal/konum': 'yatKonum',
   'post-erken': 'yumruk', 'post-skar': 'bilekEks', 'post-guc': 'kavra', 'post-guc/izometrik': 'elIzo',
   'muayene.phalen': 'bilekFleks', 'muayene.berger': 'yumruk',
+  'muayene.boyun': 'boyunHepsi', 'muayene.kompresyon': 'elKarpal', 'muayene.tenar': 'elTenar', 'muayene.skar': 'elSkar', 'muayene.monofilament': 'elIsaretSerce', 'muayene.iki-nokta': 'elUclar', 'muayene.karpal-kayma': 'elBilek', 'muayene.sinir-testi': 'yatUlnt', 'muayene.ayak': 'ayakUc',
 },
 'kirik-sonrasi': {
-  'baska-kirik': 'otOmuzFleks', 'koruma-el': 'otOmuzFleks', 'koruma-ayak': 'buk',
+  'baska-kirik': 'otKonum', 'koruma-el': 'otOmuzFleks', 'koruma-ayak': 'buk',
   'crps-el': 'yumruk', 'crps-el/ayna': 'aynaKol', 'crps-el/dokunma': 'onkol', 'crps-el/gunluk-is': 'kavra', 'crps-ayak': 'cekme', 'crps-ayak/gunluk-is': 'uzanOtur',
   'odem-el': 'elKaldir', 'odem-ayak': 'ayakPompa', 'el-bakim': 'yumruk', 'parmak': 'kademeYumruk', 'parmak/esya': 'kavra',
   'el-aktif': 'bilekEks', 'bilek-germe': 'bilekFleks', 'bilek-mwm': 'bilekEks',
@@ -133,23 +141,26 @@ const K = {
   'kalca-agri': 'ayakPompa', 'kalca-tanidik-is': 'transfer', 'kalca-yatak': 'yataktanKalk', 'kalca-yurume/kalkma': 'kalk',
   'kalca-denge/tezgah kalca-denge/kose': 'agirlik', 'kalca-denge/oturarak': 'uzanOtur', 'kalca-ilerleme/merdiven': 'merdiven', 'kalca-ilerleme/rampa': 'yuru',
   'uzak-eklem/kendi uzak-eklem/pasif': 'yatDirsek', 'uzak-eklem/konum': 'yukseltKonum',
-  'muayene.el-hareket': 'yumruk', 'muayene.yumruk': 'yumruk', 'muayene.bilek-aci': 'bilekEks', 'muayene.bilek-pasif': 'bilekEks', 'muayene.omuz': 'otOmuzFleks', 'muayene.kavrama': 'kavra',
+  'muayene.el-hareket': 'yumruk', 'muayene.yumruk': 'yumruk', 'muayene.bilek-aci': 'bilekEks', 'muayene.bilek-pasif': 'bilekEks', 'muayene.omuz': 'yatOmuzFleks', 'muayene.kavrama': 'kavra',
+  'muayene.serce': 'onkol',
 },
 'koah': {
   'rahatlama/oturarak': 'solunumOne', 'rahatlama/masa': 'solunumMasa', 'rahatlama/yan': 'yanSolunum', 'rahatlama/yerlestirme': 'yatSolunum',
   'buzuk-dudak/yuruyerek': 'yuru', 'buzuk-dudak/oturarak': 'diyafram', 'buzuk-dudak/yari-oturur': 'yatSolunum',
   'acbt/oturarak': 'oksur', 'acbt/yan': 'yanSolunum', 'acbt/yari-oturur': 'yatOksur', 'pep/elle': 'oksur', 'pep/terapist': 'oksur',
   'surekli-yuruyus': 'yuru', 'surekli-yuruyus/bisiklet': 'otBisiklet', 'aralikli-yuruyus': 'yuru', 'aralikli-yuruyus/bisiklet': 'otBisiklet',
-  'bacak-kuvvet': 'kalk', 'oturarak-kuvvet/oturarak': 'dizac', 'oturarak-kuvvet/yatakta': 'uzat', 'nmes/oturarak': 'dizac', 'nmes/yatakta': 'uzat',
+  'bacak-kuvvet': 'kalk', 'bacak-kuvvet/elsiz': 'kalkCapraz', 'oturarak-kuvvet/oturarak': 'dizac', 'oturarak-kuvvet/yatakta': 'uzat', 'nmes/oturarak': 'dizac', 'nmes/yatakta': 'uzat',
   'kol-kuvvet': 'otOmuzAbd', 'kol-kuvvet/agirlik': 'otOmuzFleks',
   'mobilizasyon/yuru mobilizasyon/eslik mobilizasyon/kalk': 'kalk', 'mobilizasyon/yatak-kenari': 'yataktanKalk', 'mobilizasyon/yatak-ici': 'yuvarlan',
-  'adim-kocluk': 'yuru', 'denge/ayakta': 'govdeyleUzan', 'denge/tutunarak': 'tandem', 'tempo/merdiven': 'merdiven', 'tempo/oturarak-is': 'otEsDuzen',
-  'muayene.balgam': 'oksur', 'muayene.kuadriseps': 'dizac', 'muayene.denge': 'tandem', 'muayene.otur-kalk': 'kalk', 'muayene.yurume-testi': 'yuru',
+  'adim-kocluk': 'yuru', 'denge/ayakta': 'govdeyleUzan', 'denge/tutunarak': 'tandem', 'tempo/merdiven': 'merdivenDuz', 'tempo/oturarak-is': 'otEsDuzen',
+  'muayene.balgam': 'oksur', 'muayene.kuadriseps': 'dizac', 'muayene.denge': 'tandem', 'muayene.otur-kalk': 'kalkCapraz', 'muayene.yurume-testi': 'yuru',
+  'muayene.gogus-bacak': 'baldirBak',
 },
 'meniskus': {
   'sislik': 'ayakPompa', 'sislik/terapist sislik/yari-oturur': 'yukseltKonum', 'bukme/saglam-ayakla': 'otBuk',
   'otur/yatarak-ve-oturarak otur/yalniz-yatarak': 'slr', 'otur/yalniz-sirtustu': 'slr',
   'onarim-koru': 'buk', 'onarim-guc': 'squat', 'elle-tedavi': 'yatKonum', 'dizlik': 'yuru', 'uyarim': 'uzat', 'kucuk-sicrama': 'sicra',
+  'muayene.yirtik-testleri': 'mcmurray',
 },
 'ms': {
   'atakta-hafif/birlikte': 'yuru', 'spastisite/kendi-yavas': 'germeOtur', 'dusuk-ayak': 'yuru', 'oturarak-guc/gorev': 'dizac',
@@ -159,6 +170,7 @@ const K = {
   'ayakta-cerceve/uzanma': 'govdeyleUzan', 'ayakta-cerceve/durus': 'dikDur',
   'yatakta-hareket': 'yanKalcaDiz',
   'muayene.solunum': 'oksur', 'muayene.ataksi': 'parmakBurun', 'muayene.oturus': 'govdeDik',
+  'muayene.ani-tablo': 'ikiKolOnde', 'muayene.cilt': 'basiNokta',
 },
 'omurilik': {
   'oksuruk/elle-destekli': 'yatOksur', 'oksuruk/cihazla': 'yatSolunum', 'oksuruk/pozisyon': 'yanSolunum',
@@ -173,7 +185,7 @@ const K = {
   'sandalye': 'tekerlek', 'sandalye/akulu': 'otKonum', 'sandalye/refakatci': 'otKonum',
   'kol-kuvvet/bantla-oturarak': 'otCek', 'kol-kuvvet/mansetle-oturarak': 'otOmuzAbd', 'kol-kuvvet/yatarak-mansetle': 'yatDirsek', 'kol-kuvvet/zayif-kas': 'yatDirsek',
   'dikilme/egik-masa': 'dikDur', 'dikilme/dikilme-cihazi': 'kalk', 'yuruyus/barda': 'adim',
-  'muayene.oksuruk': 'oksur', 'muayene.mip': 'diyafram', 'muayene.dogrulma': 'yataktanKalk', 'muayene.basinc': 'basinc', 'muayene.oturma': 'govdeDik', 'muayene.gecis': 'transfer', 'muayene.kol-gucu': 'dirsek',
+  'muayene.oksuruk': 'oksur', 'muayene.mip': 'diyafram', 'muayene.dogrulma': 'yataktanKalk', 'muayene.basinc': 'basinc', 'muayene.oturma': 'govdeDik', 'muayene.gecis': 'transfer', 'muayene.kol-gucu': 'yatKolGucu', 'muayene.tenodez': 'tenodez', 'muayene.bacak-cilt': 'basiNokta',
 },
 'omuz': {
   'donuk-agrili/a donuk-agrili/b donuk-agrili/c donuk-agrili/c-otur': 'masaKaydir', 'donuk-agrili/d donuk-agrili/f': 'yatOmuzFleks',
@@ -183,7 +195,7 @@ const K = {
   'manset-orta/a manset-orta/b': 'yatOmuzDisBuk', 'manset-orta/c': 'lastikCek', 'manset-orta/bc': 'lastikCek', 'manset-orta/d-otur': 'otOmuzDis', 'manset-orta/d manset-orta/bcd': 'yatOmuzDisBuk', 'manset-orta/f': 'yatOmuzFleks',
   'manset-hafif/a manset-hafif/b': 'yanOmuzDis', 'manset-hafif/c': 'omuzDis', 'manset-hafif/bc': 'omuzDis', 'manset-hafif/d': 'yanOmuzDis', 'manset-hafif/bcd': 'yatOmuzDis', 'manset-hafif/f': 'yatOmuzFleks',
   'manset-donus': 'omuzFleks',
-  'muayene.yana-kaldirma': 'omuzAbd', 'muayene.elle-dis-donus': 'yatOmuzDis', 'muayene.elle-yana-acma': 'yatOmuzAbd', 'muayene.elle-one-kaldirma': 'yatOmuzFleks', 'muayene.elle-ic-donus': 'yatOmuzIc', 'muayene.dis-donus-gucu': 'otOmuzIt', 'muayene.acildikca-dis-donus': 'yatOmuzDisAcik', 'muayene.boyun': 'boyunDon', 'muayene.direncli-acma': 'omuzAbd',
+  'muayene.yana-kaldirma': 'omuzAbd', 'muayene.elle-dis-donus': 'yatOmuzDis', 'muayene.elle-yana-acma': 'yatOmuzAbd', 'muayene.elle-one-kaldirma': 'yatOmuzFleks', 'muayene.elle-ic-donus': 'yatOmuzIc', 'muayene.dis-donus-gucu': 'otOmuzIt', 'muayene.acildikca-dis-donus': 'yatOmuzDisAcik', 'muayene.boyun': 'boyunHepsi', 'muayene.direncli-acma': 'direncliAcma', 'muayene.agri-zamani': 'omuzPasif', 'muayene.hawkins': 'hawkins',
 },
 'on-capraz': {
   'efuzyon': 'ayakPompa', 'ekstansiyon/yuzustu': 'yuzDizUzat', 'ekstansiyon/topuk-altinda ekstansiyon/terapist': 'uzat',
@@ -191,19 +203,20 @@ const K = {
   'fleksiyon/saglam-ayakla': 'otBuk', 'yuksuz-kuvvet/oturarak': 'otDizCek',
   'kapali-zincir/bacak-itme': 'kolItBacak', 'acik-zincir/oturarak': 'dizac45', 'acik-zincir/yatarak': 'ruloUzat45',
   'tek-bacak': 'tekAyak', 'kuvvet/aletle': 'kolItBacak', 'kosu': 'kosu', 'sicrama': 'sicra', 'donus': 'kosu',
+  'muayene.olay': 'slr',
 },
 'parkinson': {
   'oturarak-tansiyon/yatar-bisiklet': 'otBisiklet', 'oturarak-tansiyon/oturarak': 'otTopuk', 'oturarak-tansiyon/yatakta': 'ayakPompa', 'oturarak-tansiyon/yaptirilan': 'yatakBasi',
   'yatak-bakim': 'yanKalcaDiz', 'yatakta-donme/kendi': 'dizYuvarla', 'yatakta-donme/yakini yatakta-donme/fizyoterapist': 'yuvarlan',
   'oturma-govde/desteksiz oturma-govde/destekli': 'govdeDon', 'oturma-govde/yaptirilan': 'govdeDon',
   'yakiniyla-gecis/soz-ipucu yakiniyla-gecis/elle-yonlendirme': 'transfer', 'yakiniyla-gecis/kaldirma-araci': 'yatKonum', 'yakiniyla-gecis/yatak-kenari': 'yataktanKalk',
-  'bacak-guc/itme-aleti': 'kolItBacak', 'bacak-guc/kopru': 'bridge',
+  'bacak-guc/otur-kalk': 'kalkCapraz', 'bacak-guc/itme-aleti': 'kolItBacak', 'bacak-guc/kopru': 'bridge',
   'donma-baslama/yakini donma-baslama/fizyoterapist': 'agirlik', 'donma-donus': 'yuru', 'donma-donus/fizyoterapist': 'agirlik',
   'denge/cok-yonlu': 'yanAdim', 'denge/barda denge/yakin-destek': 'yanAdim', 'denge/oturarak': 'uzanOtur', 'denge/yaptirilan': 'govdeyleUzan',
   'ritim-yuruyus/fizyoterapist': 'agirlik', 'ikili-gorev/oturarak': 'otYuruyus',
   'govde-postur/ayna': 'postur', 'govde-postur/duvar': 'postur', 'govde-postur/yatarak govde-postur/yaptirilan': 'yatOmuzAbd',
   'kondisyon/bisiklet': 'otBisiklet', 'kondisyon/oturarak': 'otYuruyus', 'kondisyon/fizyoterapist': 'otYuruyus',
-  'muayene.donme': 'yuvarlan', 'muayene.oturma': 'govdeDik', 'muayene.sira': 'kalk', 'muayene.donma': 'yuru', 'muayene.itme': 'adim', 'muayene.ikili': 'yuru', 'muayene.postur': 'postur',
+  'muayene.donme': 'yuvarlan', 'muayene.oturma': 'govdeDik', 'muayene.sira': 'kalk', 'muayene.donma': 'yuru', 'muayene.itme': 'geriAdim', 'muayene.evre': 'yuru', 'muayene.tansiyon': 'yataktanKalk', 'muayene.ikili': 'yuru', 'muayene.postur': 'postur',
 },
 'skolyoz': {
   'kayma/ayakta': 'yanKay', 'kayma/oturarak': 'otKay', 'kayma/yatarak': 'yatKayma',
@@ -216,11 +229,11 @@ const K = {
   'govde-kuvvet/zemin': 'yanKopru', 'govde-kuvvet/kolsuz': 'bridge', 'govde-kuvvet/oturarak': 'govdeDik', 'govde-kuvvet/yatakta': 'pelvikTilt',
   'agri-program/aktif': 'quadruped', 'agri-program/kolsuz': 'pelvikTilt', 'agri-program/oturarak': 'govdeDik', 'agri-program/yaptirilan': 'yanKonum',
   'aerobik/bisiklet': 'otBisiklet', 'aerobik/yuruyus': 'yuru', 'aerobik/kol': 'kolBisiklet',
-  'korse-saat/kendi': 'dikDur', 'korse-saat/yardimli korse-saat/seansta': 'yatKonum',
-  'korse-ici/ayakta': 'elUzama', 'korse-ici/oturarak': 'otKay', 'korse-ici/yatarak': 'yatKayma',
+  'korse-saat/kendi': 'korseDur', 'korse-saat/yardimli korse-saat/seansta': 'korseYat',
+  'korse-ici/ayakta': 'korseKarin', 'korse-ici/oturarak': 'korseOt', 'korse-ici/yatarak': 'korseYatKay',
   'ameliyat-erken/yuruyus': 'yuru', 'ameliyat-erken/yatak-kenari': 'yataktanKalk', 'ameliyat-erken/yaptirilan': 'yuvarlan',
   'ameliyat-guc/ayakta': 'mentese', 'ameliyat-guc/elsiz': 'squat', 'ameliyat-guc/oturarak': 'otKurek',
-  'muayene.adams': 'ayaktaOne', 'muayene.esneklik': 'ayaktaYan', 'muayene.oz-duzeltme': 'elUzama', 'muayene.solunum': 'diyafram', 'muayene.yan-kopru': 'yanKopru',
+  'muayene.adams': 'ayaktaOne', 'muayene.noroloji': 'topukUcu', 'muayene.egri-tipi': 'sirtBak', 'muayene.korse': 'korseDur', 'muayene.esneklik': 'ayaktaYan', 'muayene.oz-duzeltme': 'elUzama', 'muayene.solunum': 'diyafram', 'muayene.yan-kopru': 'yanKopru',
 },
 'topuk': {
   'muayene.duvar-testi': 'dizDuvar', 'yurumeyen': 'yatKonum', 'bantlama': 'yatKonum', 'ayakkabi/kendi ayakkabi/yakini': 'yuru', 'ayakkabi/bosta': 'yatKonum',
@@ -230,6 +243,7 @@ const K = {
   'kuvvet/oturarak': 'otTopuk', 'yag-topukluk': 'yuru', 'asil-yukle/oturarak': 'otTopuk',
   'korunan-ayak': 'cekme', 'proksimal': 'buk', 'proksimal/destekli': 'uzat', 'tibial-sinir': 'ayakPompa',
   'bel-durus/sirtustu': 'dizYuvarla', 'bel-durus/yan': 'yanKalcaDiz', 'bel-durus/terapist': 'buk',
+  'muayene.bel': 'slr',
 },
 'tortikolis': {
   'rotasyon-germe': 'yatBoyunDonGer', 'lateral-germe': 'yatBoyunYanGer', 'kucak-germe': 'boyunYanGer', 'kitle-germe': 'yatBoyunYanGer', 'konumla-germe': 'yanKonumAlt',
@@ -237,6 +251,7 @@ const K = {
   'repozisyon': 'yanKonumAlt', 'simetrik-oyun/ayakta': 'govdeyleUzan', 'simetrik-oyun/yan-oturma': 'govdeYan', 'simetrik-oyun/yer': 'yuvarlan',
   'skm-mobilizasyon': 'yatBoyunYanGer', 'cevre-programi': 'boyunDon',
   'muayene.pasif-rotasyon': 'yatBoyunDon', 'muayene.pasif-lateral': 'yatBoyunYan', 'muayene.aktif-rotasyon': 'yatBoyunDon', 'muayene.yuzustu': 'yuzustu',
+  'muayene.durus': 'tilt', 'muayene.palpasyon': 'yatTilt', 'muayene.kalca': 'kalcaAc90', 'muayene.mfs': 'mfs', 'muayene.gelisim': 'yuvarlan',
 },
 'vestibuler': {
   'epley': 'dixEpley', 'epley/blok-iki-kisi': 'epleyYat', 'semont': 'semont', 'barbeku': 'barbeku', 'gufoni-saglam': 'gufoni', 'gufoni-hasta': 'gufoniHasta', 'zuma': 'zuma', 'uzun-yatis': 'yanKonum',
@@ -244,7 +259,7 @@ const K = {
   'denge/zemin-ve-goz denge/sert-zemin': 'tandem', 'denge/dokunarak': 'agirlik', 'denge/oturarak': 'uzanOtur', 'denge/yaptirilan': 'govdeYan',
   'alisma/ayakta': 'ayaktaOne', 'alisma/oturarak': 'otOne', 'alisma/gorsel': 'otKonum',
   'yuruyus': 'yuruBas', 'kademeli-kalkma/kendi-kalkar': 'yataktanKalk', 'kademeli-kalkma/yatak-kenari': 'yataktanKalk', 'kademeli-kalkma/yaptirilan': 'yatakBasi',
-  'muayene.dix': 'dixTest', 'muayene.roll': 'yatBoyunDon', 'muayene.one-egme': 'boyunOne', 'muayene.bakis': 'bakisSabit', 'muayene.romberg': 'dikDur', 'muayene.yuruyus-bas': 'yuruBas', 'muayene.engel': 'boyunDon',
+  'muayene.dix': 'dixTest', 'muayene.roll': 'rollTest', 'muayene.one-egme': 'basEgme', 'muayene.tehlike': 'kolBurun', 'muayene.ortostatik': 'yataktanKalk', 'muayene.tetik': 'otOne', 'muayene.bakis': 'bakisSabit', 'muayene.romberg': 'ayakBitisik', 'muayene.yuruyus-bas': 'yuruBas', 'muayene.engel': 'boyunTut',
 },
 };
 // Bacak sahnesinde kendi hareketi olmayan muayene adımları (hareket: 'konu.adım ...').
@@ -252,7 +267,7 @@ const BACAK = {
   tekAyak: 'ayak-bilegi.tek-ayak diz-kireclenme.legen diz-protezi.denge kirik-sonrasi.tek-ayak on-capraz.denge',
   yuru: 'ayak-bilegi.yuk dusme.dort-metre ms.duzey omurilik.yurume topuk.bant-yaniti',
   sicra: 'ayak-bilegi.sicrama meniskus.sicrama on-capraz.sicrama',
-  kalk: 'diz-kireclenme.kalk-yuru dusme.bes-kalk kirik-sonrasi.cas parkinson.bes-kalkma',
+  kalk: 'diz-kireclenme.kalk-yuru kirik-sonrasi.cas', kalkCapraz: 'dusme.bes-kalk parkinson.bes-kalkma',
   merdiven: 'diz-protezi.merdiven', agirlik: 'inme.yuk-aktarma',
 };
 export default { ...Object.fromEntries(Object.entries(K).flatMap(([konu, t]) => Object.entries(t).flatMap(([a, h]) => a.split(' ').map((x) => [`${konu}.${x}`, h])))), ...Object.fromEntries(Object.entries(BACAK).flatMap(([h, l]) => l.split(' ').map((x) => [x.replace('.', '.muayene.'), h]))) };

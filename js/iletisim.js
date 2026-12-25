@@ -1,8 +1,8 @@
 // Anlamayan ve konuşamayan hasta. Tek form sorusu her konuda aynıdır; yanıtı konunun kendi komut sorusunu ve "komut izleme" yetisini doldurur.
 // Konuşamamak tedaviyi değiştirmez, soruş ve izleme biçimini değiştirir. Komut izleyememek komut isteyen işi kapatır.
 // Metinlerin hepsi programın önerisidir (taslak), fizyoterapist onayı bekler.
-import { durum } from './karar.js?v=d60b4f3146';
-import EK from './konu-ek.mjs?v=d60b4f3146';
+import { durum } from './karar.js?v=cf6b0bc5bb';
+import EK from './konu-ek.mjs?v=cf6b0bc5bb';
 export const ILETISIM = [
   ['konusuyor', 'Anlıyor, konuşuyor'],
   ['konusamiyor', 'Anlıyor, konuşamıyor'],
@@ -69,16 +69,17 @@ export const TEDAVI = {
 };
 
 // ---------- vaka pratiği ----------
+// Şık: kimlik, ad, uygulama, yanlışsa gerekçesi.
 const SORULAR = [
   { id: 'konusamiyor', hasta: 'Anlıyor, konuşamıyor (motor afazi)', soru: 'Bu hastada planı ve ağrı izlemini nasıl kurarsın?', dogru: 'aynen',
-    l: [['aynen', 'Aynı tedavi, sözsüz ağrı izlemi', 'Dur işareti başlamadan kararlaştırılır (el kaldırma). Set sonunda 0-10 çizelgesinde parmakla gösterme, resimli ev programı'], ['pasif', 'Aktif egzersiz yerine pasif ROM', 'Sözlü geri bildirim olmadığı için istemli kasılma istenmez, seans pasif tekniklerle sürer'], ['ertele', 'Egzersizi ertele, önce dil ve konuşma terapisi', 'Sözlü ağrı puanı güvenilir olana kadar yalnız pozisyonlama'], ['sozlu', 'Aynı tedavi, yalnız sözlü ağrı puanı', 'Set sonunda NPRS sorulur, yanıt alınamazsa ağrı yok kabul edilip yük artırılır']],
-    neden: 'Komutu anlıyor ve uyguluyor, bu yüzden tedaviyi seçtiren bulgular değişmedi. Değişen tek şey ağrıyı ve durma isteğini bildirme yolu. Yanıt vermemesi ağrısı olmadığını göstermez.' },
+    l: [['aynen', 'Aynı tedavi, sözsüz ağrı izlemi', 'Dur işareti başlamadan kararlaştırılır (el kaldırma). Set sonunda 0-10 çizelgesinde parmakla gösterme, resimli ev programı'], ['pasif', 'Aktif egzersiz yerine pasif ROM', 'Sözlü geri bildirim olmadığı için istemli kasılma istenmez, seans pasif tekniklerle sürer', 'Komutu anlıyor ve uyguluyor; aktif egzersizi bırakmak için neden yok.'], ['ertele', 'Egzersizi ertele, önce dil ve konuşma terapisi', 'Sözlü ağrı puanı güvenilir olana kadar yalnız pozisyonlama', 'Tedaviyi seçtiren bulgular değişmedi; ağrıyı 0-10 çizelgesinde parmağıyla gösterebilir.'], ['sozlu', 'Aynı tedavi, yalnız sözlü ağrı puanı', 'Set sonunda NPRS sorulur, yanıt alınamazsa ağrı yok kabul edilip yük artırılır', 'Yanıt vermemesi ağrısı olmadığını göstermez.']],
+    neden: 'Komutu anlıyor ve uyguluyor, bu yüzden tedaviyi seçtiren bulgular değişmedi. Değişen tek şey ağrıyı ve durma isteğini bildirme yolu.' },
   { id: 'gostererek', hasta: 'Sözü anlamıyor, gösterince yapıyor', soru: 'Bu hastada egzersizi nasıl öğretirsin?', dogru: 'goster',
-    l: [['goster', 'Aynı tedavi, demonstrasyon ve taktil yönlendirme', 'Önce terapist kendi üzerinde gösterir, sonra pasif taşıyarak bir tekrar, ardından aktif. Bir seferde tek hareket, ağrı yüz ifadesi ölçeğiyle'], ['uzun', 'Aynı tedavi, ayrıntılı sözlü anlatım', 'Bütün basamaklar baştan anlatılır, anlamadığında daha yüksek sesle yinelenir'], ['guc', 'Kuvvet kaybı kabul edip dirençsiz programa geç', 'Sözlü komutla kasılma alınamadığı için kas gücü düşük yazılır'], ['yakin', 'Seansı yakını yaptırır', 'Terapist anlatır, aktif egzersizin tamamını yakını uygulatır']],
-    neden: 'Gösterileni yapabiliyor, demek ki tedavi uygulanabilir; öğretme yolu değişir. Sözlü komutla yapmaması güçsüzlük kanıtı değildir.' },
+    l: [['goster', 'Aynı tedavi, demonstrasyon ve taktil yönlendirme', 'Önce terapist kendi üzerinde gösterir, sonra pasif taşıyarak bir tekrar, ardından aktif. Bir seferde tek hareket, ağrı yüz ifadesi ölçeğiyle'], ['uzun', 'Aynı tedavi, ayrıntılı sözlü anlatım', 'Bütün basamaklar baştan anlatılır, anlamadığında daha yüksek sesle yinelenir', 'Sözü anlamıyor; anlatımı uzatmak öğretmez, gösterince yapıyor.'], ['guc', 'Kuvvet kaybı kabul edip dirençsiz programa geç', 'Sözlü komutla kasılma alınamadığı için kas gücü düşük yazılır', 'Sözlü komutla yapmaması güçsüzlük kanıtı değildir.'], ['yakin', 'Seansı yakını yaptırır', 'Terapist anlatır, aktif egzersizin tamamını yakını uygulatır', 'Gösterileni kendisi yapabiliyor; yakınına yalnız ev programı öğretilir.']],
+    neden: 'Gösterileni yapabiliyor, demek ki tedavi uygulanabilir; öğretme yolu değişir.' },
 ];
 const ozet = (s) => [...String(s)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
 export function iletisimSorusu(tohum, n) {
   const s = SORULAR[n % SORULAR.length];
-  return { tur: 'iletisim', id: s.id, hasta: s.hasta, soru: s.soru, neden: s.neden, dogru: s.dogru, secenekler: s.l.map(([id, ad, t]) => ({ id, ad, satir: [['Uygulama', t]] })).sort((a, b) => ozet(tohum + a.id) - ozet(tohum + b.id)) };
+  return { tur: 'iletisim', id: s.id, hasta: s.hasta, soru: s.soru, neden: s.neden, dogru: s.dogru, secenekler: s.l.map(([id, ad, t, neden]) => ({ id, ad, satir: [['Uygulama', t]], ...(neden ? { neden } : {}) })).sort((a, b) => ozet(tohum + a.id) - ozet(tohum + b.id)) };
 }

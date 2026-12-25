@@ -8,4 +8,4 @@ export const LISTE = [
   ['el-tendon', 'El tendon yaralanması', 'Ameliyat ve kırık'],
   ['koah', 'KOAH', 'Solunum'], ['dusme', 'Yaşlıda düşme', 'Yaşlı sağlığı'],
 ];
-export const notOku = async (k) => (await import(`./notlar/${k}.mjs?v=d60b4f3146`)).default;
+export const notOku = async (k) => (await import(`./notlar/${k}.mjs?v=cf6b0bc5bb`)).default;

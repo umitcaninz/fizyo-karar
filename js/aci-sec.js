@@ -1,7 +1,8 @@
 // Ekrandan açı seçme: açı sorulan her yerde uzuv 3B modelin üstünde tutulup çevrilir, değer kutuya yazılır.
 // Kadran modelin kendisinden üretilir: enaz..encok her derece için poz hesaplanır, uzvun ucu ekrana izdüşürülür.
 // İşaretler js/iskelet.js geometrisinden ölçülerek seçildi (x öne, y yukarı, z sağa). Yönler anatomiktir (test/aci-model.test.js).
-import { EKLEM } from './iskelet.js?v=d60b4f3146';
+import { EKLEM } from './iskelet.js?v=cf6b0bc5bb';
+import { eklemYazi } from './hareket.js?v=cf6b0bc5bb';
 
 const FARK = (sahne, sifir, arti, eksi = '') => ({ sahne, sifir, arti, eksi, fark: true });
 
@@ -84,6 +85,8 @@ const { ayak, diz, kalca, omuz, dirsek, bilek, parmak, pif, dif, boyun, bel } = 
 const AYAK = [235, -70, 74], EL = [150, 640, 265], YAN = { yon: 'yan' }, YAT = { yon: 'yan', yat: true }, ON = { yon: 'on' }, YUZ = { yon: 'yan', yuz: true }, UST = { yat: true, yon: 'yan', don: -1.15, egim: 0.45 }; // UST: sırtüstü, baş ucundan bakış
 const UC = [180, 655, 268]; // parmak ucu
 const m = (poz, goru, yakin, uc, kok, ipucu, ek = {}) => ({ poz, goru: { ...goru, yakin }, uc, kok, ipucu, ...ek });
+// Adams testi: kollar aşağı sarkar, avuçlar orta hatta birleşik. a: göğüs kafesinin o yandaki yükselmesi (derece). Gövde dönünce eller ortada kalsın diye iki kol ayrı düzeltilir.
+const adamsKol = (a) => ({ oa: 90, ...(a >= 0 ? { om: 87 + 1.3 * a, or: Math.max(-95, -45 - 1.6 * a), di: Math.max(0, 17 - 1.4 * a) } : { om: 87 + 1.8 * a, or: -45 - a, di: 17 - 1.6 * a }) }), ikinci = (p) => Object.fromEntries(Object.entries(p).map(([a, x]) => [a + '2', x]));
 export const MODEL = {
   ayakAyakta: m((v) => ({ b: v }), YAN, 'alt', AYAK, ayak, 'Ayağı tutup çevir'),
   ayakDuz: m((v) => ({ b: v }), YAT, 'alt', AYAK, ayak, 'Ayağı tutup çevir'),
@@ -109,8 +112,8 @@ export const MODEL = {
   pif: m((v) => ({ di: 90, on: 180, pa: 45, pi: v }), YAN, 'el', UC, pif, 'Parmak ucunu tutup götür'),
   dif: m((v) => ({ di: 90, on: 180, du: v }), YAN, 'el', UC, dif, 'Parmak ucunu tutup götür'),
   parmakToplam: m((v) => ({ di: 90, on: 180, pa: v * 85 / 260, pi: v * 105 / 260, du: v * 70 / 260 }), YAN, 'el', UC, parmak, 'Parmak ucunu tutup kapat'),
-  onkolSup: m((v) => ({ di: 90, on: 90 - v }), ON, 'kol', [122, 750, 315], [122, 750, 258], 'Başparmağı tutup çevir', { buyut: 2.4 }),
-  onkolPro: m((v) => ({ di: 90, on: 90 + v }), ON, 'kol', [122, 750, 315], [122, 750, 258], 'Başparmağı tutup çevir', { buyut: 2.4 }),
+  onkolSup: m((v) => ({ di: 90, on: 90 - v }), ON, 'kol', [140, 750, 322], [124, 750, 264], 'Başparmağı tutup çevir', { buyut: 2.4 }),
+  onkolPro: m((v) => ({ di: 90, on: 90 + v }), ON, 'kol', [140, 750, 322], [124, 750, 264], 'Başparmağı tutup çevir', { buyut: 2.4 }),
   bilekBuk: m((v) => ({ di: 90, on: 180, el: -v }), YAN, 'el', EL, bilek, 'Eli tutup bük'),
   bilekGeri: m((v) => ({ di: 90, on: 180, el: v }), YAN, 'el', EL, bilek, 'Eli tutup kaldır'),
   mkfLag: m((v) => ({ di: 90, on: 180, pa: v }), YAN, 'el', EL, parmak, 'Parmakları tutup götür'),
@@ -118,7 +121,7 @@ export const MODEL = {
   boyunDon: m((v, y) => ({ bd: v * y }), { yon: 'on', egim: 0.55 }, 'boyun', [200, 1540, 0], [0, 1540, 0], 'Başı tutup çevir', { eksen: true }),
   boyunEg: m((v, y) => ({ by: v * y }), ON, 'boyun', [40, 1660, 0], boyun, 'Başı tutup eğ', { eksen: true }),
   uylukAyak: m((v) => ({ d: 90, ti: v }), { ...YUZ, yon: 'arka' }, 'bacak', AYAK, ayak, 'Ayak ucunu tutup çevir'),
-  atr: m((v, y) => ({ gf: 85, bf: 20, oa: 90, oa2: 90, or: -90, or2: -90, om: 98 + v * y, om2: 98 - v * y, gd: v * y }), { yon: 'on', egim: 0.35 }, 'ust', [0, 1250, 165], [0, 1250, 0], 'Sırtın yükselen yanını tutup kaldır', { eksen: true, ayna: true, buyut: 1.7 }),
+  atr: m((v, y) => ({ gf: 85, bf: 20, ...adamsKol(v * y), ...ikinci(adamsKol(-v * y)), gd: v * y }), { yon: 'on', egim: 0.35 }, 'ust', [0, 1250, 165], [0, 1250, 0], 'Sırtın yükselen yanını tutup kaldır', { eksen: true, ayna: true, buyut: 1.7 }),
   govde: m((v) => ({ gf: v }), YAN, 'tum', [95, 1640, 0], bel, 'Gövdeyi tutup öne eğ', { eksen: true }),
 };
 const YONU = { 'geri-bukme': 'bilekGeri', bukme: 'bilekBuk', 'avuc-yukari': 'onkolSup', 'avuc-asagi': 'onkolPro' };
@@ -128,6 +131,24 @@ export function sahneBul(id, taraf = 'sag', yonu) {
   const [, ad0, t] = e, ad = ad0 === 'yonAci' ? YONU[yonu] : ad0; if (typeof ad === 'object' || !MODEL[ad]) return null;
   const yan = t === 'sag' || t === 'sol' ? t : t ? (taraf === 'sol' ? 'sag' : 'sol') : taraf, md = MODEL[ad], isaret = md.eksen && yan === 'sol' ? -1 : 1;
   return { ...md, ...(md.ayna && yan === 'sol' ? { uc: [md.uc[0], md.uc[1], -md.uc[2]] } : {}), ad, yan, poz: (v) => md.poz(v, isaret), taraf: md.eksen ? 'sag' : yan };
+}
+// 'Hareketi oynat': kutuda değer varsa hareket ölçülen açıda biter. Eksik ölçülen eklem önce bükülür, sonra kaldığı yere açılır (sayı: ne kadar bükükten başlar).
+const ACILAN = { dizEksik: 45, kalcaEksik: 35, dirsek: 70, mkfLag: 50, bacakIndir: 60 }, KAYIP = /kayip/;
+const TERS = { omuzDis: 40, omuzIc: 40, omuzDisAcik: 40, omuzDisAcik45: 40, bilekGeri: 40, bilekBuk: 40, onkolSup: 40, onkolPro: 40, boyunDon: 40, boyunEg: 20, kalcaIcYuzustu: 25, kalcaIcSirtustu: 25, uylukAyak: 20 }; // ölçüm sıfıra yakınsa öteki yönden başlar
+const ORNEK = { dizEksik: 5, kalcaEksik: 5, dirsek: 5, mkfLag: 5, parmakAc: 15 };
+// Derece yazısı: [pozdaki harf, yazı]. Burada yoksa js/hareket.js eklemYazi.
+const ONKOL = ['on', (x) => `${x > 90 ? 'Pronasyon' : 'Supinasyon'} ${Math.round(Math.abs(90 - x))}°`], IC_KALCA = ['kd', (x) => `Kalça ${x > 0 ? 'dış' : 'iç'} rotasyonu ${Math.round(Math.abs(x))}°`];
+const YAZISI = {
+  dizEksik: ['d', (x) => `Diz ekstansiyon kısıtlılığı ${Math.round(x)}°`], kalcaEksik: ['k', (x) => `Kalça ekstansiyon kısıtlılığı ${Math.round(x)}°`], onkolSup: ONKOL, onkolPro: ONKOL, kalcaIcYuzustu: IC_KALCA, kalcaIcSirtustu: IC_KALCA,
+  mkfLag: ['pa', (x) => `MKF ekstansiyon kaybı ${Math.round(x)}°`], parmakToplam: ['pa', (x) => `Toplam ${Math.round(x * 260 / 85)}°`], uylukAyak: ['ti', (x) => `Uyluk ile ayak açısı ${Math.round(x)}°`], atr: ['gd', (x) => `ATR ${Math.round(Math.abs(x))}°`],
+};
+// b: { s: sahneBul sonucu, v: kutudaki değer, bos, enaz, encok, id }. Dönen: { bas, son } derece, pozlar ve yazı. bos: örnek hareket, derece yazmaz.
+export function olculenOynatma({ s, v, bos, enaz, encok, id = '' }) {
+  const son = bos ? ORNEK[s.ad] ?? Math.round(Math.min(encok, 100) / 2) : v, ac = KAYIP.test(id) && s.ad === 'pif' ? 50 : ACILAN[s.ad];
+  const bas = ac ? son + ac : Math.abs(son) < 8 && TERS[s.ad] ? -TERS[s.ad] : 0, p = [s.poz(bas), s.poz(son)];
+  if (s.ad === 'atr') p[0] = { ...s.poz(0), gf: 5, bf: 0 }; // Adams testi: ayakta, avuçlar birleşik; öne eğilir, ölçülen dönmede durur
+  const degisen = Object.keys(p[1]).filter((a) => !a.endsWith('2')).sort((a, b) => Math.abs(p[1][b] - p[0][b]) - Math.abs(p[1][a] - p[0][a])), [harf, yaz] = YAZISI[s.ad] || [degisen[0], null];
+  return { bas, son, poz: p, harf, yazi: bos ? null : (a, x, t) => (yaz && (!ac || Math.abs(x - p[1][harf]) < 0.5) ? yaz(x) : eklemYazi(a, x, t)) }; // yolda eklemin açısı, sonda ölçülen kısıtlılık
 }
 export const sinirla = (v, enaz, encok) => Math.max(enaz, Math.min(encok, Math.round(v))) || 0; // || 0: eksi sıfır yazılmasın
 // Fareye en yakın derece; önceki değere yakın olan hafifçe kayrılır, kapalı yolda sıçramasın.
@@ -184,6 +205,14 @@ function baglan() {
     sh.cizildi = () => { if (sh === sahne) kadran(); };
     // app.js'in her goster çağrısında (yazma, kart, oynatma sonu) etkin sorunun pozu gösterilir
     sh.donustur = (o) => { if (!o.aninda) sh.appO = o; if (sh !== sahne) return null; gizli = false; const b = bilgi(); simdi = b && secenek(b); return simdi; };
+    // Ayak bileği ve yürüyüş sahnesi zaten hastanın ölçümüne oynar (js/hareket.js muayeneHareketi). Kutu boşsa adımın kendi hareketi oynar;
+    // adımda birden çok yön soruluyorsa etkin sorunun yönü örnek olarak, derecesiz gösterilir.
+    sh.oynatDonustur = (o, poz, ek) => {
+      const b = sh === sahne && bilgi(); if (!b || /^(ayak|dizAyakta)/.test(b.s.ad)) return null;
+      if (b.bos && new Set(girler().map(tara).filter(Boolean).map((s) => s.ad)).size < 2 && !b.g.dataset.yonu) return null;
+      const h = olculenOynatma({ ...b, id: b.g.dataset.g }), g = secenek(b), bitince = () => { const q = bilgi(); gizli = false; if (sh === sahne && q) sh.goster(secenek(q)).catch(console.error); };
+      return [{ ...g, aninda: false, sinir: [...g.sinir, ...h.poz.map((p) => sh.tam(p, g))], yaz: [h.harf] }, h.poz, { ...ek, dongu: false, tur: 2, yazi: h.yazi, bitince: b.bos ? ek.bitince : bitince }];
+    };
   };
   async function ciz() {
     const kutu = $('.muayene #sahne'); if (bizim && !bizim.kutu.isConnected) { bizim.kapat(); bizim = null; }

@@ -1,12 +1,12 @@
 // Vaka pratiği: kurgu hastayı anlatır, "ne yapardın" ve "böyle olsaydı ne yapardın" sorularını ağacın kendisinden üretir.
 // Hiçbir yanıt elle yazılmaz: hastada tek şey değiştirilir, doğru yanıt karar motorundan okunur.
 // Tek istisna iletişim sorusu (js/iletisim.js): orada tedavi değişmez, öğretme ve ağrı izleme yolu sorulur.
-import { durum, hastaYap, kapi, kararHasta, kosul, metinSuz } from './karar.js?v=d60b4f3146';
-import { BOLGE, EKIPMAN, KAS, YETI } from '../kaynak/ortak.mjs?v=d60b4f3146';
-import { celiski, deger, hesaplananlar, nesne, tarafGirdi } from './hasta.js?v=d60b4f3146';
-import { klinikDoz, planSatiri } from './klinik-plan.mjs?v=d60b4f3146';
-import { iletisimSorulur, iletisimSorusu } from './iletisim.js?v=d60b4f3146';
-import KONU_EK from './konu-ek.mjs?v=d60b4f3146';
+import { durum, hastaYap, kapi, kararHasta, kosul, metinSuz } from './karar.js?v=cf6b0bc5bb';
+import { BOLGE, EKIPMAN, KAS, YETI } from '../kaynak/ortak.mjs?v=cf6b0bc5bb';
+import { celiski, deger, hesaplananlar, nesne, tarafGirdi } from './hasta.js?v=cf6b0bc5bb';
+import { klinikDoz, planSatiri } from './klinik-plan.mjs?v=cf6b0bc5bb';
+import { iletisimSorulur, iletisimSorusu } from './iletisim.js?v=cf6b0bc5bb';
+import KONU_EK from './konu-ek.mjs?v=cf6b0bc5bb';
 const EKSIK = 'ortak.sonuc.eksik-bulgu';
 export const acan = (v, r) => { // Kararı açan son satırın bulguları
   const l = [], al = (x) => { for (const id of girdileri(x)) if (!/yonlendirme$/.test(id) && !l.includes(id)) l.push(id); };
@@ -95,7 +95,7 @@ export function yetiBaslik(id) {
   return YETI[id]?.[0] || (a === 'istemli-kas' ? `İstemli kasılma: ${KAS[b] || b}` : a === 'ekipman' ? EKIPMAN[b] || b : a === 'duyu' ? `Duyu: ${BOLGE[b] || b}` : a === 'eklem-acikligi' ? `Hareket açıklığı: ${BOLGE[b] || b}` : id);
 }
 // Kartta parantezli açıklama gösterilmez. Yalnız ölçümü ayıran kısa parantez (pasif, ameliyatlı) kalır.
-const kartAd = (g) => (g.uzunAd && !/\(A |\b[A-Z]\d /.test(g.uzunAd) ? g.uzunAd : g.ad).replace(/\s*\((?![^)]{0,12}(pasif|aktif|ameliyat))[^)]*\)/g, '');
+const kartAd = (g) => (g.uzunAd || g.ad).replace(/\s*\((?![^)]{0,12}(pasif|aktif|ameliyat))[^)]*\)/g, '');
 const OLUMSUZ = /^(yok|hayir|normal|negatif|uygun|oynuyor|sozle|komutla|aciliyor|iki-basamak|kendi-elsiz|simetrik-desteksiz)$/;
 // Bir vakanın karta yazılabilecek bulguları, hepsi adıyla. Önce kararı açanlar, sonra o vakada değişenler, sonra ötekiler.
 function kartAday(v, i, yetiAdi) {
@@ -203,14 +203,15 @@ function belirleyen(v, hesap, x, yol, tohum) {
   const ac = acan(v, x.r), olumsuz = (g) => /komut|anlama|izni|izin|uygun|thompson/.test(g.id) || /^(yok|hayir|normal|negatif|uygun|oynuyor|sozle|komutla|aciliyor|iki-basamak|kendi-elsiz|simetrik-desteksiz)$/.test(x.h.girdiler[g.id]), aday = ac.map((id) => l.find((g) => g.id === id)).filter((g) => g && !olumsuz(g)); if (!aday.length) return null;
   for (const g of [...aday, ...l.filter((g) => !aday.includes(g))]) {
     if (dogru && yanlis.length === 3) break; if (!dogru && !aday.includes(g)) return null; if (dogru && ac.includes(g.id)) continue; const d = degistir(v, hesap, x, g), f = d.filter((y) => !y.eksik && !y.ayni && y.r.sonuc !== x.r.sonuc);
-    if (f.length && !dogru) dogru = { g, f: f.find((y) => tedaviMi(v, y.r.sonuc)) || f[0] }; else if (d.length && d.every((y) => !y.eksik && y.ayni) && yanlis.length < 3) yanlis.push(g);
+    if (f.length && !dogru) dogru = { g, f: f.find((y) => tedaviMi(v, y.r.sonuc)) || f[0] }; else if (d.length && d.every((y) => !y.eksik && y.ayni) && yanlis.length < 3) yanlis.push({ ...g, olsa: (d.filter((y) => y.yeni !== g.enaz && y.yeni !== g.encok).at(-1) || d.at(-1)).yeni });
   }
   if (!dogru || yanlis.length < 2) return null;
-  return { tur: 'belirleyen', h: x.h, r: x.r, dogru: dogru.g.id, olurdu: dogru.f, secenekler: karistir([dogru.g, ...yanlis], tohum + 'c', (g) => g.id).map((g) => ({ id: g.id, ad: (g.uzunAd || g.ad).replace(/\s*\(S\d+[^)]*\)/, ''), girdi: g.id })) };
+  return { tur: 'belirleyen', h: x.h, r: x.r, dogru: dogru.g.id, olurdu: dogru.f, secenekler: karistir([dogru.g, ...yanlis], tohum + 'c', (g) => g.id).map((g) => ({ id: g.id, ad: g.uzunAd || g.ad, girdi: g.id, ...('olsa' in g ? { olsa: g.olsa } : {}) })) }; // olsa: denenip kararı değiştirmediği görülen başka yanıt
 }
 // Yanlış seçeneğin yeri: bu hastada hangi tek bulgu farklı olsaydı ilk iş o olurdu. Yanıttan sonra hesaplanır.
 export function nerede(v, hesap, s) {
   const c = {}, aranan = new Set(s.secenekler.map((x) => x.id).filter((x) => x !== s.dogru)); if (s.bicimSor || s.tur === 'iletisim' || s.tur === 'belirleyen' || s.tur === 'guvenlik') return c;
-  for (const g of olculen(v, hesap, s.h, s.r)) for (const y of degistir(v, hesap, s, g)) if (!y.eksik && aranan.has(y.r.sonuc) && !c[y.r.sonuc]) c[y.r.sonuc] = { id: y.id, eski: y.eski, yeni: y.yeni };
+  const ac = acan(v, s.r), l = olculen(v, hesap, s.h, s.r); // kararı açan bulgu önce denenir
+  for (const g of [...l.filter((x) => ac.includes(x.id)), ...l.filter((x) => !ac.includes(x.id))]) for (const y of degistir(v, hesap, s, g)) if (!y.eksik && aranan.has(y.r.sonuc) && !c[y.r.sonuc]) c[y.r.sonuc] = { id: y.id, eski: y.eski, yeni: y.yeni };
   return c;
 }

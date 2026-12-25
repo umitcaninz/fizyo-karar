@@ -240,11 +240,10 @@ body:has(.muayene) .ust,body:has(.hform) .ust{background:#fff;border-bottom:1px 
 .prdeg span{font-size:1.25rem;line-height:1.3}
 .sag .prsoru{font-size:2.2rem;margin:0}
 .tahmin button:disabled{cursor:default}.tahmin button:disabled:hover{background:none}
-.tahmin small{float:right;font-size:.95rem;font-weight:400;line-height:1.6;margin-left:1em}
 .pralt{margin-top:.6em}.tahmin.plan{gap:10px}.tahmin.plan button{text-align:left;padding:.75em 1em .8em;font-size:1rem;font-weight:400;line-height:1.35}
 .tahmin.plan b{display:block;font-size:1.16rem;font-weight:600;line-height:1.25;margin-bottom:.2em}
 .tahmin.plan .pl{display:grid;grid-template-columns:6.2em 1fr;gap:.6em}.tahmin.plan .pl:not(:has(i)){display:block}
-.tahmin.plan i{font-style:normal;opacity:.72}.tahmin.plan .prneder{margin-top:.35em;padding-top:.35em;border-top:1px solid currentColor}
+.tahmin.plan i{font-style:normal;opacity:.72}
 .tahmin .prdogru,.tahmin .prdogru:disabled:hover{background:var(--bordo);color:var(--kar)}
 .tahmin .prsecilen,.tahmin .prsecilen:disabled:hover{background:var(--gul)}
 .tahmin .proteki{color:var(--soluk);box-shadow:inset 0 0 0 1.5px var(--cizgi)}
@@ -489,8 +488,14 @@ body:has(#ana>.ek) .ust{background:var(--gok);border-bottom:1.5px solid var(--go
 .pratik.ek:has(.prsahne){grid-template-columns:minmax(0,23fr) minmax(0,39fr) minmax(0,38fr)}
 .pratik.ek:has(.prsahne)>.sag{padding-left:28px;padding-right:28px}
 .pratik.ek .prsahne{border-left:0}
-.prsec{display:flex;align-items:center;gap:10px;padding:0 18px 8px;font-weight:600;font-size:15px}.prsec select{flex:1;min-width:0}
-.prust{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.8rem}
+.prsec{display:flex;align-items:center;gap:10px;min-height:46px;margin:0;padding:0 18px 8px;font-weight:600;font-size:15px}.prsec b{font-weight:500}.prsec select{flex:1;min-width:0}
+/* Yanıt satırı: hüküm ve düğmenin yeri baştan ayrılır, sayfa kaysa da üstte kalır */
+.pratik>.sag{padding-top:var(--ust)}
+.prust{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:1rem;min-height:64px;padding:10px 0;background:var(--kar)}.pratik .prust .prsay{margin:0}.prust b{flex:1;font-family:var(--bas);font-size:1.5rem;letter-spacing:-.02em;font-weight:600}
+.prgizli{visibility:hidden}
+.prad{display:grid;grid-template-columns:minmax(0,1fr) 6.6em;gap:.8em}.prad small{font-size:13.5px;font-weight:400;line-height:1.5;text-align:right}
+.prkat{display:grid}.prkat>span{grid-area:1/1;min-width:0}.prkat.istif>span{grid-area:auto}.tahmin.plan .prneder{color:var(--bordo);font-size:15px}
+#prsonuc{margin-top:1.2rem}
 .ek .son{align-items:center}
 .ek .notliste ul{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
 .ek .notliste li button{padding:8px 14px;gap:12px}

@@ -16,7 +16,7 @@ export const BOLGE = { ayak: 'ayak', bacak: 'bacak', bel: 'bel', boyun: 'boyun',
 export const SONUCLAR = {
   'ortak.sonuc.acil': { baslik: 'Dur. Acil', tur: 'uyari', bugun: 'Tedavi yapılmaz.' }, 'ortak.sonuc.bugun-hekim': { baslik: 'Bugün hekim görsün', tur: 'uyari', bugun: 'Tedavi yapılmaz.' },
   'ortak.sonuc.beklet': { baslik: 'Tedaviyi beklet', tur: 'uyari', bugun: 'Beklerken yalnız oturarak ya da yatarak, ağrısız ve bugün zaten güvenle yaptığı hareket.' }, 'ortak.sonuc.eksik-bulgu': { baslik: 'Önce ölç', tur: 'olcum', bugun: 'Yeni yük, germe ya da ortez verme. Eksik bulguyu tamamla.' },
-  'ortak.sonuc.tani-bekle': { baslik: 'Önce hekim tanısı', tur: 'yonlendirme', bugun: 'Muayene yapılabilir, tedavi çıkmaz.' }, 'ortak.sonuc.kapsam-disi': { baslik: 'Bu ağacın kapsamı dışında', tur: 'yonlendirme', bugun: 'Güvenli günlük etkinlik sürer.' },
+  'ortak.sonuc.tani-bekle': { baslik: 'Önce hekim tanısı', tur: 'yonlendirme', bugun: 'Muayene yapılabilir, tedaviye başlanmaz.' }, 'ortak.sonuc.kapsam-disi': { baslik: 'Bu programın kapsamı dışında', tur: 'yonlendirme', bugun: 'Güvenli günlük etkinlik sürer.' },
   'ortak.sonuc.ekip-karar': { baslik: 'Ekiple karar ver', tur: 'yonlendirme', bugun: 'Son güvenli biçim, yük artırmadan. Ağrı varsa durur.', sure: '2 hafta içinde görüşme', kime: 'Fizik tedavi hekimi', ekip: 'Ölçüm tarihleri, denenen iş, doz, devam oranı ve video' },
 };
 // terim: [açıklama, öteki yazılışlar]

@@ -2045,6 +2045,22 @@ export default {
    {
     "hepsi": [
      {
+      "girdi": "omuz.girdi.dis-donus-gucu",
+      "deger": [
+       "agriyla"
+      ]
+     },
+     {
+      "girdi": "omuz.girdi.direncli-acma",
+      "deger": [
+       "yok"
+      ]
+     }
+    ]
+   },
+   {
+    "hepsi": [
+     {
       "girdi": "omuz.girdi.acma-durduran",
       "deger": [
        "engel-yok"

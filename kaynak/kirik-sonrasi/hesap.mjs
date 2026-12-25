@@ -54,11 +54,11 @@ export function hesapla(ham, girdi, yeti = {}) {
   return r;
 }
 // Kuşku: orantısız ağrı VE yakınma 3-4 küme VE bulgu 2-4 küme VE daha iyi açıklayan neden yok. Bir parça tutmuyorsa kuşku yok.
-// Yakınma alınamıyorsa "yapamıyor" döner, ağaç yalnız bulguya bakar.
+// Yakınma alınamıyor ya da başka neden bilinmiyorsa "yapamıyor" döner, ağaç yalnız bulguya bakar.
 function crps(g) {
   const a = g[K + 'crps-orantisiz-agri'], y = g[K + 'crps-yakinma-kumesi'], b = g[K + 'crps-bulgu-kumesi'], n = g[K + 'crps-baska-neden'];
   if (a === 'yok' || n === 'var' || (sayi(y) && y < 3) || (sayi(b) && b < 2)) return 'yok';
-  if ([a, y].some((x) => x && typeof x === 'object' && ['yapamiyor', 'bilinmiyor'].includes(x.durum))) return { durum: 'yapamiyor', neden: 'hasta' };
+  if ([a, y, n].some((x) => x && typeof x === 'object' && ['yapamiyor', 'bilinmiyor'].includes(x.durum))) return { durum: 'yapamiyor', neden: 'hasta' };
   return a === 'var' && sayi(y) && sayi(b) && n === 'yok' ? 'kusku' : null;
 }
 // Kart üstünde: cerrahın yazdığı kısmi yük sınırının kg ve vücut ağırlığı karşılığı. Sınırı aşmamak için kg aşağı yuvarlanır.
