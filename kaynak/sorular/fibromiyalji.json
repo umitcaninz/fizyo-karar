@@ -1,0 +1,77 @@
+[
+ {
+  "s": "Hastada tek omuz çevresinde ağrı var; kasta gergin bant içindeki noktaya basınca tanıdık ağrı kola yayılıyor. Hangi tablo?",
+  "ipucu": "Yaygın mı bölgesel mi? Basınca verilen yanıtın niteliğine bak.",
+  "c": "Miyofasiyal ağrı: gergin bant içindeki tetik noktadan çıkan bölgesel ağrıdır."
+ },
+ {
+  "s": "Muayenede ağrılı bir nokta gergin bant içinde değil, uzağa ağrı yaymıyor ve seğirme yanıtı vermiyor. Bu nasıl bir noktadır ve bölgesel tedaviye yanıtı nedir?",
+  "ipucu": "Yaygın ağrıda sayılan noktalarla tetik noktayı ayır.",
+  "c": "Hassas noktadır, tetik nokta değil. Bölgesel tedaviye genellikle yanıtsızdır."
+ },
+ {
+  "s": "Fibromiyaljili hasta \"ağrım bu kadar çoksa kaslarım ve eklemlerim yıkılıyor\" diye korkuyor. Mekanizmayı nasıl açıklarsın?",
+  "ipucu": "Sorun dokuda mı, sinyalin yorumlanmasında mı?",
+  "c": "Fibromiyaljide ağrının işlenmesi değişmiştir; eklem ve kas yıkımı beklenmez."
+ },
+ {
+  "s": "ACR 2016 ölçütlerine göre beş bölgenin üçünde 6 aydır ağrısı olan hasta yaygın ağrı koşulunu karşılar mı?",
+  "ipucu": "Hem bölge sayısını hem süreyi ayrı ayrı denetle.",
+  "c": "Karşılamaz. Beş bölgenin en az dördünde ağrı ve en az 3 ay süre gerekir; süre yeterli, bölge sayısı yetersizdir."
+ },
+ {
+  "s": "Romatoid hastalığı olan birinde \"başka hastalığı var, fibromiyalji olamaz\" denmiş. Bu doğru mu?",
+  "ipucu": "Güncel ölçütlerde dışlama koşulu olup olmadığını düşün.",
+  "c": "Yanlış. Başka hastalığın bulunması fibromiyaljiyi dışlamaz."
+ },
+ {
+  "s": "68 yaşında hastada omuz ve kalça tutukluğu her sabah 45 dakikayı aşıyor. Fibromiyaljiden ayırmak için hangi durum akla gelmeli?",
+  "ipucu": "Kuşak bölgelerini tutan, uzun sabah tutukluğuyla giden bir tablo.",
+  "c": "Polimiyalji romatika: omuz-kalça tutukluğu 45 dakikayı aşar."
+ },
+ {
+  "s": "Yorgunluk yakınan hastada efordan 1-2 gün sonra belirgin çökme oluyor. Hangi tablo düşünülür ve egzersiz artışında neye dikkat edersin?",
+  "ipucu": "Gecikmeli kötüleşme; standart ilerletme güvenli mi?",
+  "c": "Kronik yorgunluk sendromu (efordan 12-48 saat sonra çökme). Günler süren çökmede standart egzersiz artışı zarar verebilir."
+ },
+ {
+  "s": "Bacağa yayılan ağrıda dermatoma uyan duyu kaybı ve refleks değişikliği var. Bu bulgular neyi düşündürür?",
+  "ipucu": "Bulgular belirli bir sinirsel dağılımı izliyor.",
+  "c": "Radikülopati. Dermatoma uyan duyu kaybı ve refleks değişikliği fibromiyalji ya da tetik noktadan ayırır."
+ },
+ {
+  "s": "Güçlü önerilen tek tedavi hangisidir ve yalnız masaj ile sıcak uygulama isteyen hastaya ne dersin?",
+  "ipucu": "Etkin mi edilgen mi bir yaklaşım?",
+  "c": "Egzersiz güçlü önerilen tek tedavidir. Yalnız masaj ve sıcak yetmez; temel tedavi egzersizdir."
+ },
+ {
+  "s": "Hasta 20 dakika aralıksız yürüyemiyor. Aerobik programı nasıl uyarlarsın?",
+  "ipucu": "Toplam süreyi koru, dağılımı değiştir; başlangıç şiddetini de düşün.",
+  "c": "Günde iki kez 10 dakika yapılır. Kapasitenin hemen altında başlanır ve kademeli artırılır."
+ },
+ {
+  "s": "Fibromiyaljide kuvvet egzersizine başlarken hangi yük ve haftalık sıklık seçilir?",
+  "ipucu": "Bir tekrar maksimuma göre düşük bir oran.",
+  "c": "1 TM yüzde 40 ile başlanır, haftada 2 kez yapılır."
+ },
+ {
+  "s": "Hasta iyi günlerde ev işini iki katına çıkarıp ardından günlerce yatıyor. Bu döngüye karşı hangi yaklaşımı uygularsın?",
+  "ipucu": "Etkinliği güne göre değil, taşınabilir bir plana göre ayarlamak.",
+  "c": "Tempo ayarlama (pacing) ve aktivite günlüğü: aşırı yüklenme-çökme döngüsünü kırar. İyi günde doz katlanmaz, kötü günde bütünüyle bırakılmaz."
+ },
+ {
+  "s": "Hasta eğilmekten korktuğu için bu hareketten kaçınıyor. Korkuyu hangi ölçekle izler, hangi tedaviyle ele alırsın?",
+  "ipucu": "Kinezyofobiye özgü bir ölçek ve basamaklı yüzleşme.",
+  "c": "Tampa ölçeğiyle izlenir; dereceli maruz bırakma ile kaçınılan hareket güvenli basamaklarla geri kazandırılır."
+ },
+ {
+  "s": "Kas ağrılı hastada yeni güçsüzlükle birlikte koyu çay renginde idrar başladı. Ne yaparsın?",
+  "ipucu": "Bu, fibromiyalji alevlenmesiyle açıklanır mı? Aciliyet düzeyini belirle.",
+  "c": "Tedavi yapılmaz, acile yönlendirilir. Yeni kas güçsüzlüğüyle koyu çay renginde idrar acil bulgudur."
+ },
+ {
+  "s": "Tai chi öneren bir program için aerobik egzersize göre etkisi ve basınç ağrı eşiği ile ağrı puanı bulguları nedir?",
+  "ipucu": "Eşik ölçümü ile bildirilen ağrı her zaman birlikte değişmez.",
+  "c": "Tai chi aerobik egzersize benzer ya da daha yararlıdır. Basınç ağrı eşiğini artırır ama ağrı puanında üstünlük yoktur."
+ }
+]

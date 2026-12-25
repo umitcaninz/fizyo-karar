@@ -1,0 +1,77 @@
+[
+ {
+  "s": "58 yaşında hastada bacak ağrısı ayakta ve yürürken artıyor, oturunca ya da öne eğilince azalıyor. En olası tablo nedir ve damar tıkanıklığından hangi özellikle ayrılır?",
+  "ipucu": "Ağrıyı neyin geçirdiğine, yalnız durmanın yetip yetmediğine bak.",
+  "c": "Spinal stenoz. Damar tıkanıklığında baldır ağrısı yalnız durunca geçer; stenozda oturmak ya da öne eğilmek azaltır."
+ },
+ {
+  "s": "Bir hastada başparmak ekstansiyonu ve kalça abdüksiyonu zayıf, ayak sırtında duyu kaybı var. Hangi kök düşünülür ve bu tablo sinir kökü ağrısından nasıl ayrı adlandırılır?",
+  "ipucu": "Kök haritasını hatırla; ortada ağrı mı var, işlev kaybı mı?",
+  "c": "L5. Güç ve duyu gibi sinir işlevi kaybı radikülopatidir; sinir kökü ağrısı ise bacağa yayılan ağrıdır."
+ },
+ {
+  "s": "Bel ve bacak ağrılı hastada Babinski olumlu ve refleksler canlı. Bunu kök bulgusu sayar mısın, ne düşünürsün?",
+  "ipucu": "Lezyonun yerini kökün üstünde mi altında mı arayacağını sorgula.",
+  "c": "Kök bulgusu sayılmaz. Canlı refleks ve Babinski omuriliği düşündürür."
+ },
+ {
+  "s": "Parmak ucunda yükselmede zayıflık, ayak dış kenarında duyu azalması olan hastada hangi refleksi test etmek en anlamlıdır ve hangi kökü sorgular?",
+  "ipucu": "Baldır kaslarını besleyen düzeyi düşün.",
+  "c": "Aşil refleksi; S1 kökü. Parmak ucunda yükselme ve ayak dış kenarı da S1 bulgusudur."
+ },
+ {
+  "s": "Ağrılı bacağı değil, ağrısız bacağı kaldırınca ağrılı bacakta belirti çıkıyor. Bu testin adı nedir ve olumlu sayılma koşulu nedir?",
+  "ipucu": "Bildiğin düz bacak testinin ters taraftan yapılanı.",
+  "c": "Çapraz SLR. Ağrısız bacak kalkınca ağrılı bacakta belirti çıkması olumludur."
+ },
+ {
+  "s": "Pron yatışta segmente basıyla ağrı çıkıyor, hasta ayaklarını yerden kaldırınca ağrı kayboluyor. Hangi test, sonucu ne?",
+  "ipucu": "Kasların devreye girmesiyle yanıtın değişmesini inceleyen bir muayene.",
+  "c": "Pron instabilite testi, olumlu. Basıyla çıkan ağrının ayaklar kalkınca kaybolması olumlu sayılır."
+ },
+ {
+  "s": "Yinelenen hareket sırasında uyluk ve baldırdaki ağrı azalıp bele toplanıyor. Bu yanıtın adı nedir ve yön seçimi için ne anlama gelir?",
+  "ipucu": "Ağrının yer değiştirme yönünü yorumla.",
+  "c": "Merkezileşme. Ağrı bele çekiliyorsa yön doğrudur; dizden aşağı iniyorsa yön yanlıştır."
+ },
+ {
+  "s": "Slump testinde bacak belirtisi çıktı. Testi olumlu saymak için hangi manevrayla nasıl bir değişim beklersin?",
+  "ipucu": "Belirtiden uzaktaki bir vücut parçasını oynat.",
+  "c": "Baş kaldırılınca bacak belirtisinin azalması gerekir."
+ },
+ {
+  "s": "Ön uyluğa yayılan ağrısı olan hastada SLR yerine hangi germe testini seçersin, nasıl yaparsın, hangi kökleri sorgular?",
+  "ipucu": "Sinirin ön taraftan geçtiği düzeyleri ve yüzüstü konumu düşün.",
+  "c": "Femoral germe: pron pozisyonda diz büküldüğünde uyluk önüne yayılan ağrı olumludur; L2-L4."
+ },
+ {
+  "s": "Süregen bel ağrılı hastada ODI puanı 46'dan 40'a indi, ağrı 7'den 4'e düştü. Hangi değişim anlamlı sayılabilir?",
+  "ipucu": "Her ölçeğin kendi anlamlı fark sınırı ile karşılaştır.",
+  "c": "Yalnız ağrı. Ağrıda 2 puanlık azalma anlamlı sayılabilir; ODI'de 10 puan gerekir, 6 puan yetmez."
+ },
+ {
+  "s": "Akut bel ağrılı hasta yatak istirahati ve yoğun egzersiz programı soruyor. Notun ilkelerine göre ne söylersin?",
+  "ipucu": "Bu dönemde neyin öne çıktığını ve egzersizin ek katkısının ne kadar bilindiğini düşün.",
+  "c": "Etkin kalmak yataktan biraz daha iyidir. Akut ağrıda egzersizin ek yararı belirsizdir; bilgi ve etkinlik öndedir."
+ },
+ {
+  "s": "Uyarı işareti olmayan hasta MR'da fıtık aranmasını istiyor. Neden rutin görüntüleme önermezsin?",
+  "ipucu": "Belirtisiz insanlarda filmin ne gösterebildiğini hatırla.",
+  "c": "Uyarı işareti yoksa MR önerilmez; fıtık yakınması olmayanda da görülebilir, siyatiği olmayanların %20-76'sında."
+ },
+ {
+  "s": "Kanser öyküsü olan hastada bel ağrısı gece uyandırıyor. Sinir belirtisi yokken ve sinir belirtisi varken yönlendirme nasıl değişir?",
+  "ipucu": "Aciliyet basamağını belirleyen ek bulguya odaklan.",
+  "c": "Sinir belirtisi yoksa bugün hekime; kanser öyküsüyle sinir belirtisi birlikteyse acile yönlendirilir."
+ },
+ {
+  "s": "Sabah tutukluğu uzun süren, hareketle açılan 24 yaşında bel ağrılı hastada ne düşünürsün?",
+  "ipucu": "Mekanik ağrının tipik davranışının tersine bak.",
+  "c": "İltihaplı bel ağrısı: genç yaş, uzun sabah tutukluğu ve hareketle açılma bunu düşündürür."
+ },
+ {
+  "s": "Süregen bel ağrılı hasta çekme ve tedavi ultrasonu istiyor. Ne yanıt verirsin ve egzersizin yerini ne alabilir mi?",
+  "ipucu": "Edilgen yöntemlerin olağan bakımdaki yerini ve kanıtlı seçeneği karşılaştır.",
+  "c": "İkisi olağan bakıma girmez; çekmenin etkisi çok az ya da yoktur. Süregen ağrıda egzersiz tedavi almamaktan üstündür, elle tedavi de onun yerini tutmaz."
+ }
+]

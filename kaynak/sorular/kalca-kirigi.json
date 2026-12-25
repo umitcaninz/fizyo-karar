@@ -1,0 +1,77 @@
+[
+ {
+  "s": "Femur boynu kırığı ile intertrokanterik kırık arasında femur başının beslenmesi açısından hangi risk farkı vardır, sonucu ne olabilir?",
+  "ipucu": "Kapsülün içinde mi dışında mı olduğuna bak.",
+  "c": "Boyun kırığı kapsül içidir; başın beslenmesi bozulabilir ve avasküler nekroz gelişebilir. İntertrokanterik kırık kapsül dışıdır."
+ },
+ {
+  "s": "Ameliyatta yalnız femur başı değiştirilmiş. Bu hangi protez tipidir, total protezden farkı nedir?",
+  "ipucu": "Eklemin kaç yüzü yenilenmiş?",
+  "c": "Yarım protez. Total protezde femur başıyla birlikte asetabulum da değişir."
+ },
+ {
+  "s": "Yaşlı hasta düştükten sonra kasık ağrısı var ve basamıyor. Muayenede bacağın boyu ve dönüklüğü için ne beklersin?",
+  "ipucu": "Sağlam bacakla yan yana karşılaştır.",
+  "c": "Bacak kısa ve dışa dönük. Kasık ya da kalça ağrısı ve basamama ile kalça kırığını düşündürür."
+ },
+ {
+  "s": "Ameliyat sonrası ilk kalkışta hasta solgunlaşıp göz kararması bildiriyor. En olası neden ve yapacağın ölçüm nedir?",
+  "ipucu": "Konum değişimi ile dolaşım; ilaçları da düşün.",
+  "c": "Ortostatik hipotansiyon; ilk kalkışta sıktır, ilaç etkisi olabilir. Doğrulunca tansiyon ve yakınma ölçülür; bugün hekim bilgilendirilir."
+ },
+ {
+  "s": "Ameliyatın 3. gününde 85 yaşında hastada birden bilinç bulanıklığı başladı. \"Yaşından\" demek yerine ne düşünür, ne yaparsın?",
+  "ipucu": "Bu grupta çok sık görülen ve çoğu düzelen ani bir bozukluk.",
+  "c": "Deliryum düşünülür (hastaların yaklaşık yarısında görülür). Birden başlayan bilinç bulanıklığı acildir; yaşa bağlanmaz."
+ },
+ {
+  "s": "Çıkma riski ile kaynamama riski hangi onarım türlerinde konuşulur?",
+  "ipucu": "Biri eklem yerine parça, öteki kemiği tutan donanım.",
+  "c": "Çıkma riski protezde; kaynamama riski çivi ve vidada konuşulur."
+ },
+ {
+  "s": "Protezli hastada hangi hareket önlemini uygulayacağına neye bakarak karar verirsin?",
+  "ipucu": "Tek bir standart liste yoktur.",
+  "c": "Ameliyat notuna. Hareket önlemi herkese aynı değildir; cerraha ve giriş yönüne göre değişir."
+ },
+ {
+  "s": "Kalça abdüktörleri zayıf kalan kalça kırıklı hastanın yürüyüşünde, adıyla anılan hangi bozukluğu özellikle ararsın?",
+  "ipucu": "Adını bir hekimden alan klasik bir yürüyüş.",
+  "c": "Trendelenburg yürüyüşü. Kalça abdüktör, ekstansör ve kuadriseps zayıflığı ile birlikte temel bozukluklardandır."
+ },
+ {
+  "s": "CAS hangi üç işi puanlar, puan aralığı nedir ve hastanede ne sıklıkla bakılır?",
+  "ipucu": "Yataktan başlayıp ayakta ilerlemeye giden üç temel iş.",
+  "c": "Yatak, sandalye ve yürüme; 0-6 puan. Hastanede her gün bakılır."
+ },
+ {
+  "s": "Kalça kırığı sonrası TUG süresinde küçük bir düzelme ölçtün. Bunu gerçek gelişme saymadan önce neyi hatırlarsın?",
+  "ipucu": "Testin yineleme güvenirliği bu grupta nasıl?",
+  "c": "TUG tekrar ölçüm hatası büyüktür. Yürüme hızında ise 0,1 m/sn anlamlı değişim sayılır."
+ },
+ {
+  "s": "Engel olmayan hastada ayağa kalkma zamanı ve yük verme hedefi ne olmalı, sınırı kim koyar?",
+  "ipucu": "Geciktirmek işlev için iyi değildir.",
+  "c": "Ameliyatın ertesi günü ayağa kalkma; çoğunda hemen tam yük hedeflenir. Sınırı ameliyat ekibi koyar."
+ },
+ {
+  "s": "Merdiven eğitiminde ameliyatlı hastaya çıkışta ve inişte hangi bacağı önce atmasını öğretirsin?",
+  "ipucu": "Yükü kaldıran ya da indirirken vücudu taşıyan bacak hangisi olmalı?",
+  "c": "Çıkarken sağlam bacak önce, inerken ameliyatlı bacak önce."
+ },
+ {
+  "s": "Taburcu olan hasta fizyoterapiye ne kadar sürede bağlanmalı ve hangi dönemde eksik kuvvet ya da yürüme ek tedavi gerektirir?",
+  "ipucu": "Biri saatlerle, öteki haftalarla ifade edilir.",
+  "c": "Taburculuktan sonra 72 saat içinde. 8-16 haftada kuvvet ya da yürüme eksikse ek tedavi verilir."
+ },
+ {
+  "s": "Hasta ameliyat sonrası birden basamaz oldu; ağrısı artmış ve topallaması yeni. Çivi ile onarılmışsa ne düşünür, hangi aciliyette davranırsın?",
+  "ipucu": "Ani işlev kaybı bekletilecek bir bulgu mu?",
+  "c": "Yeni kırık ya da çivi sorunu düşünülür; birden basamaz olmak acildir."
+ },
+ {
+  "s": "Hangi kırık öncesi bilgi, iyileşme sonucunu en çok etkileyen etkenlerden biridir ve hedef koymada kullanılır?",
+  "ipucu": "Ameliyattan önceki yaşamı sorgula.",
+  "c": "Kırık öncesi işlev ve yürüme düzeyi. Sonucu en çok etkileyenlerdendir ve hedefi belirler."
+ }
+]

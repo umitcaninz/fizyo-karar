@@ -1,0 +1,77 @@
+[
+ {
+  "s": "Donuk omuzun kapsül düzeyindeki mekanizması nedir ve hareket kaybının tipik özelliği nasıldır?",
+  "ipucu": "Eklemi saran yapıda ne olduğunu ve aktif ile pasifin birlikte davranışını düşün.",
+  "c": "Glenohumeral kapsül iltihaplanıp kalınlaşır ve kısalır; aktif ve pasif hareket birlikte, en çok eksternal rotasyon kısıtlanır."
+ },
+ {
+  "s": "Dirsek yanda ölçtüğün pasif dış rotasyon sağlam tarafta 70, hasta tarafta 28 derece. Kısıtlılık ölçütünü nasıl karşılar?",
+  "ipucu": "Hem oran hem mutlak açı ölçütünü dene.",
+  "c": "Öbür yanın yarısından çok kayıp var ve 30 derecenin altında; iki ölçüt de karşılanıyor."
+ },
+ {
+  "s": "İki ölçüm arasında pasif harekette 10 derece artış buldun. Gerçek ilerleme diyebilir misin?",
+  "ipucu": "Ölçümün kendi payını hesaba kat.",
+  "c": "Hayır. Pasif harekette yaklaşık 15 dereceye kadar fark ölçüm hatası olabilir."
+ },
+ {
+  "s": "SPADI puanı 14 puan düzeldi. Bunu kesin iyileşme saymak için neden temkinli olmalısın?",
+  "ipucu": "Ölçeğin hata payı ile kıyasla.",
+  "c": "SPADI'de yaklaşık 18 puana kadar değişim ölçüm hatası olabilir."
+ },
+ {
+  "s": "Jobe ve sıkışma testleri olumlu bir hastada donuk omuzu manşetten ayırmak için neye bakarsın?",
+  "ipucu": "Özel provokasyon yerine pasif hareketin açıklığını ve dirence yanıtı düşün.",
+  "c": "Bu testler donuk omuzu ayırt ettirmez. Manşette pasif hareket çoğu kez açık ve orta aralıkta dirençle ağrı vardır."
+ },
+ {
+  "s": "Abdüksiyon açısını artırdıkça rotasyon giderek azalıyor. Ne düşünürsün?",
+  "ipucu": "Konuma göre gerilen yapıyı düşün.",
+  "c": "Kapsül kısıtı düşünülür."
+ },
+ {
+  "s": "Ağrı hareketin sonuna gelmeden durduruyor ve gece ağrısı sık. Hangi duyarlılık düzeyi; germe şiddeti takvime göre mi seçilir?",
+  "ipucu": "Bugünkü ağrı davranışı mı, hastalığın ayı mı belirleyici?",
+  "c": "Yüksek duyarlılık. Tedavinin gücü takvime değil bugünkü ağrıya göre seçilir."
+ },
+ {
+  "s": "Hasta 'acımazsa açılmaz' diyerek ağrıyı aşan germe yapıyor. Ne söylersin?",
+  "ipucu": "Zorlamanın sonuca etkisini ve alternatif sınırı düşün.",
+  "c": "Yanlıştır; ağrıyı aşan germe sonucu kötüleştirebilir. Ağrı sınırında çalışma yoğun germeden iyi sonuç verebilir."
+ },
+ {
+  "s": "Hasta omzunun ne zaman tamamen düzeleceğini soruyor. Seyir bilgisine göre nasıl yanıtlarsın?",
+  "ipucu": "Kesin tarih ve tam iyileşme sözü verilebilir mi?",
+  "c": "Kesin bitiş tarihi verilmez. Çoğu kez kendini sınırlar ama herkes tam iyileşmez; 12-18. ayda hafif-orta kısıtlılık ve ağrı kalabilir."
+ },
+ {
+  "s": "Kortizon iğnesi soran hastaya zaman içindeki etkiyi ve kimin karar verdiğini nasıl anlatırsın?",
+  "ipucu": "Erken ve geç dönem farkını ayır.",
+  "c": "İlk haftalarda ağrıyı azaltabilir, uzun dönemde fark kapanır; ev egzersiziyle birlikte önerilir, karar hekimindir."
+ },
+ {
+  "s": "Omuz kısıtlılığı donuk omuza benzeyen ama filmde eklem değişikliği görülen hastada tanı ne olabilir?",
+  "ipucu": "Görüntüde iz bırakan bir eklem sorununu düşün.",
+  "c": "Glenohumeral artrit: benzer kısıtlılık yapar, filmde görülür."
+ },
+ {
+  "s": "Donuk omuz sandığın hastada eli uyuşuyor ve boyun hareketi yakınmayı değiştiriyor. Ne düşünürsün?",
+  "ipucu": "Donuk omuzun yapmadığı bir belirtiyi hatırla.",
+  "c": "Boyun kaynaklı ağrı. Donuk omuz kolu uyuşturmaz."
+ },
+ {
+  "s": "İlerleyen omuz ağrısı, kitle ve kilo kaybı olan hastada düz film normal. Rahatlar mısın?",
+  "ipucu": "Normal görüntü her tehlikeyi dışlar mı?",
+  "c": "Hayır. Tümör düşünülmeli; düz film normal olabilir."
+ },
+ {
+  "s": "Diyabet ve tiroit hastalığı donuk omuz açısından ne anlama gelir?",
+  "ipucu": "Sıklık ve gidiş üzerine etkilerini ayrı ayrı düşün.",
+  "c": "İkisi risk etkenidir; diyabette daha sık görülür ve gidişi daha kötü olabilir, tiroitte özellikle az çalışan tiroit önemlidir."
+ },
+ {
+  "s": "Öbür omzunda da donuk omuz olan hastada hareket kaybını değerlendirirken hangi hatadan kaçınırsın?",
+  "ipucu": "Referans aldığın tarafın güvenilirliğini sorgula.",
+  "c": "O tarafı sağlam yan sayıp karşılaştırmak yanlıştır."
+ }
+]

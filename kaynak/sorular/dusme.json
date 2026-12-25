@@ -1,0 +1,77 @@
+[
+ {
+  "s": "Bir yılda bir kez, yaralanmasız hafif düşen ama yerden kalkamayan 80 yaşındaki kişi hangi risk basamağındadır?",
+  "ipucu": "Düşme sayısı tek ölçüt değildir.",
+  "c": "Yüksek risk: yerden kalkamama yüksek risk ölçütüdür."
+ },
+ {
+  "s": "Ağır düşmesi olmayan ama yürüyüş ve dengesi bozuk olan kişiyi hangi basamağa koyarsın? Üç tarama sorusu nedir?",
+  "ipucu": "Sorular geçmiş, denge ve duyguyla ilgili.",
+  "c": "Orta risk. Sorular: düştün mü, dengesiz misin, düşmekten endişeli misin?"
+ },
+ {
+  "s": "Hasta nasıl düştüğünü hatırlamıyor. Takılma olarak kaydeder misin?",
+  "ipucu": "Belleğin boş kalması hangi nedeni gizleyebilir?",
+  "c": "Hayır. Bayılmış gibi ele alınır ve hekim değerlendirmesi gerekir."
+ },
+ {
+  "s": "Yatakta dönerken kısa süreli baş dönmesi tarif eden yaşlıda düşme nedeni olarak neyi araştırırsın?",
+  "ipucu": "İç kulakla ilgili, konuma bağlı bir sorun.",
+  "c": "BPPV: yatakta dönünce kısa dönme. Yakınması olmayanda da çıkabilir."
+ },
+ {
+  "s": "Ayağa kalkınca tansiyon düşmesini değerlendirirken ölçüm protokolü ve anlamlı düşüş nedir?",
+  "ipucu": "Önce dinlenme konumu, sonra ayakta izlem süresi.",
+  "c": "En az 5 dakika yatırılır, ayakta 3 dakikaya kadar ölçülür. 20 ya da 10 mmHg kalıcı düşüş anlamlıdır."
+ },
+ {
+  "s": "Düşen hastanın ilaç listesinde uyku ilacı ve tansiyon ilacı var. Fizyoterapist olarak ne yaparsın?",
+  "ipucu": "Yetki sınırını düşün.",
+  "c": "İlacı kestirmez; listeyi hekimin gözden geçirmesi sağlanır."
+ },
+ {
+  "s": "TUG 13 saniye çıkan hasta için \"düşmez\" diyebilir misin?",
+  "ipucu": "Eşik altında kalmak ile güvence vermek farklıdır.",
+  "c": "Diyemezsin. Tek test ya da puanla “düşmez” denmez; TUG tek başına düşeni ayırmak için kullanılmaz."
+ },
+ {
+  "s": "4 metre testinde hız 0,72 m/sn; programdan sonra 0,83 m/sn oldu. İki değeri ve değişimi yorumla.",
+  "ipucu": "Bir eşik bozukluk için, bir başkası değişim büyüklüğü için.",
+  "c": "Başlangıç 0,8 m/sn altı olduğu için bozukluk sayılır. 0,11 m/sn artış, 0,10 eşiğini aştığından belirgin değişimdir."
+ },
+ {
+  "s": "Düşmeyi azaltmak için egzersiz programında içerik, haftalık sıklık ve en az süre nasıl olmalı?",
+  "ipucu": "Yalnız kuvvet ya da yalnız yürüyüş yeterli değildir.",
+  "c": "Dengeyi zorlayan, işe benzeyen egzersiz: haftada en az 3 kez, en az 12 hafta. Kuvvet dengeye eklenir."
+ },
+ {
+  "s": "Yaşlı hasta düşme korkusuyla evden çıkmıyor. Hangi döngü riski artırır ve endişeyi hangi ölçekle izlersin?",
+  "ipucu": "Kaçınmanın kaslara etkisini düşün.",
+  "c": "Endişe hareketi azaltır, hareketsizlik gücü azaltır ve risk büyür. FES-I ile izlenir; “korku” yerine “endişe” diye sorulur."
+ },
+ {
+  "s": "Kemik erimesi olan düşme hastasının programından hangi hareket çıkarılır?",
+  "ipucu": "Omurgaya tekrarlı yük bindiren bir hareket yönü.",
+  "c": "Yinelenen, son açıda öne eğilme çıkarılır."
+ },
+ {
+  "s": "Düşme sonrası kalça ağrısıyla basamayan, bacağı kısa ve dışa dönük hasta yerde. Onu koltuk altından kaldırıp sandalyeye alır mısın?",
+  "ipucu": "Önce aciliyet; yardım edenin kaldırma kuralını da hatırla.",
+  "c": "Hayır. Acildir, acile yönlendirilir; yardım eden kişi düşeni elle kaldırmaya çalışmaz."
+ },
+ {
+  "s": "Yerden kalkmayı kendi başına öğretmek için hangi öğretim stratejisini kullanırsın ve amaç nedir?",
+  "ipucu": "Becerinin hangi ucundan başlanacağını düşün.",
+  "c": "Geriye zincirleme: son adımdan başlayarak parça parça öğretilir. Amaç kendi kalkabilmek ve uzun yerde kalmayı önlemektir."
+ },
+ {
+  "s": "Takılınca toparlanamayan hastada hangi eğitim hedeflenir ve ne kazandırır?",
+  "ipucu": "Dengeyi bozulduktan sonra geri alma yanıtı.",
+  "c": "Reaktif ve istemli adım eğitimi: takılma ve kaymada hızlı, yeterli uzunlukta koruyucu adımı eğitir."
+ },
+ {
+  "s": "Yeni balgamlı öksürük ve halsizliği olan yaşlı bu hafta iki kez düştü. Düşme dışında neyi akla getirirsin?",
+  "ipucu": "Düşme bazen başka bir hastalığın ilk işaretidir.",
+  "c": "Enfeksiyon: düşme zatürrenin ilk belirtisi olabilir. Yeni ateş ya da öksürükle artan düşmede bugün hekim görmelidir."
+ }
+]

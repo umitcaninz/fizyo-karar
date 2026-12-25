@@ -1,0 +1,77 @@
+[
+ {
+  "s": "Hasta eforda hızlı solumaya başlayınca nefes darlığı katlanıyor. Mekanizma nedir?",
+  "ipucu": "Soluk verme için kalan süreye ne olur?",
+  "c": "Hızlanınca verme süresi kısalır ve hava hapsi artar (dinamik hiperinflasyon)."
+ },
+ {
+  "s": "KOAH hastasında diyaframın şekli nasıl değişir ve bunun sonucu nedir?",
+  "ipucu": "Aşırı havalanmış akciğer altındaki kasa ne yapar?",
+  "c": "Diyafram düzleşir ve soluk alma işi artar."
+ },
+ {
+  "s": "Yatınca nefes darlığı ve iki bacakta artan ödem gelişen KOAH hastasında alevlenme dışında neyi düşünürsün?",
+  "ipucu": "Akciğer dışında bir organı düşün.",
+  "c": "Kalp yetmezliği; yatınca nefes darlığı ve bacak ödemi düşündürür. Bugün hekim görmelidir."
+ },
+ {
+  "s": "Bilinen KOAH’lı hastaya oksijen veriliyor, kan gazı henüz yok. Hedef SpO2 aralığı nedir, akışı sen artırır mısın?",
+  "ipucu": "Fazlasının da zararı var; yetki kimde?",
+  "c": "Hedef 88-92; hekim kişiye özel aralık yazdıysa o geçerlidir. Oksijen ilaçtır, akışı fizyoterapist değiştirmez."
+ },
+ {
+  "s": "Oksijen alan hastada SpO2 97 ama uyku hâli, şaşkınlık ve sıcak kızarık cilt var. Ne olabilir, parmak ölçer neden yanıltır?",
+  "ipucu": "Ölçer hangi gazı göstermiyor?",
+  "c": "Karbondioksit birikmesi; parmak ölçer karbondioksiti göstermez. Yeni uyku hâli ya da şaşkınlık acildir."
+ },
+ {
+  "s": "Dinlenirken SpO2 87 ölçülüyor ve hekimin yazdığı aralığın altında. Seans planın ne olur?",
+  "ipucu": "Dinlenme değeri hangi aciliyet sınıfına giriyor?",
+  "c": "Tedavi yapılmaz, acile yönlendirilir."
+ },
+ {
+  "s": "6 dakika yürüme testi sırasında SpO2 79’a düşüyor. Ne yaparsın? Ayrıca testi neden iki kez yaparsın, anlamlı fark kaçtır?",
+  "ipucu": "Güvenlik sınırı ve güvenilir ölçüm ayrı iki konu.",
+  "c": "SpO2 80 altında test bitirilir. İki kez yapılıp iyisi yazılır; anlamlı fark 25-30 metredir."
+ },
+ {
+  "s": "Yürürken durmak zorunda kalan hastada kısıtlayıcıyı ayırmak için ne sorar, hangi ölçeği nasıl kullanırsın?",
+  "ipucu": "İki ayrı yakınmayı tek puanda birleştirme.",
+  "c": "“Nefesin mi, bacağın mı durduruyor?” diye sorulur; Borg ile nefes darlığı ve bacak yorgunluğu ayrı puanlanır."
+ },
+ {
+  "s": "GOLD derecesi ağır olan hasta için \"egzersiz kapasitesi de kesin çok düşük\" denebilir mi?",
+  "ipucu": "Solunum testi neyi ölçer, neyi ölçmez?",
+  "c": "Denemez. Solunum testi derecesi tek başına egzersiz gücünü göstermez."
+ },
+ {
+  "s": "Sürekli yürüyüşte nefesi erken tükenen hastada programı nasıl değiştirirsin ve kazancın azalacağından korkar mısın?",
+  "ipucu": "Aynı işi parçalara ayırmayı düşün.",
+  "c": "Aralıklı çalıştırılır; sonuç sürekli eğitime benzer."
+ },
+ {
+  "s": "Akciğer rehabilitasyonunda süre, sıklık ve şiddeti Borg ile birlikte nasıl reçetelersin?",
+  "ipucu": "Haftalar, gözetimli seans sayısı ve iki şiddet ölçütü.",
+  "c": "6-12 hafta, haftada en az iki gözetimli seans; en yüksek yükün yüzde 60-80’i ya da Borg 4-6."
+ },
+ {
+  "s": "Alevlenme nedeniyle yatan hasta taburcu oldu. Rehabilitasyon programına ne zaman başlamalı?",
+  "ipucu": "Tercih edilen ve en geç kabul edilen iki sınır var.",
+  "c": "Alevlenme yatışından sonra tercihen 3 hafta, en geç 30 gün içinde."
+ },
+ {
+  "s": "Soluk kası eğitim cihazını her KOAH hastasının programına ekler misin?",
+  "ipucu": "Seçici kullanım için hangi bulgu gerekir?",
+  "c": "Rutin eklenmez; ölçülmüş soluk kası güçsüzlüğünde düşünülür."
+ },
+ {
+  "s": "Oturarak bile nefesi dar ve balgamlı hastada hangi balgam uygulamasından kaçınır, ne tercih edebilirsin?",
+  "ipucu": "Göğse dışarıdan uygulanan kuvvet ile hastanın kendi soluğu.",
+  "c": "Elle vurma ve titreşim yapılmaz. Huff, aktif solunum döngüsü ya da PEP cihazı kullanılabilir."
+ },
+ {
+  "s": "Büzük dudak solunumu öğreten stajyer \"bu her hastayı rahatlatır ve egzersizin yerini tutar\" diyor. Kanıtlı olan nedir?",
+  "ipucu": "Mesafe ile herkes için rahatlama aynı şey değil.",
+  "c": "Büzük dudak yürüme mesafesini artırdı ama her hastada rahatlatmaz. Egzersizin yerine geçirilmez."
+ }
+]

@@ -1,0 +1,77 @@
+[
+ {
+  "s": "Ön çapraz bağ hangi hareketleri sınırlar?",
+  "ipucu": "Kaval kemiğinin bir yöndeki kayması ve eksen çevresindeki hareketi.",
+  "c": "Tibianın öne kaymasını ve dizin dönmesini sınırlar."
+ },
+ {
+  "s": "Sporcu temassız yön değiştirmede diz içe çökerken patlama hissetmiş. Bağ kopmasını düşündüren öykü üçlüsü nedir?",
+  "ipucu": "O anda ne duyuldu, dizde ne birikti, ayakta dururken ne oldu?",
+  "c": "Patlama hissi, hızlı şişlik ve boşalma. Menisküs, iç yan bağ ve kıkırdak hasarı eşlik edebilir."
+ },
+ {
+  "s": "Lachman ve pivot shift testleri hangi gevşeklik türünü değerlendirir?",
+  "ipucu": "Biri düz yönde kaymayı, öteki başka bir düzlemi sınar.",
+  "c": "Lachman tibianın öne kaymasını, yani bağ gevşekliğini; pivot shift dönme gevşekliğini değerlendirir."
+ },
+ {
+  "s": "Hamstring grefti ile patellar tendon greftinde erken yüklemede nelere dikkat edersin?",
+  "ipucu": "Her greftin alındığı yer hangi hareketi ya da bölgeyi hassaslaştırır?",
+  "c": "Hamstring greftinde dirençli diz fleksiyonu geç yüklenir. Patellar tendonda diz önü ve diz çökme ağrısı daha sıktır."
+ },
+ {
+  "s": "Ameliyat sonrası 6. haftada hâlâ tam açılamayan dizde hangi komplikasyon riski artar ve ne yapılır?",
+  "ipucu": "Eklem içinde açılmayı engelleyen bir oluşum; beklemek doğru mu?",
+  "c": "Siklops lezyonu riski artar. Eksik açılma beklenerek geçmez, erken bildirilir."
+ },
+ {
+  "s": "Patellar tendon greftli hasta ani olaydan sonra düz bacağını kaldıramıyor. Hangi komplikasyon düşünülür?",
+  "ipucu": "Greft alınan bölgede hangi kemik zayıflamış olabilir?",
+  "c": "Patella kırığı: patellar greftte görülebilir, düz bacak kalkmaz. Bugün hekim değerlendirmesi gerekir."
+ },
+ {
+  "s": "SLR sırasında diz bükülüyor. Bu bulgu neyi gösterir?",
+  "ipucu": "Bacağı kaldırırken dizi düz tutmak hangi kasın işidir?",
+  "c": "Kuadrisepsin yetersiz olduğunu gösterir (ekstansör lag)."
+ },
+ {
+  "s": "Sıçrama simetrisi yüksek çıkan hastada simetri oranı neden yanıltıcı olabilir?",
+  "ipucu": "Karşılaştırmanın paydasındaki bacağa ne olabilir?",
+  "c": "Sağlam bacak da zayıflarsa simetri oranı durumu olduğundan iyi gösterir."
+ },
+ {
+  "s": "1. dönemden çıkmak için hangi eklem, şişlik ve yürüyüş ölçütleri aranır?",
+  "ipucu": "Açılma, bükme açısı, sıvı ve yardımcı araç durumunu say.",
+  "c": "Az şişlik, tam ekstansiyon, 120 derece fleksiyon ve değneksiz, düzgün yürüyüş."
+ },
+ {
+  "s": "Koşuya başlatmak için ağrı, efüzyon ve kuadriseps ölçütü nedir?",
+  "ipucu": "Sıvı en fazla ne düzeyde, simetri hangi yüzdenin üstünde olmalı?",
+  "c": "Ağrı yok, sıvı en fazla iz kadar ve kuadriseps simetrisi yüzde 80 üstü."
+ },
+ {
+  "s": "Sporcu 8. ayda tüm güç testlerini geçti ve maça çıkmak istiyor. Yanıtın ne olur?",
+  "ipucu": "Ölçütler tek başına mı yeterli?",
+  "c": "Hayır. Spora dönüş en erken 9. ayda ve ölçütler tamamken olur; 9 aydan önce yeni yaralanma daha sık. Süre de tek başına yetmez."
+ },
+ {
+  "s": "16 yaşında sporcuda spora dönüş için en erken süre nedir ve maçtan önce hangi basamak gerekir?",
+  "ipucu": "Yaş alt sınırı erişkinden ileri alır; takım içi hazırlığı düşün.",
+  "c": "Çocuk ve ergende en erken 12. ay. Maçtan önce 4-6 hafta kısıtsız takım antrenmanı gerekir."
+ },
+ {
+  "s": "Ön çapraz bağ onarımına menisküs dikişi eklenmiş hastada genel takvim uygulanabilir mi?",
+  "ipucu": "Ek onarım yük ve bükme kararını kime bağlar?",
+  "c": "Hayır, cerrahın sınırı geçerlidir. Sınır dikiş tipine göre değişir; ilk 4 ay derin çömelme yoktur."
+ },
+ {
+  "s": "Ameliyatlı hastada ateş, yara akıntısı ve diz yeniden ısınıp şişiyor. Ne düşünülür, ne yapılır?",
+  "ipucu": "Sıradan ameliyat sonrası sıvıdan ayıran bulgulara bak.",
+  "c": "Eklem enfeksiyonu düşünülür; bugün hekim görmelidir."
+ },
+ {
+  "s": "Erken dönemde açık zincir egzersiz, CPM ve dizlik için tedavi ilkeleri ne der?",
+  "ipucu": "Her biri için kullanım koşulunu ya da sınırını ayrı ayrı hatırla.",
+  "c": "Kapalı ve açık zincir birlikte kullanılır, açık zincir sınırlı açıda başlar. CPM önerilmez, dizlik herkese gerekmez."
+ }
+]

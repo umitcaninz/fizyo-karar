@@ -1,0 +1,77 @@
+[
+ {
+  "s": "13 yaşında kızda öne eğilince sağda kaburga çıkıntısı var. Ayakta filmde Cobb 8 derece. Skolyoz tanısı konur mu, neden?",
+  "ipucu": "Tanım için gereken alt sınırı ve eşlik etmesi aranan ikinci özelliği düşün.",
+  "c": "Konmaz. Tanı için ayakta filmde Cobb açısı en az 10 derece ve omur dönmesi aranır. Adams bulgusu tek başına tanı koydurmaz."
+ },
+ {
+  "s": "Gövde eğriliği olan bir çocukta otur pozisyonuna geçince eğrilik tamamen kayboluyor. Ne düşünürsün, olası kaynağı nedir?",
+  "ipucu": "Oturmak hangi vücut parçalarını denklemden çıkarır?",
+  "c": "İşlevsel eğrilik. Kaynağı bacak boyu farkıdır; oturunca kaybolur."
+ },
+ {
+  "s": "Ergen hastada gece artan ağrı ve sert, ağrılı bir eğrilik var. İdiyopatik skolyozdan önce hangi durum düşünülmeli?",
+  "ipucu": "İdiyopatik tipte ağrı çoğu kez nasıldır? Kemik kaynaklı bir nedeni düşün.",
+  "c": "Osteoid osteom. Gece artan ağrı ve sert, ağrılı eğrilik tipiktir; idiyopatik skolyozda ağrı çoğu kez yoktur ya da hafiftir."
+ },
+ {
+  "s": "11 yaşında çocukta sol göğüs eğrisi, iki taraf refleks farkı ve güçsüzlük var. Eğriliğin kaynağı olarak neyi düşünürsün?",
+  "ipucu": "Sinir sistemi muayenesinin olağan olmaması neyi işaret eder?",
+  "c": "Omurilik kaynaklı eğrilik. Güçsüzlük, refleks farkı ve sol göğüs eğrisi bunu düşündürür; idiyopatik skolyozda nörolojik muayene olağan olmalıdır."
+ },
+ {
+  "s": "Sırttaki kamburluk öne eğilince düzelmiyor. Karışabilenler içinde hangisi akla gelir?",
+  "ipucu": "Sorun yan düzlemde değil, önden arkaya olan eğrilikte.",
+  "c": "Scheuermann kifozu: öne eğince düzelmeyen kamburlukla ayrılır."
+ },
+ {
+  "s": "Ailesi skolyometrede 8 derece ölçmüş ve \"Cobb açımız 8 derece, 10 altı\" diyor. Yorumu nasıl düzeltirsin?",
+  "ipucu": "İki ölçüm aynı şeyi mi ölçüyor? Bu değer hangi karar için kullanılır?",
+  "c": "Skolyometre derecesi Cobb açısı değildir. 5-7 derece ve üstünde hekime yönlendirme düşünülür."
+ },
+ {
+  "s": "İki film arasında Cobb açısı 24 dereceden 28 dereceye çıkmış. Bu farkı kesin ilerleme sayar mısın?",
+  "ipucu": "Ölçüm yönteminin kendi oynama payını hatırla.",
+  "c": "Sayılmaz. Cobb ölçüm hatası yaklaşık 5 derecedir; 5 dereceden az değişim ölçüm hatası olabilir."
+ },
+ {
+  "s": "Risser 0 ve Risser 5 olan iki hastada aynı açıda eğri var. Hangisinde ilerleme riski daha yüksektir, neden?",
+  "ipucu": "Bu evreleme iliak kanattaki neyi ve dolayısıyla neyi gösterir?",
+  "c": "Risser 0. Kalan büyüme en fazladır; kalan büyüme arttıkça ilerleme riski artar. Risser 5 en az kalan büyümedir."
+ },
+ {
+  "s": "Risser 4 olan bir ergene \"büyümen bitti, takibe gerek yok\" demek doğru mu?",
+  "ipucu": "En yüksek evre kaçtır?",
+  "c": "Doğru değil. Risser 4 büyümenin bittiği anlamına gelmez."
+ },
+ {
+  "s": "Erişkin hasta 34 derecelik eğrisinin büyüme bittiği için artık ilerlemeyeceğini düşünüyor. Ne söylersin?",
+  "ipucu": "Büyüme sonrası için belirleyici bir açı eşiği vardır.",
+  "c": "30 derece üstü eğri erişkinlikte de ilerleyebilir; izlem önemini korur."
+ },
+ {
+  "s": "Büyümesi süren çocukta 30 derecelik eğri var. Aile \"korse yerine yalnız egzersiz yapalım\" diyor. Yaklaşımın ne olur?",
+  "ipucu": "Açıyı korse eşiğiyle karşılaştır; egzersizin kanıt gücünü de düşün.",
+  "c": "Büyüyen çocukta 25 derece üstünde korse gerekir. Orta eğride egzersiz korsenin yerine geçmez; egzersizin eğriyi durdurma kanıtı zayıftır."
+ },
+ {
+  "s": "Korse kullanan hastada tedavi başarısını artırmada takip etmen gereken en belirgin kullanım değişkeni nedir?",
+  "ipucu": "Hastanın her gün not edebileceği, niceliksel bir şey.",
+  "c": "Takma süresi: korse takma saati arttıkça başarı artar. Saat hekimin yazdığı hedefe basamaklı çıkarılır ve kaydedilir."
+ },
+ {
+  "s": "Sağ torakal eğride rotasyonel solunum egzersizinde nefesi hangi yana yöneltirsin ve amaç nedir?",
+  "ipucu": "Eğri dışbükey yana göre adlandırılır. Çöken taraf hangisidir?",
+  "c": "Sol, yani içbükey (konkav) yana. Eğri dışbükey yana göre adlandırılır; amaç çökük bölgeyi nefesle açmak ve rotasyonu azaltan kas işini öğretmektir."
+ },
+ {
+  "s": "Lomber ya da torakolomber eğride pelvisten düzeltme (hitch) için ayakta uygulanan örnekte hangi yanın topuğu kaldırılır?",
+  "ipucu": "Eğrinin adlandırıldığı tarafı düşün.",
+  "c": "Konveks yanın topuğu kaldırılır. Amaç eğriyi pelvisten düzeltmektir."
+ },
+ {
+  "s": "Füzyon ameliyatından 3 hafta sonra hasta yerdeki eşyayı almak için gövdesini döndürüp eğiliyor. Hangi sınır ihlal ediliyor ve yataktan nasıl dönmeli?",
+  "ipucu": "Gövdeyi tek parça tutmayı düşün; sınırları kim belirliyor?",
+  "c": "Füzyonda ilk aylarda uç dönme ve bükülme yoktur. Yataktan kütük dönüşüyle kalkar; sınırları ameliyat ekibi belirler."
+ }
+]

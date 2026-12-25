@@ -1,0 +1,77 @@
+[
+ {
+  "s": "Sağ elini kullanan hastada inme sonrası yüz ve kol bacaktan ağır tutulmuş, konuşmayı anlama ve üretme bozulmuş. Hangi damar ve hangi yarıküre düşünülür?",
+  "ipucu": "Hem güçsüzlüğün dağılımını hem de eşlik eden yüksek kortikal bulguyu birlikte değerlendir.",
+  "c": "Orta serebral arter, baskın (çoğu kez sol) yarıküre. Orta serebral arterde yüz ve kol bacaktan ağır tutulur; afazi baskın yarıküre bulgusudur."
+ },
+ {
+  "s": "Bir inme hastasında bacak koldan belirgin ağır tutulmuş. Başka bir hastada ana sorun hemianopsi. Sırasıyla hangi damarlar düşünülür?",
+  "ipucu": "Beyin damarlarının besledikleri bölgeleri, bedenin hangi kısmını ve hangi duyuyu etkilediklerini düşün.",
+  "c": "İlki ön serebral arter (bacak koldan ağır), ikincisi arka serebral arter (hemianopsi)."
+ },
+ {
+  "s": "Yüzünde kayma olan hastada alın da tutulmuş, kol ve bacak gücü sağlam. Bu tablo neyle karışan hangi durumdur ve yeni belirtide ayrımı kim yapar?",
+  "ipucu": "Üst yüzün etkilenip etkilenmediğine ve uzuvlara birlikte bak.",
+  "c": "Bell felci: alın da tutulur, kol ve bacak sağlamdır. Yeni belirtide ayrımı hekim yapar, bekletilmez."
+ },
+ {
+  "s": "Seans öncesi hasta, dün geçen ve tamamen düzelen bir konuşma bozukluğu yaşadığını söylüyor. Ne yaparsın, neden?",
+  "ipucu": "Belirtinin geçmiş olması güvenlik kararını değiştirir mi?",
+  "c": "Tedavi yapılmaz, acile yönlendirilir. Yeni konuşma bozukluğu geçmiş olsa da acildir; geçici iskemik atakta belirtiler düzelse de durum acildir."
+ },
+ {
+  "s": "Oturma ve ayakta durmada hasta zayıf yanına doğru itiyor, düzeltmeye direniyor. Bu tablonun adı nedir ve elle yaklaşım nasıl olmalıdır?",
+  "ipucu": "Karşı kuvvet uygulamak yerine hastanın kendi algısını nasıl kullanabileceğini düşün.",
+  "c": "Lateropulsiyon. Hasta elle geri itilmez; orta hatta kendisi gelmelidir, örneğin duvar teması ve itmeden elle yönlendirmeyle."
+ },
+ {
+  "s": "Kolun gidişini öngörmek için SAFE skoru alınacak. Hangi iki hareketin gücü değerlendirilir?",
+  "ipucu": "Biri proksimal, biri distal hareket.",
+  "c": "Omuz abdüksiyonu ve parmak ekstansiyonu gücü. Erken omuz ve parmak hareketi kol için iyi işarettir."
+ },
+ {
+  "s": "Spastisite değerlendirmesinde Modifiye Ashworth ile Tardieu ölçeklerinin baktığı şey nasıl ayrılır?",
+  "ipucu": "Biri genel karşı koymayı, öteki hareketin hızıyla ortaya çıkan olayı inceler.",
+  "c": "Modifiye Ashworth pasif harekette direnci, Tardieu hıza bağlı yakalamayı değerlendirir."
+ },
+ {
+  "s": "Elinde etkin bilek ekstansiyonu 25 derece, parmak ekstansiyonu 5 derece olan hasta CIMT için notun ölçütünü karşılıyor mu?",
+  "ipucu": "İki eklem için ayrı alt sınır var; ikisi de sağlanmalı.",
+  "c": "Hayır. En az 20 derece bilek ve 10 derece parmak ekstansiyonu gerekir; bilek yeterli, parmak ekstansiyonu yetersizdir."
+ },
+ {
+  "s": "İnmenin ilk 24 saatindeki hasta için bir öğrenci uzun ve yoğun kaldırma seansı planlıyor. Planı nasıl düzeltirsin?",
+  "ipucu": "Erken dönemde seansların süresi ve sıklığı arasındaki dengeyi düşün.",
+  "c": "İlk 24 saatte çok erken ve yoğun kaldırma sonucu kötüleştirebilir. Erken dönemde yataktan kısa ve sık çıkarmak daha iyidir."
+ },
+ {
+  "s": "Gevşek hemiplejik omuzda ağrıyı önlemek için kolla ilgili hangi uygulamalardan kaçınılır ve pasif kaldırmada sınır koşulu nedir?",
+  "ipucu": "Çekme, makara ve eklemlerin birlikte hareket ritmini düşün.",
+  "c": "Koldan çekilmez, baş üstü makara kullanılmaz; kürek ve humerus uygun dönmeden omuz pasif 90 derecenin üstüne götürülmez. Kol desteklenir."
+ },
+ {
+  "s": "Yürüyüşte salınımda ayağı takılan inme hastasında notta öne çıkan iki yardımcı seçenek nedir?",
+  "ipucu": "Biri dışarıdan destek veren bir araç, öteki kası uyaran bir yöntem.",
+  "c": "AFO (ayak bileği ortezi) ya da işlevsel elektrik uyarımı; düşük ayakta önerilir, deneyerek takılma azaltılır."
+ },
+ {
+  "s": "Doğrulunca sistolik tansiyonu 135'ten 112 mmHg'ye düşen inme hastasında bulgu nasıl adlandırılır?",
+  "ipucu": "Farkı hesapla ve doğrulma ölçümündeki eşikle karşılaştır.",
+  "c": "Fark 23 mmHg; 20 mmHg ve üstü sistolik düşme ortostatik hipotansiyondur."
+ },
+ {
+  "s": "İki hasta: birinin yürüme hızı 0,12 m/sn, öbürününki 0,16 m/sn arttı. İlki yavaş, ikincisi hızlı yürüyen grupta. Hangisinde gerçek değişim denebilir?",
+  "ipucu": "Gerekli artış, hastanın başlangıçtaki hız grubuna göre değişir.",
+  "c": "Yalnız ilkinde. Eşik yavaşta 0,10, hızlıda 0,18 m/sn'dir; 0,12 yavaşta eşiği aşar, 0,16 hızlıda aşmaz."
+ },
+ {
+  "s": "İhmali olan inme hastası neden ek güvenlik gerektirir ve ihmal hangi iki kağıt-kalem testiyle aranır?",
+  "ipucu": "Hastanın kendi riskinin farkında olup olmadığını düşün; testler görsel tarama ister.",
+  "c": "İhmali olan hasta düşme riskini fark etmeyebilir. İhmal silme testi ve çizgi bölme ile aranır."
+ },
+ {
+  "s": "İnme hastasında el şişmiş ve ağrılı. Ne zaman hekime bildirilir, olası neden nedir ve beklerken kol nasıl korunur?",
+  "ipucu": "Bölgesel bir tabloyu ve yer çekiminin şişliğe etkisini düşün.",
+  "c": "Birkaç gün içinde hekime iletilir; bölgesel ağrı sendromu olabilir. Beklerken kol yüksekte tutulur, ağrısız aktif ya da yavaş pasif hareket yapılır."
+ }
+]

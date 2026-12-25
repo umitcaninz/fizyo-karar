@@ -1,0 +1,77 @@
+[
+ {
+  "s": "Titremesi olmayan hastada hareketler yavaş, tekrarlı parmak vurmada genlik giderek küçülüyor. Parkinson dışlanabilir mi?",
+  "ipucu": "Tanı için hangi temel bulgunun gerekli olduğunu hatırla.",
+  "c": "Dışlanamaz. Tremor yokluğu Parkinson'u dışlamaz; tanı için bradikinezi gerekir, yani tekrarlı harekette hız ve genliğin azalması. Tanıyı hekim koyar."
+ },
+ {
+  "s": "Pasif harekette direnç hızlansan da değişmiyor, dişli çark hissi var. Bu rijidite mi spastisite mi, ayrımı hangi özellik verir?",
+  "ipucu": "Hareketi hızlandırınca direncin davranışına bak.",
+  "c": "Rijidite. Rijidite hıza bağlı değildir (dişli çark ya da kurşun boru); spastisite hıza bağlıdır."
+ },
+ {
+  "s": "Tremoru daha çok kolunu uzatıp tutarken ve hareket ederken çıkan, iki yanlı hastada hangi karışan tablo akla gelir? Parkinson tremoru nasıl davranır?",
+  "ipucu": "Titremenin hangi durumda belirginleştiğini karşılaştır.",
+  "c": "Esansiyel tremor. Parkinson'da ise dinlenme tremoru vardır, çoğu kez tek yanda başlar ve istemli harekette azalır."
+ },
+ {
+  "s": "Yakın zamanda tanı alan hasta ilk yıl içinde sık sık düşüyor, ilaca yanıtı zayıf ve gidiş hızlı. Ne düşünür, ne yaparsın?",
+  "ipucu": "Tipik seyirden sapan işaretleri ve tanı koyma yetkisini düşün.",
+  "c": "Atipik parkinsonizm uyarısıdır: erken sık düşme, ilaca zayıf yanıt, hızlı gidiş. Tek işaret tanı koydurmaz; gördüğünü yazıp hekime iletirsin."
+ },
+ {
+  "s": "Hoehn ve Yahr ölçeğinde iki yanı tutulan, duruş refleksleri bozulmuş ama hâlâ bağımsız hasta hangi evrededir ve ölçek neyi dışarıda bırakır?",
+  "ipucu": "Denge tepkisinin bozulduğu ama yardım gerekmediği basamağı düşün.",
+  "c": "Evre 3. Ölçek hareket bulgularını sıralar; hareket dışı bulguları içermez."
+ },
+ {
+  "s": "Bırakma testinde geri yaslanan hastanın desteği çekildi, tek normal adımla toparladı. Kaç puan verilir ve test neyi yoklar?",
+  "ipucu": "Bu yanıt ölçekteki en iyi uçta mı, en kötü uçta mı?",
+  "c": "0 puan. Test geriye dengesi bozulunca toparlanmayı, yani duruş refleksini yoklar; tek normal adımla toparlama normaldir."
+ },
+ {
+  "s": "Muayenede donma görülmedi ama hasta evde donduğunu söylüyor. Donmayı ortaya çıkarmak için hangi görevi, nasıl zorlaştırırsın?",
+  "ipucu": "Donmanın sık çıktığı hareket türünü ve dikkat yükünü düşün.",
+  "c": "Hızlı, dar tam dönüş iki yana yaptırılır; çıkmazsa ikinci iş eklenir. Donma dönüşte, dar yerde, ikinci işte ve ilk adımda sıktır."
+ },
+ {
+  "s": "Donması olan hastada ritim ipucu kullanacaksın, hızlı tempo işi bozuyor. Hangi tempoyu denersin ve sonuca nasıl yaklaşırsın?",
+  "ipucu": "Rahat yürüme temposuna göre hangi yöne, ne kadar? Kanıt kesin mi?",
+  "c": "Rahat temponun en çok yüzde 10 altı denenir. Yeni derlemede tekrarlı ipucu donmayı anlamlı azaltmadığı için denenir ve ölçülür."
+ },
+ {
+  "s": "Yeni bir motor beceriyi öğretirken hangi ilaç döneminde çalışırsın, ipucunu sonra nerede sınarsın? Ölçüm kaydına ne eklersin?",
+  "ipucu": "İlacın etkili ve etkisiz dönemlerinin öğrenme ile günlük yaşama etkisini düşün.",
+  "c": "Zor iş açık dönemde çalışılır, sonra ipucu kapalı dönemde de denenir. Her ölçümde saat, son ilaçtan geçen süre ve açık ya da kapalı dönem yazılır."
+ },
+ {
+  "s": "Beyin pili olan Parkinson hastasında boyun ağrısı için elektrofizik ajan düşünülüyor. Hangileri kullanılmaz?",
+  "ipucu": "Derin ısı veren, ses dalgalı ve elektrik akımlı yöntemleri tek tek gözden geçir.",
+  "c": "Kısa dalga, mikrodalga ve tedavi ultrasonu yasaktır; TENS ve enterferansiyel de kullanılmaz, kabloya bastırılmaz."
+ },
+ {
+  "s": "Hasta yüksek ateş ve her zamankinden çok ağır katılıkla geldi; yakını ilacı azalttıklarını söylüyor. Ne yaparsın ve olası neden nedir?",
+  "ipucu": "Aciliyet derecesini ve ilaç düzenindeki değişikliğin sonucunu düşün.",
+  "c": "Tedavi yapılmaz, acile yönlendirilir. İlacın kesilmesi ya da azaltılması, ateşle giden ağır katılığın en sık nedenidir."
+ },
+ {
+  "s": "Hasta sabah dozunu kaçırmış, öğlen iki dozu birlikte alıp almayacağını soruyor. Yanıtın ne olur?",
+  "ipucu": "Doz kararının kime ait olduğunu ve katlamanın güvenli olup olmadığını düşün.",
+  "c": "İki doz birden aldırılmaz; hekime ya da eczacıya sorması söylenir. Doz ve saat değişikliğine yalnız hekim karar verir."
+ },
+ {
+  "s": "Beta bloker kullanan Parkinson hastasında aerobik egzersiz şiddeti neyle izlenir ve üst sınır nedir?",
+  "ipucu": "İlaç kalp hızını etkilediğinde kişinin kendi bildirimi öne çıkar.",
+  "c": "20 üzerinden algılanan yorgunlukla; beta bloker kullananda 14'ü geçmez. Başlangıç şiddeti 12-13'tür."
+ },
+ {
+  "s": "Son yılda düşmesi yok; son ayda donma yaşamış, rahat yürüme hızı 1,3 m/sn. Düşme riski açısından hangi ölçüt olumlu?",
+  "ipucu": "Üç ayrı göstergeyi tek tek eşiğiyle karşılaştır.",
+  "c": "Yalnız son ayda donma ölçütü olumlu. Son yılda düşme yok; 1,3 m/sn hız, 1,1 m/sn altında değil."
+ },
+ {
+  "s": "Donması olan hastaya yakını tekerleksiz yürüteç almak istiyor; bir de hastaya sürekli dik dur diye uyarıyor. İki konuda ne söylersin?",
+  "ipucu": "Biri araç seçimi, öteki duruş düzeltmenin dengeye etkisi.",
+  "c": "Donması olana tekerleksiz yürüteç verilmez. Dik dur diye zorlamak geriye düşürebilir; hastanın öne eğilmeyi kendisi fark edip düzeltmesi hedeflenir."
+ }
+]

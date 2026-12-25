@@ -1,0 +1,77 @@
+[
+ {
+  "s": "El bileği kırığı filminde radius alt ucu avuç yönüne kaymış. Bu hangi adla anılır ve Colles kırığından farkı nedir?",
+  "ipucu": "Kayma yönüne göre iki ayrı ad vardır.",
+  "c": "Smith kırığıdır: uç avuç yönüne kayar. Colles kırığında radius alt ucu arkaya kayar."
+ },
+ {
+  "s": "Sıkı plakla tespit edilen kırığın kontrol filminde çok az kallus görülüyor. Bunu tek başına kaynamama sayar mısın?",
+  "ipucu": "Tespitin sertliği iyileşme görüntüsünü nasıl etkiler?",
+  "c": "Sayılmaz. Sıkı plak tespitinde görünür kallus az olabilir."
+ },
+ {
+  "s": "Alçılı ön kolda parmaklar pasif gerilince dayanılmaz ağrı, gerginlik ve uyuşma var. Tanı olasılığın ve eylemin nedir?",
+  "ipucu": "Kapalı bir bölmede basınç artışını düşün; bekleme süresi var mı?",
+  "c": "Kompartman sendromu. Acildir; tedavi yapılmaz, hemen acile yönlendirilir."
+ },
+ {
+  "s": "Kırık sonrası elde yaralanmayla orantısız ağrı, renk, ısı ve terleme değişikliği var. Ne düşünürsün, hangi ölçütle değerlendirirsin?",
+  "ipucu": "Adı şehirle anılan ölçüt; yakınma ve bakı kümeleri sayılır.",
+  "c": "CRPS düşünülür. Budapeşte ölçütü: orantısız ağrı, yakınmada en az 3, bakıda en az 2 küme."
+ },
+ {
+  "s": "El bileği kırığı sonrası hasta başparmağını masadan yukarı kaldıramıyor. Olası neden nedir ve ne yaparsın?",
+  "ipucu": "Başparmağı uzatan uzun yapıyı ve aciliyet basamağını düşün.",
+  "c": "Başparmak uzun açıcı kiriş kopması olabilir. Aynı gün hekime bildirilir."
+ },
+ {
+  "s": "El bileği kırığında baş, işaret ve orta parmakta birden şiddetli uyuşma başladı. En olası etkilenen sinir hangisidir?",
+  "ipucu": "Bu kırıkta en sık yaralanan sinir, parmak dağılımıyla uyuşuyor.",
+  "c": "Median sinir; el bileğinde en sık yaralanan sinirdir. Bu yakınma bugün hekim görmelidir."
+ },
+ {
+  "s": "Ameliyatlı el bileğinde ilk 3 haftada hangi bölgelerin hareketi çalıştırılır ve ilke nedir?",
+  "ipucu": "Korunan bölgenin dışında kalanlar.",
+  "c": "Parmak, dirsek ve omuz. İlke: tespit dışındaki eklemler erken çalıştırılır; yük ve hareket sınırını cerrah belirler."
+ },
+ {
+  "s": "Alçısı yeni çıkan hasta \"ağrım da geçti, artık tam yük ve dirençle çalışabilirim\" diyor. Neyi kontrol edersin?",
+  "ipucu": "Ne ağrının yokluğu ne de tespitin kalkması tek başına kanıttır.",
+  "c": "Yazılı yük ve direnç izni. Alçının çıkması izin değildir; ağrının geçmesi kemiğin kaynadığını kanıtlamaz."
+ },
+ {
+  "s": "PRWE puanı iki ölçüm arasında 8 puan düzelen el bileği hastasında bu değişimi nasıl yorumlarsın?",
+  "ipucu": "Ölçüm hatasını aşan bir eşik var.",
+  "c": "Ölçüm hatası sayılabilir; değişimin hatayı aşması için 11,5 puan gerekir."
+ },
+ {
+  "s": "Ayak bileği kırığından sonra dorsifleksiyon kısıtlı. Mobilizasyonla açarken hangi kemiğin hangi yöne kaymasını kolaylaştırmayı hedeflersin, hangi dokular kısalmıştır?",
+  "ipucu": "Ayak yukarı bükülürken eklem içindeki kemik ters yöne kayar.",
+  "c": "Talusun arkaya kayması kolaylaştırılır; baldır ve arka kapsül kısalığı azaltılır. Kırık yerine yakın eklem kaydırma yapılmaz."
+ },
+ {
+  "s": "Yalın ayak bileği kırığında 6. haftada hâlâ belirgin ağrı ve şişlik var. Aileye \"ayak şişliği aylarca sürebilir\" deyip bekler misin?",
+  "ipucu": "Süregelen şişlik ile bu haftadaki ağır tablo ayrı değerlendirilir.",
+  "c": "Beklenmez: 6 haftada hâlâ çok ağrılı ve şişse ekibe dönülür. Şişlik 3-6 ay sürebilir ama bu tablo değerlendirme ister."
+ },
+ {
+  "s": "Kırık sonrası tek baldırda yeni şişlik, ısı ve nefes darlığı gelişti. Ne düşünürsün?",
+  "ipucu": "Damar içindeki bir oluşum ve onun gittiği organ.",
+  "c": "Derin ven trombozu ve akciğer pıhtısı. Acildir."
+ },
+ {
+  "s": "Kalça protezli hastada ani ağrı başlıyor, bacak kısalmış ve dönmüş görünüyor. Olası tanı nedir?",
+  "ipucu": "Protez parçalarının birbirine göre yerini düşün.",
+  "c": "Protez çıkığı. Acil yönlendirme gerekir."
+ },
+ {
+  "s": "Kalça kırığı ameliyatından sonra yük vermeyle kasık ağrısı günden güne artıyor. Hangi sorunlar düşünülür, ne yaparsın?",
+  "ipucu": "Kemiğin ya da metalin tutunmasıyla ilgili iki olasılık.",
+  "c": "Kaynama gecikmesi ya da tespitin gevşemesi düşünülür; bugün hekime bildirilir."
+ },
+ {
+  "s": "Hafif demansı olan kalça kırıklı hasta için \"komut alamaz, rehabilitasyona gerek yok\" deniyor. Doğru yaklaşım nedir?",
+  "ipucu": "Bilişsel durum tedavi hakkını değiştirir mi?",
+  "c": "Hafif ve orta demansta da aynı rehabilitasyon verilir."
+ }
+]

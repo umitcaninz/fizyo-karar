@@ -1,0 +1,77 @@
+[
+ {
+  "s": "Hastada aktif abdüksiyon kısıtlı ama pasif hareket tam. Aktif ve pasif hareket birlikte kısıtlı olsaydı ne düşünürdün?",
+  "ipucu": "Hareketi yapan yapı ile eklemin kendisini ayır.",
+  "c": "Aktif kısıtlı, pasif açıksa manşet ya da güç sorunu; ikisi de kısıtlıysa donuk omuz ya da eklem sorunu."
+ },
+ {
+  "s": "Düşme sonrası kolunu 90 derecenin üstüne kaldıramayan ve ağrıyla açıklanamayan dış rotasyon zayıflığı olan hastada ne düşünürsün?",
+  "ipucu": "Travmadan sonra ani güç kaybı neyi akla getirmeli?",
+  "c": "Manşet yırtığı. İki bulguya birlikte bakmak akut yırtığı kaçırma olasılığını azaltır."
+ },
+ {
+  "s": "Lag testinde hasta dışa döndürülen kolu orada tutamıyor. Olumlu ve olumsuz sonucu nasıl yorumlarsın?",
+  "ipucu": "Testin yakalama gücü ile doğrulama değeri aynı değildir.",
+  "c": "Olumlu çıkarsa anlamlıdır; duyarlılığı düşük olduğundan olumsuz sonuç yırtığı dışlatmaz."
+ },
+ {
+  "s": "Hawkins-Kennedy testi olumsuz çıktı. Olumlu çıksaydı donuk omuz ile manşeti ayırmaya yarar mıydı?",
+  "ipucu": "Testin hangi yöndeki sonucu daha bilgilendirici?",
+  "c": "Olumsuz sonuç manşeti uzaklaştırır. Olumlu sonuç ayırmaz, çünkü Hawkins donuk omuzda da ağrıtır."
+ },
+ {
+  "s": "Ağrılı ark hangi açı aralığında görülür, olumluysa neyi destekler ve özgüllüğü nedir?",
+  "ipucu": "Yana kaldırmanın orta bölümünü düşün.",
+  "c": "60-120 derece; manşet ilişkili ağrıyı destekler, özgüllük 0,82."
+ },
+ {
+  "s": "Eksternal rotasyon, kol 45 derece açıkken 90 derecedekinden daha kısıtlı. Hangi yapıyı düşünürsün?",
+  "ipucu": "Manşetin içe döndüren üyesini gözden geçir.",
+  "c": "Subskapularis."
+ },
+ {
+  "s": "Gece ağrısı sürekli, ağrı 8/10 ve hareket ucuna gelmeden başlıyor. İrritabilite düzeyi nedir ve doz neye göre belirlenir?",
+  "ipucu": "Tanı adından çok dokunun tepkisine bak.",
+  "c": "Yüksek irritabilite. Tedavi dozunu tanı adı değil, dokunun ne kadar kolay alevlendiği belirler."
+ },
+ {
+  "s": "Ağrısı 5/10, aralıklı gece ağrısı olan ve ağrıyı hareket ucunda duyan hasta hangi irritabilite düzeyindedir?",
+  "ipucu": "Üç düzeyin ortasındaki ölçütleri hatırla.",
+  "c": "Orta: ağrı 4-6, aralıklı gece ağrısı, uçta ağrı."
+ },
+ {
+  "s": "Manşet ilişkili ağrısı olan hasta 3 hafta egzersizden sonra fayda görmediğini söylüyor. Ne kadar süre tanırsın?",
+  "ipucu": "Tendon yanıtının haftalar aldığını hatırla.",
+  "c": "Yaklaşık 12 haftalık uygun tedavi süresi tanınır."
+ },
+ {
+  "s": "Manşet ağrılı hastaya ağır yük, hafif yük, ultrason ve elle tedavi seçeneklerinden hangisi nasıl yer alır?",
+  "ipucu": "İlk seçeneği, eki ve önerilmeyeni ayır.",
+  "c": "İlk seçenek egzersiz ve eğitim; yüksek yükün üstünlüğü gösterilmemiş; elle tedavi kısa süreli ağrı için eklenebilir; ultrason önerilmez."
+ },
+ {
+  "s": "Nöbetten sonra omzu dışa dönmeyen hastada ne düşünürsün ve görüntülemede hangi tuzak vardır?",
+  "ipucu": "Arka tarafa kayan bir başı ve filmin açısını düşün.",
+  "c": "Arka çıkık. Tek yönlü filmde çoğu kez kaçar."
+ },
+ {
+  "s": "İleri yaşta iki omzunda ağrı ve sabah tutukluğu olan hastada ayırıcı tanıda ne öne çıkar?",
+  "ipucu": "Tek omuz değil iki yanlı olması ipucu.",
+  "c": "Polimiyalji romatika."
+ },
+ {
+  "s": "Hasta yürüyünce ve merdivende omuz ağrısı duyuyor, kolunu oynatmıyor, durunca geçiyor. Aynı ağrı artık dinlenirken de gelirse ne değişir?",
+  "ipucu": "Ağrının kas iskelet kaynaklı olmama olasılığını ve ilerlemesini tart.",
+  "c": "Durunca geçiyorsa bugün hekime; dinlenirken de geliyorsa ya da şu an varsa acile yönlendirilir."
+ },
+ {
+  "s": "Ağrı omzun tam üstünde. Hangi eklemi sorgularsın; omuzda takılma ve kayma hissi olsaydı ne düşünürdün?",
+  "ipucu": "Ağrının yerini ve hissin niteliğini ayrı değerlendir.",
+  "c": "Akromiyoklavikular eklem; takılma, kayma hissi ve uyuşma ise omuz dengesizliğini düşündürür."
+ },
+ {
+  "s": "Manşet hastasında yaşam kalitesini ölçmek istiyorsun, Türkçesi geçerli ölçek hangisi? SPADI'de yüksek puan ne demek?",
+  "ipucu": "Biri manşete özgü, öteki ağrı ve işlev ölçeği.",
+  "c": "WORC, Türkçesi geçerli ve güvenilir. SPADI 0-100'dür, yüksek puan kötüdür."
+ }
+]

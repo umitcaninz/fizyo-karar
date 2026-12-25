@@ -1,0 +1,77 @@
+[
+ {
+  "s": "52 yaşında hasta etkinlikle diz ağrısı ve 20 dakikalık sabah tutukluğu tarif ediyor, filmi yok. Tanı için film şart mı?",
+  "ipucu": "Yaşı, ağrının zamanını ve tutukluk süresini birlikte tart.",
+  "c": "Hayır. 45 yaş ve üstünde, etkinlikle gelen ağrı ve 30 dakikayı aşmayan sabah tutukluğu tanı için yeterlidir, film gerekmez."
+ },
+ {
+  "s": "Filminde Kellgren-Lawrence 4 olan hastanın ağrısı hafif. Fizyoterapist bu derece ve egzersiz yararı hakkında ne söylemeli?",
+  "ipucu": "Görüntü ile yakınma ve tedavi yanıtı arasındaki ilişkiyi düşün.",
+  "c": "Derece ağrının şiddetini tek başına göstermez, ikisi her zaman uyuşmaz. Egzersizin yararı da filmdeki dereceye bağlı değildir."
+ },
+ {
+  "s": "Kellgren-Lawrence derece 2 ile derece 3, osteofit ve eklem aralığı daralması açısından nasıl ayrılır?",
+  "ipucu": "Bulgunun kesinlik düzeyine ve sayısına bak.",
+  "c": "Derece 2: belirgin osteofit, olası daralma. Derece 3: orta düzey çok sayıda osteofit ve kesin daralma."
+ },
+ {
+  "s": "Varus dizilimli hasta ile valgus dizilimli hastada yük hangi bölmeye biner?",
+  "ipucu": "Dizin dizilim yönünü eklemin iki yanıyla eşleştir.",
+  "c": "Varus dizilim iç, valgus dizilim dış tibiofemoral bölmeye yük bindirir. Dizilim bozukluğu ilerleme riskini de artırır."
+ },
+ {
+  "s": "Diz ağrılı hastada bildik ağrı kalça iç rotasyonunda ortaya çıkıyor, iç rotasyon kısıtlı. Ne düşünürsün?",
+  "ipucu": "Ağrının duyulduğu yer ile doğduğu yer aynı olmayabilir.",
+  "c": "Kalça osteoartriti: ağrı dize vurabilir, internal rotasyon kısıtlı ya da ağrılıdır. Diz ağrısında kalçaya da bakılır."
+ },
+ {
+  "s": "Hastanın bacak ağrısı yürürken oluyor, oturunca tümüyle geçiyor. Diz osteoartriti yerine hangi tablo akla gelmeli?",
+  "ipucu": "Ağrıyı duruşun değiştirmesi eklem dışı bir kaynağı gösterebilir.",
+  "c": "Lomber stenoz. Karışabilenler içinde bacak ağrısının oturunca tümüyle geçmesiyle ayrılır."
+ },
+ {
+  "s": "Diz ağrılı hastada eklem dışında yerel hassasiyet var, efüzyon yok. Hangi karışabilen tablo en uygundur?",
+  "ipucu": "Ağrı eklemin içinden değil, yakınındaki bir yapıdan geliyor.",
+  "c": "Kaz ayağı bursiti: eklem dışındadır, yerel hassasiyet verir ve efüzyon yoktur."
+ },
+ {
+  "s": "Diz ağrısı ani başladı, gece ve dinlenmede de sürüyor. Olağan osteoartrit seyri dışında neler düşünülür?",
+  "ipucu": "Kemiğin kendisini ilgilendiren iki durumu hatırla.",
+  "c": "Osteonekroz ve kemik altı yetmezlik kırığı: ani başlayan, gece ve dinlenmede ağrı verir."
+ },
+ {
+  "s": "Krepitasyonun duyarlılığı %89, özgüllüğü %58. Bu değerler klinikte nasıl yorumlanır?",
+  "ipucu": "Kaçırmama gücü ile ayırt etme gücünü ayrı düşün.",
+  "c": "Duyarlıdır ama özgüllüğü düşüktür: çoğu hastada bulunur, fakat varlığı tek başına osteoartriti ayırt ettirmez."
+ },
+ {
+  "s": "Hastanın 30 saniye otur-kalk sonucu 8 haftada 9 tekrardan 12 tekrara çıktı. Bu artış nasıl yorumlanır?",
+  "ipucu": "Farkı, testin ölçüm hatasıyla karşılaştır.",
+  "c": "Gerçek değişimdir: otur-kalkta 3 ve üstü artış ölçüm hatasını aşar."
+ },
+ {
+  "s": "Diz osteoartritinde yüksek yüklü kuvvetlendirme, gözetim sıklığı ve programın hedefi için ne önerilir?",
+  "ipucu": "Ağırlığı artırmaktan çok düzen ve odak üzerine düşün.",
+  "c": "Yüksek yük düşük yükten üstün bulunmamıştır. Haftada 3 gün gözetimli program en iyi sonucu verir ve bir programda tek hedef seçilir."
+ },
+ {
+  "s": "Fazla kilolu hasta kilo vermeyi soruyor. Daha belirgin yarar için hangi hedef oran söylenir?",
+  "ipucu": "Vücut ağırlığının yüzdesi olarak bir alt sınır ara.",
+  "c": "Ağırlığın en az %10'unu vermek, daha azından yararlıdır. Eğitim ve egzersizle birlikte tedavinin temelindedir."
+ },
+ {
+  "s": "Hasta diz osteoartriti için TENS, ultrason ve lazer istiyor. Notun verdiği kanıta göre yanıt ne olmalı?",
+  "ipucu": "Elektroterapinin sahte uygulamayla ve kılavuzla karşılaştırmasını düşün.",
+  "c": "TENS sahte TENS'ten üstün değildir. NICE TENS, ultrason, lazer ve benzeri elektroterapiyi önermez."
+ },
+ {
+  "s": "Sağ dizi ağrıyan hastaya baston veriyorsun. Hangi elde tutturursun ve amaç nedir?",
+  "ipucu": "Desteğin hangi taraftan verilince yük azalır?",
+  "c": "Sol elde, yani ağrılı dizin karşı elinde. Baston ağrıyan dizin yükünü ve ağrıyı azaltır, işlevi artırır."
+ },
+ {
+  "s": "Diz osteoartritli hastanın sabah tutukluğu 1 saat sürüyor. Bu bulgu seni hangi olasılığa yöneltir?",
+  "ipucu": "Tutukluk süresi mekanik tabloyu başka bir gruptan ayırır.",
+  "c": "İltihaplı hastalık. Sabah tutukluğu 30 dakikayı aşıyorsa iltihaplı hastalık düşünülür."
+ }
+]

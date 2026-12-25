@@ -1,0 +1,77 @@
+[
+ {
+  "s": "MS hastasında sıcak banyo sonrası görmesi bulanıklaşıyor, 2 saatte eski hâline dönüyor; daha önce de aynısı olmuş. Atak mı, ne denir?",
+  "ipucu": "Süre, tetikleyici ve belirtinin tekrar biçimine bak.",
+  "c": "Uhthoff olayı: ısıyla gelen, 24 saatten kısa süren, hep benzer kötüleşme. Geçicidir, yeni sinir hasarı demek değildir."
+ },
+ {
+  "s": "Bir MS hastasında 2 gündür yeni bir bacak güçsüzlüğü var, ateşi de yüksek. Atak demeden önce ne yapılır ve kim değerlendirir?",
+  "ipucu": "Aynı tabloyu taklit edebilen başka bir durum var.",
+  "c": "Enfeksiyon ve başka neden dışlanmalıdır; enfeksiyon ve ateş atağı taklit edebilir. Atağı hekim değerlendirir. Ateş bugün hekim gerektirir."
+ },
+ {
+  "s": "MS tanılı hastada dakikalar içinde yüz kayması ve konuşma bozukluğu gelişti. Meslektaşın bunun atak olduğunu söylüyor. Ne yaparsın?",
+  "ipucu": "Başlangıç hızı hangi başka hastalığı akla getirir?",
+  "c": "Acile yönlendirilir. İnme dakikalar içinde başlar; MS atağıdır diye beklenmez."
+ },
+ {
+  "s": "Boynunu öne eğince sırtına elektrik çarpması gibi yayılan his tarif eden hastada bu bulgunun adı nedir?",
+  "ipucu": "Boyun hareketiyle tetiklenen, omurilik kaynaklı bir duyu belirtisi.",
+  "c": "Lhermitte bulgusu: boyun öne eğilince sırta yayılan elektriklenme."
+ },
+ {
+  "s": "Romberg'de gözler kapanınca denge belirgin bozuluyor. Başka hastada parmak-burunda hedef şaşırılıyor. Her biri neyi düşündürür?",
+  "ipucu": "Biri duyu girdisi, öteki hareketin ayarlanmasıyla ilgili.",
+  "c": "İlki derin duyu kaybını, ikincisi beyincik tutulumunu düşündürür."
+ },
+ {
+  "s": "25 fit yürüme süresi düzelen ve 6 dakikada 60 metre fazla yürüyen MS hastasında 6 dakika sonucu için ne dersin?",
+  "ipucu": "Ölçümün kendi oynama payını hatırla.",
+  "c": "6 dakika yürümede 88 metreden az fark ölçüm hatası olabilir; 60 metrelik artış tek başına gerçek değişim sayılamaz."
+ },
+ {
+  "s": "Kalça bükücüleri zayıf bir MS hastasında salınımda hangi telafi beklenir, baldır güçsüzlüğü neyle ilişkilidir?",
+  "ipucu": "Ayağı ileri taşıyamayan bacak hangi yoldan geçer; itiş kaybı neyi sınırlar?",
+  "c": "Bacak yandan savrulur. Baldır güçsüzlüğü yürüme kapasitesiyle tutarlı biçimde ilişkilidir."
+ },
+ {
+  "s": "Spastisitesi artmış hastada baklofen dozu konuşulmadan önce hangi etkenler aranır ve neden hemen azaltmak istenmeyebilir?",
+  "ipucu": "Alttaki uyaranları ve gerginliğin işlevde oynayabileceği rolü düşün.",
+  "c": "Enfeksiyon, mesane, bağırsak, bası yarası ve ağrı aranır. Spastisite bazı kişide ayakta durmaya yardım eder; azaltmadan önce sorulur."
+ },
+ {
+  "s": "Ayak bileği pasif açıklığı kısıtlı. Yavaş ve sürekli çekince açılmıyor. Spastisite mi kontraktür mü?",
+  "ipucu": "İkisinin yavaş çekmeye verdiği yanıt farklıdır.",
+  "c": "Kontraktür. Spastisite yavaş çekince açılır, kontraktür açılmaz. Kontraktür MS'te en sık ayak bileğinde görülür."
+ },
+ {
+  "s": "Hasta egzersizin atak yapacağından korkuyor. Kanıta dayalı olarak ne söylersin, ne sözü vermezsin?",
+  "ipucu": "Risk verisiyle hastalık gidişine etki verisini ayrı ayrı düşün.",
+  "c": "Egzersiz çalışmalarında atak riski kontrol grubundan farksızdır; egzersiz yasaklanmaz. Atağı ya da ilerlemeyi etkilediği de gösterilemediği için bu söz verilmez."
+ },
+ {
+  "s": "Orta düzey engelli MS hastasına aerobik ve kuvvet programı yazacaksın. Notta verilen sıklık, süre ve set-tekrar nedir?",
+  "ipucu": "Aerobikte süre kısa tutulur; kuvvette klasik set aralığı.",
+  "c": "Aerobik haftada 2-3 kez, 10-30 dakika, orta şiddet. Kuvvet haftada 2-3 gün, 1-3 set, 8-15 tekrar."
+ },
+ {
+  "s": "Yorgunluktan yakınan MS hastasında programı planlamadan önce neler gözden geçirilir, enerji koruma nasıl verilir?",
+  "ipucu": "Yorgunluğun hastalık dışı kaynaklarını ve tek yöntemli yaklaşımın sınırını düşün.",
+  "c": "Uyku, ağrı, kansızlık, tiroit, ilaç ve ruh hâli gözden geçirilir. Enerji koruma tek başına verilmez, egzersizle birleştirilir."
+ },
+ {
+  "s": "Isıya duyarlı MS hastasında yürüme eğitimi planlıyorsun. Ortam ve giysiyle ilgili iki önlem nedir?",
+  "ipucu": "Amaç vücut ısısını yükseltmeden çalışmayı sürdürmek.",
+  "c": "Serin ortamda aralıklı çalışılır; soğutucu giysi yürümeye yardım edebilir."
+ },
+ {
+  "s": "Bir MS hastasında iki bacak hızla güçsüzleşti ve idrarı birden tutuldu. Karar nedir ve neyden ayırmak güçtür?",
+  "ipucu": "Omuriliği dışarıdan etkileyebilen bir durumu düşün.",
+  "c": "Acile yönlendirilir. Omurilik basısı iltihaptan muayeneyle çoğu kez ayrılamaz."
+ },
+ {
+  "s": "Değerlendirmede hastanın karnında baklofen pompası olduğunu öğrendin. Hangi durumlar acildir?",
+  "ipucu": "Cihazın dolumu, uyarısı ve ani klinik değişimi düşün.",
+  "c": "Dolumun gecikmesi, alarm, ateş ya da ani sertlik. Bu yüzden pompa olup olmadığı mutlaka sorulur."
+ }
+]

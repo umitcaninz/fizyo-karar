@@ -1,0 +1,77 @@
+[
+ {
+  "s": "Serebral palside beyin hasarı ilerlemiyorsa, büyüyen çocukta neden yeni sorunlar çıkabilir? Yeni beceri kaybında tutumun ne olur?",
+  "ipucu": "Beyindeki lezyon ile kas-iskelet sistemindeki değişimi ayır.",
+  "c": "Kas kısalığı ve kemik sorunları büyürken artabilir. Yeni beceri kaybı serebral palsinin seyri sayılmaz, hekim görmelidir."
+ },
+ {
+  "s": "Hızlı germede tonusu artan, klonus ve Babinski'si olan çocukta hangi tip ve hangi yapı etkilenmiştir?",
+  "ipucu": "Hıza bağlı yanıt ve patolojik refleks hangi yolu işaret eder?",
+  "c": "Spastik tip; motor korteks ve piramidal yol etkilenir."
+ },
+ {
+  "s": "İstek ya da dokunmayla artan bükülmeli duruşu olan, tonusu değişken çocukta tip ve etkilenen yapı nedir?",
+  "ipucu": "İstemsiz hareket baskınlığında derin çekirdekleri düşün.",
+  "c": "Diskinetik tipin distonik biçimi; bazal ganglionlar etkilenir."
+ },
+ {
+  "s": "Geniş tabanlı yürüyen, uzanırken hedefi şaşıran, hipotonik çocukta hangi tip ve yapı düşünülür?",
+  "ipucu": "Eşgüdümü düzenleyen yapıyı düşün.",
+  "c": "Ataksik tip; serebellum etkilenir. Dismetri bu tipin bulgusudur."
+ },
+ {
+  "s": "Spastik serebral palsili çocukta tonus her yerde yüksektir diyen öğrenciye gövde ve motor kontrol açısından ne söylersin?",
+  "ipucu": "Gövde ile uzuvlar aynı davranmayabilir; güç kaybını da unutma.",
+  "c": "Gövdede tonus çoğu kez düşüktür. Ayrıca selektif motor kontrol (SCALE) kaybı ve kas zayıflığı vardır."
+ },
+ {
+  "s": "Ekin yürüyüşü olan çocukta hangi iki baldır kası sık kısalır ve yalnız günde kısa pasif germe neden yeterli değildir?",
+  "ipucu": "Germeyi günlük kullanım ve süre ile birlikte düşün.",
+  "c": "Gastroknemius ve soleus. Kısa pasif germe tek başına yetmez; aktif kullanım ve uzun süreli konumla birleştirilir."
+ },
+ {
+  "s": "CIMT hangi serebral palsili çocukta düşünülür?",
+  "ipucu": "Yöntemin mantığı bir yanı kısıtlayıp öbürünü zorlamaktır.",
+  "c": "Tek yanı etkilenen (hemiplejik) çocukta."
+ },
+ {
+  "s": "Aile koşu bandı alıp yer üstü yürüme çalışmasını bırakmak istiyor. Ne önerirsin, hedefi kim seçer?",
+  "ipucu": "Araç yerine mi geçer, ek mi olur?",
+  "c": "Koşu bandı yer üstünde yürümenin yerine değil yanına eklenir. Hedefi çocuk ve aile seçer, görev gerçek yerinde çalışılır."
+ },
+ {
+  "s": "Bir hafta içinde botoks yapılan çocukta yeni yutma güçlüğü başladı. Karar nedir?",
+  "ipucu": "İlaç etkisinin uzak kaslara yayılma olasılığını ve zamanlamayı düşün.",
+  "c": "Tedavi yapılmaz, acile yönlendirilir. Son bir haftada botoks ardından yeni yutma ya da nefes güçlüğü acildir."
+ },
+ {
+  "s": "Baklofen pompalı çocuk seansta alışılmadık uykulu, çok gevşek ve yavaş soluyor. Ne yaparsın?",
+  "ipucu": "Pompa sorununun kendini nasıl gösterebileceğini düşün.",
+  "c": "Acile yönlendirilir. Pompalı çocukta yeni uykululuk, aşırı gevşeklik, yavaş soluma, kaşıntı, ateş, kusma ya da alarm acildir."
+ },
+ {
+  "s": "Düşük kemik yoğunluğu ve nöbet ilacı olan çocuk, nedeni bilinmeyen ağrıyla geliyor. Hangi risk ve ne zaman hekim?",
+  "ipucu": "Kırılganlık etkenlerini ve aciliyet basamağını düşün.",
+  "c": "Kemiği kırılgan çocukta nedeni bilinmeyen ağrı aynı gün hekim gerektirir; hafif zorlanmayla kırık olabilir."
+ },
+ {
+  "s": "Düşük kemik yoğunluğu olan ve nöbet ilacı kullanan çocuk nedeni bilinmeyen ağrıyla geliyor. Nasıl yorumlar, ne zaman hekime yönlendirirsin?",
+  "ipucu": "Diz ekstansiyonunun son kısmını düşün.",
+  "c": "Kemiği kırılgan çocukta (düşük kemik yoğunluğu, nöbet ilacı) nedeni bilinmeyen ağrı bugün hekim gerektirir."
+ },
+ {
+  "s": "Destekli ayakta durma programında bacaklar hangi konumda yük vermelidir ve amaç nedir?",
+  "ipucu": "Kalçanın yerinde kalmasını destekleyen konumu düşün.",
+  "c": "Kalça ve diz ekstansiyonda, bacaklar abdüksiyonda. Amaç kalça eklemini, eklem açıklığını ve kemik yoğunluğunu korumaktır."
+ },
+ {
+  "s": "Yer çekimine karşı ayak ucunu kaldıramayan çocukta dorsifleksörleri nasıl çalıştırırsın?",
+  "ipucu": "Hareket düzleminde yer çekimi etkisini ortadan kaldır.",
+  "c": "Yan yatışta, yer çekimsiz duruşta çalıştırılır."
+ },
+ {
+  "s": "Basmada tibiayı tutan ve adımda itişi sağlayan hangi kas grubu güçlendirilir, ayakta nasıl bir egzersizle?",
+  "ipucu": "Basmada kaval kemiğinin öne gidişini hangi kaslar frenler, adım sonunda kim iter?",
+  "c": "Baldır güçlendirilir; örneğin el duvarda basamakta topuk kaldırma."
+ }
+]

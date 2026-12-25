@@ -1,0 +1,77 @@
+[
+ {
+  "s": "Plantar fleksiyon ve inversiyonla burkulan bilekte en sık hangi bağ yaralanır?",
+  "ipucu": "Dış yanda üç bağ var; en öndekini düşün.",
+  "c": "Ön talofibular bağ. Tipik oluş plantar fleksiyonla birlikte inversiyondur."
+ },
+ {
+  "s": "1., 2. ve 3. derece burkulmayı bağ hasarı ve gevşeklikle nasıl ayırırsın?",
+  "ipucu": "Her basamakta bağın bütünlüğü ve eklemin oynaklığı nasıl değişir?",
+  "c": "1: gerilme, belirgin gevşeklik yok. 2: kısmi yırtık, hafif gevşeklik olabilir. 3: tam yırtık, belirgin gevşeklik."
+ },
+ {
+  "s": "İlk burkulmadan 7 ay sonra boşalma hissi süren hastaya kronik dengesizlik der misin?",
+  "ipucu": "Tanım için geçmesi gereken süreye bak.",
+  "c": "Hayır. Kronik dengesizlik ilk yaralanmadan sonra 12 ayı aşan boşalma hissidir."
+ },
+ {
+  "s": "Ottawa bilek kuralında hangi bulgular film gerektirir?",
+  "ipucu": "Malleolde belirli bir kesim ve yük verme becerisi.",
+  "c": "Malleolün arka alt 6 cm ya da ucunda kemik ağrısı veya dört adım atamama."
+ },
+ {
+  "s": "Ayak filmi için Ottawa kuralında hangi iki kemik noktasında ağrı aranır?",
+  "ipucu": "Biri dış kenarda bir tarak kemiği dibi, öteki iç orta ayakta.",
+  "c": "5. metatars dibi ya da naviküler kemikte ağrı."
+ },
+ {
+  "s": "Ottawa kuralının tanısal gücü nasıl özetlenir ve hangi hastalarda güvenilmez?",
+  "ipucu": "Dışlama ile gösterme gücünü ayır; muayeneye yanıtı bozan durumlar.",
+  "c": "Kırığı dışlamada iyi, göstermede zayıftır. 5 yaş ve altında, his kaybında ve sarhoşlukta güvenilmez."
+ },
+ {
+  "s": "Burkulma sonrası bilek filmi temiz ama diz altında dış yanda ağrı var. Hangi yaralanma düşünülür?",
+  "ipucu": "Zorlanma kuvveti bacağın yukarısına iletilmiş olabilir.",
+  "c": "Maisonneuve kırığı: bilek filmi göstermez, fibula dize kadar yoklanır. Fibula üst ucunda kemik ağrısı bugün hekim gerektirir."
+ },
+ {
+  "s": "Ağrı bileğin üstünde, iki kemik arasında. Hangi yaralanma ve test düşünülür?",
+  "ipucu": "Ağrının yüksekliği, iki kemik arasındaki bağlantıya işaret ediyor.",
+  "c": "Sindesmoz yaralanması. Sıkma testinde baldır ortasını sıkınca bilekte ağrı olur."
+ },
+ {
+  "s": "Arkadan vurulmuş gibi hisseden hastada baldır sıkılınca ayak oynamıyor. Tanı ve eylem nedir?",
+  "ipucu": "Baldırın topuğa bağlandığı yapının sürekliliğini sına.",
+  "c": "Thompson testi Aşil kopmasını gösterir; hasta parmak ucunda duramaz. Bugün hekime yönlendirilir."
+ },
+ {
+  "s": "Ön çekmece ve talar tilt testlerinde fazla hareket hangi bağları düşündürür?",
+  "ipucu": "Biri öne kaymayı, öteki içe eğilmeyi sınar; ikisi de dış yan bağ.",
+  "c": "Ön çekmecede fazla kayma ön talofibular bağı, talar tiltte fazla açılma kalkaneofibular bağı düşündürür."
+ },
+ {
+  "s": "Yaralanma günü yapılan bağ muayenesi belirsiz. Ne zaman yinelemek daha güvenilirdir?",
+  "ipucu": "İlk günlerdeki ağrı ve şişlik yatışınca, birkaç gün sonrasını düşün.",
+  "c": "4-5. günde. Çekmece ve bağ muayenesi o sırada daha güvenilirdir."
+ },
+ {
+  "s": "Diyabetik, ayağında his kaybı olan hastada ayak sıcak ve şiş, filmi temiz. Neden rahatlamazsın?",
+  "ipucu": "His kaybında yıkıcı bir tablo film normalken de başlayabilir.",
+  "c": "Charcot ayağı olabilir; temiz film dışlamaz. Öteki ayaktan belirgin sıcak ve şişse bugün hekim görmelidir."
+ },
+ {
+  "s": "Kronik dengesizlikte denge programının sıklığı, süresi ve zorlaştırma yönü nedir?",
+  "ipucu": "Haftalık sayı, en az toplam hafta ve destek ile görmeyi azaltma.",
+  "c": "Haftada 3 kez, 20-30 dakika, en az 4-6 hafta. İki ayaktan tek ayağa, gözler açıktan kapalıya ilerler."
+ },
+ {
+  "s": "Sporcu spora dönecek. PAASS çerçevesindeki beş alan nelerdir?",
+  "ipucu": "Yalnız güce değil, hastanın hissine ve görevlerine de bakan bir çerçeve.",
+  "c": "Ağrı, bilek, güven, denge ve performans."
+ },
+ {
+  "s": "Yeni burkulmada ağır yaralanmada sıkı destek süresi ve buz ile ultrasonun yeri nedir?",
+  "ipucu": "Uzun sabitlemeden kaçın; hangisi yalnız yardımcı, hangisi önerilmez?",
+  "c": "Sıkı destek en çok 10 gün. Buz tek başına tedavi değildir, egzersizin yanında kullanılır. Tedavi ultrasonu önerilmez."
+ }
+]

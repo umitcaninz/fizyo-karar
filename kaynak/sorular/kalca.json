@@ -1,0 +1,77 @@
+[
+ {
+  "s": "Kalçanın en güçlü bağı hangisidir ve hangi hareketi sınırlar?",
+  "ipucu": "Kalçanın hangi yöne fazla gitmesi güçlü bir frene ihtiyaç duyar, o freni yapan yapı hangisi?",
+  "c": "İliofemoral bağ; ekstansiyonu sınırlar."
+ },
+ {
+  "s": "Tek ayak duruşunda karşı pelvis düşüyor. Zayıf kas grubu hangisi ve hangi tarafta?",
+  "ipucu": "Yerde duran bacağın leğeni düz tutma görevini düşün.",
+  "c": "Basılan taraftaki abdüktörler (gluteus medius ve minimus). Trendelenburg testinde zayıf taraf basılan taraftır."
+ },
+ {
+  "s": "50 yaş üstü hastada kalça kireçlenmesini düşündüren ağrı, sabah tutukluğu ve açıklık kaybı ölçütleri nelerdir?",
+  "ipucu": "Tutukluk süresi, yükle ağrı yeri ve karşı yana göre derece kaybı.",
+  "c": "Yük verince yan ya da ön kalça ağrısı, 1 saatten kısa sabah tutukluğu, iç rotasyon ve fleksiyonda 15 dereceden çok kayıp."
+ },
+ {
+  "s": "Kam ve pinser tipi sıkışma yapısal olarak nasıl ayrılır?",
+  "ipucu": "Biri uyluk kemiği tarafında, öteki yuva tarafında.",
+  "c": "Kam: femur başı-boyun geçişi kalındır. Pinser: asetabulum fazla örter."
+ },
+ {
+  "s": "Filmde kam biçimi olan ama yakınmasız sporcuda femoroasetabular sıkışma sendromu tanısı konur mu?",
+  "ipucu": "Tanı kaç ayağa dayanır?",
+  "c": "Hayır. Tanı üçlüdür: yakınma, muayene bulgusu ve görüntü birlikte gerekir."
+ },
+ {
+  "s": "Yan kalça ağrılı hasta o yana yatınca ve merdivende kötüleşiyor. Olası tablo ve ilgili yapı nedir?",
+  "ipucu": "Büyük çıkıntıya yapışan kaslara bak.",
+  "c": "Gluteal tendinopati; çoğu kez gluteus medius ve minimus tendonu, bursa eşlik edebilir."
+ },
+ {
+  "s": "Gluteal tendinopatili hasta ağrıyan yan kalçasını germek istiyor. Ne söylersin, hangi duruşlardan kaçınsın?",
+  "ipucu": "Tendonu kemiğe bastıran konumları düşün.",
+  "c": "Yan germe tendonu sıkıştırıp ağrıyı artırabilir. Bacak çaprazlama ve kalçayı yana vermekten kaçınsın."
+ },
+ {
+  "s": "FADIR testinde kasık ağrısı çıktı. Ne anlama gelir ve sınırlılığı nedir?",
+  "ipucu": "Hareketin bileşenleri eklemin içini zorlar; tanıyı tek başına koyar mı?",
+  "c": "Eklem içi kaynağı düşündürür ama özgül değildir."
+ },
+ {
+  "s": "FABER testinde ağrının kasıkta ya da arkada olması nasıl yorumlanır?",
+  "ipucu": "Ağrının yeri iki ayrı eklemi işaret eder.",
+  "c": "Kasık ağrısı kalçayı, arkada ağrı sakroiliak eklemi düşündürür."
+ },
+ {
+  "s": "Uzun süre kortizon kullanan hastada yeni kasık ağrısı ve iç rotasyon kaybı var. Ne düşünür, ne yaparsın?",
+  "ipucu": "Femurun ucunda kanlanmayla ilgili bir sorunu düşün; bekletme.",
+  "c": "Femur başı osteonekrozu olasılığı; bugün hekime yönlendirilir."
+ },
+ {
+  "s": "Koşucuda yük verince artan kasık ağrısı var. Olası neden ve güvenlik adımı nedir?",
+  "ipucu": "Tekrarlı darbe kemiğin boyun bölgesinde ne yapar?",
+  "c": "Femur boynu stres kırığı. Yük verdirilmez, bugün hekime gönderilir."
+ },
+ {
+  "s": "Sporcuda dirençli addüksiyonla ağrı ile öksürükle artan kanal ağrısı hangi kasık ağrısı tiplerini gösterir?",
+  "ipucu": "Biri kas grubuyla, öteki karın alt bölgesindeki geçitle ilgili.",
+  "c": "Addüktör tip ve inguinal tip. Bir sporcuda birden çoğu olabilir."
+ },
+ {
+  "s": "Kalça kireçlenmesinde egzersiz dozu aralığı nedir ve hastaya beklenti nasıl anlatılır?",
+  "ipucu": "Haftalık sıklık, seans süresi, toplam hafta ve kazancın büyüklüğü.",
+  "c": "Haftada 1-5 kez, 30-120 dakika, 5-16 hafta, kişiye özel. Ağrı ve işlev kazancı küçük olabilir, açıkça söylenir."
+ },
+ {
+  "s": "Sıkışmada artroskopi fizyoterapiden işlevde üstün çıktıysa 3 yıllık eklem aralığı sonucu ne gösterdi?",
+  "ipucu": "İşlev üstünlüğü ile yapısal sonucu ayır.",
+  "c": "3 yılda eklem aralığı farksızdı. Koruyucu bakım, rehabilitasyon ya da cerrahi seçenektir."
+ },
+ {
+  "s": "Düşen yaşlı hasta basamıyor; bacağı kısa ve dışa dönük. Ne düşünür ve ne yaparsın?",
+  "ipucu": "Görünüş kemik sürekliliğinin bozulduğunu söylüyor.",
+  "c": "Kalça kırığı; tedavi yapılmaz, acile yönlendirilir."
+ }
+]

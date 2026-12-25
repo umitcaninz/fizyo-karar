@@ -1,0 +1,77 @@
+[
+ {
+  "s": "Hasta yatakta dönünce saniyeler süren dönme tarif ediyor. Başka hasta yalnız ayağa kalkınca dönüyor. Hangi nedenleri düşünürsün?",
+  "ipucu": "Tetikleyen hareketin yer çekimi mi, baş pozisyonu mu olduğuna bak.",
+  "c": "İlki BPPV (saniyeler, yatınca ya da dönünce). İkincisi tansiyon düşmesi (yalnız ayağa kalkınca)."
+ },
+ {
+  "s": "Günlerdir süren ani dönmesi olan hastada işitme de azalmış. Nörit mi, labirentit mi; neden yine de bekletmezsin?",
+  "ipucu": "İşitmenin korunup korunmadığı ayırır; ama santral olasılık da var.",
+  "c": "Labirentit nörite işitme kaybı eklenmiş hâlidir; nöritte işitme korunur. Süren dönmeye işitme kaybı eklenmesi inme de olabilir, hemen hekim gerekir."
+ },
+ {
+  "s": "Süren ani baş dönmesiyle gelen hastada baş itme testi normal. Bu sonuç rahatlatır mı?",
+  "ipucu": "Normal refleks yanıtının periferik kayıpla ilişkisini düşün.",
+  "c": "Hayır. Süren ani baş dönmesinde normal baş itme rahatlatmaz, inme olabilir. Kuşkuda test ve manevra yapılmaz, hekime ulaştırılır."
+ },
+ {
+  "s": "Dix-Hallpike'ta sağ yanda yukarı vuran, burulan göz hareketi ve dönme çıktı. Hangi kanal, hangi kulak; ilk manevra adımı ne?",
+  "ipucu": "Alttaki kulağı ve en sık tutulan kanalı birlikte düşün.",
+  "c": "Sağ arka kanal BPPV. Epley'de ilk adım otururken başı hasta (sağ) yana 45 derece çevirmektir."
+ },
+ {
+  "s": "Yana çevirme testinde yatay nistagmus yere doğru vuruyor, sağ yanda daha güçlü. Hasta kulak hangisi ve hangi manevralar seçilir?",
+  "ipucu": "Göz yere vuruyorsa şiddetin yönü hasta yanı gösterir.",
+  "c": "Sağ kulak (yere vuranda güçlü yan hasta). Göz yere vuran yatay kanalda sağlam yana Gufoni ya da yuvarlama seçilir."
+ },
+ {
+  "s": "Yatay kanal testinde göz tavana vuruyor, solda daha güçlü. Hangi kulak hastadır?",
+  "ipucu": "Tavana vuran tipte kural, yere vuran tipin tersidir.",
+  "c": "Sağ kulak: göz tavana vuruyorsa zayıf yan hastadır."
+ },
+ {
+  "s": "Dix-Hallpike'ta aşağı vuran göz hareketi gördün. Manevraya geçer misin?",
+  "ipucu": "Bu yön periferik tablonun tipik kalıbına uyuyor mu?",
+  "c": "Hayır. Aşağı vuran ya da kanala uymayan göz hareketi çoğu kez santraldir; ön kanal seyrek olduğu için önce hekim bakmalıdır."
+ },
+ {
+  "s": "Dix-Hallpike'ı hangi baş ve boyun konumuyla yaparsın, hangi sonuç olumlu sayılır?",
+  "ipucu": "İki açı var; olumluluk için belirti ve göz birlikte.",
+  "c": "Baş 45 derece dönük, boyun 20 derece geride yatırılır. Dönme ve kanala uygun göz hareketi birlikte olursa olumludur."
+ },
+ {
+  "s": "Ortostatik ölçümde hangi zamanlarda ölçersin ve hangi düşüş anlamlıdır?",
+  "ipucu": "Yatarken bir, ayakta iki zaman noktası.",
+  "c": "Yatarken, ayakta 1. ve 3. dakikada. 20/10 düşüş anlamlıdır."
+ },
+ {
+  "s": "Dört aydır çoğu gün sallanma yaşayan, kalabalık ve kayan ekranda kötüleşen hastada ne düşünür, egzersizi nasıl dozlarsın?",
+  "ipucu": "Süre ölçütünü ve görsel duyarlılığa alıştırmanın şiddetini düşün.",
+  "c": "PPPD (üç ay ve üstü, çoğu gün sallanma). Düşük yükle başlayan alıştırma, hekimle birlikte yürütülür."
+ },
+ {
+  "s": "Tek taraflı kayıpta bakış egzersizini 3 aydan önce ve sonra nasıl dozlarsın?",
+  "ipucu": "Kronik dönemde günlük toplam süre ve program süresi artar.",
+  "c": "İlk 3 ayda günde 3 kez, toplam en az 12 dakika. 3 aydan sonra günde 3-5 kez, en az 20 dakika, 4-6 hafta."
+ },
+ {
+  "s": "Hasta uzun süredir baş dönmesi baskılayıcı ilaç alıyor, gözleriyle hedef takip egzersizi yapıyor ama başını oynatmıyor. İki uyarın ne olur?",
+  "ipucu": "Beynin uyumu neye ihtiyaç duyar?",
+  "c": "Uzun süreli baskılayıcı ilaç uyumu (kompanzasyonu) geciktirebilir. Başı oynatmadan yalnız göz egzersizi önerilmez."
+ },
+ {
+  "s": "Yürürken görüntüsü sıçrayan, karanlıkta dengesi belirgin bozulan hastada hangi kayıp düşünülür ve bakış egzersizi dozu nedir?",
+  "ipucu": "Her iki iç kulağın birlikte etkilendiği durumun süresi daha uzundur.",
+  "c": "İki taraflı vestibüler kayıp. Bakış egzersizi günde 20-40 dakika, 5-7 hafta; düzelme daha yavaş ve kısmi olabilir."
+ },
+ {
+  "s": "Semont manevrası hangi durumda Epley yerine seçenek olur ve ne ister?",
+  "ipucu": "Boyun konumu kısıtı ile hareket hızını düşün.",
+  "c": "Arka kanal BPPV'de, boyun ekstansiyonu istenmediğinde yan devirmeyle yapılır; hızlı yatış ister."
+ },
+ {
+  "s": "Baş dönmesiyle gelen hastada kol ve bacak gücü tam. Santral nedeni dışlar mısın, hangi bulgu daha uyarıcıdır?",
+  "ipucu": "Motor güçsüzlüğün santral tablolarda ne sıklıkta görüldüğünü hatırla.",
+  "c": "Dışlamam: güçsüzlük santral nedenlerin çok azında görülür. Desteksiz oturamama ya da duramama, çift görme, konuşma ya da yutma bozukluğu santral düşündürür."
+ }
+]

@@ -1,0 +1,77 @@
+[
+ {
+  "s": "Karpal tünelin taban ve tavanını, içinden geçen yapıları say.",
+  "ipucu": "Altta ve üstte ne var, aradan neler kayıp geçiyor?",
+  "c": "Taban karpal kemikler, tavan fleksör retinakulum; median sinir ve 9 fleksör tendon geçer."
+ },
+ {
+  "s": "Parmaklarında uyuşma olan hastada avuç içi tenar derisinde duyu normal. Bu karpal tünelle çelişir mi?",
+  "ipucu": "O bölgeye giden dalın yolunu düşün.",
+  "c": "Çelişmez: palmar kutanöz dal tünelden geçmez, o deri çoğu kez korunur."
+ },
+ {
+  "s": "Avuç içinde de uyuşma ve ön kol ağrısı olan hastada karpal tünel dışında ne düşünürsün?",
+  "ipucu": "Sinirin daha yukarıda, ön kolda sıkıştığı yeri ara.",
+  "c": "Pronator teres sendromu."
+ },
+ {
+  "s": "Tünel basıncı artınca sinirin hangi lifleri önce etkilenir ve bu evrelemeye nasıl yansır?",
+  "ipucu": "İlk yakınma ile geç bulguyu sırala.",
+  "c": "Önce duyu, sonra motor lifler. Hafifte aralıklı gece uyuşması, ağırda sürekli duyu kaybı ve tenar güçsüzlük ya da erime olur."
+ },
+ {
+  "s": "Phalen, Tinel ve Durkan testlerinden duyarlılığı en yüksek ve özgüllüğü en yüksek olan hangileridir?",
+  "ipucu": "İki sıralama aynı testi öne çıkarmaz.",
+  "c": "Duyarlılık en yüksek Durkan (%71), özgüllük en yüksek Tinel (%56)."
+ },
+ {
+  "s": "Tinel ve Phalen olumsuz. Karpal tüneli dışlar mısın; hangi ölçüm tanıda güçlü önerilir?",
+  "ipucu": "Tek manevra yerine birleşik puanlamayı düşün.",
+  "c": "Dışlamam. Öykü ve muayeneyi puanlayan CTS-6 güçlü önerilir."
+ },
+ {
+  "s": "Serçe parmağında da uyuşma olan hastada ne düşünürsün?",
+  "ipucu": "Bu parmağı hangi sinir ve kökler besliyor olabilir?",
+  "c": "Yalnız karpal tünel denmez; ulnar sinir ya da boyun da sorgulanır."
+ },
+ {
+  "s": "İki yanlı el uyuşması ve ayaklarda da uyuşma olan hastada ayırıcı tanı nedir?",
+  "ipucu": "Yaygın bir sinir tutulumunu düşün.",
+  "c": "Polinöropati."
+ },
+ {
+  "s": "Gece ateli hangi konumda verilir ve rahatlama ne zaman beklenebilir?",
+  "ipucu": "Basıncı artıran iki uç konumdan kaçın.",
+  "c": "Nötral konumda, geriye bükülü değil düz tutar; rahatlama 6 haftayı bulabilir."
+ },
+ {
+  "s": "Boston anketinde puan nasıl yorumlanır ve belirti ile işlevde anlamlı fark ne kadardır?",
+  "ipucu": "Yön ve iki ayrı eşik.",
+  "c": "1-5 arasıdır, yüksek puan kötüdür; anlamlı fark belirtide 1, işlevde 0,7 puan."
+ },
+ {
+  "s": "Sinir kaydırma egzersizi yaparken hastanın uyuşması artıyor. Ne yaparsın ve kanıt düzeyi nedir?",
+  "ipucu": "Bu egzersiz bir germe sayılmaz.",
+  "c": "Azaltırım; kaydırma germe değildir. Kısa dönem ağrı ve işlev yararı için kanıt çok düşüktür."
+ },
+ {
+  "s": "Tenar erimesi ve sürekli uyuşması olan hastada egzersiz programı mı başlatırsın?",
+  "ipucu": "Kalıcı kayıp riskini ve karar vericiyi düşün.",
+  "c": "Egzersizle oyalamam, hekime iletirim; bu bulgular ameliyat değerlendirmesi gerektirir."
+ },
+ {
+  "s": "MKF eklemini içeren ortez hangi mekanizmayla işe yarar?",
+  "ipucu": "Yumruk yaparken tünele giren küçük kasları düşün.",
+  "c": "Yumrukta tünele giren lumbrikal kasları MKF ekstansiyonunda dışarıda tutar."
+ },
+ {
+  "s": "El bileği yaralanması sonrası başparmak, işaret ve orta parmakta hızla artan uyuşma başladı. Yönlendirme ne olur?",
+  "ipucu": "Yavaş başlayan tipik seyirle karşılaştır.",
+  "c": "Acile yönlendirilir; bu bulgu acil listesindedir."
+ },
+ {
+  "s": "Ameliyat sonrası hastaya atel ve erken hareket açısından ne söylersin?",
+  "ipucu": "Hareketsizlik yerine yapışmayı önleyen yaklaşımı düşün.",
+  "c": "Atel ve rutin gözetimli terapi önerilmez; parmaklar hemen oynatılır, el yukarıda tutulur, yara iyileşince skar masajı yapılır."
+ }
+]

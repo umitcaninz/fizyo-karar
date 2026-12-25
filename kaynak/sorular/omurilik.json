@@ -1,0 +1,77 @@
+[
+ {
+  "s": "T4 yaralanmalı hasta seansta ani baş ağrısı ve yüz kızarması tarif ediyor. Olağan büyük tansiyonu 95, şimdi 125. Durum nedir?",
+  "ipucu": "Değeri genel normale göre değil, kişinin kendi değerine göre yorumla.",
+  "c": "Otonom disrefleksi: büyük tansiyon olağan değerin 20 mmHg'den çok üstünde (30 fark). Normal görünen değer bu hastada yüksek olabilir."
+ },
+ {
+  "s": "Otonom disrefleksiden kuşkulandın. İlk hangi konumu verirsin, ardından giysilerle ne yaparsın ve nedeni nereden aramaya başlarsın?",
+  "ipucu": "Tansiyonu düşürecek duruşu ve en sık tetikleyiciyi düşün.",
+  "c": "Yardım çağırıp hemen dik oturtur, bacakları sarkıtırsın; giysi, karın bandı, ayakkabı gevşetilir. Neden idrar sisteminden başlanarak aranır, mesaneye bastırılmaz."
+ },
+ {
+  "s": "Aynı seansta iki hasta: biri doğrulunca tansiyonu düşüp fenalaşıyor, öteki disrefleksi geliştiriyor. Konum kararın ne olur?",
+  "ipucu": "Biri yüksek, öteki düşük basınç sorunu; yer çekimini ters yönlerde kullan.",
+  "c": "Disreflekside oturtulur; ortostatik düşüşte yatırılır. İkisi karıştırılmaz."
+ },
+ {
+  "s": "En alt sakral bölgede duyusu olan ama yaralanma düzeyinin altında hiç hareketi olmayan hasta AIS'te hangi sınıftır?",
+  "ipucu": "Tam yaralanma ölçütünü duyu korunması açısından sorgula.",
+  "c": "B: duyu var, düzeyin altında hareket yok. A sınıfında en alt sakral bölgede duyu da hareket de yoktur."
+ },
+ {
+  "s": "AIS C ile D sınıfını muayenede ayıran ölçüt nedir?",
+  "ipucu": "Anahtar kasların kaçının hangi güç sınırını geçtiğine bak.",
+  "c": "Anahtar kasların yarıdan çoğu yer çekimini yenemiyorsa C, en az yarısı yer çekimini yeniyorsa D."
+ },
+ {
+  "s": "Boyun travması sonrası bir hastada sağ tarafta güç ve derin duyu, sol tarafta ağrı ve ısı duyusu kaybı var. Hangi sendrom?",
+  "ipucu": "Omuriliğin yarısı etkilendiğinde yolların çaprazlanma düzeyini düşün.",
+  "c": "Brown-Séquard: aynı yanda güç ve derin duyu, karşı yanda ağrı ve ısı kaybı."
+ },
+ {
+  "s": "Kanal darlığı olan yaşlı basit düşmeden sonra kollarında bacaklarından çok güçsüz. Hangi eksik sendrom düşünülür?",
+  "ipucu": "Üst uzuvların daha çok etkilendiği kord tutulumunu düşün.",
+  "c": "Santral kord sendromu: kollar bacaklardan çok etkilenir. Boyun kanal darlığında basit düşme de yaralayabilir."
+ },
+ {
+  "s": "Tam C6 yaralanmalı hasta nesneyi nasıl kavrar ve germe sırasında eli korumak için nelerden kaçınırsın?",
+  "ipucu": "Bilek hareketinin parmaklar üzerindeki pasif etkisini düşün.",
+  "c": "Bileği kaldırarak tenodezle kavrar. Tenodez elde bilek gerideyken bütün parmaklar birlikte düz açılmaz."
+ },
+ {
+  "s": "C5 ve C7 tam yaralanmalı iki hastadan beklenen geçiş becerisi ve anahtar kol hareketi nedir?",
+  "ipucu": "Dirseği bükme ile açma arasındaki farkın kalça kaldırmaya etkisini düşün.",
+  "c": "C5 dirsek büker, geçişte yardım gerekir. C7 dirsek açar, düz geçişte bağımsızdır, engebede yardım gerekebilir. Bunlar beklentidir, söz değildir."
+ },
+ {
+  "s": "Kalçasında yeni şişlik ve hareket kaybı gelişen omurilik yaralanmalı hastada hangi ikincil sorun ve aciliyet düşünülür?",
+  "ipucu": "Eklem çevresinde beklenmeyen doku oluşumunu ve yeni sıcaklık, şişlik için bildirim süresini düşün.",
+  "c": "Heterotopik kemikleşme olabilir (kalça ya da dizde şişlik, hareket kaybı). Kalça-diz çevresinde yeni sıcaklık ve şişlik bugün hekim gerektirir."
+ },
+ {
+  "s": "Karın kasları felçli hasta oturunca daha kısa nefes alıyor. Neden beklenir ve hangi basit destek yardım edebilir?",
+  "ipucu": "Oturuşta karın içeriğinin solunuma etkisini dışarıdan nasıl dengelersin?",
+  "c": "Karın kası felçliyse oturunca nefes hacmi azalabilir; karın bandı otururken nefes hacmine yardım edebilir."
+ },
+ {
+  "s": "Hasta yardımcısız otururken basınç yarasından nasıl korunur? Oturuşta ve yatakta başlangıç sıklığını söyle, minderle ilgili uyarın ne?",
+  "ipucu": "Oturma ve yatma için ayrı zaman aralıkları var.",
+  "c": "Otururken 30 dakikada bir 1-2 dakika basınç kaldırılır; yatakta başlangıçta 2 saatte bir çevrilir, cilde her gün bakılır. Simit minder kullanılmaz."
+ },
+ {
+  "s": "Bacağında hiç istemli hareketi olmayan hasta robotla yeniden yürüyebileceğini soruyor. Yanıtın ne olur, hareket olsaydı plan nasıl değişirdi?",
+  "ipucu": "İşlevsel kazanım sözü ile kalan motor işlevin ilişkisini düşün.",
+  "c": "Robot ya da askıyla işlevsel yürüme sözü verilmez. İstemli hareket varsa kalkma, durma ve yürüme çalışılır."
+ },
+ {
+  "s": "Hasta his kaybı olan bacağında ağrı olmadığı için sorun olmadığını söylüyor; transferde bir çıt sesi duyulmuş ve bacak şekli bozulmuş. Ne yaparsın?",
+  "ipucu": "Ağrı yokluğunun bu hastada ne kadar güven verdiğini ve kemik durumunu düşün.",
+  "c": "Acile yönlendirilir. Hissetmeyen bölgede ağrı olmaması kırığı dışlamaz; kemik zayıflığı vardır ve kırık çoğu kez geçiş ve düşmede olur."
+ },
+ {
+  "s": "Omuz korumak için tekerlekli sandalye itiş tekniği ve geçiş tekniği nasıl öğretilir?",
+  "ipucu": "İtişte vuruşun biçimini, geçişte cildin ve omzun yükünü düşün.",
+  "c": "Uzun ve yumuşak itilir, el aşağı bırakılır. Geçiş aynı yükseklikte, kalça kaldırılarak yapılır; sürükleme yapılmaz."
+ }
+]

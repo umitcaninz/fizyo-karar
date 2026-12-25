@@ -1,0 +1,77 @@
+[
+ {
+  "s": "Protez sonrası yük verme izni neden standart kabul edilemez?",
+  "ipucu": "Ameliyatın hangi özelliği değişkendir ve bilgiyi kim verir?",
+  "c": "Yük izni protez tipine göre değişir ve cerrahtan öğrenilir."
+ },
+ {
+  "s": "Ameliyat sonrası ilk doğrulmada baş dönmesi ne sıklıkta görülür ve kaldırmadan önce ne yaparsın?",
+  "ipucu": "6. ve 24. saat oranları ile yatak kenarında bekleme süresi.",
+  "c": "6. saatte yüzde 44, 24. saatte yüzde 22. Kalkmadan önce yatak kenarında 60 saniye oturtulur."
+ },
+ {
+  "s": "Protez sonrası artrofibroz hangi süre ve açı ölçütleriyle tanımlanır?",
+  "ipucu": "Bükme için alt sınır, açma için kayıp sınırı ve sürme süresi.",
+  "c": "3 ay süren 90 derece altı fleksiyon ya da 10 dereceyi aşan açılma kaybı."
+ },
+ {
+  "s": "İnatçı sertlikte manipülasyon hangi zaman aralığında konuşulur?",
+  "ipucu": "Haftalarla başlayıp aylarla biten erken bir pencere.",
+  "c": "6 hafta ile 3 ay arasında."
+ },
+ {
+  "s": "Hastanın fleksiyonu farklı iki terapistçe 8 derece farklı ölçüldü. Gerçek değişim diyebilir misin?",
+  "ipucu": "Ölçen değişince hata payı aynı kişiye göre büyür.",
+  "c": "Hayır. Kişi değişirse 10 derece altı fark hata olabilir; aynı kişide sınır 7 derecedir."
+ },
+ {
+  "s": "TUG 18 saniyeden 16,5 saniyeye indi, 6 dakika yürüme 40 metre arttı. Bunlar ölçüm hatasını aşıyor mu?",
+  "ipucu": "Her testin kendi hata sınırıyla karşılaştır.",
+  "c": "Aşmıyor. TUG'da 2,3 saniye altı fark hata olabilir; 6 dakika yürümede sınır yaklaşık 60 metredir."
+ },
+ {
+  "s": "Hasta dinlenirken diz altına yastık koyup uyumak istiyor. Ne önerirsin ve neden?",
+  "ipucu": "Korunmak istenen erken hedef dizin hangi yöndeki açıklığı?",
+  "c": "Diz altına yastıkla uyunmaz; destek topuğun altına konur. Amaç tam ekstansiyondur."
+ },
+ {
+  "s": "Protezli hasta merdivende hangi bacakla çıkmalı, hangisiyle inmeli?",
+  "ipucu": "Yükü kaldıran ve indiren kas gücünü hangi bacak daha iyi verir?",
+  "c": "Çıkarken sağlam bacak önce, inerken ameliyatlı bacak önce gider."
+ },
+ {
+  "s": "Ameliyattan sonra SLR'da diz bükülüyor. Bu neyi gösterir ve elektrik uyarımı dozu nedir?",
+  "ipucu": "Kas gecikmesini ve günlük ile haftalık alt sınırı düşün.",
+  "c": "Ekstansiyon gecikmesi vardır. Kuadrisepse elektrik uyarımı günde en az 1 kez, en az 3 hafta uygulanır."
+ },
+ {
+  "s": "Hasta birden dizini kendi açamaz oldu. Bunu kuadriseps zayıflığı sayar mısın?",
+  "ipucu": "Ani başlangıç, kasın kemiğe aktarım yolunu düşündürür.",
+  "c": "Hayır. Tendon (ekstansör mekanizma) kopması düşünülür; bugün hekim görmelidir."
+ },
+ {
+  "s": "Ameliyatlı bacakta ayak soğuk ve soluk. Başka hastada baldırda yeni ağrı ve yayılan şişlik var. Aciliyetler nedir?",
+  "ipucu": "Atardamar tarafı ile toplardamar tıkanıklığını ayır.",
+  "c": "Soğuk, soluk ayak acildir. Baldırda yeni ağrı ve şişlik bugün hekim gerektirir; pıhtı haftalar sonra da oluşabilir."
+ },
+ {
+  "s": "Protez sonrası ayağını yukarı çekemeyen hastada hangi yapı hasarı düşünülür?",
+  "ipucu": "Diz dış yanından geçip ayak bileğini kaldıran kasları uyaran yapı.",
+  "c": "Peroneal sinir hasarı. Yeni kaldıramama bugün hekim gerektirir."
+ },
+ {
+  "s": "CPM, ağır kuvvetlendirme ve ev programı için tedavi ilkeleri ne der?",
+  "ipucu": "Her biri için kanıtın ne kadar güçlü bir destek verdiğini tek tek düşün.",
+  "c": "CPM önerilmez. Ağır program hafiften üstün çıkmadı, kaldırabildiği yükle başlanır. İyi izlenen ev programı benzer sonuç verebilir."
+ },
+ {
+  "s": "İlk 72 saatte bacağın pozisyonlanması ve buz uygulaması nasıl olmalı?",
+  "ipucu": "Sürekli tek konum yerine dönüşümlü; cildi unutma.",
+  "c": "Bacak yukarıda, ara ara bükük dinlendirilir. Buzun yararı küçük olabilir, cilt sık denetlenir."
+ },
+ {
+  "s": "6 haftalık hasta araba kullanmak ve sağ ameliyatlı dizle bastonu sağ elde tutmak istiyor. Nasıl yanıtlarsın?",
+  "ipucu": "Sürüş için onay ve ilaç; baston için karşı taraf.",
+  "c": "Araba için süre 4 ile en az 6 hafta arasında ayrışır, hekim onayı gerekir; uyku yapan ağrı kesiciyle kullanılmaz. Baston sol elde."
+ }
+]

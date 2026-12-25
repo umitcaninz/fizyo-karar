@@ -1,0 +1,77 @@
+[
+ {
+  "s": "C5-C6 disk sorunu olan hastada hangi kökün etkilenmesini beklersin ve hangi refleksle sınarsın?",
+  "ipucu": "Boyundaki numaralandırma kuralı beldekinden farklıdır.",
+  "c": "C6 kökü; kök alttaki omurun numarasını taşır. Brakiyoradiyal refleks sınanır."
+ },
+ {
+  "s": "Orta parmakta uyuşma, triseps ve bilek fleksörlerinde zayıflık olan hasta. Hangi kök ve bu kök hangi iki omur arasından çıkar?",
+  "ipucu": "Kol kas haritasını ve boyundaki çıkış kuralını birleştir.",
+  "c": "C7; C6-C7 arasından çıkar. Triseps, bilek fleksörü ve orta parmak C7 bulgusudur."
+ },
+ {
+  "s": "Radikülopatiden kuşkulanılan hastada dört kol sinir testinin hepsi olumsuz çıktı. Bunu nasıl yorumlarsın?",
+  "ipucu": "Olumsuz sonuçların birlikte ne işe yaradığını düşün.",
+  "c": "Radikülopati uzaklaşır: kol sinir testlerinin dördü de olumsuzsa bu tanı olasılığı azalır."
+ },
+ {
+  "s": "Spurling testinde hasta yalnız ensesinde ağrı duyuyor. Sonuç ne sayılır?",
+  "ipucu": "Testin neyi arandığını, ağrının nereye gitmesi gerektiğini hatırla.",
+  "c": "Olumlu sayılmaz. Spurling'de kol belirtisi aranır; yalnız boyun ağrısı yetmez."
+ },
+ {
+  "s": "Kola yayılan ağrıda kök kümesini oluşturan dört bulguyu say.",
+  "ipucu": "Üçü manevra, biri bir hareket açıklığı ölçümü.",
+  "c": "Spurling, distraksiyon, ULNT1 ve 60 dereceden az rotasyon."
+ },
+ {
+  "s": "Servikojenik baş ağrısı şüphesinde fleksiyon-rotasyon testinde sağa 28 derece ölçtün. Sonuç ve sorgulanan segment nedir?",
+  "ipucu": "Üst boyuna özgü testin eşiğiyle karşılaştır.",
+  "c": "Olumlu: 32 dereceden az olması ya da 10 derece kayıp olumlu sayılır; C1-C2 segmentini sorgular."
+ },
+ {
+  "s": "Kraniyoservikal fleksiyon testi hangi basınçtan başlar ve nasıl ilerletilir?",
+  "ipucu": "Basınç yastığıyla yapılan kademeli tutma işi.",
+  "c": "20 mmHg'den başlar, 30 mmHg'ye dek ikişer artar."
+ },
+ {
+  "s": "Boyun ağrılı hastada el beceriksizliği, denge kaybı ve canlı refleks var. Ne düşünürsün ve hangi testi yapmazsın?",
+  "ipucu": "Sorunun kökte değil daha merkezde olabileceğini ve bası yaratan manevrayı düşün.",
+  "c": "Miyelopati, yani omurilik basısı. Omurilik basısı kuşkusunda Spurling yapılmaz."
+ },
+ {
+  "s": "Alışılmadık şiddetli boyun ağrısı, baş dönmesi ve çift görme ile gelen hastada ne yaparsın?",
+  "ipucu": "Kas iskelet dışı, damar kaynaklı bir tehlikeyi dışlamadan dokunma.",
+  "c": "Damar sorunu düşünülür; elle tedavi yapılmaz, acile yönlendirilir."
+ },
+ {
+  "s": "Elinde uyuşma olan hastada belirti boyun hareketiyle değişmiyor. Hangi tabloları düşünürsün?",
+  "ipucu": "Sorun daha uzakta, sinirin kolda geçtiği dar yerlerde olabilir.",
+  "c": "Karpal ve kubital tünel: elde uyuşma yapar ama boyunla değişmez."
+ },
+ {
+  "s": "Akut kamçı yaralanmasında boyunluk mu, günlük yaşama devam mı önerirsin ve neden?",
+  "ipucu": "Hareketsizliğin ağrıya etkisini karşılaştır.",
+  "c": "Günlük yaşama devam: boyunluktan daha çok ağrı azaltır."
+ },
+ {
+  "s": "Yarı sert boyunluk notta hangi durumda seçenek olarak geçer?",
+  "ipucu": "Kola giden ve henüz taze olan bir tabloyu düşün.",
+  "c": "Yeni kök ağrısında, kısa süreli olarak."
+ },
+ {
+  "s": "Süregen kök ağrılı hastada notta önerilen mekanik yöntem hangisidir ve nasıl uygulanmalıdır?",
+  "ipucu": "Edilgen bir araç ama tek başına değil.",
+  "c": "Aralıklı mekanik çekme, egzersizle birlikte."
+ },
+ {
+  "s": "Kamçı yaralanması sonrası hastada kötü gidişi hangi etkenler düşündürür? En az üçünü say.",
+  "ipucu": "Ağrının yanında duygusal ve düşünsel yanıtlara da bak.",
+  "c": "Şiddetli ağrı ve kısıtlılık, felaketleştirme, travma sonrası stres; ayrıca 35 yaş üstü, yüksek NDI ve aşırı tetikte olma birlikteliği."
+ },
+ {
+  "s": "Boyun ağrısı olan hasta NDI puanında yaklaşık %15 iyileşti, MR istiyor ve yapısal neden bulgusu yok. İki konuda ne dersin?",
+  "ipucu": "Biri ölçek değişiminin değeri, öteki inceleme gereği.",
+  "c": "Yaklaşık %15 NDI değişimi anlamlı sayılır. Yapısal neden düşündüren bulgu yoksa görüntüleme istenmez."
+ }
+]

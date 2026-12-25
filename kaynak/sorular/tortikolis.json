@@ -1,0 +1,77 @@
+[
+ {
+  "s": "Sol SKM kısalığı olan bebekte baş ve çene hangi yönde durur?",
+  "ipucu": "Kası kısaltan konumu yan eğilme ve dönme olarak ayrı düşün.",
+  "c": "Baş sola (kısa kas yanına) eğik, çene sağa (öbür yana) dönüktür."
+ },
+ {
+  "s": "Sağ tortikoliste pasif germenin yönü nasıl olmalı ve bebek direnirse ne yapılır?",
+  "ipucu": "Deformiteyi oluşturan iki bileşeni tersine çevir.",
+  "c": "Çene kısa kas yanına (sağa) döndürülür, baş öbür yana (sola) eğilir; ağrısız yapılır, bebek direnirse germe durur, zorlanmaz."
+ },
+ {
+  "s": "Başını hep bir yana tutan bebekte pasif boyun hareketi tam, SKM yumuşak. Hangi tiptir; eğrilik yine de sürerse ne yaparsın?",
+  "ipucu": "Kısıtlılık olup olmadığı tipleri ayırır.",
+  "c": "Konumsal tip. Pasif hareket tamsa ve eğrilik sürüyorsa kas dışı neden aranır."
+ },
+ {
+  "s": "4 aylık bebekte pasif rotasyonda iki yan farkı 20 derece, kitle yok. Şiddet grubu nedir?",
+  "ipucu": "Yaş aralığı, derece farkı ve kitleyi birlikte oku.",
+  "c": "0-6 ay orta: 15-30 derece fark."
+ },
+ {
+  "s": "5 aylık bebekte fark yalnız 10 derece ama SKM'de sert kitle var. Şiddet ve tip nasıl sınıflanır?",
+  "ipucu": "Bir ölçüt derece farkından bağımsız olarak basamağı yükseltir.",
+  "c": "0-6 ay ağır (30 dereceden çok fark ya da kitle) ve kitleli tip; en ağır tip sayılır."
+ },
+ {
+  "s": "Göz kayması olan bebekte bir gözü kapatınca baş eğikliği azalıyor. Ne düşünülür?",
+  "ipucu": "Eğikliğin kas dışı bir telafi olup olmadığını düşün.",
+  "c": "Göz kaynaklı tortikolis."
+ },
+ {
+  "s": "Beslenme sonrası kasılarak başını eğen, reflüsü olan bebek ile boğaz enfeksiyonu sonrası ani ağrılı eğriliği olan çocukta hangi tablolar düşünülür?",
+  "ipucu": "Biri mideyle, öteki üst solunum yolu enfeksiyonuyla ilişkili.",
+  "c": "İlki Sandifer (beslenmeyle gelen kasılma ve reflü), ikincisi Grisel (enfeksiyon sonrası ani, ağrılı eğrilik)."
+ },
+ {
+  "s": "Eğriliği olan bebekte fışkırır kusma ve hızla büyüyen baş çevresi var. Ne yaparsın?",
+  "ipucu": "Kas sorunu mu, kafa içi bir süreç mi?",
+  "c": "Tedavi yapılmaz, acile yönlendirilir; kabarık bıngıldak, fışkırır kusma ya da hızla büyüyen baş çevresi acildir."
+ },
+ {
+  "s": "3 aylıktan küçük ve büyük bebekte aktif boyun rotasyonu nasıl değerlendirilir?",
+  "ipucu": "Baş kontrolü gelişimine göre konum değişir.",
+  "c": "3 aydan küçükte supin yatarken, büyükte kucakta döndürerek."
+ },
+ {
+  "s": "Kas Fonksiyon Ölçeği hangi aydan sonra, hangi tutuşta ve neyi karşılaştırır?",
+  "ipucu": "İki yanın yer çekimine karşı baş denetimini düşün.",
+  "c": "2 aydan sonra yan tutuşta iki yanın baş kaldırma farkını karşılaştırır."
+ },
+ {
+  "s": "Tortikolisli bebek muayenesinde küçük ve daha büyük bebekte kalça hangi testlerle taranır?",
+  "ipucu": "Yaşa göre eklemi kaydırma testleri ile görünüm ve açıklık farkı ayrılır.",
+  "c": "Küçük bebekte Ortolani ve Barlow; daha büyükte Galeazzi ve abdüksiyon farkı."
+ },
+ {
+  "s": "Aile, tedavinin ne kadar süreceğini soruyor. 1 aydan önce ve 3-6 ay arasında başlayan için ne dersin, süreyi ne uzatır?",
+  "ipucu": "Erken başlamanın etkisini ve ağırlaştıran iki etkeni düşün.",
+  "c": "1 aydan önce yaklaşık 1,5 ay, 3-6 ayda yaklaşık 7 ay. Kitle ve geç başvuru süreyi uzatır."
+ },
+ {
+  "s": "Aile karın üstü ve uyku düzeni için öneri istiyor. Ne söylersin?",
+  "ipucu": "Uyanıklık ile uyku için kurallar zıttır.",
+  "c": "Karın üstü yalnız uyanık ve gözetimli, günde en az 3 kez, toplam 1 saatten çok. Uyku hep supin, baş ya da konum yastığı kullanılmaz."
+ },
+ {
+  "s": "Aile boyun manipülasyonu ve kask soruyor; 5 haftadır ölçümde değişim yok. Üç konuda ne dersin?",
+  "ipucu": "Güvenlik, kanıtın gücü ve yeniden yönlendirme süresi.",
+  "c": "Bebekte boyun manipülasyonu önerilmez; baş düzleşmesinde kaskın yararı tartışmalıdır; 4-6 haftada değişim yoksa hekime danışılır."
+ },
+ {
+  "s": "Germeye yanıtı duran kas kökenli tortikoliste programa hangi elle yaklaşım eklenebilir ve amacı nedir?",
+  "ipucu": "Germeden farklı, elle uygulanan ve basamaklı ilerleyen bir yöntemi düşün.",
+  "c": "Üç aşamalı SKM yumuşak doku mobilizasyonu; kas içi hareketliliği ve rotasyonu artırmayı amaçlar."
+ }
+]

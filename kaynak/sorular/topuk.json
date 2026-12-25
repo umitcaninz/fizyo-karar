@@ -1,0 +1,77 @@
+[
+ {
+  "s": "Windlass düzeneği nasıl işler?",
+  "ipucu": "Başparmağın yukarı hareketinin taban yapısına ve kemere etkisini düşün.",
+  "c": "Başparmak yukarı bükülünce plantar fasya gerilir ve kemer yükselir. Fasya itme evresinde iç uzunlamasına kemeri destekler."
+ },
+ {
+  "s": "Plantar fasiitin tipik ağrı yeri ve gün içi örüntüsü nedir?",
+  "ipucu": "Dinlenme sonrası ile uzun yük sonrasını karşılaştır.",
+  "c": "Topuk altı iç-ön. İlk adımlarda en belirgin, biraz açılır, uzun yükte yeniden artar."
+ },
+ {
+  "s": "Ağrı topuğun tam ortasında, topuk yastığı incelmiş. En olası tablo nedir?",
+  "ipucu": "Darbeyi emen yumuşak dokuyu düşün.",
+  "c": "Yağ yastığı ağrısı (sendromu). Topuk altı tam orta ağrı verir ve ikinci sık neden olabilir."
+ },
+ {
+  "s": "Koşucuda topuk iki yandan sıkılınca ağrı çıkıyor. Ne düşünülür?",
+  "ipucu": "Ağrıyı yumuşak doku değil sert yapının sıkışması ortaya çıkarıyor.",
+  "c": "Kalkaneus stres kırığı. Topuk sıkma testinde ağrı bunu düşündürür."
+ },
+ {
+  "s": "Tabana yayılan yanma ve karıncalanma, iç bilek arkasına vurmakla artıyor. Hangi tablo ve test?",
+  "ipucu": "İç bilek arkasından geçen bir siniri düşün; fasiitte uyuşma beklenmez.",
+  "c": "Tarsal tünel: Tinel olumlu. Plantar fasiitte uyuşma ve karıncalanma beklenmez."
+ },
+ {
+  "s": "Tinel testinin duyarlılık ve özgüllük aralığı nedir?",
+  "ipucu": "Aralık geniş; yanlış pozitifi azaltma gücü genelde daha yüksek.",
+  "c": "Duyarlılık %25-75, özgüllük %70-90."
+ },
+ {
+  "s": "Topuk ağrısı, refleks ve duyu farkı ile bel hareketiyle değişiyor. Hangi ayırıcı tanı öndedir?",
+  "ipucu": "Kaynağı ayakta değil, omurgadan çıkan bir kökte ara.",
+  "c": "S1 radikülopatisi."
+ },
+ {
+  "s": "İki topuğu ağrıyan genç hastada uzun sabah tutukluğu var. Neyi düşünürsün?",
+  "ipucu": "Ayakla sınırlı olmayan iltihaplı bir hastalık grubu.",
+  "c": "Spondiloartrit: iki yanlı ağrı ve uzun sabah tutukluğu."
+ },
+ {
+  "s": "Windlass testi olumsuz çıktı. Plantar fasiiti dışlar mısın? Sayılarla gerekçele.",
+  "ipucu": "Testin hastalarda ne sıklıkla olumlu çıktığına bak.",
+  "c": "Hayır. Hastaların ayakta yalnız %32'sinde, yüksüz %14'ünde olumludur; olumsuzu dışlatmaz."
+ },
+ {
+  "s": "Dorsifleksiyon diz düzken kısıtlı, diz bükükken normale yaklaşıyor. Kısıtın kaynağı nedir? Bükükken de az olsaydı?",
+  "ipucu": "Dizin üstünden geçen baldır kasını ayır.",
+  "c": "Diz düzken azsa gastroknemius; bükükken de azsa soleus ya da eklem."
+ },
+ {
+  "s": "Grafide topuk dikeni görülen hasta tedavinin buna göre değişmesini bekliyor. Ne söylersin?",
+  "ipucu": "Aynı görüntü ağrısız kişilerde de var mı?",
+  "c": "Topuk dikeni yakınması olmayanlarda da görülür; göstermek tedaviyi değiştirmez."
+ },
+ {
+  "s": "Plantar fasiitte çekirdek tedavi nedir ve tabanlık tek başına verilir mi?",
+  "ipucu": "İlk sırada hangi düşük riskli, hastanın da katıldığı girişimler gelir?",
+  "c": "Fasya germe, bant ve kişiye özel eğitim. Tabanlık tek başına kısa süreli ağrı tedavisi olarak verilmez."
+ },
+ {
+  "s": "Sabah ilk adım ağrısı süren hastada hangi ek araç, ne kadar süre kullanılır?",
+  "ipucu": "Uyku sırasında fasya ve baldırın konumunu düşün.",
+  "c": "Gece ateli, 1-3 ay."
+ },
+ {
+  "s": "Kortizon iğnesi, ultrason ve şok dalgası için ne söylersin?",
+  "ipucu": "Üçünün kanıt gücünü ve basamak sırasını ayrı ayrı düşün.",
+  "c": "Ultrason germeye ek yarar sağlamaz; kortizonu egzersize eklemek belirgin üstünlük vermedi. Yanıt azsa şok dalgası hekimle konuşulur."
+ },
+ {
+  "s": "İlk adım ağrısı 100 mm ölçekte 70'ten 45'e indi. Bu azalma anlamlı mı?",
+  "ipucu": "Önemli sayılan en küçük farkla karşılaştır.",
+  "c": "Evet. 25 mm azalma, önemli sayılan yaklaşık 19 mm'nin üstündedir."
+ }
+]

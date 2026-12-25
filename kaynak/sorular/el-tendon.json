@@ -1,0 +1,77 @@
+[
+ {
+  "s": "Parmak kesisinden sonra öbür parmaklar düz tutulurken PIF bükülmüyor. Hangi tendon kesik; DIF bükülmeseydi hangisini düşünürdün?",
+  "ipucu": "Her fleksörün en uç etki ettiği eklemi hatırla.",
+  "c": "PIF testi FDS kesisini gösterir; DIF aktif bükülmüyorsa FDP kesilmiştir."
+ },
+ {
+  "s": "Fleksör II zonu neyi içerir?",
+  "ipucu": "İki tendonun dar bir geçidi paylaştığı bölge.",
+  "c": "İki fleksör tendonun birlikte geçtiği dijital kılıfı."
+ },
+ {
+  "s": "Onarım sonrası pasif fleksiyon tam, aktif fleksiyon kısıtlı ve kayıp yavaş gelişmiş. Ne düşünürsün; ani kayıp olsaydı?",
+  "ipucu": "Kaybın hızı ve pasif açıklık birlikte okunur.",
+  "c": "Yapışıklık. Aktif hareket birden kaybolsaydı kopma düşünülür, atelde korunur ve aynı gün cerraha gidilir."
+ },
+ {
+  "s": "Parmakta hem aktif hem pasif hareket kısıtlı. Tenodez korunmuş ama aktif kasılma yoksa ne düşünürsün?",
+  "ipucu": "İki ayrı tablo: eklemin kendisi ve kası süren sinir.",
+  "c": "Aktif ve pasif kısıtlılık eklem kontraktürüdür; tenodez korunup aktif kasılma yoksa sinir felcidir."
+ },
+ {
+  "s": "Toplam aktif hareket nasıl hesaplanır; PIF ve DIF toplamı 130 ise Strickland sonucu nedir?",
+  "ipucu": "Fleksiyondan neyi çıkaracağını ve aralıkları hatırla.",
+  "c": "Fleksiyon toplamı eksi ekstansiyon kayıpları. 130, 125-149 aralığında olduğundan iyidir."
+ },
+ {
+  "s": "Erken aktif fleksör atelinde bilek, MKF ve interfalangeal eklemler hangi konumdadır?",
+  "ipucu": "Onarımı gevşek tutacak bilek ve parmak kökü açılarını düşün.",
+  "c": "Bilek 20-30° ekstansiyon, MKF 30° fleksiyon, İF düz."
+ },
+ {
+  "s": "Duran ve Kleinert yöntemleri nasıl ayrılır?",
+  "ipucu": "Parmağı kimin ya da neyin büktüğüne bak.",
+  "c": "Duran'da öbür elle pasif DIF, PIF ve birlikte fleksiyon yapılır; Kleinert'te lastik büker, hasta düzeltir."
+ },
+ {
+  "s": "Fleksör onarımlı hasta parmakları düzken el bileğini geriye almak istiyor. Neden izin vermezsin?",
+  "ipucu": "İki eklemi birden açmanın tendona etkisini düşün.",
+  "c": "Fleksör onarımda bilek ve parmak birlikte ekstansiyona alınmaz; amaç onarımı koparmadan tendonu kaydırmaktır."
+ },
+ {
+  "s": "Çekiç parmakta tendon tipi ile kemik tipinde atel süresi nedir ve en kritik kural nedir?",
+  "ipucu": "Süre lezyonun dokusuna göre değişir, kesinti konusunda ödün yoktur.",
+  "c": "Tendon tipi 8, kemik tipi 6 hafta kesintisiz atel; parmak ucu bir an bile düşürülmez."
+ },
+ {
+  "s": "Santral slip onarımında PIF nasıl tutulur ve DIF hareketi neden yaptırılır?",
+  "ipucu": "Yanlardan geçen ekstansör bantların kaymasını düşün.",
+  "c": "PIF 6 hafta sürekli ekstansiyonda; aktif DIF fleksiyonu lateral bantları kaydırır."
+ },
+ {
+  "s": "Fleksör onarımından 3 hafta sonra hasta bloklama egzersizi ve dirençli kavrama istiyor. Ne dersin?",
+  "ipucu": "Tarih yeterli mi, hangi izin gerekir?",
+  "c": "Bloklama ve tendon kaydırma 6. haftadan sonradır; dirence haftayla değil cerrah izniyle geçilir ve her tarihten önce cerrahın yazılı izni gelir."
+ },
+ {
+  "s": "Erken aktif harekete geçmeyi onarım yapısı nasıl sınırlar ve kopma riskini hangi davranışlar artırır?",
+  "ipucu": "Dikişin gücü ile hastanın uyumunu birlikte düşün.",
+  "c": "İki iplikli onarım erken aktif harekete yetmez; atelsiz kullanma ve erken kavrama kopma riskini artırır."
+ },
+ {
+  "s": "Onarım sonrası parmak boydan boya şiş, bükülü duruyor ve pasif açınca çok ağrıyor. Ne yaparsın?",
+  "ipucu": "Bu tablo olağan ödem sayılır mı?",
+  "c": "Aynı gün hekime yönlendiririm; bugün hekim listesindedir."
+ },
+ {
+  "s": "Ön kolda giderek artan, pasif parmak hareketiyle dayanılmaz olan ağrı ve gerginlik hangi aciliyettedir?",
+  "ipucu": "Yara enfeksiyonu yakınmalarından daha hızlı davranmayı gerektiren tablo.",
+  "c": "Acil: tedavi yapılmaz, hemen acile yönlendirilir."
+ },
+ {
+  "s": "Ekstansör tendonlar neden kolay yapışır ve ekstansör V-VI onarımında hangi atel kullanılır?",
+  "ipucu": "Tendonun kalınlığı, derinliği ve bilek konumu.",
+  "c": "İnce ve yüzeyel oldukları için deri ve kemiğe yapışır. Bilek 30-45° ekstansiyonlu atelde kontrollü aktif hareket yapılır."
+ }
+]

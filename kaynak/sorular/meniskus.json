@@ -1,0 +1,77 @@
+[
+ {
+  "s": "İç ve dış menisküs biçim ve hareketlilik bakımından nasıl ayrılır?",
+  "ipucu": "Dışarıdan bakınca iki yapının çevresini ve hareket sırasında ne kadar kaydığını düşün.",
+  "c": "İç menisküs hilale, dış menisküs daireye yakındır. Dış menisküs daha hareketlidir."
+ },
+ {
+  "s": "Hangi menisküs bölgesinin kanlanması azdır ve ameliyat kararında kanlanmayla ilgili hangi sınırlılık vardır?",
+  "ipucu": "Merkeze ve çevreye göre düşün, yaşı da hesaba kat.",
+  "c": "İç kenarın kanlanması azdır, dış kenar kanlanır. Kanlanma yaşla değişir ve ameliyatta her zaman doğrudan görülemez."
+ },
+ {
+  "s": "Dönme yaralanmasından sonra dizi aniden kilitleniyor. Hangi yırtık tipi ve mekanizma en olasıdır?",
+  "ipucu": "Yer değiştirip eklem arasına giren bir parça düşün.",
+  "c": "Dikey boyuna yırtık: kova sapına dönüşebilir, araya giren parça dizi kilitler."
+ },
+ {
+  "s": "Radyal ve kök yırtıkları yük dağıtımını neden belirgin bozar?",
+  "ipucu": "Menisküsün yapısının bir çember gibi çalıştığını düşün.",
+  "c": "Halka bütünlüğü bozulur ve yük dağıtımı azalır. Genç hastada radyal ve kök yırtığında erken cerrahi görüş alınır."
+ },
+ {
+  "s": "Ramp lezyonu nerededir?",
+  "ipucu": "İç taraftaki yapının arka ucunu ve kaval kemiği bağlantısını düşün.",
+  "c": "İç menisküs arka boynuzunun tibiaya bağlandığı yerdedir."
+ },
+ {
+  "s": "Sporcu A'da diz ilk 2 saatte, sporcu B'de ertesi gün şişiyor. İkisinde önce ne düşünülür?",
+  "ipucu": "Sıvının birikme hızı içeriği hakkında bilgi verir.",
+  "c": "Hemen şişen dizde kanama (ön çapraz bağ kopması, kırık), ertesi gün şişende menisküs düşünülür."
+ },
+ {
+  "s": "McMurray testi nasıl yapılır ve duyarlılık ile özgüllüğü nedir?",
+  "ipucu": "Başlangıç bükme açısını ve hareketin yönünü düşün.",
+  "c": "Tam fleksiyondan dönerek açılır; ağrı ya da klik aranır. Duyarlılık %55, özgüllük %77."
+ },
+ {
+  "s": "Tek ayakta, diz 20 derece bükülüyken gövde döndürülüyor. Bu hangi testtir ve olumlu bulgusu nedir?",
+  "ipucu": "Ayakta ve yük altında yapılan yırtık testini hatırla.",
+  "c": "Thessaly testi. Eklem çizgisinde ağrı ya da takılma olumlu bulgudur."
+ },
+ {
+  "s": "Menisküs bulgularının birleşik puanında beş bulgudan üçten çoğu pozitif. Özgüllük %90, duyarlılık %31 ne anlatır?",
+  "ipucu": "Biri doğrulamada, öteki dışlamada işe yarar; hangisi yüksek?",
+  "c": "Özgüllük yüksek: olumlu sonuç yırtığı güçlü destekler. Duyarlılık düşük: olumsuzluğu dışlatmaz. Hiçbir test tek başına kesin değildir."
+ },
+ {
+  "s": "55 yaşında, dejeneratif yırtığı olan hasta takılmadan yakınıyor ve artroskopi istiyor. Yaklaşımın ne olur?",
+  "ipucu": "İlk basamağı ve 2 yıllık karşılaştırmayı hatırla.",
+  "c": "İlk seçenek egzersizdir. Takılma olsa da artroskopi hemen herkeste önerilmez; 2 yılda egzersiz ile ameliyat arasında anlamlı fark yoktur."
+ },
+ {
+  "s": "MR raporunda yırtık yazan orta yaşlı hastada bu bulguyu ağrının nedeni saymadan önce neyi bilmelisin?",
+  "ipucu": "Yakınması olmayanlarda da aynı görüntü çıkabilir mi?",
+  "c": "MR'da görülen yırtık her zaman ağrının nedeni değildir. Dejeneratif yırtık sıklıkla MR'da rastlantıyla bulunur."
+ },
+ {
+  "s": "Dikey onarım ile karmaşık, radyal ya da kök onarımı sonrası dönüş süreleri nasıl farklıdır?",
+  "ipucu": "Yırtık ne kadar halka yapısını bozuyorsa süreyi ona göre düşün.",
+  "c": "Dikey onarımda dönüş en az 4 ay; karmaşık, radyal ve kök yırtığında 6-9 ay sürebilir."
+ },
+ {
+  "s": "Menisküs dikişi yapılan hasta erken dönemde yüzükoyun aktif diz bükme egzersizi istiyor. Güvenlik sınırı nedir?",
+  "ipucu": "Arka uyluk kasının dikiş üstündeki etkisini ve sınır süresini düşün.",
+  "c": "Dikiş sonrası sınır sürerken aktif hamstring bükme yaptırılmaz. Yük ve bükme sınırını cerrah belirler."
+ },
+ {
+  "s": "Menisektomi ve onarım sonrası ilerleme neye göre yapılır? Fizyoterapist hangi belgeyi istemeli?",
+  "ipucu": "Biri performansa, öteki cerrahın koyduğu sınıra dayanır.",
+  "c": "Menisektomide ilerleme takvime değil ölçüte göredir. Onarımda sınırlar farklıdır; ameliyat notu istenir, sınırı cerrah belirler."
+ },
+ {
+  "s": "Diz yaralanmasından sonra ayak soğuk, soluk ve nabızsız. Bir de takılı kalıp açılmayan diz var. İkisinin aciliyeti aynı mı?",
+  "ipucu": "Dolaşımı tehdit eden ile eklemi kilitleyen bulguyu ayrı sınıfla.",
+  "c": "Hayır. Soğuk, soluk, nabızsız ayak acildir. Şu an tam açılmayan diz bugün hekim gerektirir; kilitli dizi ortopedi hızlı görür."
+ }
+]

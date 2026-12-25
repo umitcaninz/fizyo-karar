@@ -1,0 +1,77 @@
+[
+ {
+  "s": "Lateral epikondilitte en sık hangi kasın yapışma yeri etkilenir ve dokuda ne görülür?",
+  "ipucu": "Bileği kaldıran kaslardan kısa olanını ve doku yapısını düşün.",
+  "c": "Ekstansör karpi radialis brevis. İltihaptan çok kollajen düzensizliği ve yeni damarlanma görülür."
+ },
+ {
+  "s": "Mill testi olumsuz çıktı. Lateral epikondiliti dışlayabilir misin?",
+  "ipucu": "Testin özgüllüğü ile duyarlılığını ayrı düşün.",
+  "c": "Hayır. Mill özgüllüğü %100 ama duyarlılığı %53-76; olumsuz sonuç dışlatmaz."
+ },
+ {
+  "s": "Cozen testini hangi konumda yaparsın ve olumlu yanıt nedir?",
+  "ipucu": "Dirsek, önkol ve direnç yönünü sırayla kur.",
+  "c": "Dirsek ekstansiyonda, avuç aşağı, dirençli bilek ekstansiyonu; bildik ağrının dış epikondilde çıkması olumludur."
+ },
+ {
+  "s": "Ağrı dış epikondilden dört parmak aşağıda, kas üstünde; güç ve duyu normal. Ne düşünürsün, hangi test yanıltabilir?",
+  "ipucu": "Tendonun değil yakındaki bir sinir geçidinin bölgesi.",
+  "c": "Radial tünel. Maudsley testi (dirençli orta parmak ekstansiyonu) radial tünelde de ağrıyabilir."
+ },
+ {
+  "s": "Dirsek dışında ağrısı olan hastada parmak ekstansiyonu zayıf, duyu kaybı yok. Tenisçi dirseği ile açıklar mısın?",
+  "ipucu": "Zayıflığın kaynağını sinirde ara.",
+  "c": "Hayır; bu tenisçi dirseği bulgusu sayılmaz. Arka interosseöz sinir düşünülür."
+ },
+ {
+  "s": "İç dirsek ağrılı hastada 4. ve 5. parmakta uyuşma var. Neyi sorgularsın ve golfçü dirseğiyle ilişkisi ne?",
+  "ipucu": "Dirseğin iç oluğundan geçen yapıyı düşün.",
+  "c": "Ulnar sinir (kubital tünel). Golfçü dirseğinde %20'ye varan oranda ulnar sinir de etkilenir."
+ },
+ {
+  "s": "Dirsek 20 derece bükülüyken valgus zorlamada iç eklem aralığı açılıyor. Ne düşünülür?",
+  "ipucu": "Zorlanan yapı tendon dışında, pasif bir destek.",
+  "c": "İç yanda bağ yaralanması."
+ },
+ {
+  "s": "Ağrı puanı 5, PRTEE işlev alt puanı 36 olan lateral dirsek hastasını hangi şiddet düzeyine koyarsın?",
+  "ipucu": "İki ölçütten hangisinin üst düzeye taşıdığına bak.",
+  "c": "Ağır: ağrı orta aralıkta olsa da işlev puanı en az 35."
+ },
+ {
+  "s": "Ağrısız kavrama gücü nasıl ölçülür ve hangi değişim önemlidir?",
+  "ipucu": "Hasta nerede durdurulur?",
+  "c": "Ağrı başlayana dek sıkılan değer alınır; önemli değişim 7 kg."
+ },
+ {
+  "s": "Hasta kortizon iğnesiyle fizyoterapi arasında soruyor. 6. haftada ve uzun sürede ne beklenir?",
+  "ipucu": "Erken kazanç kalıcı mı?",
+  "c": "İğne 6. haftada iyi görünür, uzun sürede fizyoterapiden kötüdür."
+ },
+ {
+  "s": "Fizyoterapi ile bekleme yaklaşımı 6. hafta ve 52. haftada nasıl karşılaştırılır?",
+  "ipucu": "Üstünlüğün zamanla ne olduğunu düşün.",
+  "c": "İlk 6 haftada fizyoterapi üstündür, 52. haftada fark kalmaz."
+ },
+ {
+  "s": "Tenisçi dirseğinde dirençli egzersizi hangi sırayla ilerletirsin ve germe tek başına yeter mi?",
+  "ipucu": "Yükten sonra işin temposuna doğru düşün.",
+  "c": "Hafif yükle başla, yükü artır, en son hızı ve gerçek işi ekle. Germe tek başına uzun sürede yetmez."
+ },
+ {
+  "s": "Masa başında bardak ve çanta kaldırırken ağrıyan hastaya kaldırma tekniği olarak ne öğretirsin?",
+  "ipucu": "Önkolun dönüşünü ve dirseğin gövdeye uzaklığını düşün.",
+  "c": "Yükü bölmeyi, avuç yukarı ve dirsek gövdeye yakın kaldırmayı öğretirim."
+ },
+ {
+  "s": "Yüklenmeden sonra ön dirsekte morluk ve avucu yukarı çevirmede ani güç kaybı olan hastada ne yaparsın?",
+  "ipucu": "Bu bir aşırı kullanım tablosu mu, yoksa ani bir hasar mı?",
+  "c": "Aynı gün, yani bugün hekime yönlendiririm."
+ },
+ {
+  "s": "Boyun hareketiyle gelen kol ağrısı ve olumlu Spurling olan 'dirsek ağrılı' hastada ne düşünürsün?",
+  "ipucu": "Ağrının kaynağı hissedildiği yerden uzak olabilir.",
+  "c": "Servikal radikülopati."
+ }
+]
