@@ -1,19 +1,18 @@
-import { durum, kararHasta, hastaYap, metinSuz } from '../js/karar.js?v=61158e1409';
-import { ILETISIM, ILETISIM_NOT, TEDAVI, gozlem, gozlemGoster, iletisimDurum, iletisimSorulur, iletisimYaz, komutGirdisi, muayeneNot } from '../js/iletisim.js?v=61158e1409';
-import { TARAF, taraflar, ikiYanli, nesne, oku, yaz, yeniHasta, sayiOku, bant, deger, yetiYanlari, hamHesapla, sirada, kosulTutar, tarafGirdi, tarafYaz, formAlanlari, hesaplananlar, celiski, tuhafSayi, yeniSeans, terslikler } from '../js/hasta.js?v=61158e1409';
-import { YETI, KAS, EKIPMAN, BOLGE, SONUCLAR, SOZLUK, ESANLAM } from '../kaynak/ortak.mjs?v=61158e1409';
-import { Sahne, modeldeVar } from '../js/uc.js?v=61158e1409';
-import * as depo from '../js/depo.js?v=61158e1409';
-import { anlat, sorular, adi, nerede, acan, ilkPlan, vakaListesi, kartMetinleri, yetiBaslik } from '../js/pratik.js?v=61158e1409';
-import { latince, latinceYap, EK_SOZLUK } from '../js/terim.mjs?v=61158e1409'; import { kartAdla } from '../js/kart-ad.mjs?v=61158e1409';
-import { seslendir } from '../js/ses.js?v=61158e1409'; import { RESIM } from '../js/figur.js?v=61158e1409'; import KONU_EK from '../js/konu-ek.mjs?v=61158e1409';
-import { tedaviHareketi, muayeneHareketi, adimHareketi, adimOynar, eklemYazi, oynar, sahneTam } from '../js/hareket.js?v=61158e1409';
-import { notYap, sema } from '../js/not.js?v=61158e1409';
-import { LISTE, notOku } from '../kaynak/notlar.mjs?v=61158e1409';
-import { sahneBul } from '../js/aci-sec.js?v=61158e1409'; // açıyı ekrandan sürükleyerek seçme
+import { durum, kararHasta, hastaYap, metinSuz } from '../js/karar.js?v=551014387e';
+import { ILETISIM, ILETISIM_NOT, TEDAVI, gozlem, gozlemGoster, iletisimDurum, iletisimSorulur, iletisimYaz, komutGirdisi, muayeneNot } from '../js/iletisim.js?v=551014387e';
+import { TARAF, taraflar, ikiYanli, nesne, oku, yaz, yeniHasta, sayiOku, bant, deger, yetiYanlari, hamHesapla, sirada, kosulTutar, tarafGirdi, tarafYaz, formAlanlari, hesaplananlar, celiski, tuhafSayi, yeniSeans, terslikler } from '../js/hasta.js?v=551014387e';
+import { YETI, KAS, EKIPMAN, BOLGE, SONUCLAR, SOZLUK, ESANLAM } from '../kaynak/ortak.mjs?v=551014387e';
+import { Sahne, modeldeVar } from '../js/uc.js?v=551014387e';
+import * as depo from '../js/depo.js?v=551014387e';
+import { anlat, sorular, adi, nerede, acan, ilkPlan, vakaListesi, kartMetinleri, yetiBaslik } from '../js/pratik.js?v=551014387e';
+import { latince, latinceYap, EK_SOZLUK, isaretle, basIsaretle, kacis as e } from '../js/terim.mjs?v=551014387e'; import { kartAdla } from '../js/kart-ad.mjs?v=551014387e';
+import { seslendir } from '../js/ses.js?v=551014387e'; import { RESIM } from '../js/figur.js?v=551014387e'; import KONU_EK from '../js/konu-ek.mjs?v=551014387e';
+import { tedaviHareketi, muayeneHareketi, adimHareketi, adimOynar, eklemYazi, oynar, sahneTam } from '../js/hareket.js?v=551014387e';
+import { notYap, sema } from '../js/not.js?v=551014387e';
+import { LISTE, notOku } from '../kaynak/notlar.mjs?v=551014387e';
+import { sahneBul } from '../js/aci-sec.js?v=551014387e'; // açıyı ekrandan sürükleyerek seçme
 
 const $ = (s, k = document) => k.querySelector(s), $$ = (s, k = document) => [...k.querySelectorAll(s)], ana = $('#ana');
-const e = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 // [ad, giriş grubu, hasta bul: kim (ikisi: çocukta da yetişkinde de), hasta bul: nerede]
 const KI = 'Kas ve iskelet', SS = 'Sinir sistemi', AK = 'Ameliyat ve kırık';
 const KONU = {
@@ -39,30 +38,16 @@ function terimDeseni() {
   const l = [...m.keys()].sort((a, b) => b.length - a.length).map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
   return (desen = { m, r: new RegExp(`(?<![\\p{L}\\p{N}])(${l.join('|')})(?![\\p{L}\\p{N}])`, 'gu') });
 }
-const soruIsareti = (t) => `<button class="s" type="button" data-terim="${e(t)}" aria-label="${e(t)} nedir" aria-expanded="false">?</button>`;
 // Metindeki her terimin yanına ? koyar. Bir bölümde aynı terim bir kez işaretlenir.
-function m(s) {
-  const { r, m: harita } = terimDeseni(); let son = 0, c = ''; const y = String(s ?? '');
-  for (const x of y.matchAll(r)) {
-    if (x.index < son) continue;
-    const t = harita.get(x[0]), ek = /^(?:[’'][\p{L}]+)?/u.exec(y.slice(x.index + x[0].length))[0]; // "?" sözcüğün ekinden sonra gelir
-    c += e(y.slice(son, x.index)) + e(x[0] + ek); son = x.index + x[0].length + ek.length; if (!D.gorulen.has(t)) { D.gorulen.add(t); c += soruIsareti(t); }
-  }
-  return c + e(y.slice(son));
-}
+const m = (s) => isaretle(s, terimDeseni(), D.gorulen);
 // Başlıkta tek terim varsa "?" sonda durur, son sözcükten ayrılmaz.
-function mBas(s, ek = '') {
-  const y = m(s), b = y.match(/<button class="s"[^>]*>\?<\/button>/g);
-  if (b?.length !== 1) return y + e(ek);
-  const d = y.replace(b[0], '') + e(ek), i = d.lastIndexOf(' ') + 1;
-  return `${d.slice(0, i)}<span class="bitisik">${d.slice(i)}${b[0]}</span>`;
-}
+const mBas = (s, ek = '') => basIsaretle(m(s), ek);
 const bolum = (f) => { D.gorulen = new Set(); return f(); };
 const DAY = { kaynak: 'kaynak', bizim: 'bizim öneri', genel: 'genel bilgi', yok: 'kaynakta yok' };
 const day = (p) => (p.dayanak && p.dayanak !== 'yok' ? `<button type="button" class="day ${p.dayanak}" data-day="${e(JSON.stringify({ d: p.dayanak, k: p.kaynak || [], z: p.dogrulandi === false }))}">${DAY[p.dayanak]}</button>` : '');
 const parca = (p) => (p.metin ? m(p.metin) + day(p) : '<span class="yok">Kaynakta yok</span>');
 const tirnak = (s) => (/"/.test(s) ? e(s) : `“${e(s)}”`);
-const cumle = (l) => (l || []).filter((p) => p.metin).map((p) => m(p.metin) + (/[.!?…]$/.test(p.metin.trim()) ? '' : '.') + day(p)).join(' ');
+const cumle = (l) => (l || []).filter((p) => p.metin).map((p) => m(p.metin + (/[.!?…]$/.test(p.metin.trim()) ? '' : '.')) + day(p)).join(' ');
 const liste = (l) => ((l || []).some((p) => p.metin) ? `<ul>${l.filter((p) => p.metin).map((p) => `<li>${parca(p)}</li>`).join('')}</ul>` : '');
 
 // ---------- veri ----------
@@ -434,6 +419,8 @@ function kararBulgu(v, r) {
   const normal = ({ g, x }) => OLAGAN.test(x) || (typeof x === 'number' && bant(g, x)?.renk === 'y');
   // Ağaca girmeden kararı veren güvenlik ölçümü (inme: doğrulma tansiyonu) her şeyden önce gelir.
   for (const x of v.guvenlikAgacta || []) if (r.nedenler?.includes(x.id)) ekle({ satirlar: tutan(x.eger, r.h, r.taraf) });
+  // Karar bir bulgu ölçülemediği için çıktıysa sebep odur, olağan çıkan bulgular değil.
+  const son = r.yol.at(-1); if (!v.kartlar[r.sonuc] && son?.satir === 'yapamiyor') { const bos = girdilerinden(v.dugumler[son.dugum]).map((id) => [v.girdiler.find((x) => x.id === id), durum(r.h.girdiler[id])]).filter(([g, d]) => g && ['bilinmiyor', 'yapamiyor'].includes(d)); if (bos.length) return bos.map(([g, d]) => `${m(g.ad)}: ${d === 'yapamiyor' ? 'yapamıyor' : 'ölçülemedi'}`); }
   // İş açılmadıysa yalnız kararı veren son satırın tutan bulguları yazılır.
   if (!v.kartlar[r.sonuc]) for (const y of [...r.yol].reverse()) { const s = v.dugumler[y.dugum].satirlar[y.satir]; if (s) { const p = tutan(s.eger, r.h, r.taraf); ekle(p.length ? { satirlar: p } : Object.keys(s.eger).length ? { satirlar: [s.eger] } : v.dugumler[y.dugum]); } if (l.some((x) => !normal(x))) break; }
   const yeter = l.length > 0;
@@ -519,7 +506,9 @@ function cizTedavi(v, s) {
   const b = k.bicimler.find((x) => x.id === r.bicim), hd = r.h, dozlar = (k.dozlar || []).filter((d) => (!d.eger || kosulTutar(d.eger, h, r.taraf)) && (!d.bicimler || d.bicimler.includes(b.id))), doz = dozlar[0] || {};
   const hes = D.v[h.konu].hesap, yk = doz.yukHesap && hes?.yuk?.(doz.yukHesap, hd.girdiler, b.id), gr = k.kiloGerec && hes?.gerec?.(hd.girdiler), tab = k.ekTablo?.satirlar.find((x) => kosulTutar(x.eger, h, r.taraf));
   const setsiz = (d) => !['set', 'tekrar'].some((a) => (d[a] || []).some((x) => x.metin)), bosDoz = (d) => !['set', 'tekrar', 'siklik'].some((a) => (d[a] || []).some((x) => x.metin)), buyuk = (d) => bosDoz(d) ? (['sure', 'yuk'].some((a) => (d[a] || []).some((x) => x.metin)) ? '' : '<span class="uzun yok" style="font-size:1.25rem">Sayıyı sen belirle, kaynaklarda bu iş için doz yok</span>') : [['set', 'set'], ['tekrar', 'tekrar'], ['siklik', '']].map(([a, ad]) => { const p = (d[a] || []).find((x) => x.metin); if (!p) return ''; const nk = /^(\d[\d-]*)\. (.+)$/.exec(p.metin); if (nk) return `<span><span style="display:block">${e(nk[1])}</span><span class="b">${ad}. ${e(nk[2])}${day(p)}</span></span>`; return `<span><span class="${kisa(p) ? '' : 'uzun'}" style="display:block">${e(p.metin)}</span><span class="b">${ad}${day(p)}</span></span>`; }).join('');
-  const satir = (ad, l) => (l?.some((p) => p.metin) ? `<dt>${ad}</dt><dd>${cumle(l)}</dd>` : ''), eksikSatir = (d) => { const y = [...(bosDoz(d) ? [] : setsiz(d) ? [['set', d.set], ['tekrar', d.tekrar]] : [['sıklık', d.siklik]]), ['yük', d.yuk], ['süre', d.sure], ['dinlenme', d.dinlenme]].filter(([, l]) => l?.length && !l.some((p) => p.metin)).map(([a]) => a); return y.length ? `<dt class="eksikdoz">Kaynakta yok</dt><dd class="yok eksikdoz">${y.join(', ')}</dd>` : ''; }, onceki = h.seanslar.at(-1), acik = onceki && !onceki.hedefSonuc;
+  // "1. … 2. …" diye yazılmış adımlar alt alta gelir; numarasız cümle önceki adımın altında kalır.
+  const adimli = (l) => { const b = []; for (const p of l.filter((x) => x.metin)) (/^\d\. /.test(p.metin) || !b.length ? b[b.push([]) - 1] : b.at(-1)).push(p); return b.filter((x) => /^\d\. /.test(x[0].metin)).length > 1 ? b.map((x) => `<p class="adimp">${cumle(x)}</p>`).join('') : cumle(l); };
+  const satir = (ad, l) => (l?.some((p) => p.metin) ? `<dt>${ad}</dt><dd>${adimli(l)}</dd>` : ''), eksikSatir = (d) => { const y = [...(bosDoz(d) ? [] : setsiz(d) ? [['set', d.set], ['tekrar', d.tekrar]] : [['sıklık', d.siklik]]), ['yük', d.yuk], ['süre', d.sure], ['dinlenme', d.dinlenme]].filter(([, l]) => l?.length && !l.some((p) => p.metin)).map(([a]) => a); return y.length ? `<dt class="eksikdoz">Kaynakta yok</dt><dd class="yok eksikdoz">${y.join(', ')}</dd>` : ''; }, onceki = h.seanslar.at(-1), acik = onceki && !onceki.hedefSonuc;
   const olc = k.yenidenOlc.map((o) => ({ ...o, g: v.girdiler.find((x) => x.id === o.girdi) })).filter((o) => o.g), bas = latince(hes?.kartYazi?.(r.sonuc, hd.girdiler, b.id)?.baslik || '', v.konu) || b.baslik || k.baslik, bh = bas.length > 26 ? '5.3vw' : bas.length > 18 ? '6.6vw' : '8.1vw';
   const hedefAd = ((x) => (x.length <= 40 && !/yük|yürü|hız/i.test(x) ? x : ''))((k.hedefYapi || []).find((q) => q.metin)?.metin.split(/[.,;(]/)[0].trim() || '');
   const hr0 = tedaviHareketi(r.sonuc, r.bicim, r), sahneli = k.kas?.length || hr0, sozler = (b.komut || []).filter((p) => p.metin && iletisimDurum(h) !== 'yapamiyor'), ilT = TEDAVI[iletisimDurum(h)];
@@ -528,13 +517,14 @@ function cizTedavi(v, s) {
   // Üstte birer satır: bugün işi etkileyenler. Gerisi doz ve dur kutularının altında.
   const satirda = (ad, l) => (l.length ? `<p><b>${ad}:</b> ${l.join(' · ')}</p>` : ''), madde = (ad, l) => (l.length ? `<section class="ekipnot"><h2>${ad}</h2><ul>${l.map((x) => `<li>${x}</li>`).join('')}</ul></section>` : '');
   const ustNot = notHam.filter((x) => BUGUN.test(x.metin)), altNot = notHam.filter((x) => !BUGUN.test(x.metin) && ((r.ekibeIlet || []).includes(x) || HEKIME.test(x.metin))), kapaliNot = notHam.filter((x) => !ustNot.includes(x) && !altNot.includes(x));
-  const uyari = bolum(() => `${satirda('Bu hastada dikkat', r.uyarilar.map((x) => m(x)))}${satirda('Başlamadan önce sor', (k.onceSor || []).filter((p) => p.metin).map(parca))}${satirda('Ekibe ilet', ustNot.map(notYaz))}`);
+  const netlestir = (r.belirsiz || []).map((x) => { const g = v.girdiler.find((y) => y.id === x.girdi), a = v.adimlar.find((y) => y.girdiler.includes(x.girdi)); return `<a href="${yol(a ? 'muayene/' + a.id : 'form')}">${m(g.ad)}</a> (${tehlikeYazi(v, x, g)}${x.hedef.endsWith('.acil') ? 'acil' : 'bugün hekim'})`; });
+  const uyari = bolum(() => `${satirda('Ölçülemedi, tedaviden önce netleştir', netlestir)}${satirda('Bu hastada dikkat', r.uyarilar.map((x) => m(x)))}${satirda('Başlamadan önce sor', (k.onceSor || []).filter((p) => p.metin).map(parca))}${satirda('Ekibe ilet', ustNot.map(notYaz))}`);
   const altUyari = bolum(() => `${madde('Ekibe ilet', altNot.map(notYaz))}${madde('Bu olursa hekime', hekim.map(parca))}${gorus}`);
   sayfa(`<div class="tedavi tplan">${bolum(() => `<div class="tbas"><h1>${m(bas)}</h1><p class="neden"><b>Neden bu iş${r.taraflar.length > 1 && k.kas?.length ? `, ${TARAF[r.taraf].toLocaleLowerCase('tr')} bacak` : ''}:</b> ${r.asilIs ? 'Hasta komutu izleyemiyor. Komut istemeyen en yakın iş seçildi.' : cumle(k.neden)}</p>${bulgular(v, r)}${b.baslik ? `<p>Asıl iş "${m(k.baslik)}". ${(r.kapaliIs || []).some((x) => x.startsWith(r.sonuc + '/')) ? (r.notlar?.length ? 'Görüş beklenirken kapalı' : 'Bugün kapalı') : 'Bu hastada yapılamıyor'}, yerine bu biçim geçti.</p>` : ''}${r.asilIs ? `<p>Bulguların seçtiği iş: <b>${m(v.kartlar[r.asilIs].baslik)}</b>. Komut izlemeyi istediği için bugün verilmedi, hasta gösterileni yapmaya başlarsa yeniden denenir. Bu geçiş programın önerisidir.</p>` : ''}</div>`)}
     ${tahmin}${acik && !h.vaka ? (h.yeniSeans ? karsilastir(v, onceki) : D.seansSor === h.id ? `<div class="karsila" id="seanssor" role="group" aria-label="Yeni seans öncesi soru" tabindex="-1"><b>Geçen seanstan bu yana ${YENI_BULGU} var mı?</b><div class="secim"><button type="button" data-seansbas="yok">Yok, seansa başla</button><button type="button" data-seansbas="var">Var</button></div></div>` : '<div class="karsila"><b>Bu seans kaydedildi.</b> Hasta yeniden gelince "Yeni seansa başla" de. Önce yeni bir bulgu olup olmadığı, sonra bu işin ölçümleri sorulur. En son değişimi yazarsın.</div>') : ''}${h.seanslar.length && r.h.izlem?.[r.sonuc] === 'bir-kez-degismedi' ? `<div class="karsila"><b>Bu iş geçen seferde değiştirmedi.</b> Aynı işi sürdürmeden önce dozu, yapılışı ve evde devamı denetle. Yine değişmezse ekiple karar verilir.</div>` : ''}
     ${uyari ? `<div class="tuyari">${uyari}</div>` : ''}${oteki}
     <div class="tana"><div class="tsol"><section class="yapilis">${bolum(() => `<h2>Nasıl yapılır</h2><p class="bicim">${m(b.ad)}</p><dl>${satir('Duruş', b.durus)}${satir('Elin', b.el)}${satir('Yap', b.yap)}</dl>${sozler.length ? `<p class="tirnak">${tirnak(sozler.map((p) => p.metin.replace(/\.$/, '')).join('. '))}</p>` : ''}${ilT ? `<p class="ilet"><b>İletişim:</b> ${e(ilT)}</p>` : ''}${gr ? `<p><b>Gereç:</b> ${m(gr.metin)}${day(gr)}</p>` : ''}<p><button type="button" class="dugme bos" data-is="dinle">Yapılışı dinle</button></p>${cumle(k.hile) ? `<details><summary class="alt">Neye bakacaksın</summary><p>${cumle(k.hile)}</p></details>` : ''}`)}</section>${yapma ? `<section class="yapma"><h2>Şimdilik yapma</h2>${yapma}</section>` : ''}</div>
-    <div class="tdoz">${bolum(() => { const basamak = doz.basamak ? (typeof doz.basamak === 'string' ? m(doz.basamak) : cumle(doz.basamak)) : ''; return `<section class="doz"><h2>Doz${doz.ad && doz.ad !== 'Doz' ? ` <small>${e(doz.ad)}</small>` : ''}</h2><div class="rakam">${buyuk(doz)}</div><dl class="dozsat">${satir('Yük', doz.yuk)}${yk ? `<dd>${m(yk.metin)}${day(yk)}</dd>` : ''}${satir('Süre', doz.sure)}${satir('Dinlenme', doz.dinlenme)}${eksikSatir(doz)}</dl>${basamak || [doz.alisma, doz.not].some((l) => l?.some((p) => p.metin)) ? `<details><summary class="alt">Doz notu</summary><dl class="dozsat">${satir('Alıştırma dönemi', doz.alisma)}${satir('Not', doz.not)}${basamak ? `<dt>Basamak</dt><dd>${basamak}</dd>` : ''}</dl></details>` : ''}${tab ? `<p><b>${e(k.ekTablo.ad)}:</b> ${m(tab.metin)}${day(tab)}</p>` : ''}${dozlar.slice(1).map((d) => `<details><summary class="alt">Ek doz: ${e(bh1(d.ad || d.secenek || 'Öteki doz'))}</summary><div class="rakam kucukrakam">${buyuk(d)}</div>${dozAlt(d)}</details>`).join('')}</section>${dur ? `<section class="dur"><h2>Dur, şunda bırak</h2><p>${dur}</p></section>` : ''}`; })}${altUyari}</div>
+    <div class="tdoz">${bolum(() => { const basamak = doz.basamak ? (typeof doz.basamak === 'string' ? m(doz.basamak) : cumle(doz.basamak)) : ''; return `<section class="doz"><h2>Doz${doz.ad && doz.ad !== 'Doz' ? ` <small>${e(doz.ad)}</small>` : ''}</h2><div class="rakam">${buyuk(doz)}</div>${doz.temkin && kosulTutar(doz.temkin.eger, h, r.taraf) ? `<p><b>Temkinli doz:</b> ${m(doz.temkin.metin)}</p>` : ''}<dl class="dozsat">${satir('Yük', doz.yuk)}${yk ? `<dd>${m(yk.metin)}${day(yk)}</dd>` : ''}${satir('Süre', doz.sure)}${satir('Dinlenme', doz.dinlenme)}${eksikSatir(doz)}</dl>${basamak || [doz.alisma, doz.not].some((l) => l?.some((p) => p.metin)) ? `<details><summary class="alt">Doz notu</summary><dl class="dozsat">${satir('Alıştırma dönemi', doz.alisma)}${satir('Not', doz.not)}${basamak ? `<dt>Basamak</dt><dd>${basamak}</dd>` : ''}</dl></details>` : ''}${tab ? `<p><b>${e(k.ekTablo.ad)}:</b> ${m(tab.metin)}${day(tab)}</p>` : ''}${dozlar.slice(1).map((d) => `<details><summary class="alt">Ek doz: ${e(bh1(d.ad || d.secenek || 'Öteki doz'))}</summary><div class="rakam kucukrakam">${buyuk(d)}</div>${dozAlt(d)}</details>`).join('')}</section>${dur ? `<section class="dur"><h2>Dur, şunda bırak</h2><p>${dur}</p></section>` : ''}`; })}${altUyari}</div>
     ${sahneli ? `<div class="tmodel"><div class="sahne" id="sahne"></div><div class="tmalt">${oynar(hr0) ? '<button type="button" class="dugme bos" data-is="oynat">Hareketi oynat</button>' : ''}<p class="cizim">${bolum(() => `${hedefAd ? `Hedef: ${m(hedefAd)}. ` : ''}${hr0 ? `<b>${e(hr0.ad)}</b>. ${MODEL_NOT}` : 'Bu işin canlandırması yok.'}`)}</p></div></div>` : ''}</div>
     ${bolum(() => `<div class="tek">${acilir('Takip: yeniden ölç, ne beklenir, değişmezse', `${kesit('Yeniden ölç', olc.length ? `<ul>${olc.map((o) => `<li>${m(o.g.ad)} <small>${e(o.neZaman)}</small></li>`).join('')}</ul>` : '')}${kesit('Ne beklenir', liste(k.beklenti))}${kesit('Değişmezse', liste(degis.filter((p) => !HEKIMLIK.test(p.metin))))}${kesit('Sonra', liste(k.sonra))}`)}${acilir('İlerletme ve ev programı', `${kesit('İlerletme', liste(k.ilerlet))}${kesit('Evde', liste(k.ev))}${kesit('Aynı işin başka araçları', liste(k.istasyon))}`)}${acilir('Amaç ve sıradaki işler', `${kesit('Amaç', [cumle(k.amac), cumle(k.hedefYapi)].filter(Boolean).map((q) => `<p>${q}</p>`).join(''))}${kesit('Ekip notları', liste(kapaliNot))}${sir}${bek}${kesit('Bulgu değişseydi', yaOlsaydi(v, r))}`)}${acilir('Girdiğin bulgular', bulguKesit(v))}${seanslar}</div>`)}${sahneli ? '<p class="kaynaklar atif">Model: BodyParts3D, © The Database Center for Life Science, CC BY 4.0</p>' : ''}${kay}
     <div class="olc2"><p>${kimlik(v, h)}</p><div class="dgm"><a class="dugme bos" href="${yol('muayene/' + (sonAdim(v, r) || ''))}">Muayeneye dön</a>${h.vaka ? `<a class="dugme" href="#vaka/${h.konu}">Başka vaka</a>` : acik && !h.yeniSeans ? '<button class="dugme" type="button" data-is="yeni-seans">Yeni seansa başla</button>' : '<button class="dugme" type="button" data-is="seans">Seansı kaydet</button>'}</div></div></div>`, bas);
@@ -549,6 +539,8 @@ const oynatAdim = (sahne, a, zorla) => { izle(sahne); const o = sahneAyar(a), hr
 const modelYani = (h, taraf) => { const x = h?.girdiler?.['vestibuler.turetilen.yan'] ?? h?.girdiler?.['skolyoz.girdi.egri-tipi'], q = typeof x === 'object' && x ? x.deger : x; return /^sol/.test(q || '') ? 'sol' : taraf; };
 const oynatHareket = (sahne, { poz, dongu, ad, altta, ...gorunum }, kas, yan, zorla, ek) => { izle(sahne); const taraf = altta ? (yan === 'sol' ? 'sag' : 'sol') : yan; // altta: hasta etkilenen yanının üstüne yatar
   return sahne.oynat({ ...gorunum, odak: kas || [], taraf, etiket: [], cizgi: [] }, poz, { yazi: eklemYazi, dongu: !!dongu, tur: dongu ? 4 : 3, zorla, ...ek }); };
+// "Balgam: kanlı ise bugün hekim". Hangi yanıtın tehlike olduğu düğümün satırından okunur.
+const tehlikeYazi = (v, x, g) => { const l = [], gez = (k) => { if (k.hepsi || k.biri) return (k.hepsi || k.biri).forEach(gez); if (k.girdi !== g.id) return; if (k.deger) l.push(...k.deger.map((d) => g.secenekAd?.[d] || d)); else if (k.enaz != null) l.push(`${k.enaz} ve üstü`); else if (k.encok != null) l.push(`${k.encok} ve altı`); }; for (const r of v.dugumler[x.dugum].satirlar) if (r.git === x.hedef) gez(r.eger); const t = [...new Set(l)].map(bh1).join(' ya da '); return t ? `"${m(t)}" ise ` : 'varsa '; };
 const sonAdim = (v, r) => { for (const y of [...r.yol].reverse()) { const g = girdilerinden(v.dugumler[y.dugum]), a = v.adimlar.find((x) => x.girdiler.some((q) => g.includes(q))); if (a) return a.id; } return v.adimlar[0]?.id; };
 function kaynakListe(v, k, r) {
   const s = new Set(); JSON.stringify([k, r.siradakiler, r.ekibeIlet], (a, x) => { if (a === 'kaynak' && Array.isArray(x)) x.forEach((y) => s.add(y)); return x; });

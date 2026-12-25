@@ -1,10 +1,11 @@
 // Karar motoru, ağaç biçimi 2. Kurallar docs/DEVIR.md bölüm 5-10. Eski motor (js/motor.js) ayrıdır.
 // Tarayıcıda ve node'da aynı dosya çalışır; dosya okumaz, saat okumaz.
 
-import EK from './konu-ek.mjs?v=61158e1409';
+import EK from './konu-ek.mjs?v=551014387e';
 const SINIF = ['acil', 'bugun', 'beklet', 'bildir'];
 const SONUC = { acil: 'ortak.sonuc.acil', bugun: 'ortak.sonuc.bugun-hekim', beklet: 'ortak.sonuc.beklet' };
 const EKSIK = 'ortak.sonuc.eksik-bulgu', EKIP = 'ortak.sonuc.ekip-karar';
+const TEHLIKE = [SONUC.acil, SONUC.bugun];
 const DUZEY = ['yok', 'destekle', 'var'];
 export const durum = (d) => (d === undefined || d === null ? 'bakilmadi' : typeof d === 'object' && 'durum' in d ? d.durum : 'deger');
 const tek = (a) => [...new Set(a)];
@@ -96,6 +97,8 @@ export function turet(v, h0) {
 // Kart metnini bu hastaya göre süzer. Cümlede ister varsa: yapamıyorsa çıkmaz (yerine varsa o yazılır), bilinmiyorsa koşuluyla yazılır.
 // Cümlede eger varsa yalnız koşul kesin tutmuyorsa çıkmaz. DEVIR kuralı: hastaya yapamayacağı şey yazılmaz.
 // icin: cümle yalnız sayılan biçimler içindir, seçilen biçim başkaysa çıkmaz.
+// Yeti sorulmadıysa cümle koşuluyla yazılır.
+const BILINMEZ = { 'yardimci-kisi': 'Yardım edecek biri varsa: ', 'anlama-komut': 'Komutu izleyebiliyorsa: ', 'el-kavrama': 'Eli kavrıyorsa: ' };
 export function metinSuz(x, h, bicim) {
   if (Array.isArray(x)) {
     const l = x.flatMap((p) => {
@@ -106,7 +109,7 @@ export function metinSuz(x, h, bicim) {
       if (!ister) return [q];
       const r = ister.map((i) => yetiVar(i, h));
       if (r.includes(false)) return yerine ? [{ metin: yerine, dayanak: 'bizim' }] : [];
-      return [r.includes(null) ? { ...q, metin: `Ayakta güvenle durabiliyorsa: ${q.metin}` } : q];
+      const n = r.indexOf(null); return [n < 0 ? q : { ...q, metin: `${BILINMEZ[ister[n].yeti] ?? 'Ayakta güvenle durabiliyorsa: '}${q.metin}` }];
     });
     return !l.length && x.length ? [{ metin: null, dayanak: 'yok' }] : l;
   }
@@ -187,7 +190,7 @@ export function karar(v, h0) {
     else if (e.etki === 'sor') sor.push(...e.hedef.filter((x) => durum(h.girdiler[x]) === 'bakilmadi'));
     if (e.metin) uyarilar.push(e.metin);
   }
-  const ek = { notlar, kapali, h, bildir: evet.filter((x) => x.sinif === 'bildir').map((x) => x.id), sorulamadi: olmaz.filter((x) => x.sinif === 'bildir').map((x) => x.id), uyarilar, simdilikYapma: [...kapali] };
+  const belirsiz = [], ek = { notlar, belirsiz, kapali, h, bildir: evet.filter((x) => x.sinif === 'bildir').map((x) => x.id), sorulamadi: olmaz.filter((x) => x.sinif === 'bildir').map((x) => x.id), uyarilar, simdilikYapma: [...kapali] };
   const don = (r, yol = []) => {
     const olcum = (r.sorulacak || []).map((id) => (v.girdiler || []).find((x) => x.id === id)).filter((x) => x?.yapamazsa && (x.ister || []).some((i) => yetiVar(i, h) === false));
     return { ...r, ...ek, yol, ...(olcum.length ? { yerineOlc: Object.fromEntries(olcum.map((x) => [x.id, x.yapamazsa.metin])) } : {}) };
@@ -231,6 +234,8 @@ export function karar(v, h0) {
         const asil = tek(r.bakilmadi).map((x) => ((v.turetilen || []).some((t) => t.id === x) && h.girdiler[x]?.neden) || x);
         return don({ sonuc: EKSIK, sorulacak: asil }, yol);
       }
+      // Tehlike satırının bulgusu ölçülemediyse karar sürer ama ekran "önce bunu netleştir" der.
+      if (akis && r !== true) for (const x of d.satirlar.slice(i)) if (TEHLIKE.includes(x.git)) { const q = kosul(x.eger, h), l = q && typeof q === 'object' ? tek(q.yapamiyor).filter((y) => v.girdiler.some((g) => g.id === y) && !belirsiz.some((b) => b.girdi === y)) : []; belirsiz.push(...l.map((girdi) => ({ girdi, dugum: id, hedef: x.git }))); }
       git = r === true ? s.git : d.yapamiyor; yol.push({ dugum: id, satir: r === true ? i : 'yapamiyor' }); son = r === true ? s : {}; break;
     }
     if (!git && akis) { const y = yedek(); if (y) return don(y, yol); }

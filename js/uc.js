@@ -1,7 +1,7 @@
 // Canlı üç boyutlu beden. Model: BodyParts3D, CC BY 4.0. Kas ve kemik yalnız sağ bacakta; sol taraf ayna görüntüsü.
-import * as T from '../uygulama/three/three.module.js?v=61158e1409';
-import { adres } from './depo.js?v=61158e1409';
-import { AYAK_YERI, DUZ, EKLEM, N, agirliklar, ayakCoz, uygula, nokta, ss } from './iskelet.js?v=61158e1409';
+import * as T from '../uygulama/three/three.module.js?v=551014387e';
+import { adres } from './depo.js?v=551014387e';
+import { AYAK_YERI, DUZ, EKLEM, N, agirliklar, ayakCoz, uygula, nokta, ss } from './iskelet.js?v=551014387e';
 
 const RAD = Math.PI / 180;
 const YER_ETIKET = { b: 'ayak', d: 'diz', k: 'kalca', y: 'kalca', om: 'omuz', oa: 'omuz', or: 'omuz', di: 'dirsek', on: 'bilek', el: 'bilek', pa: 'parmak', pi: 'pif', du: 'dif', bf: 'boyun', by: 'boyun', bd: 'boyun', cn: 'boyun', gf: 'bel', gy: 'bel', gd: 'bel' };
@@ -10,6 +10,8 @@ const VURGU = { boyun: [[60, 1500, 0], 105], omuz: [[62, 1390, 180], 115], kurek
 // Gövdenin yatağa değebilecek noktaları (baş ve kollar dışında): beden döner ya da kalkarken en alttaki nokta yatakta kalır.
 const GOVDE = [[62, 1095, 240], [-45, 1290, 90], [-42, 780, 80], [200, 1290, 70], [225, 1130, 0], [180, 690, 70], [62, 1370, 215], [60, 830, 175]];
 // Görüntüde yazılmayan harfler: bütün bedenin dönüşü, kayması ve ayağın yeri.
+// Yakın çekimde yalnız bacak görünür: kol ve baş derecesi yazılmaz.
+const UST = new Set(['om', 'oa', 'or', 'di', 'on', 'el', 'bf', 'bd', 'by']), ALT = ['alt', 'alt90', 'ayak', 'bacak'];
 const SESSIZ = new Set(['gk', 'lp', 'tg', 'tv', 'ty', 'xk', 'yk', 'kk', 'nf', 'kd', 'kr', 'ka', 'ti', 'on', 'cn', ...AYAK_YERI]);
 const BACAK = /^(b|d|k|y)2?$/;
 const camsi = (renk, al, us) => {
@@ -104,7 +106,7 @@ this.mobilya = new T.Group(); this.kok.add(this.mobilya); this.tahta = new T.Mes
   // Pozlar arasında gidip gelir, eklemin yanındaki derece canlı değişir. tur: kaç kez. Hareketi azalt ayarında son pozda durur.
   async oynat(o, poz, { yazi, tur = 3, sure = 1500, dongu = false, bitince, zorla } = {}) {
     await this.hazirla(); if (this.bitti) return; cancelAnimationFrame(this.kare); this.once = true;
-    const tam = poz.map((p) => this.tam(p, o)), oyn = (a) => Math.max(...tam.map((p) => p[a])) - Math.min(...tam.map((p) => p[a])), degisen = Object.keys(DUZ).filter((a) => !a.endsWith('2') && !SESSIZ.has(a) && !(o.sus || []).includes(a) && tam.some((p) => Math.abs(p[a] - tam[0][a]) > 1)).sort((a, b) => (o.ozet ? oyn(b) - oyn(a) : 0)).slice(0, o.ozet ? 2 : 3), yaz = () => { if (!yazi) { this.o.etiket = []; this.o.cizgi = []; return; } this.o.etiket = degisen.map((a) => ({ yer: a, metin: yazi(a, this.poz[a], o.taraf) })).filter((x) => x.metin && (!o.ozet || Math.round(this.poz[x.yer]))); if (o.cizgi?.length) this.o.cizgi = [...(o.sabit || []), { b: this.poz.b, metin: `${Math.round(this.poz.b)}°`, renk: '#430b22' }]; };
+    const tam = poz.map((p) => this.tam(p, o)), oyn = (a) => Math.max(...tam.map((p) => p[a])) - Math.min(...tam.map((p) => p[a])), degisen = Object.keys(DUZ).filter((a) => !a.endsWith('2') && !SESSIZ.has(a) && !(UST.has(a) && ALT.includes(o.yakin)) && !(o.sus || []).includes(a) && tam.some((p) => Math.abs(p[a] - tam[0][a]) > 1)).sort((a, b) => (o.ozet ? oyn(b) - oyn(a) : 0)).slice(0, o.ozet ? 2 : 3), yaz = () => { if (!yazi) { this.o.etiket = []; this.o.cizgi = []; return; } this.o.etiket = degisen.map((a) => ({ yer: a, metin: yazi(a, this.poz[a], o.taraf) })).filter((x) => x.metin && (!o.ozet || Math.round(this.poz[x.yer]))); if (o.cizgi?.length) this.o.cizgi = [...(o.sabit || []), { b: this.poz.b, metin: `${Math.round(this.poz.b)}°`, renk: '#430b22' }]; };
     this.o = { ...o, hedef: null, hedefYer: null }; this.sapma = [0, 0]; this.sinir = tam; /* oynarken kas adı gizlenir: derece yazılarıyla çakışmasın */ this.giydir(o);
     const son = tam.at(-1); if (!zorla && matchMedia('(prefers-reduced-motion:reduce)').matches) { this.poz = { ...son }; yaz(); this.ciz(); return bitince?.(); }
     this.bildir(true);

@@ -95,3 +95,29 @@ export const EK_SOZLUK = {
   gastrosoleus: ['Baldır: gastroknemius ile soleus birlikte.', ['Gastrosoleus', 'gastrosoleusu', 'Gastrosoleusu']], 'end-feel': ['Pasif hareketin sonunda elinde hissettiğin durma: yaylı ya da sert.', ['End-feel']], 'genu rekurvatum': ['Dizin geriye kaçması.', ['Genu rekurvatum', 'Genu rekurvatumu', 'genu rekurvatumu']], 'crouch gait': ['Çömelik yürüyüş: basarken diz bükük, ayak bileği fazla yukarı.', ['Crouch gait', 'Crouch']], catch: ['Hızlı germede kasın birden takıldığı an.', ['Catch']],
   Tardieu: ['Kası bir yavaş, bir hızlı gererek spastisiteyi kısalıktan ayıran test. R2 yavaş, R1 hızlı germe açısı.'], supin: ['Sırtüstü.', ['Supin']], pron: ['Yüzüstü.', ['Pron']], selektif: ['Bir eklemi ötekilerden ayrı oynatabilme.', ['Selektif']], pelvis: ['Leğen.', ['Pelvis']], MMT: ['Elle kas testi, 0-5 puan.'],
 };
+
+// Metindeki terimlerin yanına "?" düğmesi koyar. "?" sözcüğünden, ardından gelen noktalama da "?" işaretinden kopmaz.
+export const kacis = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const e = kacis;
+const soruIsareti = (t) => `<button class="s" type="button" data-terim="${e(t)}" aria-label="${e(t)} nedir" aria-expanded="false">?</button>`;
+const SARGI = /<span class="bitisik">([^<]*)<button class="s"[^>]*>\?<\/button>([^<]*)<\/span>/g;
+// desen: { r: terimleri bulan düzenli ifade, m: yazılış → terim }. gorulen: bu bölümde işaretlenmiş terimler, yerinde değişir.
+export function isaretle(s, { r, m: harita }, gorulen) {
+  let son = 0, c = ''; const y = String(s ?? '');
+  for (const x of y.matchAll(r)) {
+    if (x.index < son) continue;
+    const t = harita.get(x[0]), yazi = x[0] + /^(?:[’'][\p{L}]+)?/u.exec(y.slice(x.index + x[0].length))[0]; // "?" sözcüğün ekinden sonra gelir
+    c += e(y.slice(son, x.index)); son = x.index + yazi.length;
+    if (gorulen.has(t)) { c += e(yazi); continue; }
+    gorulen.add(t); const i = yazi.lastIndexOf(' ') + 1, nok = /^[.,;:!)]*/.exec(y.slice(son))[0]; son += nok.length;
+    c += `${e(yazi.slice(0, i))}<span class="bitisik">${e(yazi.slice(i))}${soruIsareti(t)}${e(nok)}</span>`;
+  }
+  return c + e(y.slice(son));
+}
+// Başlık: tek terim varsa "?" başlığın son sözcüğüne geçer.
+export function basIsaretle(html, ek = '') {
+  const b = html.match(/<button class="s"[^>]*>\?<\/button>/g);
+  if (b?.length !== 1) return html + e(ek);
+  const d = html.replace(SARGI, '$1$2') + e(ek), i = d.lastIndexOf(' ') + 1;
+  return `${d.slice(0, i)}<span class="bitisik">${d.slice(i)}${b[0]}</span>`;
+}

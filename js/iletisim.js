@@ -1,8 +1,8 @@
 // Anlamayan ve konuşamayan hasta. Tek form sorusu her konuda aynıdır; yanıtı konunun kendi komut sorusunu ve "komut izleme" yetisini doldurur.
 // Konuşamamak tedaviyi değiştirmez, soruş ve izleme biçimini değiştirir. Komut izleyememek komut isteyen işi kapatır.
 // Metinlerin hepsi programın önerisidir (taslak), fizyoterapist onayı bekler.
-import { durum } from './karar.js?v=61158e1409';
-import EK from './konu-ek.mjs?v=61158e1409';
+import { durum } from './karar.js?v=551014387e';
+import EK from './konu-ek.mjs?v=551014387e';
 export const ILETISIM = [
   ['konusuyor', 'Anlıyor, konuşuyor'],
   ['konusamiyor', 'Anlıyor, konuşamıyor'],
@@ -63,7 +63,7 @@ export const GOZLEMLER = GOZLEM;
 
 // ---------- tedavi ----------
 export const TEDAVI = {
-  konusamiyor: 'Tedavi aynı kalır, izleme değişir. Başlamadan dur işaretini kararlaştır: elini kaldırması. Her setin sonunda ağrıyı 0-10 çizelgesinde göstersin. Ev programını resimli ver, sana göstererek yinelesin.',
+  konusamiyor: 'Tedavi aynı kalır, izleme değişir. Başlamadan dur işaretini kararlaştır: elini kaldırması. Her setin sonunda ağrıyı 0-10 çizelgesinde göstersin. Konuşma testi yerine Borg çizelgesini kullan, "söyle" denen yerde parmağıyla göstersin. Ev programını resimli ver, sana göstererek yinelesin.',
   gostererek: 'Sözle anlatma: hareketi önce kendi üzerinde göster, sonra pasif taşıyarak bir kez yaptır, ardından kendisi yapsın. Bir seferde tek hareket. Ağrıyı yüz ifadesi ölçeğiyle ve koruma hareketinden izle. Ev programı resimli olsun ve yakınına da öğretilsin.',
   yapamiyor: 'Aktif katılım beklenmez. Dokunmadan önce göz hizasına geç, elini göster ve yavaş başla. Yüz buruşturma, inleme, kasılma ya da uzvu çekme dur işaretidir. Evdeki bölümü yakını yapar: önce sen göster, sonra onun yaptığını izle.',
 };
