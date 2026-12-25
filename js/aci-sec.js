@@ -1,8 +1,8 @@
 // Ekrandan açı seçme: açı sorulan her yerde uzuv 3B modelin üstünde tutulup çevrilir, değer kutuya yazılır.
 // Kadran modelin kendisinden üretilir: enaz..encok her derece için poz hesaplanır, uzvun ucu ekrana izdüşürülür.
 // İşaretler js/iskelet.js geometrisinden ölçülerek seçildi (x öne, y yukarı, z sağa). Yönler anatomiktir (test/aci-model.test.js).
-import { EKLEM } from './iskelet.js?v=7bbdb675c3';
-import { eklemYazi } from './hareket.js?v=7bbdb675c3';
+import { EKLEM } from './iskelet.js?v=ce157af2ec';
+import { eklemYazi } from './hareket.js?v=ce157af2ec';
 
 const FARK = (sahne, sifir, arti, eksi = '') => ({ sahne, sifir, arti, eksi, fark: true });
 

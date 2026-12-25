@@ -524,3 +524,4 @@ body:has(#ana>.iki) .ust{background:#fff;border-bottom:1px solid var(--cizgi)}
 .adimbas .hepsi{margin-top:8px}
 /* Kâğıtta düğme ve boş model sütunu yer tutmaz */
 @media print{.tedavi .dugme,.bulgular a,[data-is=dayanak],.tmodel,.tplan .atif{display:none!important}.tana{grid-template-columns:1fr 1fr!important}.karsila .secim,.eksikseans{display:none!important}.tplan section{break-inside:avoid}}
+.giris .liste ul+h2{margin-top:1.3em}.kapiB .soru h2{margin-bottom:.45em;line-height:1.05}
