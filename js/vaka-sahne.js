@@ -1,8 +1,8 @@
 // Vaka pratiğinin 3B sahnesi: hangi ölçümler, hangi sırayla gösterilir.
 // Ölçü kararı veren bulgudur. Modelde hareketi olmayan ölçümde (ağrı yeri, tonus, soru) model o ölçümün bölgesini boyar.
-import { durum } from './karar.js?v=ce157af2ec';
-import { nesne } from './hasta.js?v=ce157af2ec';
-import { acan } from './pratik.js?v=ce157af2ec';
+import { durum } from './karar.js?v=44b7054352';
+import { nesne } from './hasta.js?v=44b7054352';
+import { acan } from './pratik.js?v=44b7054352';
 
 // Bölgenin duruşu ve kadrajı. vurgu adları js/uc.js içindeki VURGU listesindendir.
 const S = { siki: true };

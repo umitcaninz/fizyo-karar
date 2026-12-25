@@ -1,17 +1,17 @@
-import { durum, kararHasta, hastaYap, metinSuz } from '../js/karar.js?v=ce157af2ec';
-import { ILETISIM, ILETISIM_NOT, TEDAVI, gozlem, gozlemGoster, iletisimDurum, iletisimSorulur, iletisimYaz, komutGirdisi, muayeneNot } from '../js/iletisim.js?v=ce157af2ec';
-import { TARAF, taraflar, ikiYanli, nesne, oku, yaz, yeniHasta, sayiOku, bant, deger, yetiYanlari, hamHesapla, sirada, kosulTutar, sorulur, teyit, celiskiSorusu, formZorunlu, tutan, bayrakIsleri, tarafGirdi, tarafYaz, formAlanlari, hesaplananlar, celiski, tuhafSayi, yeniSeans, terslikler } from '../js/hasta.js?v=ce157af2ec';
-import { YETI, KAS, EKIPMAN, BOLGE, SONUCLAR, SOZLUK, ESANLAM } from '../kaynak/ortak.mjs?v=ce157af2ec';
-import { Sahne, modeldeVar } from '../js/uc.js?v=ce157af2ec';
-import * as depo from '../js/depo.js?v=ce157af2ec';
-import { anlat, sorular, adi, ilkPlan, vakaListesi, kartMetinleri, yetiBaslik } from '../js/pratik.js?v=ce157af2ec';
-import { bulguAd, bulguDeger, gerekceler } from '../js/gerekce.js?v=ce157af2ec'; import { BOLGE_GORUNUM, adimBolge, vakaAdimlari } from '../js/vaka-sahne.js?v=ce157af2ec';
-import { latince, latinceYap, EK_SOZLUK, isaretle, basIsaretle, kacis as e } from '../js/terim.mjs?v=ce157af2ec'; import { kartAdla } from '../js/kart-ad.mjs?v=ce157af2ec';
-import { seslendir } from '../js/ses.js?v=ce157af2ec'; import { RESIM } from '../js/figur.js?v=ce157af2ec'; import KONU_EK from '../js/konu-ek.mjs?v=ce157af2ec';
-import { tedaviHareketi, muayeneHareketi, adimHareketi, adimOynar, eklemYazi, oynar, sahneTam } from '../js/hareket.js?v=ce157af2ec';
-import { notYap, sema } from '../js/not.js?v=ce157af2ec';
-import { LISTE, notOku } from '../kaynak/notlar.mjs?v=ce157af2ec';
-import { sahneBul } from '../js/aci-sec.js?v=ce157af2ec'; // açıyı ekrandan sürükleyerek seçme
+import { durum, kararHasta, hastaYap, metinSuz } from '../js/karar.js?v=44b7054352';
+import { ILETISIM, ILETISIM_NOT, TEDAVI, gozlem, gozlemGoster, iletisimDurum, iletisimSorulur, iletisimYaz, komutGirdisi, muayeneNot } from '../js/iletisim.js?v=44b7054352';
+import { TARAF, taraflar, ikiYanli, nesne, oku, yaz, yeniHasta, sayiOku, bant, deger, yetiYanlari, hamHesapla, sirada, kosulTutar, sorulur, teyit, celiskiSorusu, formZorunlu, tutan, bayrakIsleri, tarafGirdi, tarafYaz, formAlanlari, hesaplananlar, celiski, tuhafSayi, yeniSeans, terslikler } from '../js/hasta.js?v=44b7054352';
+import { YETI, KAS, EKIPMAN, BOLGE, SONUCLAR, SOZLUK, ESANLAM } from '../kaynak/ortak.mjs?v=44b7054352';
+import { Sahne, modeldeVar } from '../js/uc.js?v=44b7054352';
+import * as depo from '../js/depo.js?v=44b7054352';
+import { anlat, sorular, adi, ilkPlan, vakaListesi, kartMetinleri, yetiBaslik } from '../js/pratik.js?v=44b7054352';
+import { bulguAd, bulguDeger, gerekceler } from '../js/gerekce.js?v=44b7054352'; import { BOLGE_GORUNUM, adimBolge, vakaAdimlari } from '../js/vaka-sahne.js?v=44b7054352';
+import { latince, latinceYap, EK_SOZLUK, isaretle, basIsaretle, kacis as e } from '../js/terim.mjs?v=44b7054352'; import { kartAdla } from '../js/kart-ad.mjs?v=44b7054352';
+import { seslendir } from '../js/ses.js?v=44b7054352'; import { RESIM } from '../js/figur.js?v=44b7054352'; import KONU_EK from '../js/konu-ek.mjs?v=44b7054352';
+import { tedaviHareketi, muayeneHareketi, adimHareketi, adimOynar, eklemYazi, oynar, sahneTam } from '../js/hareket.js?v=44b7054352';
+import { notYap, sema } from '../js/not.js?v=44b7054352';
+import { LISTE, notOku } from '../kaynak/notlar.mjs?v=44b7054352';
+import { sahneBul } from '../js/aci-sec.js?v=44b7054352'; // açıyı ekrandan sürükleyerek seçme
 
 const $ = (s, k = document) => k.querySelector(s), $$ = (s, k = document) => [...k.querySelectorAll(s)], ana = $('#ana');
 // [ad, giriş grubu, hasta bul: kim (ikisi: çocukta da yetişkinde de), hasta bul: nerede]
@@ -105,7 +105,7 @@ function cizGiris() {
     <div class="ara"><input id="ara" type="search" placeholder="Tanı yaz" aria-label="Hastalık ara" autocomplete="off" spellcheck="false"><span id="arasay" aria-live="polite">${D.konular.length} hastalık</span></div>
     <div class="liste">${G([KI])}${G([SS, 'Çocuk'])}${G([AK, 'Solunum', 'Yaşlı sağlığı'])}</div></div>
     <div class="kapiB" id="bulkutu"><div><h2 class="buyuk">Hastalık bul</h2><p>Hangi ağacı açacağını iki soruyla bul. Tanı koymaz.</p></div><div class="soru" id="soru" aria-live="polite"></div></div>
-    <div class="kapiC"><img class="fig" src="${depo.adres('tasarim/img/govde.png')}" alt=""><h2>Vaka pratiği</h2><p>Kurgu hastayı oku. "Böyle olsaydı ne yapardın?" sorularını yanıtla.</p><a class="dugme" href="#vaka">Vaka seç</a></div></div>`);
+    <div class="kapiC"><img class="fig" src="${depo.adres('tasarim/img/anatomi.webp')}" alt=""><small class="atif">Model: BodyParts3D, © DBCLS, CC BY 4.0, uyarlanmıştır</small><h2>Vaka pratiği</h2><p>Kurgu hastayı oku. "Böyle olsaydı ne yapardın?" sorularını yanıtla.</p><a class="dugme" href="#vaka">Vaka seç</a></div></div>`);
   cizBul();
 }
 function cizBulSayfa() {
