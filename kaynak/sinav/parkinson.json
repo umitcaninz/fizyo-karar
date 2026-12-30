@@ -1,0 +1,743 @@
+{
+ "s12": {
+  "baslik": "65 yaş, Parkinson: genel vaka",
+  "giris": "Parkinson hastalığı substantia nigra'daki dopaminerjik nöronların kaybıyla giden, ilerleyici nörodejeneratif bir hastalıktır. Temel motor bulgular bradikinezi, rijidite ve istirahat tremorudur; postüral instabilite daha sonra eklenir. Vakada yalnız yaş ve tanı verildiği için önce evreyi, ilaç durumunu, düşmeyi ve hastanın en çok zorlandığı aktiviteyi sorarım.",
+  "dikkat": [
+   "Ortostatik hipotansiyon: pozisyon değişiminde tansiyon ve baş dönmesi kontrol edilir.",
+   "Düşme öyküsü, yutma güçlüğü, halüsinasyon ya da hızlı kötüleşme varsa nöroloğa bildirilir.",
+   "Değerlendirme ve egzersizde ilacın on/off zamanı not edilir; ilaç dozunu fizyoterapist değiştirmez.",
+   "Ek kalp, tansiyon ve ortopedik hastalık sorgulanmadan aerobik yüklenme yapılmaz."
+  ],
+  "degerlendirme": [
+   {
+    "ad": "Öykü ve hasta hedefi",
+    "bak": "Tanı süresi, ilaç saatleri, düşme, donma, GYA, meslek, evde kim var sorulur."
+   },
+   {
+    "ad": "Hoehn-Yahr",
+    "bak": "Hastalık evresi: tek ya da iki taraflı tutulum, postüral instabilite, bağımsızlık."
+   },
+   {
+    "ad": "MDS-UPDRS",
+    "bak": "Motor ve motor dışı bulguların şiddeti; motor bölümü takipte kullanılır."
+   },
+   {
+    "ad": "Mini-BESTest ya da Berg Denge Ölçeği",
+    "bak": "Statik ve reaktif denge, düşme riski."
+   },
+   {
+    "ad": "Timed Up and Go (bilişsel görevli dahil)",
+    "bak": "Kalkma, yürüme, dönme; çift görevde bozulma."
+   },
+   {
+    "ad": "10 metre ve 6 dakika yürüme",
+    "bak": "Yürüme hızı, adım uzunluğu, dayanıklılık."
+   },
+   {
+    "ad": "Postür ve eklem hareket açıklığı",
+    "bak": "Fleksiyon postürü, gövde rotasyonu, kalça ve omuz kısıtlılığı."
+   },
+   {
+    "ad": "PDQ-39",
+    "bak": "Yaşam kalitesi ve katılım."
+   }
+  ],
+  "problemler": [
+   "Yapı/işlev: bradikinezi, rijidite, tremor, postür bozukluğu, olası denge ve kondisyon kaybı (değerlendirmeyle doğrulanır).",
+   "Aktivite: yürüme, transfer, dönme ve ince beceri gerektiren GYA'da yavaşlama.",
+   "Katılım: sosyal yaşam ve hobilerden çekilme riski."
+  ],
+  "hedefler": {
+   "kisa": [
+    "Güvenli ev egzersiz programını öğrenmesi",
+    "Düşme risklerinin belirlenip azaltılması",
+    "Büyük amplitüdlü hareketi fark edip uygulaması"
+   ],
+   "uzun": [
+    "Hastanın önceliklendirdiği aktivitede bağımsızlığı sürdürmek",
+    "Düzenli fiziksel aktiviteyi yaşam alışkanlığı yapmak"
+   ]
+  },
+  "tedavi": [
+   {
+    "ad": "Aerobik egzersiz",
+    "nasil": [
+     "Koşu bandı ya da sabit bisiklet; orta-yüksek şiddet, ilaç on dönemi.",
+     "Çalışmaların çoğunda haftada en az 3 gün, 30-40 dakika kullanılmıştır; toleransa göre kademeli ulaşılır."
+    ]
+   },
+   {
+    "ad": "Kuvvetlendirme",
+    "nasil": [
+     "Kalça ve diz ekstansörleri, sırt ekstansörleri, ayak bileği plantar fleksörleri.",
+     "Otur-kalk, step-up, bant; dirence ve tekrara göre ilerletilir."
+    ]
+   },
+   {
+    "ad": "Büyük amplitüdlü hareket ve yürüme eğitimi",
+    "nasil": [
+     "Büyük adım, geniş kol salınımı, topuk teması.",
+     "Metronom ya da yer çizgisiyle dışsal ipucu; sonra dönüş ve çift görev eklenir."
+    ]
+   },
+   {
+    "ad": "Denge ve transfer eğitimi",
+    "nasil": [
+     "Ağırlık aktarımı, her yöne uzanma ve adım alma, perturbasyon.",
+     "Sandalyeden kalkma ve yatakta dönme parçalara bölünerek çalışılır."
+    ]
+   },
+   {
+    "ad": "Germe ve postür",
+    "nasil": [
+     "Pektoral, kalça fleksörü, hamstring germe; gövde rotasyonu ve ekstansiyon."
+    ]
+   }
+  ],
+  "sorar": [
+   {
+    "s": "Kardinal bulgular nelerdir?",
+    "c": "Bradikinezi ve buna eşlik eden rijidite ya da istirahat tremoru; postüral instabilite ileri dönemde eklenir."
+   },
+   {
+    "s": "Rijidite ile spastisite farkı nedir?",
+    "c": "Rijidite hıza bağlı değildir, fleksör ve ekstansörlerde hareket boyunca benzerdir (kurşun boru, dişli çark). Spastisite hıza bağlıdır ve üst motor nöron lezyonunda görülür."
+   },
+   {
+    "s": "On/off dönemi nedir?",
+    "c": "On: ilaç etkili, bulgular kontrol altında. Off: etki azalmış, bulgular geri dönmüş."
+   },
+   {
+    "s": "Dışsal ipucu neden işe yarar?",
+    "c": "Bozulmuş otomatik hareket yerine dikkatli, hedefe yönelik hareket kontrolünü devreye sokar."
+   },
+   {
+    "s": "Hoehn-Yahr evreleri nelerdir?",
+    "c": "1: tek taraflı tutulum. 2: iki taraflı, denge bozukluğu yok. 3: iki taraflı, postüral instabilite var, fiziksel olarak bağımsız. 4: ağır özürlülük, yine de desteksiz ayakta durabilir ya da yürüyebilir. 5: yardımsız tekerlekli sandalye ya da yatağa bağımlı."
+   }
+  ],
+  "kaynak": [
+   {
+    "ad": "APTA Parkinson klinik uygulama rehberi (PTJ 2022)",
+    "url": "https://academic.oup.com/ptj/article/102/4/pzab302/6485202"
+   },
+   {
+    "ad": "Hoehn and Yahr scale",
+    "url": "https://en.wikipedia.org/wiki/Hoehn_and_Yahr_scale"
+   }
+  ]
+ },
+ "s13": {
+  "baslik": "Parkinson, taksi şoförü, bel ağrısı (HY 3)",
+  "giris": "Hoehn-Yahr evre 3, iki taraflı tutulum ve postüral instabilite olduğu, hastanın hâlâ fiziksel olarak bağımsız olduğu evredir. Bu hastada Parkinson'a bel ağrısı ve uzun süre oturmayı gerektiren bir meslek ekleniyor. Ağrının rijidite ve fleksiyon postüründen mi, mekanik nedenden mi, sinir kökünden mi kaynaklandığını ayırmak gerekir.",
+  "dikkat": [
+   "Kauda ekina bulguları (perine uyuşması, yeni mesane ya da bağırsak değişikliği, cinsel işlev kaybı) acil sevk nedenidir.",
+   "Açıklanamayan kilo kaybı, ateş, travma, gece dinlenmekle geçmeyen ağrı araştırılır.",
+   "Araç kullanma güvenliği nörolog değerlendirmesi ister: reaksiyon süresi, ilaca bağlı uykululuk, off dönemi. Fizyoterapist ehliyet kararı vermez.",
+   "Evre 3'te denge bozuk: yüzüstü ve ayakta egzersizlerde düşmeye karşı destek hazır olmalı."
+  ],
+  "degerlendirme": [
+   {
+    "ad": "Ağrı öyküsü ve NRS",
+    "bak": "Başlangıç, gün içi seyir, direksiyonda artış, ilaç off dönemiyle ilişki."
+   },
+   {
+    "ad": "Nörolojik tarama",
+    "bak": "Dermatom, miyotom, refleks, düz bacak kaldırma: kök tutulumu var mı."
+   },
+   {
+    "ad": "Lomber hareket ve palpasyon",
+    "bak": "Fleksiyon/ekstansiyonla ağrı davranışı, paraspinal tonus, gövde rotasyonu."
+   },
+   {
+    "ad": "Oswestry Özürlülük İndeksi",
+    "bak": "Bel ağrısının oturma, araç kullanma ve GYA'ya etkisi."
+   },
+   {
+    "ad": "Oturma ergonomisi ve araç analizi",
+    "bak": "Koltuk açısı, lomber destek, pedal mesafesi, araca biniş-iniş."
+   },
+   {
+    "ad": "Mini-BESTest ve TUG",
+    "bak": "Evre 3 için denge ve düşme riski."
+   },
+   {
+    "ad": "MDS-UPDRS motor bölümü",
+    "bak": "Rijidite ve bradikinezinin şiddeti, on döneminde."
+   }
+  ],
+  "problemler": [
+   "Yapı/işlev: bel ağrısı, gövde rijiditesi, rotasyon ve ekstansiyon kısıtlılığı, postüral instabilite.",
+   "Aktivite: uzun süre oturma, araca binme-inme, yatakta ve ayakta dönme güçlüğü.",
+   "Katılım: taksi şoförlüğünü sürdürmede ve gelirde risk."
+  ],
+  "hedefler": {
+   "kisa": [
+    "Ağrıyı azaltmak",
+    "Gövde hareketliliğini artırmak",
+    "Mola ve oturma düzenini öğretmek"
+   ],
+   "uzun": [
+    "Güvenliği onaylandığı sürece mesleğine devam etmek; aksi durumda uygun iş düzenlemesine yönlendirmek",
+    "Ağrı olmadan araca binip inebilmek"
+   ]
+  },
+  "tedavi": [
+   {
+    "ad": "Gövde mobilizasyonu",
+    "nasil": [
+     "Kanca pozisyonunda dizleri iki yana devirme, yan yatışta üst gövde açma, oturmada pelvik tilt.",
+     "Ritmik, yavaş, sonra büyük amplitüdlü rotasyon."
+    ]
+   },
+   {
+    "ad": "Gövde ve kalça kuvvetlendirme",
+    "nasil": [
+     "Köprü, kedi-deve, dört ayakta kontralateral kol-bacak (denge uygunsa), otur-kalk."
+    ]
+   },
+   {
+    "ad": "Germe",
+    "nasil": [
+     "Kalça fleksörü, hamstring, pektoral; fleksiyon postürüne karşı."
+    ]
+   },
+   {
+    "ad": "Ergonomi",
+    "nasil": [
+     "Lomber destek, kalça-diz açısının ayarlanması, düzenli molada kalkıp ekstansiyon.",
+     "Araca biniş: önce oturup sonra iki bacağı birlikte döndürme."
+    ]
+   },
+   {
+    "ad": "Parkinson'a özgü eğitim",
+    "nasil": [
+     "Aerobik egzersiz, büyük adım ve ipucu ile yürüme, denge eğitimi."
+    ]
+   }
+  ],
+  "sorar": [
+   {
+    "s": "Parkinson'da bel ağrısı neden olur?",
+    "c": "Rijidite, fleksiyon postürü, azalmış gövde rotasyonu, hareketsizlik ve off döneminde distoni başlıca nedenlerdir; ayrı bir omurga sorunu da dışlanmalıdır."
+   },
+   {
+    "s": "Evre 3 ile 4 farkı?",
+    "c": "Evre 3'te postüral instabilite vardır ama kişi bağımsızdır; evre 4'te özürlülük ağırdır, yine de desteksiz ayakta durabilir ya da yürüyebilir."
+   },
+   {
+    "s": "Ağrının mekanik olduğunu nasıl anlarsın?",
+    "c": "Pozisyon ve hareketle değişir, nörolojik bulgu yoktur, sistemik kırmızı bayrak eşlik etmez."
+   },
+   {
+    "s": "İşi için ne önerirsin?",
+    "c": "Nörolog onayı, ilaç saatine göre çalışma planı, molalar, koltuk düzeni; güvenlik sorunu varsa iş-uğraşı danışmanlığı."
+   }
+  ],
+  "kaynak": [
+   {
+    "ad": "APTA Parkinson klinik uygulama rehberi (PTJ 2022)",
+    "url": "https://academic.oup.com/ptj/article/102/4/pzab302/6485202"
+   },
+   {
+    "ad": "Hoehn and Yahr scale",
+    "url": "https://en.wikipedia.org/wiki/Hoehn_and_Yahr_scale"
+   },
+   {
+    "ad": "NHS Scotland: Cauda Equina uyarı bulguları",
+    "url": "https://rightdecisions.scot.nhs.uk/media/k0ujnxtt/ces-patient-info-leaflet.pdf"
+   }
+  ]
+ },
+ "s14": {
+  "baslik": "53 yaş, taksici, Parkinson ve bacağa yayılan ağrı",
+  "giris": "Hasta 18 aydır Parkinson tanılı, genç sayılabilecek yaşta ve evre 3'te. İki ayrı sorun var: yürümeyi başlatma güçlüğü ile denge bozukluğu (Parkinson) ve 2 aydır belden bacağa yayılan ağrı (olası lomber radikülopati, doğrulanmalı). Sağ alt ekstremitedeki tonus artışının rijidite mi spastisite mi olduğunu ayırırım.",
+  "dikkat": [
+   "Perine uyuşması, yeni mesane/bağırsak ya da cinsel işlev değişikliği: acil sevk (kauda ekina).",
+   "İlerleyen kas gücü kaybı, refleks değişikliği: hekime sevk.",
+   "Spastisite, hiperrefleksi ya da Babinski Parkinson ile açıklanmaz; nöroloğa bildirilir.",
+   "Tanıdan kısa süre sonra belirgin denge sorunu atipik parkinsonizm açısından nöroloğa bildirilmelidir.",
+   "Sağ bacak pedal bacağıdır: güç, his, ağrı ve donma varken araç kullanımı hekim değerlendirmesi ister."
+  ],
+  "degerlendirme": [
+   {
+    "ad": "Düz bacak kaldırma ve slump testi",
+    "bak": "Yayılan ağrının nöral gerilimle ortaya çıkışı."
+   },
+   {
+    "ad": "Dermatom, miyotom, refleks",
+    "bak": "Hangi kök; sağ tarafta güç ve his kaybı."
+   },
+   {
+    "ad": "Tonus muayenesi",
+    "bak": "Yavaş ve hızlı germe karşılaştırılır: spastisite hıza bağlıdır (Tardieu; şiddet için Modifiye Ashworth), rijidite hızdan bağımsızdır. Klonus ve Babinski."
+   },
+   {
+    "ad": "Yeni Donma (NFOG-Q) anketi",
+    "bak": "Yürümeyi başlatmada ve dönmede donma sıklığı."
+   },
+   {
+    "ad": "Mini-BESTest, TUG",
+    "bak": "Denge, başlatma, dönme."
+   },
+   {
+    "ad": "Ağrı şiddeti ve Oswestry",
+    "bak": "Oturma ve araç kullanmaya etki."
+   },
+   {
+    "ad": "On/off günlüğü",
+    "bak": "Ağrı ve donma ilaç etkisi azalınca artıyor mu."
+   }
+  ],
+  "problemler": [
+   "Yapı/işlev: bacağa yayılan ağrı, sağda tonus artışı, denge bozukluğu.",
+   "Aktivite: yürümeyi başlatma ve yürüme güçlüğü, uzun oturma güçlüğü.",
+   "Katılım: taksi şoförlüğünde kısıtlanma, düşme korkusu olasılığı."
+  ],
+  "hedefler": {
+   "kisa": [
+    "Kırmızı bayrakları dışlamak ve ağrıyı azaltmak",
+    "Donma anında kullanacağı bir stratejiyi öğretmek",
+    "Ev içinde güvenli dönüş ve kalkış"
+   ],
+   "uzun": [
+    "Düşmeden işe ve günlük yaşama katılım",
+    "Araç güvenliği değerlendirmesine göre mesleğe devam ya da iş uyarlaması"
+   ]
+  },
+  "tedavi": [
+   {
+    "ad": "Ağrıya yönelik yaklaşım",
+    "nasil": [
+     "Ağrıyı yaymayan yönde tekrarlı hareket ve rahat pozisyonlar.",
+     "Sinir mobilizasyonu (slider) ağrı artmadan; semptom bacakta aşağı ilerlerse kesilir."
+    ]
+   },
+   {
+    "ad": "Gövde stabilizasyonu",
+    "nasil": [
+     "Transversus abdominis ve multifidus aktivasyonu, köprü, yan yatışta abdüksiyon."
+    ]
+   },
+   {
+    "ad": "Donma stratejileri",
+    "nasil": [
+     "Önce dur, nefes al; ağırlığı bir bacağa aktar, diğeriyle adım at.",
+     "Sesli sayma ('bir, iki, üç, adım'), metronom ya da yerde bant çizgileri."
+    ]
+   },
+   {
+    "ad": "Dönme ve denge",
+    "nasil": [
+     "Olduğu yerde pivot yerine yarım daire çizerek, ek adımlarla dönme; saat rakamlarına basma.",
+     "Her yöne adım alma, reaktif denge; yanında destekle."
+    ]
+   },
+   {
+    "ad": "Araç ve ergonomi",
+    "nasil": [
+     "Lomber destek, molalar, araçtan inmeden önce ayakları yere alıp sayarak kalkma."
+    ]
+   }
+  ],
+  "sorar": [
+   {
+    "s": "Rijiditeyi spastisiteden nasıl ayırırsın?",
+    "c": "Rijidite hıza bağlı değildir ve iki yönde benzerdir; spastisite hızlı germede artar, hiperrefleksi ve Babinski eşlik edebilir."
+   },
+   {
+    "s": "Donma nerede artar?",
+    "c": "Yürümeye başlarken, dönerken, kapıdan ve dar yerden geçerken, dikkat bölününce, acele ve stresle."
+   },
+   {
+    "s": "Levodopa donmaya iyi gelir mi?",
+    "c": "Off dönemindeki donma ilaç ayarına yanıt verebilir; on dönemindeki donma genellikle yanıt vermez. Karar nöroloğundur."
+   },
+   {
+    "s": "Ağrı Parkinson'a bağlı olamaz mı?",
+    "c": "Olabilir (rijidite, off distonisi); ama 2 aydır bacağa yayıldığı için önce kök tutulumu değerlendirilir."
+   }
+  ],
+  "kaynak": [
+   {
+    "ad": "Parkinson's UK: Freezing in Parkinson's",
+    "url": "https://parkinsons.org.uk/sites/default/files/2025-01/10498_Freezing%20and%20Parkinsons_28pp_V6.pdf"
+   },
+   {
+    "ad": "NHS Scotland: Cauda Equina uyarı bulguları",
+    "url": "https://rightdecisions.scot.nhs.uk/media/k0ujnxtt/ces-patient-info-leaflet.pdf"
+   },
+   {
+    "ad": "Hoehn and Yahr scale",
+    "url": "https://en.wikipedia.org/wiki/Hoehn_and_Yahr_scale"
+   }
+  ]
+ },
+ "s15": {
+  "baslik": "63 yaş kadın: Parkinson, 5 düşme, gece ağrısı",
+  "giris": "Parkinson hastası kadında asıl acil sorun son bir yılda 5 kez düşmesidir. Tremora ek olarak gece kas iskelet ağrısı var; ağrı gece hareketsizliğine, rijiditeye ya da ilaç etkisinin azalmasına bağlı olabilir. Önce her düşmenin nerede, ne zaman, ne yaparken olduğunu sorarım.",
+  "dikkat": [
+   "Tekrarlı düşme ve kadın, ileri yaş: kırık ve osteoporoz sorgulanır, kemik yoğunluğu için hekime yönlendirilir.",
+   "Düşme sonrası baş travması, yeni ağrı, yük verememe: tıbbi değerlendirme.",
+   "Ortostatik hipotansiyon ve ilaç yan etkisi düşme nedeni olabilir; yatarak ve ayakta tansiyon ölçülür.",
+   "Denge eğitimi yakın gözetim ve güvenli tutunma noktası olmadan yapılmaz."
+  ],
+  "degerlendirme": [
+   {
+    "ad": "Düşme günlüğü",
+    "bak": "Zaman, yer, aktivite, donma, baş dönmesi, on/off durumu."
+   },
+   {
+    "ad": "Mini-BESTest ya da Berg",
+    "bak": "Denge alt bileşenleri, reaktif adım."
+   },
+   {
+    "ad": "Pull (geri çekme) testi",
+    "bak": "Postüral refleks; arkada güvenlik alarak."
+   },
+   {
+    "ad": "Ortostatik tansiyon",
+    "bak": "Pozisyon değişimiyle düşüş ve belirti."
+   },
+   {
+    "ad": "FES-I",
+    "bak": "Düşme korkusu ve aktivite kısıtlaması."
+   },
+   {
+    "ad": "5 kez otur-kalk",
+    "bak": "Alt ekstremite gücü."
+   },
+   {
+    "ad": "Gece ağrısı ve uyku sorgusu",
+    "bak": "Ağrı yeri, yatakta dönme güçlüğü, sabah tutukluğu, ilaç saati."
+   },
+   {
+    "ad": "Ev ortamı",
+    "bak": "Halı, eşik, aydınlatma, banyo, gece tuvalet yolu."
+   }
+  ],
+  "problemler": [
+   "Yapı/işlev: tremor, postüral instabilite, gece ağrısı, olası kuvvet kaybı.",
+   "Aktivite: güvenli yürüme, dönme, gece yataktan kalkma ve yatakta dönme güçlüğü olasılığı.",
+   "Katılım: düşme korkusuyla evden çıkmanın azalması riski."
+  ],
+  "hedefler": {
+   "kisa": [
+    "Düşme nedenlerini belirleyip ev düzenlemesi yapmak",
+    "Yatakta dönme ve güvenli kalkışı öğretmek",
+    "Düşerse yerden kalkma ve yardım çağırma planı"
+   ],
+   "uzun": [
+    "Düşme sayısını azaltmak",
+    "Ağrıyla bölünmeyen uyku ve istediği günlük aktivitelere güvenle katılım"
+   ]
+  },
+  "tedavi": [
+   {
+    "ad": "Denge ve düşme önleme",
+    "nasil": [
+     "Destek yüzeyini daraltma, uzanma, her yöne telafi adımı.",
+     "Kontrollü perturbasyon, sonra çift görev; paralel bar ya da terapist desteği."
+    ]
+   },
+   {
+    "ad": "Kuvvetlendirme",
+    "nasil": [
+     "Otur-kalk, mini squat, parmak ucuna kalkma, kalça abdüktörleri."
+    ]
+   },
+   {
+    "ad": "Gece ağrısı",
+    "nasil": [
+     "Akşam yumuşak germe ve gövde rotasyonu, gevşeme.",
+     "Yastıkla pozisyonlama; yatakta dönmeyi parçalara bölme: dizleri bük, başı çevir, kolu uzat, dön.",
+     "İlaç saatiyle ilişki varsa nöroloğa bildirme."
+    ]
+   },
+   {
+    "ad": "Ev ve güvenlik",
+    "nasil": [
+     "Gece lambası, kaygan halıları kaldırma, tutunma barı, uygun ayakkabı.",
+     "Kalkmadan önce yatak kenarında oturup bekleme."
+    ]
+   },
+   {
+    "ad": "Aerobik",
+    "nasil": [
+     "Denge riski nedeniyle önce sabit bisiklet."
+    ]
+   }
+  ],
+  "sorar": [
+   {
+    "s": "Tremor düşmeye neden olur mu?",
+    "c": "İstirahat tremoru tek başına düşmenin ana nedeni değildir; postüral instabilite, donma, ortostatik hipotansiyon ve dikkat bölünmesi daha önemlidir."
+   },
+   {
+    "s": "Gece ağrısının nedeni ne olabilir?",
+    "c": "Rijidite, yatakta dönememe, ilaç etkisinin gece azalması (distoni dahil) ya da eşlik eden kas iskelet hastalığı."
+   },
+   {
+    "s": "Yerden kalkma nasıl öğretilir?",
+    "c": "Önce yaralanma kontrolü; yan dön, dört ayağa gel, sağlam sandalyeye yaklaş, yarım diz çök, destekle kalk ve otur."
+   },
+   {
+    "s": "Yardımcı cihaz verir misin?",
+    "c": "Deneyerek karar veririm; uygun olmayan cihaz donmayı artırabilir. Donmada lazer ipuçlu baston seçenek olabilir."
+   }
+  ],
+  "kaynak": [
+   {
+    "ad": "Parkinson's UK: Freezing in Parkinson's",
+    "url": "https://parkinsons.org.uk/sites/default/files/2025-01/10498_Freezing%20and%20Parkinsons_28pp_V6.pdf"
+   },
+   {
+    "ad": "APTA Parkinson klinik uygulama rehberi (PTJ 2022)",
+    "url": "https://academic.oup.com/ptj/article/102/4/pzab302/6485202"
+   }
+  ]
+ },
+ "s16": {
+  "baslik": "65 yaş, 5 yıllık Parkinson: donma ve dönme güçlüğü",
+  "giris": "Hasta 5 yıldır Parkinson tanılı, evre 3'te. Öne çıkan sorunlar bradikinezi, küçük adımlı yürüme, donma atakları ve dönmede zorluktur. Tedavinin merkezine dışsal ipucu ve hareket stratejisi eğitimini koyarım, kondisyon ve denge ile desteklerim.",
+  "dikkat": [
+   "Donma ve dönüş düşmenin en riskli anıdır; eğitimde kemer ya da yakın gözetim kullanılır.",
+   "Donan hastayı kolundan çekmek ya da itmek dengesini bozar.",
+   "Donmanın on mu off mu döneminde olduğu kaydedilir ve nöroloğa bildirilir.",
+   "Uygunsuz yürüme yardımcısı donmayı artırabilir; denenmeden verilmez."
+  ],
+  "degerlendirme": [
+   {
+    "ad": "NFOG-Q",
+    "bak": "Donmanın sıklığı ve günlük yaşama etkisi."
+   },
+   {
+    "ad": "Donma provokasyonu",
+    "bak": "Başlatma, iki yöne 360 derece dönüş, kapı geçişi, çift görev."
+   },
+   {
+    "ad": "10 metre yürüme",
+    "bak": "Hız, adım uzunluğu, kadans."
+   },
+   {
+    "ad": "TUG ve bilişsel TUG",
+    "bak": "Dönüş adım sayısı ve dikkat bölününce değişim."
+   },
+   {
+    "ad": "Mini-BESTest",
+    "bak": "Denge; donması olanda ayırt ediciliği için tercih edilir."
+   },
+   {
+    "ad": "MDS-UPDRS motor bölümü",
+    "bak": "Bradikinezi şiddeti."
+   },
+   {
+    "ad": "İpucu denemesi",
+    "bak": "Görsel, işitsel, dokunsal ipuçlarından hangisi adımı düzeltiyor."
+   }
+  ],
+  "problemler": [
+   "Yapı/işlev: bradikinezi, donma, hipokinetik yürüme, denge bozukluğu.",
+   "Aktivite: yürümeyi başlatma, dönme, dar yerden geçme güçlüğü.",
+   "Katılım: kalabalık yerlere ve ev dışı etkinliklere katılımda kısıtlanma riski."
+  ],
+  "hedefler": {
+   "kisa": [
+    "İşe yarayan ipucunu belirlemek",
+    "Dönüşü yarım daireyle yapmak",
+    "Donunca 'dur, düşün, planla, yap' sırasını uygulamak"
+   ],
+   "uzun": [
+    "Sık gittiği yerlere güvenle yürüyebilmek",
+    "Hastanın seçtiği ev içi ve dışı etkinlikleri sürdürmek"
+   ]
+  },
+  "tedavi": [
+   {
+    "ad": "İşitsel ipucu",
+    "nasil": [
+     "Metronom ya da müzik; temponun her vuruşunda bir büyük adım.",
+     "Önce düz koridor, sonra kapı, dönüş ve dış ortam."
+    ]
+   },
+   {
+    "ad": "Görsel ipucu",
+    "nasil": [
+     "Zıt renkli bant şeritler: yaklaşık 40-55 cm uzunlukta, 35-50 cm arayla; köşede yelpaze şeklinde."
+    ]
+   },
+   {
+    "ad": "Donmadan çıkma",
+    "nasil": [
+     "Dur, nefes al, ağırlığı bir bacağa aktar, diğeriyle adım at.",
+     "Başı ve omuzları yana sallama, 'hazır, başla' deme, hareketi zihinde canlandırma."
+    ]
+   },
+   {
+    "ad": "Dönme eğitimi",
+    "nasil": [
+     "Pivot yapmadan geniş yay; saat kadranındaki rakamlara basar gibi adımlama."
+    ]
+   },
+   {
+    "ad": "Aerobik, kuvvet ve denge",
+    "nasil": [
+     "Koşu bandında büyük adım, otur-kalk, telafi adımı; çalışmaların çoğunda haftada en az 3 gün."
+    ]
+   }
+  ],
+  "sorar": [
+   {
+    "s": "Donma (freezing) nedir?",
+    "c": "İstemesine rağmen adım atamama; hasta ayaklarının yere yapıştığını söyler."
+   },
+   {
+    "s": "Festinasyon nedir?",
+    "c": "Adımların giderek küçülüp hızlanması, gövdenin ayakların önüne geçmesi."
+   },
+   {
+    "s": "Çift görev ne zaman çalışılır?",
+    "c": "Tek görevde güvenli olunca. Güvenlik öncelikli ise hastaya yürürken konuşmaması ve tek işe odaklanması öğretilir."
+   },
+   {
+    "s": "İpucunu neden gerçek ortamda da çalışırsın?",
+    "c": "Donma eve ve duruma özgüdür; sık donduğu yerde çalışmak aktarımı artırır."
+   }
+  ],
+  "kaynak": [
+   {
+    "ad": "Parkinson's UK: Freezing in Parkinson's",
+    "url": "https://parkinsons.org.uk/sites/default/files/2025-01/10498_Freezing%20and%20Parkinsons_28pp_V6.pdf"
+   },
+   {
+    "ad": "APTA Parkinson klinik uygulama rehberi (PTJ 2022)",
+    "url": "https://academic.oup.com/ptj/article/102/4/pzab302/6485202"
+   },
+   {
+    "ad": "Hoehn and Yahr scale",
+    "url": "https://en.wikipedia.org/wiki/Hoehn_and_Yahr_scale"
+   }
+  ]
+ },
+ "s17": {
+  "baslik": "65 yaş kadın: tremor, düşme riski, GYA güçlüğü",
+  "giris": "Evre 3 Parkinson hastası kadında istirahat tremoru, düşme riski ve GYA katılımında güçlük var. Burada hedef tek tek bulgular değil, hastanın giyinme, yemek, banyo ve ev işlerindeki bağımsızlığıdır. Hangi aktivitede en çok zorlandığını ve kimlerle yaşadığını önce sorarım.",
+  "dikkat": [
+   "Banyo, merdiven ve mutfak düşme ile yaralanma açısından önceliklidir.",
+   "Ortostatik hipotansiyon sorgulanır; sıcak banyo sonrası kalkışta dikkat.",
+   "Kemik sağlığı ve önceki kırık sorulur.",
+   "Yutma, belirgin bilişsel değişiklik ya da halüsinasyon varsa ekip üyesine yönlendirilir."
+  ],
+  "degerlendirme": [
+   {
+    "ad": "MDS-UPDRS GYA ve motor bölümleri",
+    "bak": "Tremor şiddeti ve aktiviteye etkisi."
+   },
+   {
+    "ad": "PDQ-39",
+    "bak": "GYA, hareketlilik ve damgalanma etkisi."
+   },
+   {
+    "ad": "Nine Hole Peg Test",
+    "bak": "Düğme, çatal, yazı için el becerisi."
+   },
+   {
+    "ad": "Berg ya da Mini-BESTest",
+    "bak": "Giyinme ve banyo sırasındaki dengeyle ilişkilendirilir."
+   },
+   {
+    "ad": "Aktivite gözlemi",
+    "bak": "Gömlek giyme, sandalyeden kalkma, bardak taşıma."
+   },
+   {
+    "ad": "MoCA",
+    "bak": "Strateji öğrenme ve çift görev kapasitesi."
+   },
+   {
+    "ad": "Ev ortamı sorgusu",
+    "bak": "Halı, eşik, banyo, merdiven, aydınlatma."
+   }
+  ],
+  "problemler": [
+   "Yapı/işlev: istirahat tremoru, bradikinezi/rijidite (muayeneyle), postüral instabilite.",
+   "Aktivite: giyinme, banyo, yemek hazırlama gibi GYA'da güçlük.",
+   "Katılım: ev içi rollerde ve sosyal yaşamda azalma."
+  ],
+  "hedefler": {
+   "kisa": [
+    "En zorlandığı bir iki GYA için strateji öğretmek",
+    "Banyo ve ev güvenliğini sağlamak",
+    "Transferlerde güvenlik"
+   ],
+   "uzun": [
+    "Kişisel bakımı olabildiğince bağımsız yapmak",
+    "Kendi seçtiği ev ve sosyal rollere devam etmek"
+   ]
+  },
+  "tedavi": [
+   {
+    "ad": "GYA eğitimi",
+    "nasil": [
+     "Oturarak giyinme, karmaşık işi adımlara bölme, ilaç on döneminde yoğun işleri yapma."
+    ]
+   },
+   {
+    "ad": "Tremor stratejileri",
+    "nasil": [
+     "İstirahat tremoru amaçlı harekette azalır: işe başlamadan eli harekete geçirme.",
+     "Dirsekleri masaya dayama, kalın saplı gereçler; tremoru dinamik ağırlıkla bastırmayı hedeflemem, etkisi geçicidir."
+    ]
+   },
+   {
+    "ad": "Denge ve kuvvet",
+    "nasil": [
+     "Mutfak tezgahı önünde yana adım, uzanma, otur-kalk, topuk kaldırma."
+    ]
+   },
+   {
+    "ad": "Büyük amplitüdlü üst ekstremite",
+    "nasil": [
+     "Geniş uzanma, el açıp kapama, büyük harfle yazı."
+    ]
+   },
+   {
+    "ad": "Ergoterapi ve ev düzeni",
+    "nasil": [
+     "Banyo oturağı, tutunma barı, sık kullanılanları bel-omuz hizasına alma."
+    ]
+   }
+  ],
+  "sorar": [
+   {
+    "s": "İstirahat tremoru ile intansiyon tremoru farkı?",
+    "c": "İstirahat tremoru ekstremite dinlenirken belirgindir ve hareketle azalır (Parkinson). İntansiyon tremoru hedefe yaklaşırken artar (serebellar)."
+   },
+   {
+    "s": "Tremor fizyoterapiyle geçer mi?",
+    "c": "Geçmez; asıl tedavisi ilaç ve seçili hastada cerrahidir. Biz aktiviteye etkisini azaltırız."
+   },
+   {
+    "s": "Düşme riskini nasıl belirlersin?",
+    "c": "Düşme öyküsü, donma, denge testi, korku, tansiyon, ilaç ve ev ortamını birlikte değerlendiririm; tek testle karar vermem."
+   },
+   {
+    "s": "Ekipte kimler olur?",
+    "c": "Nörolog, fizyoterapist, ergoterapist, dil ve konuşma terapisti, diyetisyen, psikolog, hemşire."
+   }
+  ],
+  "kaynak": [
+   {
+    "ad": "APTA Parkinson klinik uygulama rehberi (PTJ 2022)",
+    "url": "https://academic.oup.com/ptj/article/102/4/pzab302/6485202"
+   },
+   {
+    "ad": "Hoehn and Yahr scale",
+    "url": "https://en.wikipedia.org/wiki/Hoehn_and_Yahr_scale"
+   },
+   {
+    "ad": "Parkinson's UK: Freezing in Parkinson's",
+    "url": "https://parkinsons.org.uk/sites/default/files/2025-01/10498_Freezing%20and%20Parkinsons_28pp_V6.pdf"
+   }
+  ]
+ }
+}

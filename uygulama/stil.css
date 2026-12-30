@@ -555,3 +555,11 @@ body:has(#ana>.iki) .ust{background:#fff;border-bottom:1px solid var(--cizgi)}
 .takip .secim{display:flex;flex-wrap:wrap;gap:6px}.takip .secim button{border:1.5px solid var(--cizgi2);background:#fff;padding:.4em .85em;text-align:center}
 .takip .secim.agri button{min-width:2.5em;padding:.4em 0}.takip .secim button[aria-pressed=true]{background:var(--bordo);border-color:var(--bordo);color:var(--kar)}
 .thedef b{font-weight:600}.takip textarea{font:inherit;resize:vertical}
+
+/* sınav vakaları */
+.sinavv .sag section{margin-bottom:1.8rem}.slist li{border-top:1.5px solid var(--cizgi)}.slist a{display:block;padding:.6em 0;text-decoration:none;line-height:1.35}.slist a:hover{text-decoration:underline}
+.sinavv .sol h1{font-size:clamp(34px,3vw,52px);line-height:1}.sinavv .ssoru{font-size:1.2rem;background:var(--kar);padding:14px 16px}
+.sbol{border-top:1.5px solid var(--bordo);max-width:58rem}.sbol>summary{cursor:pointer;font:600 1.35rem var(--bas);padding:.6em 0}.sbol[open]{padding-bottom:1rem}
+.sbol ul{list-style:disc;padding-left:1.2em}.sbol li{padding:.18em 0;line-height:1.4}.sbol p{line-height:1.45}.sbol h3{font-size:1.1rem;margin:.9em 0 .3em}.sbol dt{font-weight:600;margin-top:.6em}.sbol dd{line-height:1.4}
+.ssoran{border-top:1px solid var(--cizgi);padding:.55em 0}.ssoran summary{cursor:pointer;font-weight:500}.ssoran p{margin-top:.4em}
+@media print{.sinavv .son{display:none}.sinavv{display:block}.sinavv .sol{position:static;height:auto}}

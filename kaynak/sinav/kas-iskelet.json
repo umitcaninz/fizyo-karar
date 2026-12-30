@@ -1,0 +1,252 @@
+{
+"s31": {
+  "baslik": "60 yaş, miyofasyal ağrı sendromu ve uyku bozukluğu",
+  "giris": "Miyofasyal ağrı sendromu, kasın gergin bandı içindeki tetik noktalardan kaynaklanan, lokal ve yansıyan ağrıyla giden bölgesel bir ağrı sendromudur. Bu hastada iki sorun birlikte: ağrı ve uyku bozukluğu. Uykusuzluk ağrı duyarlılığını artırır, ağrı da uykuyu böler. Vakada ağrının bölgesi verilmemiş, önce ağrının yerini, süresini, mesleğini ve gününün nasıl geçtiğini sorarım.",
+  "dikkat": [
+    "60 yaşında yeni başlayan ağrıda kırmızı bayrakları sorarım: açıklanamayan kilo kaybı, ateş, kanser öyküsü, istirahatte ve gece geçmeyen ağrı, travma",
+    "Göğüs, sol kol, çene veya sırt ağrısı eforla geliyorsa kardiyak nedeni dışlamadan tetik noktaya bağlamam",
+    "Dermatomal yayılım, duyu kaybı, refleks değişikliği ya da ilerleyen güçsüzlük radikülopati veya nöropati düşündürür",
+    "Ayırıcı tanı: fibromiyalji (yaygın ağrı, gergin band ve yansıyan ağrı yok), nöropatik ağrı, eklem hastalığı",
+    "Manuel baskı ve germe öncesi antikoagülan kullanımı, osteoporoz, deri bütünlüğü ve ilaç listesi sorgulanır",
+    "Horlama, nefes durması, depresif duygudurum varsa hekime yönlendiririm"
+  ],
+  "degerlendirme": [
+    {"ad": "Ağrı öyküsü ve VAS/NRS", "bak": "Yer, süre, artıran ve azaltan etken, gece ve sabah farkı. Takip ölçütü olur."},
+    {"ad": "Tetik nokta palpasyonu", "bak": "Gergin band, hassas nodül, tanıdık ağrının yeniden oluşması, yansıyan ağrı, lokal seyirme yanıtı. Aktif ve latent ayrımı yapılır."},
+    {"ad": "Algometre ile basınç ağrı eşiği", "bak": "Tetik nokta hassasiyetini sayısal izlemek için."},
+    {"ad": "Eklem hareket açıklığı ve kas testi", "bak": "Tutulan kasa göre kısıtlılık ve ağrıya bağlı güçsüzlük."},
+    {"ad": "Postür ve günlük alışkanlık analizi", "bak": "Başın önde duruşu, uzun süre aynı pozisyon, tekrarlı yüklenme sürdürücü etkendir."},
+    {"ad": "Nörolojik muayene", "bak": "Duyu, refleks, miyotom. Radikülopatiyi ayırmak için."},
+    {"ad": "Pittsburgh Uyku Kalitesi İndeksi", "bak": "Uyku süresi ve kalitesini ölçer. Bu vakada ana sonuç ölçütlerinden biri."},
+    {"ad": "Duygudurum ve yaşam kalitesi ölçekleri", "bak": "HADS ve SF-36. Stres ağrı ve uykuyu birlikte etkiler."}
+  ],
+  "problemler": [
+    "Yapı/işlev: tetik noktalar, gergin band, ağrı, olası hareket kısıtlılığı, uyku bozukluğu",
+    "Aktivite: ağrılı tarafa yatamama, uzun süre oturma veya baş üstü uzanma gibi işlerde zorlanma (bölgeye göre sorgulanır)",
+    "Katılım: yorgunluk nedeniyle sosyal ve ev yaşamına katılımda azalma"
+  ],
+  "hedefler": {
+    "kisa": ["Ağrıyı azaltmak", "Ağrısız hareket açıklığını artırmak", "Sürdürücü etkenleri hastanın tanıması", "Uyku hijyenini ve rahat yatış pozisyonunu öğretmek"],
+    "uzun": ["Geceyi ağrıyla bölünmeden uyuyup gündüz istediği işleri yapabilmesi", "Ev egzersiziyle nüksü kendi yönetebilmesi"]
+  },
+  "tedavi": [
+    {"ad": "Hasta eğitimi ve sürdürücü etkenler", "nasil": ["Tetik nokta ve ağrı mekanizması sade dille anlatılır", "Postür ve çalışma düzeni ayarlanır, uzun sabit pozisyonlar düzenli molayla bölünür", "Ağrı ve uyku günlüğü tutulur"]},
+    {"ad": "Manuel tedavi", "nasil": ["Hasta tutulan kas gevşek olacak pozisyona alınır", "İskemik kompresyon: parmakla tetik noktaya tolere edilen baskı verilir, ağrı azaldıkça baskı artırılır", "Ardından kasın boyu nazikçe uzatılır, miyofasyal gevşetme eklenir", "Kanıt notu: plaseboya karşı yarar gösterilmiş, diğer yöntemlere üstünlüğü net değil"]},
+    {"ad": "Germe ve egzersiz", "nasil": ["Tutulan kasa yavaş, ağrı sınırında statik germe", "Ağrı yatışınca zayıf ve postüral kaslara hafif dirençle başlayıp ilerleyen kuvvetlendirme", "Yürüyüş gibi düşük şiddetli aerobik egzersiz, süre toleransa göre artar"]},
+    {"ad": "Uyku ve gevşeme", "nasil": ["Sabit yatış ve kalkış saati, yatmadan önce ekran ve kafein azaltma", "Ağrılı bölgeyi yastıkla destekleyen yatış pozisyonu", "Diyafragmatik solunum ve progresif gevşeme"]},
+    {"ad": "Yardımcı yöntemler", "nasil": ["TENS, yüzeyel ısı, ultrason, lazer veya ESWT egzersize ek olarak", "Kuru iğneleme yetkili kişi tarafından, kontrendikasyonlar dışlandıktan sonra"]}
+  ],
+  "sorar": [
+    {"s": "Aktif ve latent tetik nokta farkı nedir?", "c": "Aktif olan kendiliğinden veya hareketle ağrı yapar ve hastanın tanıdık ağrısını oluşturur. Latent olan yalnız palpasyonda ağrılıdır, yine de hareket kısıtlılığı ve güçsüzlük yapabilir."},
+    {"s": "Fibromiyaljiden nasıl ayırırsın?", "c": "Miyofasyal ağrı bölgeseldir, gergin band içinde tetik nokta, seyirme ve yansıyan ağrı vardır. Fibromiyaljide ağrı yaygın ve üç aydan uzundur, hassas bölgeler simetriktir, yansıyan ağrı ve seyirme beklenmez, santral sensitizasyon öndedir."},
+    {"s": "Simons tanı ölçütleri nelerdir?", "c": "Beş majör ve en az bir minör ölçüt. Majör: lokal spontan ağrı, yansıyan ağrı paterni, palpe edilen gergin band, tetik noktada hassasiyet, hareket kısıtlılığı. Minör: baskıyla ağrının yeniden oluşması, lokal seyirme, germe veya enjeksiyonla ağrının azalması."},
+    {"s": "Uyku neden önemli?", "c": "Uykusuzluk bu sendrom için risk etkenidir. Kötü uyku ağrı duyarlılığını artırır ve kas toparlanmasını azaltır, tetik noktaların sürmesine katkı yapar."}
+  ],
+  "kaynak": [
+    {"ad": "Myofascial pain syndrome, derleme (PMC11998975)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11998975/"},
+    {"ad": "ESWT ve tetik nokta enjeksiyonu karşılaştırması, J Exp Clin Med 2022", "url": "https://dergipark.org.tr/en/download/article-file/2600765"}
+  ]
+},
+"s32": {
+  "baslik": "34 yaş, zone 3 fleksör tendon, 4. ay güçsüzlük ve duyu kaybı",
+  "giris": "Zone 3, karpal tünelin distalinden A1 pulleye kadar olan avuç içi bölgesidir. Yaralanmadan 4 ay sonra hastada kas güçsüzlüğü ve duyu azalması var. Tendon iyileşmesi için koruma dönemi geçmiş, şimdi odak kuvvet, tendon kayması, duyu eğitimi ve işe dönüş. Duyu kaybı eşlik eden sinir yaralanmasını düşündürür, önce ameliyat notunu, onarılan yapıları, mesleği ve dominant eli sorarım.",
+  "dikkat": [
+    "Aktif fleksiyonda ani kayıp veya kopma hissi tendon rüptürüdür, hemen cerraha",
+    "Pasif hareket iyi, aktif hareket belirgin az ise tendon yapışıklığı ya da rüptür ayrımı yapılır",
+    "Duyu hiç ilerlemiyorsa, nöroma düşündüren keskin lokal ağrı ya da artan tenar/intrinsik atrofi varsa cerrahi kontrol gerekir",
+    "Duyusuz parmakta yanık ve kesi riski: sıcak su, ocak, kesici alet için görsel kontrol öğretilir",
+    "Orantısız ağrı, renk ve ısı farkı, ödem varsa kompleks bölgesel ağrı sendromu taranır",
+    "Cerrahın kısıtlaması varsa dirençli egzersize onaysız geçmem"
+  ],
+  "degerlendirme": [
+    {"ad": "Öykü ve ameliyat notu", "bak": "Hangi tendon (FDS, FDP), hangi sinir, onarım tipi, uygulanan rehabilitasyon protokolü, dominant el, meslek."},
+    {"ad": "Aktif ve pasif hareket açıklığı, total aktif hareket", "bak": "Aktif ve pasif fark yapışıklığı gösterir. PIP ve DIP fleksiyon kontraktürü aranır."},
+    {"ad": "İzole FDS ve FDP testi", "bak": "Tendon bütünlüğü ve ayrı kayma."},
+    {"ad": "Kavrama ve çimdik dinamometresi", "bak": "Sağlam elle karşılaştırılır, ilerleme takip edilir."},
+    {"ad": "Manuel kas testi (intrinsik ve tenar)", "bak": "Median veya ulnar sinirin motor tutulumunu ayırmak için."},
+    {"ad": "Semmes-Weinstein monofilament ve iki nokta ayrımı", "bak": "Duyu kaybının yeri ve derecesi, sinir dağılımıyla eşleştirilir. Test gelişimi her zaman işlev gelişimi demek değildir."},
+    {"ad": "Tinel bulgusu", "bak": "Sinir rejenerasyonunun distale ilerleyişi izlenir."},
+    {"ad": "Skar muayenesi", "bak": "Yapışıklık, hassasiyet, sertlik."},
+    {"ad": "DASH ve el beceri testi (Purdue Pegboard veya Jebsen-Taylor)", "bak": "Günlük yaşam ve iş becerisine etkisi."}
+  ],
+  "problemler": [
+    "Yapı/işlev: kuvvet kaybı, duyu azalması, olası skar yapışıklığı ve tendon kaymasında azalma",
+    "Aktivite: kavrama, ince tutuş, düğme ilikleme, nesneyi bakmadan tanımada zorluk",
+    "Katılım: iş, ev işleri ve hobilerde kısıtlanma (mesleğe göre netleştirilir)"
+  ],
+  "hedefler": {
+    "kisa": ["Tendon kaymasını ve aktif hareketi artırmak", "Kavrama kuvvetini ölçülebilir şekilde artırmak", "Duyu korumasını öğretmek ve duyu eğitimine başlamak"],
+    "uzun": ["İşine ve günlük yaşamına elini güvenle kullanarak dönmek", "Bakmadan nesne tanıyıp ince iş yapabilmek"]
+  },
+  "tedavi": [
+    {"ad": "Tendon kayma ve bloklama egzersizleri", "nasil": ["Düz el, kanca, masa üstü, düz yumruk, tam yumruk pozisyonları sırayla", "FDP için PIP sabitlenip DIP fleksiyonu, FDS için diğer parmaklar ekstansiyonda tutulup PIP fleksiyonu", "Skar masajı ve gerekirse silikon örtü"]},
+    {"ad": "Progresif kuvvetlendirme", "nasil": ["Yumuşak terapi hamuru ile başlayıp sertliği artırmak, yaylı kavrama aleti", "Lateral, üç nokta ve parmak ucu tutuşları ayrı çalışılır", "Lumbrikal ve interosseöz çalışması, el bileği ve önkol kuvvetlendirme", "Ağrı ve ödem yanıtına göre yük artırılır"]},
+    {"ad": "Duyu eğitimi", "nasil": ["Lokalizasyon: gözler kapalı, kalemle dokunulan noktayı söyler, gözünü açıp doğrular", "Doku ve şekil ayırt etme: önce sağlam elle, sonra etkilenen elle", "Pirinç veya makarna kabından bakmadan nesne bulma", "Hipersensitivite varsa yumuşaktan sert dokuya desensitizasyon"]},
+    {"ad": "İşlevsel ve işe yönelik eğitim", "nasil": ["Düğme, anahtar, para, kalem, mutfak araçları ile görev çalışması", "Mesleğin tutuş ve yük talebi simüle edilir", "Ev programı ve haftalık takip"]},
+    {"ad": "Kontraktür yönetimi", "nasil": ["PIP veya DIP ekstansiyon kaybında düşük yüklü uzun süreli germe", "Gerekirse statik progresif ya da dinamik splint"]}
+  ],
+  "sorar": [
+    {"s": "Fleksör tendon bölgeleri nelerdir, zone 3 nerede?", "c": "Zone 1 FDS yapışma yerinin distali, zone 2 A1 pulley ile FDS yapışması arası, zone 3 transvers karpal ligamanın distalinden fibroosseöz kılıfın başına kadar avuç içi, zone 4 karpal tünel, zone 5 tünelin proksimali."},
+    {"s": "Zone 3 neden zone 2'den daha iyi sonuç verir?", "c": "Tendon dar fibroosseöz tünel olmadan daha geniş bir alanda kayar. Bir çok merkezli kohortta zone 3'te rüptür görülmemiş ve tenoliz ihtiyacı zone 2'den az bulunmuştur."},
+    {"s": "Erken dönemde hangi protokoller vardır?", "c": "İmmobilizasyon, erken pasif mobilizasyon (Kleinert, Duran) ve erken aktif mobilizasyon. Dorsal blok splinti kullanılır. Bir NHS programında splint 6 hafta, kuvvetli kavrama için 12 hafta beklenir."},
+    {"s": "4. ayda aktif fleksiyon pasiften çok azsa ne düşünürsün?", "c": "Yapışıklık veya rüptür. Tendon gerginliği hissedilip hareket sınırlıysa yapışıklık, hiç aktif fleksiyon yoksa rüptür lehinedir. Cerraha danışılır, tedaviye yanıtsız platoda tenoliz gündeme gelir."},
+    {"s": "Koruyucu duyu eğitimi ile diskriminatif duyu eğitimi farkı?", "c": "Koruyucu eğitim duyu çok azken yaralanmayı önlemeyi öğretir. Diskriminatif eğitim dokunma algısı geri dönmeye başlayınca lokalizasyon, doku ve şekil tanımayı çalışır."}
+  ],
+  "kaynak": [
+    {"ad": "Zone 2 ve 3 fleksör tendon onarımı sonuçları (PMC10382891)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10382891"},
+    {"ad": "WWL NHS: Zone 3-5 fleksör tendon onarımı rehabilitasyonu", "url": "https://wwl.nhs.uk/media/.leaflets/668bbcc2c96ae5.07996529.pdf"},
+    {"ad": "Plymouth NHS: Zone 3 fleksör tendon rehabilitasyonu", "url": "https://www.plymouthhospitals.nhs.uk/display-pil/pil-zone-3-flexor-tendon-repair-rehabilitation-7955"},
+    {"ad": "Guy's and St Thomas' NHS: duyu yeniden eğitimi", "url": "https://guysandstthomas.nhs.uk/health-information/sensory-relearning-improve-feeling-your-hand"}
+  ]
+},
+"s33": {
+  "baslik": "34 yaş, zone 3 fleksör onarımı sonrası KBAS",
+  "giris": "Kompleks bölgesel ağrı sendromu, başlatan olayla orantısız süren ağrıya duyusal, vazomotor, sudomotor/ödem ve motor/trofik değişikliklerin eşlik ettiği bir tablodur. Bu hastada zone 3 fleksör cerrahisinden 4 ay sonra güçsüzlük, hassasiyet ve KBAS var. Öncelik artık yalnız tendon değil: ağrıyı ve korkuyu yöneterek eli yeniden kullandırmak. Sinir yaralanması olup olmadığını sorarım, çünkü tip 1 ve tip 2 ayrımını belirler.",
+  "dikkat": [
+    "KBAS dışlama tanısıdır: enfeksiyon, derin ven trombozu, kompartman sorunu, tendon rüptürü, sinir sıkışması dışlanır",
+    "Tanıyı hekim doğrulamalı",
+    "Ağrıyı şiddetle artıran zorlayıcı pasif germe ve agresif mobilizasyon yapılmaz",
+    "Eli uzun süre atelde tutmak veya örtmek kaçınılmalı",
+    "Distoni, tedaviye 4 haftada yanıt olmaması ya da kötüleşme multidisipliner ağrı merkezine erken yönlendirme nedenidir",
+    "Anksiyete, depresyon, korku kaçınma gibi sarı bayraklar taranır"
+  ],
+  "degerlendirme": [
+    {"ad": "Budapest ölçütleri", "bak": "Orantısız süren ağrı; dört kategoriden en az üçünde belirti, en az ikisinde bulgu; başka tanıyla daha iyi açıklanamaması."},
+    {"ad": "VAS/NRS ve allodini haritalama", "bak": "İstirahat ve hareket ağrısı, hafif dokunmaya ağrı alanı."},
+    {"ad": "Deri ısısı, renk, terleme karşılaştırması", "bak": "Sağlam elle. 1 °C üzeri ısı farkı anlamlı kabul edilir."},
+    {"ad": "Ödem ölçümü", "bak": "Volümetre veya figür sekiz mezura."},
+    {"ad": "Eklem hareket açıklığı", "bak": "Parmak, el bileği ve omuz. Komşu eklem sertliği de aranır."},
+    {"ad": "Kavrama kuvveti ve kas testi", "bak": "Ağrı sınırında. Tendon bütünlüğü izole FDS ve FDP ile kontrol edilir."},
+    {"ad": "DASH", "bak": "Üst ekstremite işlevi."},
+    {"ad": "Tampa Kinezyofobi Ölçeği ve HADS", "bak": "Hareket korkusu ve duygudurum tedavi yanıtını etkiler."},
+    {"ad": "Sağ-sol ayırt etme (lateralite) testi", "bak": "Kademeli motor imgelemeye nereden başlanacağını belirler."}
+  ],
+  "problemler": [
+    "Yapı/işlev: ağrı, hassasiyet/allodini, güçsüzlük, olası ödem, ısı ve renk değişikliği, hareket kısıtlılığı",
+    "Aktivite: eli günlük işlerde kullanmaktan kaçınma, kavrama ve ince beceride zorluk",
+    "Katılım: iş ve sosyal yaşamda kısıtlanma, uyku ve duygudurum etkilenimi"
+  ],
+  "hedefler": {
+    "kisa": ["Dokunmaya toleransı artırmak", "Ödemi ve ağrıyı azaltmak", "Eli hafif günlük işlere yeniden katmak", "Hastanın KBAS'ı ve zaman temposunu anlaması"],
+    "uzun": ["Eli iş ve günlük yaşamda ağrıyı yöneterek kullanmak", "Mesleğine dönmek (gerekirse iş uyarlamasıyla)"]
+  },
+  "tedavi": [
+    {"ad": "Ağrı eğitimi ve öz yönetim", "nasil": ["Ağrının doku hasarı demek olmadığı anlatılır, küçük ortak hedefler konur", "Aktivite temposu ayarlama (pacing), gevşeme, uyku hijyeni"]},
+    {"ad": "Desensitizasyon", "nasil": ["Önce sağlam elde duyuyu hissettirip sonra etkilenen elde uygulama", "Pamuk, yumuşak kumaştan sert dokuya geçiş", "Kısa süreli, gün içinde sık tekrar", "Ayrıca taktil ayırt etme çalışması"]},
+    {"ad": "Kademeli motor imgeleme ve ayna tedavisi", "nasil": ["Sırayla lateralite tanıma, hareketi zihinde canlandırma, ayna tedavisi", "Ayna ile sağlam elin yansıması izlenir, etkilenen el gizlenir", "Bir aşama ağrıyı artırıyorsa önceki aşamaya dönülür"]},
+    {"ad": "Kademeli aktif egzersiz ve işlev", "nasil": ["Ağrı sınırında aktif tendon kayma egzersizleri", "Hafif stres yüklemesi: elle masaya kontrollü ağırlık aktarma, hafif taşıma", "Omuz ve dirsek hareketi korunur", "Tolerans arttıkça kavrama kuvvetlendirme ve işe özgü görevler"]},
+    {"ad": "Ödem ve ek yöntemler", "nasil": ["Elevasyon, aktif pompalama, hafif kompresyon", "TENS, hidroterapi denenebilir", "Atel gerekiyorsa kısa süreli"]}
+  ],
+  "sorar": [
+    {"s": "KBAS tip 1 ve tip 2 farkı?", "c": "Tip 2'de büyük bir sinir hasarı gösterilmiştir, tip 1'de yoktur."},
+    {"s": "Budapest ölçütlerindeki dört kategori nedir?", "c": "Duyusal, vazomotor, sudomotor/ödem, motor/trofik. Klinik tanıda en az üç kategoride belirti ve en az iki kategoride bulgu gerekir."},
+    {"s": "Ayna tedavisi nasıl etki eder?", "c": "Sağlam elin hareketi etkilenen el gibi görülür. Görsel geri bildirimin bozulmuş vücut algısını ve ağrılı hareket beklentisini düzenlediği düşünülür."},
+    {"s": "Ne zaman yönlendirirsin?", "c": "Orta-ağır bulgular, distoni, 4 haftada olumlu yanıt olmaması veya kötüleşmede multidisipliner ağrı kliniğine."},
+    {"s": "Tedavide dört ana ayak nedir?", "c": "RCP rehberi bütüncül disiplinlerarası yaklaşım önerir: hasta eğitimi ve desteği, ağrı yönetimi, fiziksel ve mesleki rehabilitasyon, psikolojik müdahale."}
+  ],
+  "kaynak": [
+    {"ad": "Royal College of Physicians: CRPS in adults, 2. baskı (2018)", "url": "https://www.rcp.ac.uk/media/4uijppdz/complex-regional-pain-syndrome-in-adults-second-edition_0.pdf"},
+    {"ad": "Zone 2 ve 3 fleksör tendon onarımı sonuçları (PMC10382891)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10382891"}
+  ]
+},
+"s34": {
+  "baslik": "61 yaş kadın, osteoporoz ve metatars kırığı",
+  "giris": "Osteoporoz kemik kütlesi ve kalitesinin azalıp kırık riskinin arttığı bir hastalıktır. Bu hastada metatars kırığı var, bu yüzden iki hedef birlikte yürür: kırık sonrası güvenli yüklenme ve yürüyüş, sonrasında yeni kırık ve düşmeyi önlemek. Önce kaçıncı metatars, kırığın yeri, tedavi şekli (atel, bot, cerrahi), yük verme izni, kırık mekanizması ve düşme öyküsünü sorarım.",
+  "dikkat": [
+    "Yük verme durumunu ortopedist belirler. 5. metatars Jones kırığında yaklaşık 6 hafta yüksüz alçı gerekebilir ve kaynamama riski vardır",
+    "Baldırda ağrı, şişlik, ısı artışı derin ven trombozu; ani nefes darlığı ya da göğüs ağrısı pulmoner emboli şüphesidir, acil",
+    "Artan nokta ağrısı ve şişlik kaynama sorunu olabilir",
+    "Düşük enerjili kırıksa vertebra kırığı açısından sırt ağrısı ve boy kısalması sorulur, osteoporoz tedavisi hekimle gözden geçirilir",
+    "Sürekli, tekrarlı veya yüklü gövde fleksiyonu (mekik gibi) ve sıçrama gibi yüksek darbe bu dönemde verilmez",
+    "Koltuk değneği dengesizliğe ve yeni düşmeye yol açabilir, yardımcı cihaz hastaya göre seçilir"
+  ],
+  "degerlendirme": [
+    {"ad": "Radyografi ve hekim notu", "bak": "Kırık yeri, kaynama, yük verme izni."},
+    {"ad": "VAS/NRS, lokal hassasiyet, ödem", "bak": "Yüklenme ilerletmesini yönlendirir."},
+    {"ad": "Ayak bileği ve ayak hareket açıklığı, kas kuvveti", "bak": "İmmobilizasyon sonrası gastroknemius-soleus kısalığı ve intrinsik zayıflık."},
+    {"ad": "Duyu ve dolaşım", "bak": "Nöropati, deri bütünlüğü, nabız."},
+    {"ad": "Yürüyüş analizi ve yardımcı cihaz", "bak": "İzin verilen yüke uyum, merdiven güvenliği."},
+    {"ad": "Timed Up and Go ve Berg Denge Ölçeği", "bak": "Düşme riski. Yük izni çıktıktan sonra."},
+    {"ad": "Otur-kalk testi ve kavrama kuvveti", "bak": "Genel kuvvet ve sarkopeni taraması."},
+    {"ad": "Düşme öyküsü, FES-I ve ev ortamı", "bak": "Düşme korkusu, halı, aydınlatma, banyo."},
+    {"ad": "Postür ve oksiput-duvar mesafesi", "bak": "Kifoz ve sessiz vertebra kırığı ipucu."}
+  ],
+  "problemler": [
+    "Yapı/işlev: kemik yoğunluğu azlığı, kırık, ağrı, ödem, ayak bileği hareket ve kuvvet kaybı",
+    "Aktivite: yürüme, merdiven, ayakta durma ve dengede kısıtlanma",
+    "Katılım: ev dışına çıkma, alışveriş ve sosyal yaşamda azalma, düşme korkusu"
+  ],
+  "hedefler": {
+    "kisa": ["Ağrı ve ödemi kontrol etmek", "İzin verilen yükle güvenli mobilizasyon", "Kalça, diz ve gövde kuvvetini korumak"],
+    "uzun": ["Yardımcı cihazsız, güvenle yürüyüp istediği günlük ve sosyal etkinliklerine dönmek", "Düşme ve yeni kırık riskini azaltacak sürekli egzersiz alışkanlığı"]
+  },
+  "tedavi": [
+    {"ad": "Koruma dönemi", "nasil": ["Elevasyon ve ödem kontrolü", "İzinli ayak parmağı ve ayak bileği aktif hareketleri, dolaşım için", "Koltuk değneği veya walker ile verilen yüke göre yürüyüş ve merdiven eğitimi", "Oturarak ve yatarak kalça, diz, gövde kuvvetlendirme"]},
+    {"ad": "Ayak rehabilitasyonu", "nasil": ["Yük izniyle kademeli ağırlık aktarma", "Havlu buruşturma, parmakla nesne toplama", "Bantla inversiyon, eversiyon, dorsifleksiyon, plantar fleksiyon", "Gastroknemius ve soleus germe, iki ayak parmak ucuna yükselmeden tek ayağa ilerleme", "Ağrı artarsa bir önceki seviyeye dönülür"]},
+    {"ad": "Kemik ve kas için dirençli egzersiz", "nasil": ["Haftada 2-3 gün, tüm büyük kas grupları ve sırt", "8-12 tekrar kaldırılabilen yük, hafiften başlayıp yaklaşık 3 sete ilerleme", "Sırt ekstansörleri: 3-5 sn tutma, 3-5 tekrar, haftada en az 2 gün", "Kalça menteşesiyle güvenli eğilme ve kaldırma öğretilir"]},
+    {"ad": "Denge ve düşme önleme", "nasil": ["Haftada en az 2 gün denge ve kuvvet (Otago tipi program)", "Destekli tandem duruş, tek ayak duruş, yön değiştirme, çift görev", "Tekrarlayan düşme varsa düşme birimine yönlendirme", "Ev güvenliği ve uygun ayakkabı"]},
+    {"ad": "Darbe yüklemesi (kaynama sonrası)", "nasil": ["Hekim onayından sonra tempolu yürüyüşle başlanır", "Vertebra veya çoklu düşük travma kırığı yoksa orta darbeli etkinliklere kademeli geçiş", "Varsa darbe tempolu yürüyüş düzeyinde kalır"]}
+  ],
+  "sorar": [
+    {"s": "Osteoporoz DXA ile nasıl tanınır?", "c": "Kemik mineral yoğunluğu ölçülür ve genç erişkin referansıyla karşılaştıran T skoru ile yorumlanır. WHO: T skoru -2,5 ve altı osteoporoz, -1,0 ile -2,5 arası osteopeni. Frajilite kırığı varsa T skorundan bağımsız da tanı konabilir."},
+    {"s": "Jones kırığı ile avülsiyon kırığı farkı?", "c": "Jones kırığı 5. metatarsın proksimal diyafiz-metafiz bölgesindedir, kanlanma zayıftır, yaklaşık 6 hafta yük verilmez. Taban avülsiyon kırığında tolere edildiği kadar yük verilir, sert tabanlı ayakkabı veya bot yeter."},
+    {"s": "Yürüyüş tek başına kemik için yeter mi?", "c": "Hayır. Kemik için dirençli ve uygun darbeli egzersiz, düşme için denge ve kuvvet çalışması gerekir."},
+    {"s": "Osteoporozda hangi egzersizden kaçınılır?", "c": "Sürekli, tekrarlı, uç noktada veya yüklü gövde fleksiyonu ve yüksekten atlama gibi çok yüksek darbeli hareketler. Egzersiz genel olarak güvenlidir, korkutulmamalı."}
+  ],
+  "kaynak": [
+    {"ad": "Strong, steady and straight: osteoporoz egzersiz uzlaşı bildirisi (PMC9304091)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9304091"},
+    {"ad": "Merck Manual: 5. metatars kırıkları", "url": "https://www.merckmanuals.com/professional/injuries-poisoning/fractures/fractures-of-the-5th-metatarsal-bone"},
+    {"ad": "Merck Manual: osteoporoz", "url": "https://www.merckmanuals.com/professional/musculoskeletal-and-connective-tissue-disorders/osteoporosis/osteoporosis"}
+  ]
+},
+"s35": {
+  "baslik": "66 yaş erkek, sarkopeni, ayakta durma ve baş üstü sorunu",
+  "giris": "Sarkopeni kas kuvveti, kas kütlesi ve fiziksel performansın ilerleyici kaybıdır. EWGSOP2'ye göre ana bulgu düşük kas kuvvetidir. Bu hastada ayakta uzun süre kalamama alt ekstremite ve gövde dayanıklılığını, baş üstü zorluk omuz kuşağı kuvvetini düşündürür. Önce sorunun ne zamandır olduğunu, düşme, kilo kaybı, ek hastalık, ilaç ve beslenmeyi sorarım.",
+  "dikkat": [
+    "Hızlı ilerleyen, asimetrik güçsüzlük, fasikülasyon, yutma ya da konuşma sorunu nörolojik hastalık düşündürür",
+    "Açıklanamayan kilo kaybı ve ateş malignite için yönlendirme nedenidir",
+    "Ayakta duramama ağrı, nefes darlığı, göğüs ağrısı, baş dönmesi veya bacakta yürümeyle gelen krampla ilişkiliyse kalp, akciğer, damar ve spinal stenoz sorgulanır",
+    "Baş üstü sorunda omuz ağrısı varsa rotator manşet yırtığı ayrılır",
+    "Egzersiz öncesi kan basıncı ve kardiyak risk taranır, ağır yükte valsalva yaptırılmaz",
+    "Düşme riski nedeniyle ayakta egzersizde destek bulundurulur"
+  ],
+  "degerlendirme": [
+    {"ad": "SARC-F", "bak": "Tarama anketi: güç, yürüme, sandalyeden kalkma, merdiven, düşme."},
+    {"ad": "El kavrama kuvveti", "bak": "Erkekte 27 kg altı düşük kas kuvveti."},
+    {"ad": "5 kez otur-kalk", "bak": "15 saniyeden uzun olması alt ekstremite kuvveti düşüklüğü."},
+    {"ad": "DXA veya BIA", "bak": "Kas kütlesiyle tanıyı doğrular. Erkekte ASM/boy² 7,0 kg/m² altı düşük."},
+    {"ad": "Yürüme hızı", "bak": "0,8 m/s ve altı düşük performans, şiddeti gösterir."},
+    {"ad": "SPPB, TUG veya 400 m yürüme", "bak": "SPPB 8 puan ve altı, TUG 20 saniye ve üstü düşük performans."},
+    {"ad": "Omuz hareket açıklığı, kas testi ve skapula kontrolü", "bak": "Baş üstü sorunun kuvvet mi, ağrı mı, hareket kısıtlılığı mı olduğunu ayırır."},
+    {"ad": "Berg Denge Ölçeği", "bak": "Ayakta duruş ve düşme riski."},
+    {"ad": "Beslenme taraması (MNA-SF) ve Borg", "bak": "Yetersiz protein alımı sonucu sınırlar, yorgunluk düzeyi izlenir."}
+  ],
+  "problemler": [
+    "Yapı/işlev: kas kuvveti ve kütlesi azlığı, dayanıklılık düşüklüğü, olası denge bozukluğu",
+    "Aktivite: ayakta uzun durma, baş üstü uzanma ve yük kaldırmada zorluk",
+    "Katılım: ev işleri, alışveriş ve sosyal yaşamda kısıtlanma, bağımsızlık kaybı riski"
+  ],
+  "hedefler": {
+    "kisa": ["Egzersize güvenli uyum", "Otur-kalk ve ayakta kalma süresinde artış", "Omuz kuşağında kontrollü, ağrısız yükselme"],
+    "uzun": ["Raftan eşya alıp koyabilmek gibi kendi istediği baş üstü işleri yapmak", "Günlük işlerini oturmak zorunda kalmadan bitirebilmek (hastanın isteği sorulup netleştirilir)"]
+  },
+  "tedavi": [
+    {"ad": "Progresif dirençli egzersiz: alt ekstremite", "nasil": ["Haftada 2 gün, seanslar arasında en az 48 saat. Çok zayıfsa haftada 1 ile başlanır", "Otur-kalk veya leg press, diz ekstansiyonu, hamstring curl, parmak ucuna yükselme", "1-3 set, 6-12 tekrar, 1RM'nin %40-60'ından %70-85'ine ilerleme", "Setler arası 60-120 sn dinlenme, en az 12 hafta"]},
+    {"ad": "Üst ekstremite ve skapula", "nasil": ["Chest press, seated row, lat pull-down", "Trapezius alt parça, serratus anterior ve rotator manşet çalışması", "Baş üstüne kademeli geçiş: duvarda kaydırma, hafif dambılla omuz hizası, sonra baş üstü pres ve rafa nesne koyma"]},
+    {"ad": "Fonksiyonel ve denge eğitimi", "nasil": ["Ayakta iş süresini tezgah desteğiyle parça parça artırmak", "Step, yük taşıma, tandem ve tek ayak duruş", "Gövde ve kalça abdüktör kuvveti"]},
+    {"ad": "Aerobik dayanıklılık", "nasil": ["Yürüyüş veya bisiklet, Borg ile orta zorluk", "Süre toleransa göre artırılır, dirençli egzersizin yerini almaz"]},
+    {"ad": "Beslenme ve eğitim", "nasil": ["Protein ve enerji alımı için diyetisyene yönlendirme, böbrek hastalığı sorgulanır", "Uzun süre hareketsiz kalmamak, ev programı", "Geçici enerji koruma: tabure, sık kullanılanları bel-göğüs hizasına koyma"]}
+  ],
+  "sorar": [
+    {"s": "EWGSOP2'de tanı basamakları nedir?", "c": "Bul, değerlendir, doğrula, şiddetlendir. Düşük kuvvet olası sarkopeni, düşük kas miktarı veya kalitesi tanıyı doğrular, düşük fiziksel performans eklenirse ağır sarkopeni."},
+    {"s": "Primer ve sekonder sarkopeni farkı?", "c": "Primer yaşlanma dışında neden bulunmayandır. Sekonder hareketsizlik, hastalık (organ yetmezliği, kanser, inflamasyon) veya yetersiz beslenmeye bağlıdır."},
+    {"s": "Tedavide ilk seçenek nedir?", "c": "Progresif dirençli egzersiz. Yeterli protein alımı ile desteklenir."},
+    {"s": "1RM ölçemezsen yükü nasıl ayarlarsın?", "c": "Algılanan efor kullanılır: CR10 ölçeğinde yaklaşık 3-5 ile başlayıp 6-8'e ilerlenir."},
+    {"s": "Sarkopeni ile frailty aynı mı?", "c": "Hayır ama örtüşür. Sarkopeni kas odaklıdır, frailty birçok sistemin rezerv kaybını kapsar."}
+  ],
+  "kaynak": [
+    {"ad": "EWGSOP2 uzlaşı raporu (PMC6322506)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6322506/"},
+    {"ad": "Sarkopenide dirençli egzersiz reçetesi, Age and Ageing 2022", "url": "https://academic.oup.com/ageing/article/51/2/afac003/6527381"}
+  ]
+}
+}

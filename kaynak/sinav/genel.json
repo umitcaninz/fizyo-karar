@@ -1,0 +1,352 @@
+{
+ "s41": {
+  "baslik": "Dört ekstremitede hafif güçsüzlük, ince beceri kaybı",
+  "giris": "Bu vakada tanı verilmemiş, yalnız alt ve üst ekstremitede hafif güçsüzlük ve ince motor beceri kaybı var. Aynı tabloyu santral nedenler (servikal miyelopati, inme, MS), periferik nöropati, kas veya sinir-kas kavşağı hastalığı ve kondisyonsuzluk yapabilir. Önce yaş, başlangıç şekli, seyir, simetri ve duyu yakınmasını sorarım. Tanı netleşene kadar tedavim bulguya ve işleve yöneliktir.",
+  "dikkat": [
+   "Ani başlayan güçsüzlük, yüzde kayma, konuşma bozukluğu: inme, hemen 112.",
+   "Günler içinde yukarı doğru ilerleyen güçsüzlük, yutma veya solunum güçlüğü: acil (Guillain-Barré gibi).",
+   "Yeni mesane ve bağırsak bozukluğu, yürümede bozulma, refleks artışı: omurilik basısı, hekime yönlendirme.",
+   "Fasikülasyon, kas erimesi ve ilerleyici seyir: motor nöron hastalığı dışlanmalı.",
+   "Tanı konmadan boyun manipülasyonu ve ağır yorucu egzersiz yapmam."
+  ],
+  "degerlendirme": [
+   {
+    "ad": "Anamnez",
+    "bak": "Başlangıç, süre, dalgalanma, düşme, uyuşma, ağrı, diyabet, tiroit, B12, ilaç, meslek ve en çok zorlanılan iş."
+   },
+   {
+    "ad": "Nörolojik muayene",
+    "bak": "Derin tendon refleksleri, patolojik refleksler, tonus, dermatomal ve eldiven çorap duyu. Üst ve alt motor nöron ayrımı."
+   },
+   {
+    "ad": "Manuel kas testi ve el dinamometresi, pinçmetre",
+    "bak": "Proksimal mi distal mi, simetrik mi. Kavrama ve çimdik kuvveti takibi."
+   },
+   {
+    "ad": "Dokuz Delikli Peg Testi",
+    "bak": "Parmak becerisini süreyle ölçer. Öğrenme etkisi için bazal ölçümden önce 3-4 deneme yaptırılır."
+   },
+   {
+    "ad": "Jebsen-Taylor El Fonksiyon Testi",
+    "bak": "Günlük işe benzeyen görevlerde el kullanımı."
+   },
+   {
+    "ad": "Süreli Kalk Yürü, Berg Denge Ölçeği, 5 kez otur kalk",
+    "bak": "Alt ekstremite güçsüzlüğünün denge ve düşme riskine etkisi."
+   },
+   {
+    "ad": "GYA ve yorgunluk sorgusu",
+    "bak": "Barthel veya Lawton; düğme, anahtar, yazı, merdiven. Gün içinde artan yorgunluk kavşak hastalığını düşündürür."
+   }
+  ],
+  "problemler": [
+   "Yapı/işlev: hafif yaygın kuvvet kaybı, el koordinasyonu ve beceride azalma, olası duyu ve denge etkilenimi.",
+   "Aktivite: düğme ilikleme, yazı, çatal kaşık, yürüme, merdiven.",
+   "Katılım: iş, ev sorumlulukları ve hobilerde zorlanma."
+  ],
+  "hedefler": {
+   "kisa": [
+    "Kırmızı bayraklar dışlanır ve gerekirse nöroloji değerlendirmesi sağlanır.",
+    "Güvenli ev programı ve başlangıç ölçümleri oluşturulur."
+   ],
+   "uzun": [
+    "Hastanın seçtiği günlük işleri bağımsız ve düşmeden yapması."
+   ]
+  },
+  "tedavi": [
+   {
+    "ad": "Genel kuvvetlendirme",
+    "nasil": [
+     "Büyük kas gruplarına orta şiddette dirençli egzersiz; bant, ağırlık, otur kalk, basamak.",
+     "Algılanan zorluğa göre kademeli artış; ilerleyici nörolojik hastalıkta aşırı yorgunluktan kaçınma."
+    ]
+   },
+   {
+    "ad": "El kuvveti ve ince motor çalışma",
+    "nasil": [
+     "Terapi hamuru ile sıkma, çimdik, parmak açma.",
+     "Para, ataş, düğme, vida, peg; büyükten küçüğe, sonra süre ve çift görev ekleme."
+    ]
+   },
+   {
+    "ad": "Görev odaklı eğitim",
+    "nasil": [
+     "Zorlanılan gerçek işi parçalara bölüp tekrar: gömlek ilikleme, anahtar çevirme, yazı.",
+     "Gerekirse kalın saplı araç, düğme kancası."
+    ]
+   },
+   {
+    "ad": "Denge, yürüme ve dayanıklılık",
+    "nasil": [
+     "Destekli tandem ve tek ayak, yön değiştirme, engel aşma.",
+     "Yürüyüş veya sabit bisiklet; ev güvenliği eğitimi."
+    ]
+   }
+  ],
+  "sorar": [
+   {
+    "s": "Üst ve alt motor nöron lezyonunu nasıl ayırırsınız?",
+    "c": "Üstte spastisite, refleks artışı, patolojik refleks. Altta flaksidite, refleks azalması, belirgin atrofi ve fasikülasyon."
+   },
+   {
+    "s": "Servikal miyelopati bu tabloyu nasıl yapar?",
+    "c": "Yavaş ilerleyen spastik güçsüzlük, ellerde uyuşma, refleks artışı ve yürüme bozukluğu. MR ile doğrulanır."
+   },
+   {
+    "s": "İnce motor beceri neye bağlıdır?",
+    "c": "Kuvvet, duyu, propriyosepsiyon, koordinasyon, görme ve dikkat. Bu yüzden yalnız kuvvet ölçmek yetmez."
+   },
+   {
+    "s": "Tanı bilinmiyorsa egzersize başlar mısınız?",
+    "c": "Kırmızı bayrak yoksa hafif, izlenen aktiviteyle başlarım; hızlı ilerleme veya solunum etkilenimi varsa önce tıbbi değerlendirme."
+   }
+  ],
+  "kaynak": [
+   {
+    "ad": "Shirley Ryan AbilityLab: Nine-Hole Peg Test",
+    "url": "https://www.sralab.org/rehabilitation-measures/nine-hole-peg-test"
+   },
+   {
+    "ad": "Merck Manual: Cervical Spondylosis and Spondylotic Cervical Myelopathy",
+    "url": "https://www.merckmanuals.com/professional/neurologic-disorders/spinal-cord-disorders/cervical-spondylosis-and-spondylotic-cervical-myelopathy"
+   }
+  ]
+ },
+ "s42": {
+  "baslik": "65 yaş kadın, ince motor beceri kaybı",
+  "giris": "65 yaşında kadında yalnız ince motor beceri kaybı bildiriliyor. Odak el: nedeni karpal tünel, başparmak kökü osteoartriti, servikal miyelopati veya radikülopati, Parkinson, esansiyel tremor, nöropati ya da geçirilmiş inme olabilir. Yaşlanma tek başına açıklama sayılmadan bunları ayırırım. Önce tek el mi iki el mi, ağrı, uyuşma, titreme ve ne zaman başladığını sorarım.",
+  "dikkat": [
+   "Ani tek taraflı el beceriksizliği inme olabilir: acil.",
+   "Tenar atrofi ve başparmak güçsüzlüğü ileri median sinir basısı: cerrahi için yönlendirme.",
+   "Yürüme bozukluğu ve refleks artışı eşlik ediyorsa servikal miyelopati.",
+   "İstirahat tremoru, yavaşlık, küçülen yazı: Parkinson için nöroloji.",
+   "Menopoz sonrası yaşta düşme ve osteoporoz öyküsü sorulur; ağır kavrama egzersizi ağrılı veya iltihaplı ekleme yüklenmez."
+  ],
+  "degerlendirme": [
+   {
+    "ad": "Anamnez ve el kullanım hedefi",
+    "bak": "Dominant el, meslek veya uğraş (dikiş, mutfak), gece uyuşması, sabah tutukluğu, diyabet, tiroit."
+   },
+   {
+    "ad": "İnspeksiyon ve eklem muayenesi",
+    "bak": "Başparmak kökü ağrısı, Heberden ve Bouchard nodülleri, şişlik, tenar atrofi."
+   },
+   {
+    "ad": "Tinel, Phalen, median sinir kompresyon testi",
+    "bak": "Median sinir basısını destekler; şüphede sinir iletim çalışması."
+   },
+   {
+    "ad": "Duyu testi",
+    "bak": "Monofilament, iki nokta ayrımı, stereognozi, parmak pozisyon hissi."
+   },
+   {
+    "ad": "Kavrama ve çimdik kuvveti",
+    "bak": "El dinamometresi ve pinçmetre, iki el karşılaştırması."
+   },
+   {
+    "ad": "Dokuz Delikli Peg Testi ve Purdue Pegboard",
+    "bak": "Tek ve iki el becerisi; öğrenme etkisine dikkat."
+   },
+   {
+    "ad": "Boyun, refleks, tremor ve koordinasyon muayenesi",
+    "bak": "Spurling ve refleksler; tremorun istirahatte mi hareket sırasında mı olduğu."
+   },
+   {
+    "ad": "Kısa kognitif tarama",
+    "bak": "Apraksi veya dikkat sorunu beceri kaybı gibi görünebilir."
+   }
+  ],
+  "problemler": [
+   "Yapı/işlev: el koordinasyonu ve becerisinde azalma; muayeneye göre kuvvet, duyu, ağrı veya tremor.",
+   "Aktivite: düğme, iğne, kavanoz, yazı, telefon kullanımı.",
+   "Katılım: ev işleri, hobiler ve bağımsız yaşamda kısıtlanma."
+  ],
+  "hedefler": {
+   "kisa": [
+    "Olası neden belirlenir ve gerekli yönlendirme yapılır.",
+    "Ağrı veya uyuşma varsa azaltılır, ev el programı öğretilir."
+   ],
+   "uzun": [
+    "Hastanın önemsediği iki veya üç el işini (ör. düğme, yemek hazırlama, yazı) bağımsız ve rahat yapması."
+   ]
+  },
+  "tedavi": [
+   {
+    "ad": "Beceri ve koordinasyon eğitimi",
+    "nasil": [
+     "Parmak opozisyonu, parayı avuç içinden parmak ucuna taşıma, peg, boncuk dizme.",
+     "Önce büyük nesne ve destekli ön kol, sonra küçük nesne, hız, iki el birlikte."
+    ]
+   },
+   {
+    "ad": "Kuvvet ve duyu eğitimi",
+    "nasil": [
+     "Yumuşak hamurla kavrama ve çimdik, lastikle parmak açma.",
+     "Gözler kapalı nesne tanıma, pirinç içinde nesne bulma, farklı dokular."
+    ]
+   },
+   {
+    "ad": "Nedene yönelik yaklaşım",
+    "nasil": [
+     "Karpal tünelde nötral el bileği splinti (özellikle gece) ve ergonomi.",
+     "Başparmak kökü osteoartritinde splint, eklem koruma, tenar kas stabilizasyonu.",
+     "Parkinsonda büyük genlikli hareket ve ipuçları; tremorda ön kolu destekleme."
+    ]
+   },
+   {
+    "ad": "GYA uyarlaması ve ev programı",
+    "nasil": [
+     "Kalın saplı kalem ve çatal, kavanoz açacağı, düğme kancası.",
+     "Kısa ve sık tekrar, gerçek uğraş üzerinden; aydınlatma ve gözlük kontrolü."
+    ]
+   }
+  ],
+  "sorar": [
+   {
+    "s": "Karpal tünelde hangi parmaklar etkilenir?",
+    "c": "Başparmak, işaret, orta parmak ve yüzük parmağının radial yarısının palmar yüzü."
+   },
+   {
+    "s": "Ulnar sinir basısından nasıl ayırırsınız?",
+    "c": "Ulnar tutulumda serçe parmak ve yüzük parmağının ulnar yarısında uyuşma, interosseöz güçsüzlüğü görülür."
+   },
+   {
+    "s": "Dokuz Delikli Peg Testi neyi ölçer?",
+    "c": "Parmak becerisini, tamamlama süresiyle. Tek elle yapılır, iki el ayrı ölçülür."
+   },
+   {
+    "s": "Yaşlılıkta beceri neden azalır?",
+    "c": "Duyu, kas kütlesi, eklem ve sinir iletim hızındaki değişiklikler katkı yapar. Yine de ani, asimetrik veya hızlı kayıp hastalık sayılır ve araştırılır."
+   }
+  ],
+  "kaynak": [
+   {
+    "ad": "Merck Manual: Carpal Tunnel Syndrome",
+    "url": "https://www.merckmanuals.com/professional/musculoskeletal-and-connective-tissue-disorders/hand-disorders/carpal-tunnel-syndrome"
+   },
+   {
+    "ad": "Merck Manual: Cervical Spondylosis and Spondylotic Cervical Myelopathy",
+    "url": "https://www.merckmanuals.com/professional/neurologic-disorders/spinal-cord-disorders/cervical-spondylosis-and-spondylotic-cervical-myelopathy"
+   },
+   {
+    "ad": "Shirley Ryan AbilityLab: Nine-Hole Peg Test",
+    "url": "https://www.sralab.org/rehabilitation-measures/nine-hole-peg-test"
+   }
+  ]
+ },
+ "s43": {
+  "baslik": "Propriyosepsiyon nedir, çeşitleri",
+  "giris": "Propriyosepsiyon, vücut bölümlerinin konumunu ve hareketini görmeden algılama duyusudur. Bilgi kas iğciği, Golgi tendon organı, eklem reseptörleri ve deriden gelir. Klinikte başlıca eklem pozisyon hissi, hareket hissi (kinestezi) ve kuvvet hissi olarak incelenir. Ayrıca bilinçli ve bilinçsiz propriyosepsiyon diye ikiye ayrılır.",
+  "dikkat": [
+   "Kinestezi ve propriyosepsiyon bazı kaynaklarda eş anlamlı, bazılarında ayrı kullanılır; bunu söylerim.",
+   "Romberg testi yalnız propriyosepsiyona özgü bir ölçüm değildir; vestibüler ve görsel katkı da düşünülür, hasta düşmeye karşı korunur.",
+   "Ani başlayan pozisyon hissi kaybı ve ataksi acil nörolojik değerlendirme ister.",
+   "Duyusu bozuk hastada düşme, yanık ve eklem yaralanması riski yüksektir."
+  ],
+  "degerlendirme": [
+   {
+    "ad": "Eklem pozisyon hissi (yeniden konumlandırma)",
+    "bak": "Gözler kapalı, eklem bir açıya götürülür; hasta aynı tarafla tekrarlar veya karşı tarafla eşler. Açı hatası ölçülür."
+   },
+   {
+    "ad": "Pasif hareketi algılama eşiği (kinestezi)",
+    "bak": "Eklem çok yavaş hareket ettirilir; hasta hareketi ve yönünü fark ettiğinde söyler."
+   },
+   {
+    "ad": "Klinik yön testi",
+    "bak": "Parmak veya ayak başparmağı yanlardan tutulup yukarı, aşağı hareket ettirilir; distalden proksimale ilerlenir."
+   },
+   {
+    "ad": "Kuvvet eşleme",
+    "bak": "Hedef bir kuvvet üretilir, sonra görmeden aynı kuvvet tekrarlanır."
+   },
+   {
+    "ad": "Aktif hareket genliği ayırt etme (AMEDA)",
+    "bak": "Farklı aktif hareket genliklerini ayırt etme becerisi."
+   },
+   {
+    "ad": "Romberg ve tandem yürüyüş",
+    "bak": "Görme kapatılınca dengenin belirgin bozulması duyusal ataksiyi düşündürür."
+   },
+   {
+    "ad": "Parmak burun ve topuk diz testi",
+    "bak": "Gözler açık ve kapalı karşılaştırılır; koordinasyona duyusal katkıyı gösterir."
+   }
+  ],
+  "problemler": [
+   "Yapı/işlev: eklem pozisyon, hareket ve kuvvet hissinde azalma; duyusal ataksi.",
+   "Aktivite: karanlıkta yürüme, engebeli zemin, nesneyi uygun kuvvetle tutma güçlüğü.",
+   "Katılım: spor, iş ve toplum içi harekette güvensizlik ve kısıtlanma."
+  ],
+  "hedefler": {
+   "kisa": [
+    "Kaybın eklemi, tipi ve şiddeti belirlenir; güvenlik önlemleri öğretilir."
+   ],
+   "uzun": [
+    "Hastanın kendi ortamında (karanlık, engebeli zemin, spor) güvenle hareket etmesi."
+   ]
+  },
+  "tedavi": [
+   {
+    "ad": "Eklem pozisyon ve hareket hissi çalışması",
+    "nasil": [
+     "Önce görerek hedef açıya gitme, sonra gözler kapalı tekrar, ardından geri bildirim.",
+     "Ayna, lazer işaretleyici ile hedef takibi."
+    ]
+   },
+   {
+    "ad": "Kapalı kinetik zincir ve ağırlık aktarma",
+    "nasil": [
+     "Dört ayak, duvar itme, mini squat, oturmada ve ayakta ağırlık aktarma.",
+     "Yüklenmeyi ve yön sayısını kademeli artırma."
+    ]
+   },
+   {
+    "ad": "Denge ve nöromusküler eğitim",
+    "nasil": [
+     "Sert zeminden köpüğe, çift ayaktan tek ayağa, gözler açıktan kapalıya.",
+     "Top atma tutma ile beklenmedik pertürbasyon ve çift görev."
+    ]
+   },
+   {
+    "ad": "Kuvvet hissi ve telafi stratejileri",
+    "nasil": [
+     "Farklı ağırlıkları ayırt etme, dinamometrede hedef kuvvet tutturma.",
+     "Kalıcı kayıpta görsel kontrol, iyi aydınlatma, uygun ayakkabı ve yardımcı cihaz."
+    ]
+   }
+  ],
+  "sorar": [
+   {
+    "s": "Reseptörleri ve görevleri?",
+    "c": "Kas iğciği kas boyu ve değişim hızını, Golgi tendon organı kas gerilimini, eklem reseptörleri eklem açısı, basınç ve hareketi algılar."
+   },
+   {
+    "s": "Bilinçli propriyosepsiyon yolu nedir?",
+    "c": "Dorsal kolon medial lemniskus: fasciculus gracilis (alt gövde) ve cuneatus (üst gövde), medullada çaprazlaşır, talamus VPL, postsentral girus."
+   },
+   {
+    "s": "Bilinçsiz propriyosepsiyon nereye gider?",
+    "c": "Spinoserebellar yollarla serebelluma; hareketin otomatik koordinasyonu için kullanılır."
+   },
+   {
+    "s": "Hangi durumlarda bozulur?",
+    "c": "İnme, MS, periferik nöropati, eklem yaralanması ve protezi, ampütasyon, yaşlanma."
+   },
+   {
+    "s": "Vestibüler duyudan farkı?",
+    "c": "Vestibüler sistem başın konum ve hareketini iç kulaktan algılar; propriyosepsiyon kas, tendon ve eklemlerden vücut bölümlerinin konumunu bildirir. Denge ikisi ve görmenin birleşimidir."
+   }
+  ],
+  "kaynak": [
+   {
+    "ad": "Cleveland Clinic: Proprioception",
+    "url": "https://my.clevelandclinic.org/health/body/proprioception"
+   },
+   {
+    "ad": "Kenhub: Proprioceptors",
+    "url": "https://www.kenhub.com/en/library/anatomy/proprioceptors"
+   }
+  ]
+ }
+}

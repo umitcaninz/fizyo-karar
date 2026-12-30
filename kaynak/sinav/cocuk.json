@@ -1,0 +1,864 @@
+{
+ "s24": {
+  "baslik": "5 yaşında çocuk, kistik fibrozis",
+  "giris": "Kistik fibrozis, CFTR gen mutasyonuna bağlı otozomal resesif, çok sistemli bir hastalıktır. Akciğerde koyu mukus birikir; tekrarlayan enfeksiyon ve zamanla bronşektazi gelişir. Pankreas yetmezliği beslenme ve büyümeyi etkiler. 5 yaşta hedef hava yolu temizliğini oyunla alışkanlık yapmak, egzersiz kapasitesini ve postürü korumak, aileyi eğitmektir.",
+  "dikkat": [
+   "Enfeksiyon kontrolü: CF hastaları birbirinden ayrılır. Aynı odada ya da grup halinde tedavi edilmez; el hijyeni ve cihaz temizliği şart.",
+   "Başı aşağı postüral drenaj ilk seçenek değildir; gastroözofageal reflü ve aspirasyon riski. Modifiye (baş aşağı olmayan) pozisyon kullanılır.",
+   "Masif hemoptizide hava yolu temizliği ve yoğun egzersiz geçici durdurulur, hekime acil bildirilir. Pnömotoraks şüphesinde pozitif basınçlı teknikler (PEP) uygulanmaz, hekime yönlendirilir.",
+   "Kilo kaybı, ateş, balgam artışı, öksürük değişimi, SpO2 düşüşü alevlenme işareti olabilir.",
+   "Terle tuz kaybı: egzersizde sıvı ve tuz planı ekip ile konuşulur."
+  ],
+  "degerlendirme": [
+   {
+    "ad": "Anamnez ve aile görüşmesi",
+    "bak": "Öksürük, balgam, alevlenme ve yatış sayısı, ilaçlar (mukolitik, hipertonik salin, CFTR modülatör), evde yapılan tedavi ve uyum."
+   },
+   {
+    "ad": "Solunum muayenesi",
+    "bak": "Solunum sayısı, yardımcı kas kullanımı, göğüs hareketi, oskültasyon, SpO2, öksürüğün etkinliği."
+   },
+   {
+    "ad": "Akciğer fonksiyon testi (spirometri)",
+    "bak": "5 yaşta kooperasyon sınırlı olabilir; yapılabiliyorsa FEV1 izlenir."
+   },
+   {
+    "ad": "Egzersiz testi",
+    "bak": "Yaşa uygun saha testi (ör. 10 m modifiye shuttle walk, iSTEP). Önce alıştırma yapılır; SpO2, nabız ve yorgunluk izlenir."
+   },
+   {
+    "ad": "Postür ve kas iskelet",
+    "bak": "Torakal kifoz, omuz protraksiyonu, göğüs mobilitesi, kas kuvveti, ağrı."
+   },
+   {
+    "ad": "Büyüme ve motor gelişim",
+    "bak": "Boy, kilo (beslenme ekibiyle), sıçrama, koşma, denge gibi yaşa uygun beceriler."
+   },
+   {
+    "ad": "Evdeki cihaz ve teknik kontrolü",
+    "bak": "Aile tekniği gösterir; cihaz temizliği ve doğru kullanım kontrol edilir."
+   }
+  ],
+  "problemler": [
+   "Yapı/işlev: mukus birikimi, tekrarlayan enfeksiyon, ventilasyon bozukluğu riski, egzersiz toleransında azalma riski, postür bozukluğu riski.",
+   "Aktivite: koşma ve oyunda çabuk yorulma ve öksürük olabilir; günlük tedavi zaman alır.",
+   "Katılım: okul öncesi devamsızlık, akran oyunu kısıtlılığı, aile yükü."
+  ],
+  "hedefler": {
+   "kisa": [
+    "Aile hava yolu temizliği rutinini doğru uygular.",
+    "Çocuk oyunla huff ve nefes kontrolünü öğrenir.",
+    "Günlük aktif oyun rutini kurulur."
+   ],
+   "uzun": [
+    "Akran düzeyinde oyuna ve okula katılım.",
+    "Yaşa uygun egzersiz kapasitesi ve postürün korunması.",
+    "Yaş ilerledikçe bağımsız hava yolu temizliğine geçiş."
+   ]
+  },
+  "tedavi": [
+   {
+    "ad": "Hava yolu temizliği",
+    "nasil": [
+     "Oyunlaştırılmış huff: ayna buğulama, pipetle pamuk üfleme, üfleme oyunları.",
+     "Yaşa ve kooperasyona göre PEP maskesi veya osilatuar PEP, ACBT'nin basit hali, otojenik drenaj (yardımlı).",
+     "Gerekirse modifiye postüral drenaj ve manuel teknikler (perküsyon, vibrasyon).",
+     "Alevlenmede sıklık ve süre artırılır."
+    ]
+   },
+   {
+    "ad": "İnhalasyon tedavisi ile zamanlama",
+    "nasil": [
+     "Hekimin verdiği nebül sırasına uyulur; bronkodilatör ve hipertonik salin genelde temizlikten önce veya sırasında, inhale antibiyotik sonra; diğer mukus incelticinin zamanı ekibe göre.",
+     "Nebülizatör her kullanımda temizlenip kurutulur."
+    ]
+   },
+   {
+    "ad": "Egzersiz ve fiziksel aktivite",
+    "nasil": [
+     "Koşu, trambolin (denetimli), bisiklet, top oyunları, yüzme (ekip onayı ile).",
+     "Her gün, oyun temelli; çocuğun sevdiği etkinlik seçilir. Efor sırasında huff ile öksürtülür.",
+     "Alevlenmede şiddet azaltılır, SpO2 izlenir."
+    ]
+   },
+   {
+    "ad": "Postür ve göğüs mobilitesi",
+    "nasil": [
+     "Torakal ekstansiyon ve rotasyon oyunları (topa uzanma, kedi-deve).",
+     "Skapular retraksiyon, pektoral germe, gövde kuvveti."
+    ]
+   },
+   {
+    "ad": "Aile eğitimi",
+    "nasil": [
+     "Ev programı kısa ve yazılı; çocuk seçim yapar, ödül çizelgesi.",
+     "Alevlenme işaretleri ve ne zaman merkeze başvurulacağı anlatılır."
+    ]
+   }
+  ],
+  "sorar": [
+   {
+    "s": "Neden baş aşağı drenajdan kaçınırsın?",
+    "c": "Reflüyü artırıp aspirasyon riski yaratabilir. Modifiye pozisyonlar tercih edilir; baş aşağı yalnız gerçekten gerekliyse; reflüsü olanda ve bebekte kullanılmaz."
+   },
+   {
+    "s": "Huff öksürükten farkı ne?",
+    "c": "Glottis açıkken yapılan güçlü ekspirasyondur. Hava yolu kollapsı ve yorgunluk daha azdır."
+   },
+   {
+    "s": "İki CF'li çocuk birlikte grup egzersizi yapabilir mi?",
+    "c": "Hayır. Çapraz enfeksiyon riski (Pseudomonas, Burkholderia cepacia vb.) nedeniyle ayrılırlar; bireysel ya da uzaktan seans yapılır."
+   },
+   {
+    "s": "Egzersiz temizliğin yerine geçer mi?",
+    "c": "Egzersiz tedavinin temel parçasıdır ve mukus atılımına yardım eder. Hava yolu temizliğini bırakma kararı CF ekibinindir."
+   }
+  ],
+  "kaynak": [
+   {
+    "ad": "UK CF Trust: Physiotherapy Management of Cystic Fibrosis, 4. baskı (2020)",
+    "url": "https://www.cysticfibrosis.org.uk/sites/default/files/2020-12/Standards%20of%20Care%20and%20Good%20Clinical%20Practice%20for%20the%20Physiotherapy%20Management%20of%20Cystic%20Fibrosis%20Fourth%20edition%20December%202020.pdf"
+   },
+   {
+    "ad": "Great Ormond Street Hospital: CF physiotherapy services",
+    "url": "https://www.gosh.nhs.uk/wards-and-departments/departments/clinical-specialties/cystic-fibrosis/services/physiotherapy-services/"
+   }
+  ]
+ },
+ "s25": {
+  "baslik": "7 yaşında hemiparetik serebral palsi",
+  "giris": "Serebral palsi, gelişmekte olan beyinde ilerleyici olmayan bir hasara bağlı kalıcı hareket ve postür bozukluğudur; kas iskelet sorunları zamanla değişebilir. Hemiparetik tipte vücudun bir tarafı etkilenir, çoğunlukla üst ekstremite ve el kullanımı öne çıkar. Soruda GMFCS, MACS ve taraf verilmemiş; önce bunları ve çocukla ailenin hedefini sorarım. Plan okul çağındaki bu çocukta iki el kullanımı ve katılım üzerine kurulur.",
+  "dikkat": [
+   "Kazanılmış beceri kaybı veya ilerleyen bulgu CP ile açıklanmaz; hekime yönlendirilir.",
+   "Epilepsi öyküsü mutlaka sorulur; hemiplejik tipte nöbet riski daha yüksektir.",
+   "Homonim hemianopsi olabilir; etkilenen tarafta çarpma ve düşmeye yol açar.",
+   "Ağrı doğrudan sorulur. Kalça yer değiştirmesi GMFCS düzeyine göre, skolyoz büyüme döneminde izlenir.",
+   "Sağlam eli kısıtlayan tedavide cilt, duygu durumu ve güvenlik izlenir."
+  ],
+  "degerlendirme": [
+   {
+    "ad": "GMFCS ve MACS",
+    "bak": "Kaba motor ve el kullanım düzeyini sınıflar; hedef ve prognoz için temel."
+   },
+   {
+    "ad": "El fonksiyonu: AHA veya Box and Block / Jebsen",
+    "bak": "Etkilenen elin iki elli işlerde kendiliğinden kullanımı. Şişe açma, düğme, beslenme gözlenir."
+   },
+   {
+    "ad": "Modified Ashworth veya Tardieu",
+    "bak": "Dirsek, ön kol, el bileği, parmak fleksörleri; hamstring ve plantar fleksör. Tardieu spastisite ile kontraktürü ayırmaya yardım eder."
+   },
+   {
+    "ad": "EHA ve kuvvet, selektif motor kontrol",
+    "bak": "Supinasyon, el bileği ve parmak ekstansiyonu, baş parmak abdüksiyonu, ayak bileği dorsifleksiyonu."
+   },
+   {
+    "ad": "Duyu",
+    "bak": "Stereognozi, iki nokta, propriyosepsiyon; duyu kaybı el kullanımını sınırlar."
+   },
+   {
+    "ad": "Yürüyüş ve denge",
+    "bak": "Gözlemsel yürüyüş analizi (parmak ucu, diz hiperekstansiyonu), Pediatric Balance Scale, merdiven, koşma."
+   },
+   {
+    "ad": "COPM veya GAS ve PEDI",
+    "bak": "Çocuğun ve ailenin kendi hedefi, özbakım ve okul katılımı."
+   }
+  ],
+  "problemler": [
+   "Yapı/işlev: tek taraflı spastisite, kuvvet ve selektif kontrol kaybı, olası duyu ve görme alanı etkilenimi, kontraktür riski.",
+   "Aktivite: iki elli işlerde (giyinme, yazı sırasında kâğıt tutma, beslenme) güçlük, koşma ve merdivende asimetri.",
+   "Katılım: beden eğitimi, oyun ve okul işlerinde kısıtlılık, özgüven."
+  ],
+  "hedefler": {
+   "kisa": [
+    "Seçilen iki elli bir etkinlikte etkilenen elin yardımcı el olarak kullanılması.",
+    "Aktif el bileği ekstansiyonu ve supinasyonun artması."
+   ],
+   "uzun": [
+    "Çocuğun istediği hedef (ör. ayakkabı bağlamak, bisiklete binmek) bağımsız yapılır.",
+    "Okul ve akran oyunlarına tam katılım."
+   ]
+  },
+  "tedavi": [
+   {
+    "ad": "Modifiye zorunlu kullanım tedavisi (mCIMT)",
+    "nasil": [
+     "Sağlam ele eldiven veya yumuşak kısıtlayıcı; etkilenen elle yoğun, kademeli zorlaşan oyun görevleri.",
+     "Uzanma, kavrama, bırakma, ön kol rotasyonu; başarıya göre nesne küçültülür."
+    ]
+   },
+   {
+    "ad": "Yoğun bimanual eğitim",
+    "nasil": [
+     "İki el gerektiren işler: boncuk dizme, kesme, kavanoz açma, mutfak oyunu.",
+     "Etkilenen elin tutucu, sonra aktif manipüle edici rolü ilerletilir."
+    ]
+   },
+   {
+    "ad": "Hedef odaklı görev eğitimi ve kuvvet",
+    "nasil": [
+     "Hedef gerçek ortamda çalışılır, parçalara bölünür, tekrar edilir.",
+     "Dorsifleksör, plantar fleksör, kalça abdüktör ve ekstansörlerine oyunlu kuvvet: tek ayak, step, squat."
+    ]
+   },
+   {
+    "ad": "Spastisite, ortez ve kontraktür",
+    "nasil": [
+     "Gerekirse hekimle botulinum toksin ve ardından yoğun eğitim ya da seri alçılama.",
+     "Yürüyüşe göre AFO; el için fonksiyonel veya gece splinti. Tek başına pasif germeye güvenilmez."
+    ]
+   },
+   {
+    "ad": "Ev programı ve katılım",
+    "nasil": [
+     "Aile ve öğretmenle günlük rutine yerleştirme; yüzme, bisiklet, top oyunları."
+    ]
+   }
+  ],
+  "sorar": [
+   {
+    "s": "mCIMT ile bimanual eğitimin farkı?",
+    "c": "CIMT sağlam eli kısıtlayıp etkilenen elin tek elli becerisini çalıştırır. Bimanual eğitim iki elin birlikte, günlük işlerdeki koordinasyonunu çalıştırır. İkisi de kanıtlı; birlikte veya ardışık kullanılabilir."
+   },
+   {
+    "s": "Ayna hareketleri nedir?",
+    "c": "Bir el hareket ederken diğerinin istemsiz benzer hareketi. Tek taraflı CP'de görülebilir ve iki elli işleri zorlaştırabilir."
+   },
+   {
+    "s": "Hemiparetik çocukta tipik üst ekstremite paterni?",
+    "c": "Omuz iç rotasyon ve adduksiyon, dirsek fleksiyonu, ön kol pronasyonu, el bileği fleksiyonu, baş parmak avuç içinde."
+   },
+   {
+    "s": "NDT tek başına yeterli mi?",
+    "c": "Pasif nörogelişimsel tedavi güncel kanıt derlemesinde etkisiz bulundu. Aktif, hedefe yönelik eğitim tercih edilir."
+   }
+  ],
+  "kaynak": [
+   {
+    "ad": "Canadian Paediatric Society: ambulatory child with CP (GMFCS I-II)",
+    "url": "https://cps.ca/documents/position/comprehensive-care-of-the-ambulatory-child-with-cerebral-palsy-gmfcs-i-and-ii-a-canadian-perspective"
+   },
+   {
+    "ad": "Novak ve ark. 2020: CP kanıt trafik ışığı",
+    "url": "https://link.springer.com/article/10.1007/s11910-020-1022-z"
+   },
+   {
+    "ad": "Royal Children's Hospital Melbourne: Cerebral Palsy klinik rehberi",
+    "url": "https://www.rch.org.au/clinicalguide/guideline_index/Cerebral_Palsy"
+   }
+  ]
+ },
+ "s26": {
+  "baslik": "7 yaşında hemiplejik SP, GMFCS 1",
+  "giris": "Bu çocuk tek taraflı spastik serebral palsili ve GMFCS I düzeyinde: yardımsız yürür, merdiven çıkar, koşar ve zıplar; ancak hız, denge ve koordinasyonda kısıtlılık vardır. Bu yüzden sorun yürümeyi öğretmek değil, koşma, spor ve el becerisinde kaliteyi ve katılımı artırmaktır. El düzeyi için MACS ayrıca belirlenir. Hedefi çocuk ve aileyle birlikte koyarım.",
+  "dikkat": [
+   "GMFCS yalnız kaba motoru anlatır; el fonksiyonu daha fazla etkilenmiş olabilir.",
+   "Epilepsi, görme alanı kaybı, dikkat ve öğrenme güçlüğü taranır.",
+   "GMFCS I'de rutin kalça grafisi genelde gerekmez; ağrı, asimetri, Winters-Gage-Hicks tip IV yürüyüş ya da pelvik oblikite varsa izlem gerekir.",
+   "Büyüme atağında kalf kontraktürü, bacak boyu farkı ve skolyoz yeniden kontrol edilir."
+  ],
+  "degerlendirme": [
+   {
+    "ad": "GMFM-66 (Challenge modülü uygunsa)",
+    "bak": "İleri kaba motor becerilerde eksik; GMFCS I'de GMFM tavan etkisi gösterebilir."
+   },
+   {
+    "ad": "MACS ve AHA",
+    "bak": "İki elli günlük işlerde etkilenen elin payı."
+   },
+   {
+    "ad": "Yürüyüş analizi (Winters-Gage-Hicks tipi, Edinburgh Visual Gait Score)",
+    "bak": "Düşük ayak, ekin, diz ve kalça tutulumuna göre ortez seçimi."
+   },
+   {
+    "ad": "Tardieu ve EHA",
+    "bak": "Gastroknemius ve soleus ayrı ayrı; hamstring; el bileği ve parmaklar."
+   },
+   {
+    "ad": "Denge ve fonksiyonel kuvvet",
+    "bak": "Tek ayak durma, zıplama, yanlara sekme, Pediatric Balance Scale veya BOT-2."
+   },
+   {
+    "ad": "Dayanıklılık",
+    "bak": "6 dakika yürüme veya shuttle run; yorgunluk ve akranla fark."
+   },
+   {
+    "ad": "COPM / GAS",
+    "bak": "Çocuğun istediği spor veya özbakım hedefi puanlanır."
+   }
+  ],
+  "problemler": [
+   "Yapı/işlev: etkilenen tarafta plantar fleksör spastisitesi ve zayıf dorsifleksör olasılığı, selektif kontrol ve denge kaybı.",
+   "Aktivite: hızlı koşma, tek ayak sıçrama, iki elli ince işlerde güçlük.",
+   "Katılım: takım sporu ve okul etkinliklerinde geride kalma."
+  ],
+  "hedefler": {
+   "kisa": [
+    "Etkilenen tarafta tek ayak denge ve sıçramada ilerleme.",
+    "Yürüyüşte topuk temasının iyileşmesi."
+   ],
+   "uzun": [
+    "Çocuğun seçtiği spora (ör. futbol, yüzme) akranlarıyla katılır.",
+    "İki elli özbakım işlerinde tam bağımsızlık."
+   ]
+  },
+  "tedavi": [
+   {
+    "ad": "Spora özgü hedef odaklı eğitim",
+    "nasil": [
+     "Koşu, yön değiştirme, ip atlama, topa vurma; zorluk hız, yüzey ve çift görevle artırılır."
+    ]
+   },
+   {
+    "ad": "Kuvvet ve fitness",
+    "nasil": [
+     "Etkilenen bacakta step-up, tek bacak köprü, parmak ucu ve topuk yürüyüşü, dirence karşı dorsifleksiyon; devre oyunu."
+    ]
+   },
+   {
+    "ad": "Üst ekstremite: mCIMT ve bimanual",
+    "nasil": [
+     "Kısa yoğun kamp biçiminde; spor ve mutfak görevleriyle iki el kullanımı."
+    ]
+   },
+   {
+    "ad": "Yürüyüş ve ortez",
+    "nasil": [
+     "Treadmill ve yer üstü yürüme; yürüyüş tipine göre SMO veya AFO, büyüdükçe kontrol.",
+     "Ekin belirginse hekimle botulinum toksin, seri alçılama."
+    ]
+   },
+   {
+    "ad": "Katılım ve ev programı",
+    "nasil": [
+     "Toplum sporuna yönlendirme; beden eğitimi öğretmenine uyarlama önerisi; ömür boyu terapi yerine aktif yaşam."
+    ]
+   }
+  ],
+  "sorar": [
+   {
+    "s": "GMFCS I ne demek?",
+    "c": "6-12 yaş bandında evde, okulda, dışarıda yardımsız yürür, merdiveni korkuluksuz çıkabilir, koşar ve zıplar; hız, denge, koordinasyon sınırlıdır."
+   },
+   {
+    "s": "GMFCS II'den farkı?",
+    "c": "II'de merdivende korkuluk gerekir, uzun mesafe, engebeli zemin ve kalabalıkta güçlük olur; koşma ve zıplama çok sınırlıdır."
+   },
+   {
+    "s": "Winters-Gage-Hicks sınıflaması?",
+    "c": "Spastik hemiplejide yürüyüşü distalden proksimale artan dört tipe ayırır: düşük ayak; ekine diz etkisi; diz tutulumu; kalça tutulumu."
+   },
+   {
+    "s": "Kalça izlemi gerekir mi?",
+    "c": "GMFCS I'de risk en düşüktür ve rutin grafi gerekmez. Tip IV hemiplejide düzeyden bağımsız izlenir."
+   }
+  ],
+  "kaynak": [
+   {
+    "ad": "Canadian Paediatric Society: ambulatory child with CP (GMFCS I-II)",
+    "url": "https://cps.ca/documents/position/comprehensive-care-of-the-ambulatory-child-with-cerebral-palsy-gmfcs-i-and-ii-a-canadian-perspective"
+   },
+   {
+    "ad": "Novak ve ark. 2020: CP kanıt trafik ışığı",
+    "url": "https://link.springer.com/article/10.1007/s11910-020-1022-z"
+   },
+   {
+    "ad": "Royal Children's Hospital Melbourne: Cerebral Palsy klinik rehberi",
+    "url": "https://www.rch.org.au/clinicalguide/guideline_index/Cerebral_Palsy"
+   }
+  ]
+ },
+ "s27": {
+  "baslik": "6 yaşında erkek, Duchenne musküler distrofi",
+  "giris": "DMD, distrofin eksikliğine bağlı X'e bağlı resesif, ilerleyici bir kas hastalığıdır. Proksimal ve pelvik kaslardan başlar; Gowers belirtisi, ördekvari yürüyüş, baldır psödohipertrofisi görülür. 6 yaş genelde ambulatuar dönemdir: hedef fonksiyonu olabildiğince korumak, kontraktürü geciktirmek ve kası aşırı yüklememektir. Steroid kullanıp kullanmadığını ve kalp takibini sorarım.",
+  "dikkat": [
+   "Eksantrik ve yüksek dirençli egzersizden kaçınılır. Aşırı yorgunluk ve egzersiz sonrası süren ağrı ya da koyu idrar uyarıdır.",
+   "Kardiyomiyopati: çocuk yakınmasız olsa da düzenli kardiyak takip gerekir.",
+   "Steroid: ani kesilirse adrenal kriz riski; osteoporoz ve vertebra kırığı, kilo artışı.",
+   "Düşme ya da kırık sonrası bilinç değişikliği, nefes darlığı, taşikardi yağ embolisi sendromu olabilir: acil.",
+   "Anestezi öncesi ekip uyarılmalıdır: süksinilkolin ve inhalasyon anestezikleri ciddi risk taşır.",
+   "Sırt ağrısı vertebra kırığı açısından değerlendirilir."
+  ],
+  "degerlendirme": [
+   {
+    "ad": "North Star Ambulatory Assessment (NSAA)",
+    "bak": "Ambulatuar DMD'de temel fonksiyon ölçeği; rehbere göre 6 ayda bir."
+   },
+   {
+    "ad": "Zamanlı fonksiyon testleri",
+    "bak": "Yerden kalkma (Gowers), 10 m yürüme/koşma, merdiven."
+   },
+   {
+    "ad": "6 dakika yürüme testi",
+    "bak": "Dayanıklılık ve seyri izler; test sırasında düşme güvenliği sağlanır."
+   },
+   {
+    "ad": "EHA (gonyometre)",
+    "bak": "Ayak bileği dorsifleksiyon, diz, kalça fleksörleri, iliotibial bant, hamstring."
+   },
+   {
+    "ad": "Kas kuvveti (el dinamometresi veya MMT)",
+    "bak": "Kalça ekstansör ve abdüktör, quadriceps, boyun fleksörü, omuz kuşağı; maksimal eksantrik test yapılmaz."
+   },
+   {
+    "ad": "Postür, omurga, düşme ve ağrı",
+    "bak": "Lordoz, skolyoz, düşme sıklığı, kramp."
+   },
+   {
+    "ad": "Solunum ve katılım",
+    "bak": "FVC (ekiple), okulda yorgunluk, merdiven, servis, beden eğitimi."
+   }
+  ],
+  "problemler": [
+   "Yapı/işlev: proksimal güçsüzlük, plantar fleksör ve kalça fleksörü kontraktür eğilimi, lordoz, yorgunluk.",
+   "Aktivite: yerden kalkma, merdiven, koşmada güçlük, düşme.",
+   "Katılım: oyun ve beden eğitiminde kısıtlılık, ileride okul erişimi."
+  ],
+  "hedefler": {
+   "kisa": [
+    "Ayak bileği, diz, kalça EHA'sı korunur.",
+    "Aile germe ve enerji koruma programını uygular.",
+    "Düşme sayısı azalır."
+   ],
+   "uzun": [
+    "Bağımsız yürüme olabildiğince uzun sürdürülür.",
+    "Okula ve akran etkinliğine güvenli katılım; dönem değiştikçe uygun cihazla mobilite."
+   ]
+  },
+  "tedavi": [
+   {
+    "ad": "Günlük germe programı",
+    "nasil": [
+     "Gastroknemius-soleus, hamstring, kalça fleksörü, iliotibial bant; kontraktür başlamadan.",
+     "Yavaş, ağrısız, sürdürülen germe; Parent Project haftada 4-6 gün önerir."
+    ]
+   },
+   {
+    "ad": "Ortez ve pozisyonlama",
+    "nasil": [
+     "Gece AFO'su plantar fleksör boyunu korumaya yardım eder; uyum ve cilt kontrol edilir.",
+     "Yüzüstü yatış kalça fleksörleri için; ileride ayakta durma cihazı."
+    ]
+   },
+   {
+    "ad": "Submaksimal aerobik aktivite",
+    "nasil": [
+     "Yüzme ve bisiklet; konuşabilecek rahat tempo, sık dinlenme.",
+     "Merdiven inme, yokuş aşağı, trambolin, ağır direnç gibi eksantrik yüklerden kaçınılır."
+    ]
+   },
+   {
+    "ad": "Solunum ve enerji koruma",
+    "nasil": [
+     "Üfleme oyunları ile göğüs mobilitesi; solunum takibi. Okulda asansör, uzun mesafede araç, ders arası dinlenme."
+    ]
+   },
+   {
+    "ad": "Düşme ve kırık önleme, aile eğitimi",
+    "nasil": [
+     "Ev ve okul düzeni, tutunma barları, uygun ayakkabı; aileye uyarı işaretleri."
+    ]
+   }
+  ],
+  "sorar": [
+   {
+    "s": "Gowers belirtisi nedir?",
+    "c": "Yerden kalkarken pelvik kuşak güçsüzlüğü nedeniyle elleri bacaklara dayayıp tırmanır gibi doğrulma."
+   },
+   {
+    "s": "Neden eksantrik egzersiz yaptırmazsın?",
+    "c": "Distrofinsiz kas zarı eksantrik kasılmada daha kolay hasarlanır."
+   },
+   {
+    "s": "Baldır neden büyük?",
+    "c": "Psödohipertrofi: kas lifi yerine yağ ve bağ dokusu birikimi ile kompansatuar değişiklik."
+   },
+   {
+    "s": "Becker'den farkı?",
+    "c": "Becker'de distrofin azalmış ya da kısmen işlevsizdir; daha geç başlar ve daha yavaş ilerler."
+   },
+   {
+    "s": "Beklenen kontraktür ve deformite?",
+    "c": "Ekin, kalça ve diz fleksiyon kontraktürü, iliotibial bant gerginliği; ambulasyon kaybından sonra skolyoz riski."
+   }
+  ],
+  "kaynak": [
+   {
+    "ad": "Birnkrant ve ark. 2018, DMD bakım önerileri Bölüm 1 (CDC yazar kopyası)",
+    "url": "https://stacks.cdc.gov/view/cdc/52837/cdc_52837_DS1.pdf"
+   },
+   {
+    "ad": "Birnkrant ve ark. 2018, DMD bakım önerileri Bölüm 2",
+    "url": "https://www.mda.org/sites/default/files/Duchenne_CareConsiderations_2018_Part2.pdf"
+   },
+   {
+    "ad": "Parent Project Muscular Dystrophy: Care for Muscles",
+    "url": "https://www.parentprojectmd.org/care/care-guidelines/by-area/care-for-muscles"
+   }
+  ]
+ },
+ "s28": {
+  "baslik": "17 yaşında herediter ataksi",
+  "giris": "Herediter ataksiler, serebellum, spinal traktlar veya periferik siniri tutan, çoğu ilerleyici genetik hastalıklardır. Koordinasyon, denge ve yürüme bozulur, dizartri eklenebilir. Gençlerde sık tiplerden biri Friedreich ataksisidir; tipi ve genetik tanıyı sorarım. 17 yaşta okul, sınav, sosyal hayat ve bağımsızlık hedefleri planı belirler.",
+  "dikkat": [
+   "Friedreich ataksisinde kardiyomiyopati sıktır: egzersize başlamadan kardiyoloji değerlendirmesi.",
+   "Diyabet, skolyoz, ayak deformitesi, görme-işitme ve yutma sorunları taranır.",
+   "Düşme ve düşme korkusu; kırık riski ve kemik sağlığı.",
+   "Aşırı yorgunluk oluşturacak yüklenmeden kaçınılır.",
+   "Hızlı kötüleşme beklenen seyre uymuyorsa hekime yönlendirilir.",
+   "Ergen psikolojisi: ilerleyici tanı, kaygı ve depresyon gözlenir."
+  ],
+  "degerlendirme": [
+   {
+    "ad": "SARA",
+    "bak": "Yürüme, duruş, oturma, konuşma ve ekstremite koordinasyonunu ölçen ataksi ölçeği; seyri izler."
+   },
+   {
+    "ad": "Koordinasyon testleri",
+    "bak": "Parmak-burun, topuk-diz, disdiadokokinezi, dismetri, intansiyon tremoru."
+   },
+   {
+    "ad": "Duyu ve refleks",
+    "bak": "Vibrasyon, eklem pozisyon duyusu, Romberg; duyusal ve serebellar ataksiyi ayırmaya yardım eder."
+   },
+   {
+    "ad": "Denge",
+    "bak": "Berg Balance Scale; gözler açık-kapalı, dar destek, oturma dengesi."
+   },
+   {
+    "ad": "Yürüyüş",
+    "bak": "10 m yürüme, 6 dakika yürüme, TUG; destek genişliği, yardımcı cihaz gereksinimi."
+   },
+   {
+    "ad": "Kuvvet, EHA, omurga, ayak",
+    "bak": "Gövde ve alt ekstremite kuvveti, spastisite, skolyoz, pes kavus."
+   },
+   {
+    "ad": "Düşme, yorgunluk, katılım",
+    "bak": "Düşme günlüğü, düşme korkusu, okulda yazı, merdiven, ulaşım."
+   }
+  ],
+  "problemler": [
+   "Yapı/işlev: koordinasyon ve denge bozukluğu, olası derin duyu kaybı, güçsüzlük, dizartri, kardiyak tutulum riski.",
+   "Aktivite: yürüme, merdiven, yazı ve ince işlerde güçlük, düşme.",
+   "Katılım: okul, sınav, arkadaş etkinlikleri ve bağımsız ulaşım kısıtlılığı."
+  ],
+  "hedefler": {
+   "kisa": [
+    "Güvenli ev egzersiz programı kurulur.",
+    "Gövde kontrolü ve dinamik denge gelişir, düşme azalır."
+   ],
+   "uzun": [
+    "Kendi seçtiği hedefle (ör. okulda bağımsız dolaşma, üniversiteye hazırlık) uyumlu mobilite sürer.",
+    "Fiziksel aktiviteyi sevdiği bir biçimde kalıcı yapar."
+   ]
+  },
+  "tedavi": [
+   {
+    "ad": "Zorlayıcı denge ve koordinasyon eğitimi",
+    "nasil": [
+     "Oturma, diz üstü, ayakta ilerleme; destek yüzeyi daraltılır, uzanma ve perturbasyon eklenir.",
+     "Frenkel egzersizleri (özellikle duyusal ataksi), video ve bilgisayar temelli koordinasyon oyunları.",
+     "Güvenlik için paralel bar, terapist desteği."
+    ]
+   },
+   {
+    "ad": "Gövde stabilizasyonu ve kuvvet",
+    "nasil": [
+     "Köprü, dört ayak, top üstü oturma; alt ekstremitede kontrollü eksantrik fazlı kuvvet.",
+     "Proksimal stabilizasyon için PNF (ritmik stabilizasyon)."
+    ]
+   },
+   {
+    "ad": "Aerobik ve germe",
+    "nasil": [
+     "Sabit bisiklet, yüzme; kademeli, semptom ve nabız izlemiyle. Haftada en az 3 gün egzersiz.",
+     "Plantar fleksör, hamstring, kalça fleksörü germe."
+    ]
+   },
+   {
+    "ad": "Yardımcı cihaz ve ortez",
+    "nasil": [
+     "Düşme riskinde yürüteç veya baston; ayak bileği instabilitesinde AFO ya da destek. Gerekirse uzun mesafede tekerlekli sandalye, bağımsızlık için."
+    ]
+   },
+   {
+    "ad": "Katılım ve uyarlama",
+    "nasil": [
+     "Okulda ek süre, klavye kullanımı, asansör; gence hedef seçtirme; psikolojik destek ve konuşma terapisi yönlendirmesi."
+    ]
+   }
+  ],
+  "sorar": [
+   {
+    "s": "Serebellar ve duyusal ataksiyi nasıl ayırırsın?",
+    "c": "Duyusal ataksi gözler kapanınca belirgin artar (Romberg pozitif) ve derin duyu kaybı vardır. Serebellar ataksi gözler açıkken de vardır; nistagmus, dizartri, intansiyon tremoru eşlik eder."
+   },
+   {
+    "s": "Friedreich ataksisinin özellikleri?",
+    "c": "Otozomal resesif, FXN gen tekrar artışı; arka kordon, spinoserebellar yol ve periferik sinir tutulumu; arefleksi, Babinski, kardiyomiyopati, skolyoz."
+   },
+   {
+    "s": "İlerleyici hastalıkta egzersiz işe yarar mı?",
+    "c": "Çok bileşenli program ve yoğun bloklar denge ve fonksiyonu iyileştirebilir; kazanım sürmesi için egzersiz devam etmelidir."
+   },
+   {
+    "s": "Disdiadokokinezi nedir?",
+    "c": "Hızlı ardışık zıt hareketleri (pronasyon-supinasyon) düzenli yapamama."
+   }
+  ],
+  "kaynak": [
+   {
+    "ad": "Friedreich Ataxia Clinical Management Guidelines: ambulan bireyler",
+    "url": "https://frdaguidelines.org/3-2/"
+   }
+  ]
+ },
+ "s29": {
+  "baslik": "5 yaşında diparetik serebral palsi",
+  "giris": "Spastik diparetik SP'de dört ekstremite etkilenebilir ama bacaklar kollardan belirgin fazla tutulur. Sıklıkla prematürite ve periventriküler lökomalazi ile ilişkilidir. Soruda GMFCS verilmemiş; önce onu belirlerim çünkü yürüme beklentisi, cihaz ve kalça izlemi buna göre değişir. 5 yaşında öncelik oyunla mobilite, postür ve okula hazırlıktır.",
+  "dikkat": [
+   "Kalça subluksasyonu ağrısız ilerleyebilir; GMFCS'e göre düzenli klinik ve radyolojik izlem.",
+   "Beceri kaybı, hızlı artan spastisite, yeni ağrı hekime bildirilir.",
+   "Epilepsi, görme (alt görme alanı, şaşılık) ve bilişsel durum sorulur.",
+   "Botulinum, seri alçı veya SDR sonrası protokole uyulur.",
+   "Yürümede kompansasyon için kullanılan spastisiteyi körlemesine azaltmak fonksiyonu düşürebilir."
+  ],
+  "degerlendirme": [
+   {
+    "ad": "GMFCS ve GMFM-66",
+    "bak": "Düzey ve kaba motor fonksiyonun izlemi."
+   },
+   {
+    "ad": "Modified Ashworth / Tardieu",
+    "bak": "Kalça adduktörü, fleksörü, hamstring, rektus femoris, plantar fleksör."
+   },
+   {
+    "ad": "EHA ve ortopedik testler",
+    "bak": "Kalça abdüksiyon, Thomas, popliteal açı, Silfverskiöld, rotasyonel dizilim."
+   },
+   {
+    "ad": "Selektif motor kontrol ve kuvvet (SCALE, fonksiyonel)",
+    "bak": "Kalça ekstansör-abdüktör, quadriceps, dorsifleksör."
+   },
+   {
+    "ad": "Gözlemsel yürüyüş analizi",
+    "bak": "Makaslama, ekin, çömelme (crouch) veya sıçrama paterni; yardımcı cihaz gereksinimi."
+   },
+   {
+    "ad": "Oturma ve denge",
+    "bak": "Yerde oturma biçimi (W oturma), Pediatric Balance Scale."
+   },
+   {
+    "ad": "PEDI, GAS",
+    "bak": "Giyinme, tuvalet, anaokuluna katılım ve aile hedefi."
+   }
+  ],
+  "problemler": [
+   "Yapı/işlev: bilateral alt ekstremite spastisitesi ve güçsüzlüğü, gövde kontrolünde zayıflık, kalça ve kontraktür riski.",
+   "Aktivite: yürüme, çömelme, merdiven, yerden kalkmada güçlük, düşme.",
+   "Katılım: anaokulu ve park oyunlarında akranlara yetişememe."
+  ],
+  "hedefler": {
+   "kisa": [
+    "Desteksiz ya da cihazla oturup kalkma ve geçişlerde ilerleme.",
+    "Ayakta duruşta topuk teması ve kalça-diz ekstansiyonu."
+   ],
+   "uzun": [
+    "GMFCS'e uygun biçimde anaokulu/okulda bağımsız hareket.",
+    "Ailenin ve çocuğun istediği bir oyunu (ör. üç tekerlekli bisiklet) yapar."
+   ]
+  },
+  "tedavi": [
+   {
+    "ad": "Hedef odaklı mobilite eğitimi",
+    "nasil": [
+     "Oturup kalkma, adım alma, merdiven; oyunla, gerçek ortamda, çok tekrar.",
+     "Desteği kademeli azaltma."
+    ]
+   },
+   {
+    "ad": "Kuvvet ve gövde kontrolü",
+    "nasil": [
+     "Sit-to-stand, step-up, köprü, yan yürüme; hareketli yüzeyde oturarak uzanma."
+    ]
+   },
+   {
+    "ad": "Treadmill ve yürüyüş eğitimi",
+    "nasil": [
+     "Gerekirse vücut ağırlığı destekli; yer üstü yürümeye aktarılır. Posterior walker veya kanadyen GMFCS'e göre."
+    ]
+   },
+   {
+    "ad": "Spastisite ve kontraktür",
+    "nasil": [
+     "Hekim ekibiyle botulinum toksin, seri alçılama, uygun çocukta selektif dorsal rizotomi; AFO, abdüksiyonlu pozisyonlama, ayakta durma cihazı. Pasif germe tek başına yeterli değil."
+    ]
+   },
+   {
+    "ad": "Aile ve aktif yaşam",
+    "nasil": [
+     "Ev rutinine gömülü oyunlar, yüzme, hippoterapi, bisiklet; taşıma ve oturma eğitimi (uzun oturma, tabure)."
+    ]
+   }
+  ],
+  "sorar": [
+   {
+    "s": "Diplejinin tipik yürüyüş paternleri?",
+    "c": "Ekin, sıçrama (jump), görünürde ekin ve çömelme (crouch); makaslama ve iç rotasyon eşlik edebilir."
+   },
+   {
+    "s": "Silfverskiöld testi ne ayırır?",
+    "c": "Diz fleksiyon ve ekstansiyonda dorsifleksiyon farkıyla gastroknemius kısalığını soleustan ayırır."
+   },
+   {
+    "s": "Selektif dorsal rizotomi kime?",
+    "c": "Seçilmiş spastik diplejili çocuklar: spastisite baskın, altta yeterli kuvvet ve motor kontrol, yoğun rehabilitasyona uyum. Kararı ekip verir."
+   },
+   {
+    "s": "W oturma neden istenmez?",
+    "c": "Kalça iç rotasyon ve adduksiyonunu pekiştirir, gövde rotasyonunu sınırlar; alternatif oturma verilir."
+   }
+  ],
+  "kaynak": [
+   {
+    "ad": "Novak ve ark. 2020: CP kanıt trafik ışığı",
+    "url": "https://link.springer.com/article/10.1007/s11910-020-1022-z"
+   },
+   {
+    "ad": "Canadian Paediatric Society: ambulatory child with CP (GMFCS I-II)",
+    "url": "https://cps.ca/documents/position/comprehensive-care-of-the-ambulatory-child-with-cerebral-palsy-gmfcs-i-and-ii-a-canadian-perspective"
+   },
+   {
+    "ad": "Royal Children's Hospital Melbourne: Cerebral Palsy klinik rehberi",
+    "url": "https://www.rch.org.au/clinicalguide/guideline_index/Cerebral_Palsy"
+   }
+  ]
+ },
+ "s30": {
+  "baslik": "8 yaşında L2 meningomiyelosel",
+  "giris": "Meningomiyelosel, nöral tüpün kapanmaması sonucu omurilik ve zarların dışarı keselendiği spina bifida tipidir. L2 düzeyinde kalça fleksiyonu kısmen korunur, quadriceps ve altındaki kaslar belirgin zayıf ya da yoktur; duyu kaybı, mesane-barsak sorunu ve sıklıkla hidrosefali eşlik eder. Bu yaşta gerçekçi hedef tekerlekli sandalyede tam bağımsızlık ve cihazla terapötik ya da ev içi yürümedir. Şant ve kateter durumunu ilk sorarım.",
+  "dikkat": [
+   "Lateks önlemi: eldiven, balon, egzersiz bandı dahil lateks içermeyen malzeme.",
+   "Akut şant yetmezliği: baş ağrısı, kusma, uykuya meyil. Kronik: tekrarlayan baş-boyun ağrısı, beceri kaybı. Hemen yönlendir.",
+   "Gergin omurilik: kuvvet, tonus, duyu, yürüme, mesane-barsak değişimi, sırt ağrısı, skolyozda artış.",
+   "Duyusuz deride bası yarası ve yanık: her gün cilt kontrolü, ortez sonrası bakılır.",
+   "Osteoporoz: açıklanamayan şişlik, kızarıklık, ısı kırık olabilir (ağrı olmayabilir)."
+  ],
+  "degerlendirme": [
+   {
+    "ad": "Nörolojik düzey: MMT ve duyu",
+    "bak": "Her kas ve dermatom; önceki kayıtla karşılaştır. Kayıp gergin omurilik ya da şant işareti."
+   },
+   {
+    "ad": "Fonksiyonel sınıflama: MMFC ve FMS",
+    "bak": "Quadriceps yoksa MMFC1: kalçayı geçen ortez ve yürüteç, uzun mesafede sandalye. FMS ev, okul, toplum mesafesini puanlar."
+   },
+   {
+    "ad": "EHA ve deformite",
+    "bak": "Kalça fleksiyon kontraktürü, diz, ayak; skolyoz, kifoz, pelvik oblikite."
+   },
+   {
+    "ad": "Cilt",
+    "bak": "İskium, sakrum, ayak; ortez bası izleri."
+   },
+   {
+    "ad": "Oturma dengesi ve üst ekstremite kuvveti",
+    "bak": "Transfer ve sandalye sürme için gövde kontrolü, omuz depresörleri, el becerisi."
+   },
+   {
+    "ad": "Transfer ve sandalye becerileri",
+    "bak": "Yer-sandalye, tuvalet, araç; rampa, kapı."
+   },
+   {
+    "ad": "Katılım ve özyönetim (PEDI, COPM)",
+    "bak": "Okul erişimi, temiz aralıklı kateter, cilt kontrolünde sorumluluk, kilo."
+   }
+  ],
+  "problemler": [
+   "Yapı/işlev: alt ekstremitede paralizi/parezi, duyu kaybı, mesane-barsak bozukluğu, kontraktür, skolyoz ve osteoporoz riski.",
+   "Aktivite: ayakta durma ve yürüme ortez gerektirir, transfer ve giyinmede güçlük.",
+   "Katılım: okulda erişim, oyun ve spor, özbakımda aileye bağımlılık."
+  ],
+  "hedefler": {
+   "kisa": [
+    "Yardımsız veya az yardımla temel transfer.",
+    "Kendi cilt kontrolünü ve oturarak ağırlık aktarımını yapar."
+   ],
+   "uzun": [
+    "Okulda ve dışarıda tekerlekli sandalyeyle bağımsız mobilite.",
+    "Çocuğun istediği bir spora (ör. yüzme, sandalye basketbolu) katılım; yaşa uygun özyönetim."
+   ]
+  },
+  "tedavi": [
+   {
+    "ad": "Üst ekstremite ve gövde kuvveti",
+    "nasil": [
+     "Push-up (sandalyeden kalça kaldırma), lateks içermeyen bant, oturma dengesinde uzanma ve top oyunları."
+    ]
+   },
+   {
+    "ad": "Transfer ve sandalye eğitimi",
+    "nasil": [
+     "Aktif hafif sandalye; itiş tekniği, dönüş, rampa, kaldırım; yer transferi. Omuzu koruyan teknik."
+    ]
+   },
+   {
+    "ad": "Ortezle ayakta durma ve yürüme",
+    "nasil": [
+     "Ayakta durma çerçevesi, RGO veya HKAFO ile yürüteç; enerji harcaması ve cilt izlenir.",
+     "Aileye: büyüdükçe enerji maliyeti artar, yürüme azalabilir; bu başarısızlık değildir."
+    ]
+   },
+   {
+    "ad": "Kontraktür ve cilt yönetimi",
+    "nasil": [
+     "Kalça fleksör ve adduktör germe, yüzüstü yatış; düşük yükle nazik germe (duyu ve kemik frajilitesi). Basınç yastığı, düzenli ağırlık aktarımı."
+    ]
+   },
+   {
+    "ad": "Fiziksel aktivite ve özyönetim",
+    "nasil": [
+     "Yüzme, adaptif spor, kilo kontrolü; kateter ve cilt sorumluluğunu kademeli çocuğa verme, okul ile uyarlama."
+    ]
+   }
+  ],
+  "sorar": [
+   {
+    "s": "L2 düzeyinde hangi kaslar çalışır?",
+    "c": "İliopsoas, sartorius ve adduktörler kısmen çalışır; quadriceps belirgin güçlü değil, diz altı yok. Gerçek düzey MMT ile belirlenir, iki taraf farklı olabilir."
+   },
+   {
+    "s": "Yürüyecek mi?",
+    "c": "Quadriceps fonksiyonu yoksa kalçayı geçen ortezle sınırlı yürür; çoğunluk yetişkinlikte sandalye kullanır."
+   },
+   {
+    "s": "Kalça çıkığında rutin cerrahi ya da izlem?",
+    "c": "Güncel spina bifida ortopedi rehberi rutin kalça izlemi ve cerrahisini önermez; alt lomber ve sakral tek taraflı çıkık bireysel değerlendirilir."
+   },
+   {
+    "s": "Spina bifida tipleri?",
+    "c": "Okkulta, meningosel (yalnız zarlar keseleşir), meningomiyelosel (sinir dokusu da kesede)."
+   },
+   {
+    "s": "Arnold-Chiari II ile ilişkisi?",
+    "c": "Arka beyin aşağı yer değiştirir; hidrosefali ve yutma, solunum, boyun yakınmaları olabilir."
+   }
+  ],
+  "kaynak": [
+   {
+    "ad": "Spina Bifida Association: Guidelines for the Care of People with Spina Bifida (2018)",
+    "url": "https://depts.washington.edu/dbpeds/Guidelines-for-the-Care-of-People-with-Spina-Bifida-2018.pdf"
+   },
+   {
+    "ad": "Dias ve ark. 2021: Myelomeningocele functional classification",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7907765/fullTextXML"
+   },
+   {
+    "ad": "Conklin ve ark. 2020: Spina bifida ortopedi rehberi",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7838956/fullTextXML"
+   }
+  ]
+ }
+}

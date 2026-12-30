@@ -1,0 +1,404 @@
+{
+ "s18": {
+  "baslik": "RRMS mimar: yorgunluk, görme kaybı, EDSS 3",
+  "giris": "Relapsing remitting MS, ataklar ve düzelmelerle giden, merkezi sinir sisteminin demiyelinizan hastalığıdır. EDSS 3, yürüme etkilenmeden bir işlevsel sistemde orta ya da üç-dört sistemde hafif etkilenim demektir. Bu hastada yorgunluk, görme kaybı ve dengesi iyi görünmesine rağmen düşme var; mimarlık mesleği görmeyi ve dikkati yoğun kullanır.",
+  "dikkat": [
+   "Ani ya da yeni görme kaybı, göz hareketiyle ağrı: acil hekim değerlendirmesi (optik nörit olabilir).",
+   "24 saatten uzun süren yeni ya da kötüleşen belirti atak olabilir: egzersiz yüklenmesi durdurulup nöroloğa yönlendirilir. Enfeksiyon ve ısı psödoatak yapabilir.",
+   "Isıya duyarlılıkta belirtiler geçici artabilir: serin ortam, sıvı, serinletme ve dinlenme arası.",
+   "Basit denge testi iyi çıksa da düşme açıklanmalı: görme, yorgunluk, çift görev, his, düşük ayak."
+  ],
+  "degerlendirme": [
+   {
+    "ad": "MFIS ya da Fatigue Severity Scale",
+    "bak": "Yorgunluğun şiddeti ve bilişsel/fiziksel etkisi."
+   },
+   {
+    "ad": "Düşme ve yorgunluk günlüğü",
+    "bak": "Düşme saati, sıcaklık, ışık, zemin, efor."
+   },
+   {
+    "ad": "Gözler açık/kapalı ve köpükte denge, Mini-BESTest",
+    "bak": "Görmeye bağımlılık, vestibüler ve somatosensöriyel katkı."
+   },
+   {
+    "ad": "Dynamic Gait Index",
+    "bak": "Baş çevirme, engel, dönüşte denge."
+   },
+   {
+    "ad": "6 dakika yürüme ve sonrası denge",
+    "bak": "Eforla ortaya çıkan düşük ayak ya da ataksi."
+   },
+   {
+    "ad": "Alt ekstremite his, kuvvet, tonus, koordinasyon",
+    "bak": "Gizli düşme nedenleri."
+   },
+   {
+    "ad": "Görme sorgusu ve göz hekimi bilgisi",
+    "bak": "Bulanıklık, görme alanı, çift görme."
+   },
+   {
+    "ad": "MSIS-29 ve iş analizi",
+    "bak": "Ekran, çizim, şantiye gereksinimleri."
+   }
+  ],
+  "problemler": [
+   "Yapı/işlev: yorgunluk, görme kaybı, yorgunlukla bozulabilecek denge.",
+   "Aktivite: karmaşık ortamda ve az ışıkta yürüme, düşme.",
+   "Katılım: mimarlık işinde (ekran, çizim, saha) zorlanma."
+  ],
+  "hedefler": {
+   "kisa": [
+    "Yorgunluk tetikleyicilerini belirlemek",
+    "Düşme nedenini bulup ortam önlemi almak",
+    "Enerji koruma ilkelerini öğrenmek"
+   ],
+   "uzun": [
+    "Mimarlık işini uyarlamalarla sürdürmek",
+    "Saha ziyaretlerinde düşmeden yürümek"
+   ]
+  },
+  "tedavi": [
+   {
+    "ad": "Enerji yönetimi (3P)",
+    "nasil": [
+     "Planlama, önceliklendirme, tempo; zor işi enerjinin yüksek olduğu saate koyma.",
+     "Delege etme, oturarak çalışma, planlı mola."
+    ]
+   },
+   {
+    "ad": "Aerobik",
+    "nasil": [
+     "Haftada 2-3 gün, 10-30 dakika, orta şiddet (20'lik Borg'da 11-13).",
+     "Bisiklet ya da yürüme; yorgunluk ertesi güne sarkıyorsa doz azaltılır."
+    ]
+   },
+   {
+    "ad": "Kuvvet",
+    "nasil": [
+     "Haftada 2-3 gün, 5-10 egzersiz, 1-3 set, 8-15 tekrar."
+    ]
+   },
+   {
+    "ad": "Denge ve duyusal eğitim",
+    "nasil": [
+     "Haftada 3-6 gün; gözler açıktan azaltılmış görmeye, sert zeminden yumuşağa, baş hareketi ve çift görev.",
+     "Güvenlik için tutunma noktası."
+    ]
+   },
+   {
+    "ad": "Görme ve iş uyarlaması",
+    "nasil": [
+     "Yüksek kontrast, iyi aydınlatma, büyük yazı, ekran molası; sahada merdiven kenarı işaretleri, yanında refakat."
+    ]
+   }
+  ],
+  "sorar": [
+   {
+    "s": "Primer ve sekonder yorgunluk farkı?",
+    "c": "Primer doğrudan MS hasarına bağlıdır; sekonder uyku, depresyon, ağrı, spazm, ilaç, enfeksiyon, kondisyonsuzluk gibi nedenlerden gelir."
+   },
+   {
+    "s": "Uhthoff fenomeni nedir?",
+    "c": "Vücut ısısı artınca eski belirtilerin (ör. görme bulanıklığı) geçici kötüleşmesi; atak değildir."
+   },
+   {
+    "s": "Egzersiz MS'i kötüleştirir mi?",
+    "c": "Hayır, güvenli kabul edilir; şiddet ve ısı yönetilerek kademeli ilerletilir."
+   },
+   {
+    "s": "Dengesi iyi, neden düşüyor?",
+    "c": "Klinikte dinlenmiş ve tek görevde bakılır; yorgunken, loş ışıkta, çift görevde ya da ısınınca denge ve ayak kaldırma bozulabilir."
+   }
+  ],
+  "kaynak": [
+   {
+    "ad": "MS Trust: EDSS",
+    "url": "https://mstrust.org.uk/a-z/expanded-disability-status-scale-edss"
+   },
+   {
+    "ad": "Kalb 2020: MS'te egzersiz önerileri",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7575303"
+   },
+   {
+    "ad": "MS Trust: yorgunluk",
+    "url": "https://mstrust.org.uk/a-z/fatigue"
+   },
+   {
+    "ad": "MS Trust: optik nörit",
+    "url": "https://mstrust.org.uk/a-z/optic-neuritis"
+   },
+   {
+    "ad": "MS Trust: atak ve psödoatak",
+    "url": "https://mstrust.org.uk/understanding-ms/ms-symptoms-and-treatments/relapse"
+   },
+   {
+    "ad": "MS Trust: denge",
+    "url": "https://mstrust.org.uk/a-z/balance"
+   }
+  ]
+ },
+ "s19": {
+  "baslik": "33 yaş kadın RRMS, EDSS 6: güçsüzlük ve denge",
+  "giris": "EDSS 6, yaklaşık 100 metre yürümek için tek taraflı destek (baston ya da koltuk değneği) gerektiği düzeydir. 33 yaşındaki hastada alt ekstremite güçsüzlüğü ve belirgin denge problemi öne çıkıyor. Önceliğim güvenli yürüme, düşmeyi önleme ve kuvveti korumaktır; iş, çocuk ve aile rollerini ayrıca sorarım.",
+  "dikkat": [
+   "24 saatten uzun süren yeni ya da kötüleşen belirti atak olabilir: egzersiz yüklenmesi durdurulup nöroloğa yönlendirilir. Enfeksiyon ve ısı psödoatak yapabilir.",
+   "Isıya duyarlılıkta belirtiler geçici artabilir: serin ortam, sıvı, serinletme ve dinlenme arası.",
+   "Düşme riski yüksek: denge ve yürüme eğitimi kemer ya da tutunma noktasıyla.",
+   "Gebelik, mesane sorunu, depresyon sorulur; baldırda tek taraflı şişlik ve ağrı acil değerlendirilir.",
+   "NMES ya da FES öncesi kalp pili, nöbet (epilepsi), gebelik, uygulanacak bölgede DVT ve cilt yarası sorulur."
+  ],
+  "degerlendirme": [
+   {
+    "ad": "EDSS bilgisi ve atak öyküsü",
+    "bak": "Son atak, ilaç, seyir."
+   },
+   {
+    "ad": "Manuel kas testi, sit-to-stand",
+    "bak": "Hangi kaslar zayıf: kalça fleksörü, abdüktör, diz, dorsifleksör."
+   },
+   {
+    "ad": "Modifiye Ashworth ve klonus",
+    "bak": "Spastisite güçsüzlüğü maskeliyor ya da destekliyor mu."
+   },
+   {
+    "ad": "Duyu ve propriyosepsiyon, koordinasyon",
+    "bak": "Denge bozukluğunun duyusal ve serebellar payı."
+   },
+   {
+    "ad": "Berg Denge Ölçeği",
+    "bak": "Statik ve işlevsel denge."
+   },
+   {
+    "ad": "Süreli 25 feet (7,62 m) yürüme testi ve 2 dakika yürüme",
+    "bak": "Hız ve dayanıklılık."
+   },
+   {
+    "ad": "MSWS-12",
+    "bak": "Hastanın algıladığı yürüme kısıtlılığı."
+   },
+   {
+    "ad": "Yorgunluk ölçeği",
+    "bak": "Egzersiz dozunu belirlemek."
+   }
+  ],
+  "problemler": [
+   "Yapı/işlev: alt ekstremite güçsüzlüğü, denge bozukluğu, olası spastisite ve his kaybı.",
+   "Aktivite: yürüme, merdiven, ayakta iş yapma ve transferlerde kısıtlılık.",
+   "Katılım: genç yaşta iş, aile ve sosyal rollerde kısıtlanma."
+  ],
+  "hedefler": {
+   "kisa": [
+    "Uygun yürüme yardımcısını doğru kullanmak",
+    "Destekli ayakta durma süresini ve güvenli transferi geliştirmek",
+    "Ev programına başlamak"
+   ],
+   "uzun": [
+    "Hastanın seçtiği mesafeyi güvenle yürümek",
+    "İş ve aile rollerini sürdürmek"
+   ]
+  },
+  "tedavi": [
+   {
+    "ad": "Fonksiyonel kuvvetlendirme",
+    "nasil": [
+     "Haftada 2-3 gün, 1-3 set, 8-15 tekrar: otur-kalk, basamak, köprü, yan yatış abdüksiyon.",
+     "Aktif hareket zayıfsa yerçekimi elimine, sonra direnç; NMES seçenek."
+    ]
+   },
+   {
+    "ad": "Gövde ve denge",
+    "nasil": [
+     "Oturmada uzanma, dört ayak ve diz üstü, sonra destekli ayakta ağırlık aktarımı ve adım.",
+     "Koordinasyon sorunu varsa Frenkel egzersizleri."
+    ]
+   },
+   {
+    "ad": "Yürüme ve yardımcı cihaz",
+    "nasil": [
+     "Baston güçlü taraf elinde, yük dağılımı; düşük ayakta AFO ya da FES denemesi.",
+     "Vücut ağırlığı destekli koşu bandı seçenek."
+    ]
+   },
+   {
+    "ad": "Aerobik",
+    "nasil": [
+     "Haftada 2-3 gün, 10-30 dakika, 10'luk Borg'da 2-6; yatay (recumbent) bisiklet.",
+     "Isıya karşı serinletme."
+    ]
+   },
+   {
+    "ad": "Germe ve eğitim",
+    "nasil": [
+     "Her gün, 2-3 set, 30-60 saniye: hamstring, gastro-soleus, adduktör, kalça fleksörü.",
+     "Ev düzenlemesi ve düşme önleme."
+    ]
+   }
+  ],
+  "sorar": [
+   {
+    "s": "EDSS 6 ile 6,5 farkı?",
+    "c": "6'da yaklaşık 100 m için tek taraflı destek, 6,5'te yaklaşık 20 m için iki taraflı destek gerekir."
+   },
+   {
+    "s": "Spastisite varsa kuvvetlendirme yapılır mı?",
+    "c": "Yapılır; germe ile birlikte, kontrollü ve yorgunluk izlenerek."
+   },
+   {
+    "s": "Atak sırasında ne yaparsın?",
+    "c": "Ağır yüklenmeyi bırakırım; hekimle birlikte pozisyonlama, nazik eklem hareketi, solunum ve transfer güvenliği, sonra kademeli artış."
+   },
+   {
+    "s": "Cihazı neden erken verirsin?",
+    "c": "Enerjiyi korur ve düşmeyi azaltır; bağımsızlığı sürdürmek için araçtır, pes etmek değildir."
+   }
+  ],
+  "kaynak": [
+   {
+    "ad": "MS Trust: EDSS",
+    "url": "https://mstrust.org.uk/a-z/expanded-disability-status-scale-edss"
+   },
+   {
+    "ad": "Kalb 2020: MS'te egzersiz önerileri",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7575303"
+   },
+   {
+    "ad": "MS Trust: atak ve psödoatak",
+    "url": "https://mstrust.org.uk/understanding-ms/ms-symptoms-and-treatments/relapse"
+   },
+   {
+    "ad": "MS Trust: denge",
+    "url": "https://mstrust.org.uk/a-z/balance"
+   }
+  ]
+ },
+ "s20": {
+  "baslik": "36 yaş kadın RRMS, EDSS 6: denge ve çabuk yorulma",
+  "giris": "EDSS 6'daki hasta yürümek için tek taraflı desteğe ihtiyaç duyar. Bu vakada denge azlığı yanında çabuk yorulma ana sınırlayıcıdır; yorgunluk dengeyi de bozar. Programı kısa bölümlü, dinlenmeli kurarım ve yorgunluğun MS'ten mi başka nedenden mi geldiğini sorgularım.",
+  "dikkat": [
+   "24 saatten uzun süren yeni ya da kötüleşen belirti atak olabilir: egzersiz yüklenmesi durdurulup nöroloğa yönlendirilir. Enfeksiyon ve ısı psödoatak yapabilir.",
+   "Isıya duyarlılıkta belirtiler geçici artabilir: serin ortam, sıvı, serinletme ve dinlenme arası.",
+   "Yorgunlukta anemi, tiroit, enfeksiyon, uyku, depresyon ve ilaç etkisi için hekime yönlendirme.",
+   "Yorulunca düşme riski artar: en zor denge görevi seansın başında yapılır."
+  ],
+  "degerlendirme": [
+   {
+    "ad": "MFIS",
+    "bak": "Fiziksel, bilişsel, psikososyal yorgunluk."
+   },
+   {
+    "ad": "Gün içi yorgunluk ve aktivite günlüğü",
+    "bak": "Enerjinin yüksek ve düşük olduğu saatler."
+   },
+   {
+    "ad": "Berg Denge Ölçeği",
+    "bak": "Dinlenmişken ve efor sonrası karşılaştırma."
+   },
+   {
+    "ad": "6 ya da 2 dakika yürüme",
+    "bak": "Yorulmayla hız ve yürüme kalitesi değişimi."
+   },
+   {
+    "ad": "Kuvvet, tonus, duyu, koordinasyon",
+    "bak": "Denge kaybının kaynağı."
+   },
+   {
+    "ad": "Uyku ve duygu durumu taraması",
+    "bak": "Sekonder yorgunluk nedenleri."
+   },
+   {
+    "ad": "FES-I",
+    "bak": "Düşme korkusu ve kaçınma."
+   }
+  ],
+  "problemler": [
+   "Yapı/işlev: azalmış denge, yorgunluk, kondisyon kaybı olasılığı.",
+   "Aktivite: uzun yürüyememe, ayakta işlerde erken tükenme.",
+   "Katılım: iş, ev ve sosyal etkinliklerden çekilme riski."
+  ],
+  "hedefler": {
+   "kisa": [
+    "Günlüğe göre haftalık plan yapmak",
+    "Aralıklı egzersizi tolere etmek",
+    "Güvenli cihaz kullanımı"
+   ],
+   "uzun": [
+    "Kendi belirlediği günlük etkinliği yorgunluk krizi olmadan tamamlamak",
+    "Düşmeden toplum içinde dolaşmak"
+   ]
+  },
+  "tedavi": [
+   {
+    "ad": "Yorgunluk yönetimi",
+    "nasil": [
+     "3P: planla, önceliklendir, tempola; delege et, oturarak yap, sık kullanılanı yakına koy."
+    ]
+   },
+   {
+    "ad": "Aralıklı aerobik",
+    "nasil": [
+     "Kısa çalışma ve dinlenme dilimleri, hedef haftada 2-3 gün 10-30 dakika, 10'luk Borg'da 2-6.",
+     "Yatay bisiklet, serin ortam."
+    ]
+   },
+   {
+    "ad": "Kademeli denge",
+    "nasil": [
+     "Oturmadan destekli ayakta duruşa; destek yüzeyini daraltma, uzanma, adım alma; hedef haftada 3-6 gün."
+    ]
+   },
+   {
+    "ad": "Ekonomik kuvvet çalışması",
+    "nasil": [
+     "Az sayıda çok eklemli hareket (otur-kalk, basamak, uzanma), set arası dinlenme."
+    ]
+   },
+   {
+    "ad": "Cihaz ve ortam",
+    "nasil": [
+     "Uygun baston/koltuk değneği; uzun mesafede tekerlekli sandalye ya da skuter enerji korumak için konuşulur."
+    ]
+   }
+  ],
+  "sorar": [
+   {
+    "s": "Yorgunluğu olan hastaya egzersiz verilir mi?",
+    "c": "Evet; düzenli aktivite enerjiyi artırabilir. Doz düşük başlar, kademeli artar."
+   },
+   {
+    "s": "Dozun fazla olduğunu nasıl anlarsın?",
+    "c": "Belirtiler dinlenmeyle makul sürede eski haline dönmüyor ya da ertesi gün işlev düşüyorsa azaltırım."
+   },
+   {
+    "s": "Sıcak hava için ne önerirsin?",
+    "c": "Serin saatte egzersiz, klima ya da vantilatör, serinletici yelek, soğuk içecek."
+   },
+   {
+    "s": "Psödoatak nedir?",
+    "c": "Yeni inflamasyon olmadan enfeksiyon, ısı, stres gibi etkenle eski belirtilerin geçici kötüleşmesi."
+   }
+  ],
+  "kaynak": [
+   {
+    "ad": "MS Trust: EDSS",
+    "url": "https://mstrust.org.uk/a-z/expanded-disability-status-scale-edss"
+   },
+   {
+    "ad": "Kalb 2020: MS'te egzersiz önerileri",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7575303"
+   },
+   {
+    "ad": "MS Trust: yorgunluk",
+    "url": "https://mstrust.org.uk/a-z/fatigue"
+   },
+   {
+    "ad": "MS Trust: atak ve psödoatak",
+    "url": "https://mstrust.org.uk/understanding-ms/ms-symptoms-and-treatments/relapse"
+   },
+   {
+    "ad": "MS Trust: denge",
+    "url": "https://mstrust.org.uk/a-z/balance"
+   }
+  ]
+ }
+}

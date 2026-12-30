@@ -1,0 +1,222 @@
+[
+ {
+  "id": "inme",
+  "ad": "İnme",
+  "sorular": [
+   {
+    "id": "s01",
+    "soru": "SVO, iskemik inme. Denge kaybı, konuşma bozukluğu, ekstremitede duyu kaybı."
+   },
+   {
+    "id": "s02",
+    "soru": "70 yaşında, sol MCA inmesi."
+   },
+   {
+    "id": "s03",
+    "soru": "SVO. Konuşma bozukluğu, omuz ağrısı, sağ tarafa düşme. Gövde stabilizasyonu iyi."
+   },
+   {
+    "id": "s04",
+    "soru": "63 yaşında, sol hemorajik inme. Belirgin kas güçsüzlüğü."
+   },
+   {
+    "id": "s05",
+    "soru": "52 yaşında kadın, sol dominant. Sol hemiparezi. 6 sene önce AVM geçirmiş."
+   },
+   {
+    "id": "s06",
+    "soru": "74 yaşında kadın, SVO, sağ hemipleji. GYA kısmi kısıtlı. Torununa bakmak istiyor."
+   },
+   {
+    "id": "s07",
+    "soru": "Sol hemipleji, sağ dominant. Üst ve alt ekstremite etkilenimi çok az, fasial paralizisi var. Düşme öyküsü var, gövde dengesi iyi, bağımsız yürüyebiliyor, Mini Mental Test 27. (Fasial paralizi çeşitleri soruldu, vaka fasial paralizi üzerinden ilerledi.)"
+   },
+   {
+    "id": "s08",
+    "soru": "70 yaşında, iskemik SVO. Denge ve konuşma problemi var."
+   },
+   {
+    "id": "s09",
+    "soru": "70 yaşında, MCA iskemik inme. Hafif kuvvet kaybı, elde ince motor beceriler zayıf. Değerlendirme ve tedavi."
+   },
+   {
+    "id": "s10",
+    "soru": "İnme (iskemik) sonrası 3. ay. 10 yıldır KOAH, GOLD evre 2. Desteksiz yürüyebiliyor."
+   },
+   {
+    "id": "s11",
+    "soru": "59 yaşında, 6 sene önce AVM geçirmiş, AFO kullanıyor. Hobi bahçesinde mahsulleriyle ilgilenmek istiyor."
+   }
+  ]
+ },
+ {
+  "id": "parkinson",
+  "ad": "Parkinson",
+  "sorular": [
+   {
+    "id": "s12",
+    "soru": "65 yaşında Parkinson."
+   },
+   {
+    "id": "s13",
+    "soru": "Parkinson hastası taksi şoförü, bel ağrısı var. Hoehn-Yahr evre 3."
+   },
+   {
+    "id": "s14",
+    "soru": "18 aydır Parkinson takipli 53 yaşında taksi şoförü. 2 aydır belinden bacağına yayılan ağrı. Yürümeyi başlatmada güçlük, denge ve yürüme problemi, özellikle sağ alt ekstremitede tonus artışı. Hoehn-Yahr evre 3."
+   },
+   {
+    "id": "s15",
+    "soru": "63 yaşında kadın, Parkinson. Tremor var, son 1 yılda 5 kez düşme öyküsü, geceleri kas iskelet ağrıları."
+   },
+   {
+    "id": "s16",
+    "soru": "65 yaşında, 5 yıldır Parkinson tanısıyla takipte. Hoehn-Yahr evre 3. Bradikinezi, yürürken küçük adımlar, donma atakları, dönmede zorluk."
+   },
+   {
+    "id": "s17",
+    "soru": "65 yaşında kadın, Parkinson, Hoehn-Yahr evre 3. İstirahat tremoru, düşme riski, GYA katılımı güçleşmiş."
+   }
+  ]
+ },
+ {
+  "id": "ms",
+  "ad": "Multipl skleroz",
+  "sorular": [
+   {
+    "id": "s18",
+    "soru": "Relapsing remitting MS, kadın, mimar. Yorgunluk ve görme kaybı var. EDSS 3. Dengesi iyi ama düşme var."
+   },
+   {
+    "id": "s19",
+    "soru": "33 yaşında kadın, relapsing remitting MS. EDSS 6. Alt ekstremite güçsüzlüğü, denge problemi belirgin."
+   },
+   {
+    "id": "s20",
+    "soru": "36 yaşında kadın, relapsing remitting MS. EDSS 6. Dengesi az ve çabuk yoruluyor."
+   }
+  ]
+ },
+ {
+  "id": "omurilik",
+  "ad": "Omurilik yaralanması",
+  "sorular": [
+   {
+    "id": "s21",
+    "soru": "15 yaşında, C7 ASIA D. Refakatçi gözetiminde tekerlekli sandalye ile mobilize. Alt ekstremitede istemsiz kasılma. Üst ve alt ekstremite distal kaslarında hareket kısıtlılığı."
+   },
+   {
+    "id": "s22",
+    "soru": "2 yıl önce C7 tam kesi, tetrapleji. İş hayatına dönmek istiyor."
+   },
+   {
+    "id": "s23",
+    "soru": "24 yaşında, omurilik yaralanması, T12 seviyesi, ASIA C."
+   }
+  ]
+ },
+ {
+  "id": "cocuk",
+  "ad": "Çocuk",
+  "sorular": [
+   {
+    "id": "s24",
+    "soru": "5 yaşında çocuk, kistik fibrozis."
+   },
+   {
+    "id": "s25",
+    "soru": "7 yaşında, hemiparetik serebral palsi."
+   },
+   {
+    "id": "s26",
+    "soru": "7 yaşında hemiplejik serebral palsi, GMFCS 1."
+   },
+   {
+    "id": "s27",
+    "soru": "6 yaşında erkek, Duchenne musküler distrofi (DMD)."
+   },
+   {
+    "id": "s28",
+    "soru": "17 yaşında, herediter ataksi."
+   },
+   {
+    "id": "s29",
+    "soru": "5 yaşında, diparetik serebral palsi."
+   },
+   {
+    "id": "s30",
+    "soru": "8 yaşında, L2 meningomiyelosel."
+   }
+  ]
+ },
+ {
+  "id": "kas-iskelet",
+  "ad": "El, kas ve iskelet",
+  "sorular": [
+   {
+    "id": "s31",
+    "soru": "60 yaşında, miyofasyal ağrı sendromu. Uyku bozukluğu var."
+   },
+   {
+    "id": "s32",
+    "soru": "34 yaşında, zone 3 fleksör tendon yaralanması. 4 ay sonra kaslarda güçsüzlük, duyu azalmış."
+   },
+   {
+    "id": "s33",
+    "soru": "34 yaşında, zone 3 fleksör yaralanması, cerrahiden 4 ay sonra. Güçsüzlük ve hassasiyet var, kompleks bölgesel ağrı sendromu var."
+   },
+   {
+    "id": "s34",
+    "soru": "61 yaşında osteoporozlu kadın, metatars kırığı."
+   },
+   {
+    "id": "s35",
+    "soru": "66 yaşında erkek, sarkopeni. Ayakta uzun süre kalamıyor, baş üstü aktivitelerde ciddi sorun yaşıyor."
+   }
+  ]
+ },
+ {
+  "id": "kalp-akciger",
+  "ad": "Kalp ve akciğer",
+  "sorular": [
+   {
+    "id": "s36",
+    "soru": "66 yaşında erkek, emekli memur. Koroner bypass cerrahisi sonrası postop 3. hafta."
+   },
+   {
+    "id": "s37",
+    "soru": "66 yaşında emekli erkek, 3 hafta önce koroner bypass geçirmiş. Yüzeyel ve derin öksürmede rahatsızlık hissi. Değerlendirme ve tedavisi nedir?"
+   },
+   {
+    "id": "s38",
+    "soru": "55 yaşında kadın, ateroskleroz. Sedanter, ofis çalışanı. Dispne ve bacak yorgunluğu."
+   },
+   {
+    "id": "s39",
+    "soru": "57 yaşında emekli terzi, KOAH. Günlük yaşamda yorgunluk ve dispne."
+   },
+   {
+    "id": "s40",
+    "soru": "28 yaşında kadın öğretmen, astım. GYA bağımsız. İşte merdiven çıkarken ve ayakta dururken nefes darlığı, bronkodilatörle tolere ediyor."
+   }
+  ]
+ },
+ {
+  "id": "genel",
+  "ad": "El becerisi ve kavram soruları",
+  "sorular": [
+   {
+    "id": "s41",
+    "soru": "Alt ve üst ekstremitede hafif güçsüzlük ve ince motor becerilerinde kayıp."
+   },
+   {
+    "id": "s42",
+    "soru": "65 yaşında kadın, ince motor becerisinde kayıp."
+   },
+   {
+    "id": "s43",
+    "soru": "Propriyosepsiyon ne demek, çeşitleri ne?"
+   }
+  ]
+ }
+]

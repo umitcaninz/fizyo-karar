@@ -1,0 +1,1502 @@
+{
+ "s01": {
+  "baslik": "İskemik inme: denge, konuşma ve duyu kaybı",
+  "giris": "İskemik SVO, beyin damarının tıkanmasıyla o alanın kansız kalmasıdır. Bu hastada öne çıkanlar denge kaybı, konuşma bozukluğu ve ekstremitede duyu kaybıdır. Yaş, lezyon yeri, etkilenen taraf ve olaydan beri geçen süre verilmemiş; önce bunları ve görüntüleme raporunu sorarım. Duyu ve denge birlikte bozulduğu için düşme ve yaralanma riski yüksektir.",
+  "dikkat": [
+   "Yeni yüz asimetrisi, kol güçsüzlüğü, konuşma, görme ya da denge bozukluğunda seans durur, 112 aranır.",
+   "Seans öncesi tansiyon, nabız ve SpO2 bakılır; hekimin verdiği sınırlar öğrenilir.",
+   "Konuşma bozukluğunda yutma bozukluğu (disfaji) de sorgulanır; öksürme ve ses değişikliğinde hekime ve yutma terapistine yönlendirilir.",
+   "Duyu kaybı olan uzuvda sıcak-soğuk ajan ve sıkı bandaj dikkatle kullanılır; cilt kontrol edilir.",
+   "DVT bulgusu (tek bacakta şişlik, ısı, ağrı) mobilizasyondan önce hekime bildirilir."
+  ],
+  "degerlendirme": [
+   {
+    "ad": "Konuşma ayrımı: afazi ve dizartri",
+    "bak": "Komut anlama, isimlendirme, tekrar ve artikülasyona bakılır. Komut şeklim buna göre değişir; dil ve konuşma terapistine yönlendiririm."
+   },
+   {
+    "ad": "Yüzeyel ve derin duyu muayenesi",
+    "bak": "Dokunma, ağrı, pozisyon ve hareket hissi, stereognozi iki tarafta karşılaştırılır."
+   },
+   {
+    "ad": "Koordinasyon testleri (parmak-burun, topuk-diz) ve Romberg",
+    "bak": "Denge kaybının duyusal mı serebellar mı olduğunu ayırmaya çalışırım. Gözler kapanınca artış duyusal payı düşündürür."
+   },
+   {
+    "ad": "Berg Denge Ölçeği",
+    "bak": "Oturma ve ayakta denge görevleri; toplam 0-56. Başlangıç ve takip ölçümü."
+   },
+   {
+    "ad": "Timed Up and Go",
+    "bak": "Kalkma, yürüme, dönme ve oturma; kullandığı yardımcı cihazla yapılır."
+   },
+   {
+    "ad": "Fugl-Meyer (motor, duyu, denge bölümleri)",
+    "bak": "Motor etkilenim ve seçici hareket düzeyi."
+   },
+   {
+    "ad": "Barthel İndeksi ve düşme öyküsü",
+    "bak": "GYA bağımsızlığı, düşme zamanı ve koşulu."
+   }
+  ],
+  "problemler": [
+   "Ekstremitede duyu kaybı",
+   "Denge ve postüral kontrol bozukluğu",
+   "Konuşma bozukluğu",
+   "Transfer, ayakta durma ve yürümede güçlük, düşme riski",
+   "GYA ve iletişimde kısıtlanma, sosyal katılım azalması"
+  ],
+  "hedefler": {
+   "kisa": [
+    "Güvenli transfer",
+    "Destekli ayakta durmada ağırlığı iki tarafa verme",
+    "Hasta ve aileye duyu kaybı ile cilt koruma eğitimi"
+   ],
+   "uzun": [
+    "Ev içinde güvenli, mümkün olan en bağımsız yürüyüş",
+    "Hastanın seçtiği GYA ve sosyal aktivitelere dönüş"
+   ]
+  },
+  "tedavi": [
+   {
+    "ad": "Duyu yeniden eğitimi",
+    "nasil": [
+     "Farklı dokuları gözler açık tanıtır, sonra gözler kapalı ayırt ettiririm.",
+     "Eklem pozisyonu eşleştirme: sağlam uzvu etkilenen tarafın pozisyonuna getirir.",
+     "Elde obje tanıma; büyük ve belirgin nesnelerden küçük ve benzerlere."
+    ]
+   },
+   {
+    "ad": "Denge eğitimi",
+    "nasil": [
+     "Oturmada yana ve öne uzanma, sonra ayakta paralel bar içinde ağırlık aktarma.",
+     "İlerletme: destek yüzeyini daralt, zemini yumuşat, görsel girdiyi azalt, çift görev ekle.",
+     "Terapist etkilenen tarafta durur, kemer kullanır."
+    ]
+   },
+   {
+    "ad": "Göreve özgü mobilite eğitimi",
+    "nasil": [
+     "Sit to stand, adım alma, dönme ve basamak tekrarları.",
+     "Sandalye yüksekliğini azalt, el desteğini kaldır."
+    ]
+   },
+   {
+    "ad": "İletişime uyarlama",
+    "nasil": [
+     "Kısa tek adımlı komut, göstererek anlatma, resim kartı.",
+     "Cevap için süre tanırım; hastanın yerine cümle tamamlamam."
+    ]
+   }
+  ],
+  "sorar": [
+   {
+    "s": "Afazi ile dizartri farkı nedir?",
+    "c": "Afazi dil bozukluğudur (anlama, ifade, okuma, yazma). Dizartri konuşma kaslarının kontrol bozukluğudur; dil korunur."
+   },
+   {
+    "s": "İskemik ve hemorajik inme farkı?",
+    "c": "İskemikte damar tıkanır, hemorajikte damar yırtılır. Ayrım görüntülemeyle (BT, MR) yapılır."
+   },
+   {
+    "s": "Denge kaybı varsa hangi damar alanını da düşünürsün?",
+    "c": "Serebellum ve beyin sapını besleyen posterior dolaşım (vertebrobaziler) olabilir. Lezyon yerini raporla doğrularım."
+   },
+   {
+    "s": "Berg ne ölçer, kaç puandır?",
+    "c": "Fonksiyonel dengeyi ölçer; 14 görev, toplam 56 puan."
+   }
+  ],
+  "kaynak": [
+   {
+    "ad": "MSD Manual: Overview of Stroke",
+    "url": "https://www.msdmanuals.com/professional/neurologic-disorders/stroke/overview-of-stroke"
+   },
+   {
+    "ad": "StrokEngine: Berg Balance Scale",
+    "url": "https://strokengine.ca/en/assessments/berg-balance-scale-bbs/"
+   },
+   {
+    "ad": "StrokEngine: Fugl-Meyer Assessment",
+    "url": "https://strokengine.ca/en/assessments/fugl-meyer-assessment-of-sensorimotor-recovery-after-stroke-fma/"
+   },
+   {
+    "ad": "StrokEngine: Timed Up and Go",
+    "url": "https://strokengine.ca/en/assessments/timed-up-and-go-tug/"
+   },
+   {
+    "ad": "Wikipedia: Aphasia",
+    "url": "https://en.wikipedia.org/wiki/Aphasia"
+   }
+  ]
+ },
+ "s02": {
+  "baslik": "70 yaşında sol MCA inmesi",
+  "giris": "Sol orta serebral arter inmesinde beklenen tablo sağ hemiparezi ve sağ hemiduyu kaybıdır; kol ve yüz bacaktan daha çok etkilenir. Sol hemisfer dominant ise afazi eşlik eder; sağ homonim hemianopi ve dizartri görülebilir. 70 yaşında olduğu için kalp, tansiyon, diyabet, eklem sorunları ve inme öncesi fonksiyon düzeyini ayrıca sorarım. Vakada evre verilmemiş; akut mu kronik mi önce onu öğrenirim.",
+  "dikkat": [
+   "Akut dönemde nörolojik kötüleşme, tansiyon dalgalanması ve bilinç değişikliği seansı durdurur.",
+   "Afazi olan hastanın anlamadığı komut kooperasyon yok diye yorumlanmaz.",
+   "Disfaji ve aspirasyon riski sorgulanır.",
+   "Flask omuz subluksasyona açıktır; koldan çekilerek transfer yapılmaz.",
+   "Atriyal fibrilasyon ve antikoagülan kullanımı sorulur; düşme kanama açısından önemlidir."
+  ],
+  "degerlendirme": [
+   {
+    "ad": "Bilinç, iletişim ve dominans",
+    "bak": "Komut anlama, afazi tipi, hangi elini kullandığı."
+   },
+   {
+    "ad": "Görme alanı muayenesi",
+    "bak": "Sağ hemianopi yürürken sağdaki engellere çarpmaya yol açar."
+   },
+   {
+    "ad": "Fugl-Meyer motor",
+    "bak": "Üst 66, alt 34 puanlık bölümlerle sinerji ve seçici hareket."
+   },
+   {
+    "ad": "Modified Ashworth",
+    "bak": "Dirsek, el bileği fleksörleri ve ayak plantar fleksörlerinde tonus; 0-4 arası, 1+ dahil."
+   },
+   {
+    "ad": "Duyu muayenesi",
+    "bak": "Sağ üst ve alt ekstremitede yüzeyel ve derin duyu."
+   },
+   {
+    "ad": "Berg Denge Ölçeği ve 10 metre yürüme testi",
+    "bak": "Düşme riski ve yürüme hızı."
+   },
+   {
+    "ad": "Omuz muayenesi",
+    "bak": "Subluksasyon için akromion altı boşluk palpasyonu, ağrı, pasif açıklık."
+   },
+   {
+    "ad": "Apraksi testi ve Barthel",
+    "bak": "Komutla ve taklitle hareket; GYA düzeyi."
+   }
+  ],
+  "problemler": [
+   "Sağ hemiparezi, tonus değişikliği, duyu kaybı",
+   "Olası afazi, dizartri, hemianopi",
+   "Transfer, yürüme ve sağ el kullanımında güçlük",
+   "GYA bağımlılığı, iletişim ve sosyal katılım kısıtlılığı"
+  ],
+  "hedefler": {
+   "kisa": [
+    "Yatakta dönme, oturma ve güvenli transfer",
+    "Sağ omuzun korunması",
+    "Destekli ayakta durma"
+   ],
+   "uzun": [
+    "Yardımcı cihazla ya da cihazsız güvenli yürüyüş",
+    "Hastanın önem verdiği GYA'da sağ elini yardımcı el olarak kullanma"
+   ]
+  },
+  "tedavi": [
+   {
+    "ad": "Pozisyonlama ve erken mobilizasyon",
+    "nasil": [
+     "Sırtüstü ve yan yatışta sağ kolu yastıkla destekler, skapulayı koruyarak pozisyonlarım.",
+     "Vital bulgular stabilse yatak kenarında oturma, sonra ayağa kalkma."
+    ]
+   },
+   {
+    "ad": "Göreve özgü motor eğitim",
+    "nasil": [
+     "Sit to stand: ayaklar geride, gövde öne; ağırlık sağa teşvik edilir.",
+     "Uzanma, kavrama, bırakma; gerçek nesneyle çok tekrar.",
+     "İlerletme: mesafe, yükseklik, hız ve nesne boyutu."
+    ]
+   },
+   {
+    "ad": "Yürüme eğitimi",
+    "nasil": [
+     "Paralel bar, sonra baston; sağ diz hiperekstansiyonu ve düşük ayak izlenir.",
+     "Ayak bileği dorsifleksiyonu yetersizse AFO ya da FES denenir.",
+     "Engelli parkurda sağa baş çevirerek tarama."
+    ]
+   },
+   {
+    "ad": "Kuvvet ve aerobik egzersiz",
+    "nasil": [
+     "Aktif, aktif yardımlı, sonra dirençli; ağırlık ya da elastik bant.",
+     "Hekim onayıyla bisiklet ergometresi; tansiyon, nabız ve algılanan zorluk izlenir."
+    ]
+   },
+   {
+    "ad": "İletişim ve görme kompanzasyonu",
+    "nasil": [
+     "Jest ve görselle anlatırım; eşyaları sağa doğru kademeli yerleştirip taramayı çalıştırırım."
+    ]
+   }
+  ],
+  "sorar": [
+   {
+    "s": "Sol MCA'da neden kol bacaktan çok etkilenir?",
+    "c": "MCA korteksin yüz ve kol alanlarını besler; bacak alanının çoğu ACA sulamasındadır."
+   },
+   {
+    "s": "Broca ve Wernicke afazisi farkı?",
+    "c": "Broca: tutuk, zorlu konuşma, anlama görece korunur. Wernicke: akıcı ama anlamsız konuşma, anlama bozuk."
+   },
+   {
+    "s": "Ayna terapisi ne zaman düşünülür?",
+    "c": "Üst ekstremite hareketi çok zayıf olan hastada ek yöntem olarak; ayna orta hatta, sağlam elin görüntüsü etkilenen el gibi izlenir."
+   },
+   {
+    "s": "Dirençli egzersiz spastisiteyi artırır mı?",
+    "c": "Eski yaklaşımda tartışmalıydı. Güncel görüş, uygun dozda kuvvet eğitiminin güvenli olduğu ve tonusun takip edilmesi gerektiğidir."
+   }
+  ],
+  "kaynak": [
+   {
+    "ad": "MSD Manual: Overview of Stroke",
+    "url": "https://www.msdmanuals.com/professional/neurologic-disorders/stroke/overview-of-stroke"
+   },
+   {
+    "ad": "MSD Manual: Stroke Rehabilitation",
+    "url": "https://www.msdmanuals.com/professional/special-subjects/rehabilitation/stroke-rehabilitation"
+   },
+   {
+    "ad": "StrokEngine: Fugl-Meyer Assessment",
+    "url": "https://strokengine.ca/en/assessments/fugl-meyer-assessment-of-sensorimotor-recovery-after-stroke-fma/"
+   },
+   {
+    "ad": "StrokEngine: Modified Ashworth Scale",
+    "url": "https://strokengine.ca/en/assessments/modified-ashworth-scale/"
+   },
+   {
+    "ad": "Wikipedia: Aphasia",
+    "url": "https://en.wikipedia.org/wiki/Aphasia"
+   },
+   {
+    "ad": "StrokEngine: Mirror Therapy",
+    "url": "https://strokengine.ca/en/interventions/mirror-therapy-upper-extremity/"
+   }
+  ]
+ },
+ "s03": {
+  "baslik": "SVO: omuz ağrısı ve sağa düşme, gövde iyi",
+  "giris": "Konuşma bozukluğu ve sağa düşme birlikte sol hemisfer lezyonunu ve sağ hemiplejiyi düşündürür; görüntüleme ile doğrularım. Öne çıkan iki sorun hemiplejik omuz ağrısı ve düşmedir. Gövde stabilizasyonu iyi olduğu için düşmenin nedenini alt ekstremitede güç ve duyu, görme alanı, dikkat ve ayak teması tarafında ararım. Yaş ve inme süresi verilmemiş; önce onları sorarım. Omuz ağrısının tarafı yazılmamış; sağ kabul ediyorum, muayenede doğrularım.",
+  "dikkat": [
+   "Koldan çekme, baş üstü makara (pulley) egzersizi ve skapula hareketsizken zorlayıcı elevasyon yapılmaz.",
+   "Omuz ve elde şişlik, renk, ısı değişikliği ve dokunma hassasiyeti kompleks bölgesel ağrı sendromunu düşündürür.",
+   "Düşme sonrası yeni ağrı varsa kırık ve çıkık dışlanır.",
+   "Ani artan ağrı, sıcak ve şiş kol DVT açısından hekime bildirilir.",
+   "FES öncesi kontrendikasyon sorulur: kalp pili, kontrolsüz epilepsi, uygulanacak bölgede DVT, tümör ya da açık yara, gebelik. Afazide anlayıp onay verdiği doğrulanır."
+  ],
+  "degerlendirme": [
+   {
+    "ad": "Omuz ağrısı: VAS ve ağrının zamanı",
+    "bak": "İstirahat, hareket, gece; hangi açıda başladığı."
+   },
+   {
+    "ad": "Subluksasyon palpasyonu",
+    "bak": "Oturur durumda kol sarkarken akromion ile humerus başı arası parmakla ölçülür."
+   },
+   {
+    "ad": "Pasif eklem açıklığı ve Modified Ashworth",
+    "bak": "Pektoralis major ve subskapularis spastisitesi dış rotasyonu kısıtlar."
+   },
+   {
+    "ad": "Skapula ritmi ve rotator manşet",
+    "bak": "Skapula yukarı rotasyonu ve sıkışma bulguları."
+   },
+   {
+    "ad": "Alt ekstremite kuvvet ve duyu",
+    "bak": "Sağ kalça abdüktörleri, quadriceps, dorsifleksörler; pozisyon hissi."
+   },
+   {
+    "ad": "Pusher ve ihmal taraması",
+    "bak": "Gövde iyi olduğu için pusher beklemem; sağlam tarafla itme ve düzeltmeye direnç varsa SCP ile bakarım."
+   },
+   {
+    "ad": "Görme alanı ve Berg Denge Ölçeği",
+    "bak": "Hemianopi taraması ve düşme riski."
+   }
+  ],
+  "problemler": [
+   "Sağ omuzda ağrı, olası subluksasyon ve tonus değişikliği",
+   "Sağ alt ekstremitede yük aktarma yetersizliği",
+   "Konuşma bozukluğu",
+   "Uzanma, giyinme ve güvenli yürümede güçlük",
+   "Düşme korkusuyla aktivite azalması"
+  ],
+  "hedefler": {
+   "kisa": [
+    "Ağrıyı azaltmak ve omzu korumak",
+    "Ağrısız pasif açıklığı sürdürmek",
+    "Ayakta sağ tarafa kontrollü yük verme"
+   ],
+   "uzun": [
+    "Giyinme ve uzanmayı ağrısız ya da az ağrılı yapmak",
+    "Düşmeden ev içi ve dışı yürüyüş"
+   ]
+  },
+  "tedavi": [
+   {
+    "ad": "Omuz koruma ve pozisyonlama",
+    "nasil": [
+     "Oturmada kol masa ya da yastık üstünde, hafif abdüksiyon ve nötral-dış rotasyonda.",
+     "Flask dönemde ayakta ve yürürken askı ya da omuz desteği; sürekli askıda bırakılmaz.",
+     "Aileye koltuk altından ve gövdeden tutarak transfer öğretilir."
+    ]
+   },
+   {
+    "ad": "Ağrısız mobilizasyon",
+    "nasil": [
+     "Önce skapulayı mobilize eder, sonra humerusu skapulayı izleyerek hareket ettiririm.",
+     "Ağrı sınırında kalırım; aktif yardımlıdan aktife ilerlerim."
+    ]
+   },
+   {
+    "ad": "FES ve bantlama",
+    "nasil": [
+     "Supraspinatus ve arka deltoide FES subluksasyonda yardımcıdır.",
+     "Omuz bantlaması ek yöntemdir; plaseboya üstünlüğü net değildir."
+    ]
+   },
+   {
+    "ad": "Sağ tarafa yük ve denge",
+    "nasil": [
+     "Sağda hedefe uzanma, sağ bacakta basamağa sol ayağı koyma, yana adım.",
+     "Kalça abdüktör ve quadriceps kuvvetlendirme.",
+     "Engelli yürüyüş ve dönüşlerle ilerletme."
+    ]
+   },
+   {
+    "ad": "Ev güvenliği",
+    "nasil": [
+     "Halı, kablo, aydınlatma, tutunma barı; kaymayan ayakkabı."
+    ]
+   }
+  ],
+  "sorar": [
+   {
+    "s": "Hemiplejik omuz ağrısının nedenleri?",
+    "c": "Subluksasyon, spastisite, rotator manşet yaralanması, adeziv kapsülit, kompleks bölgesel ağrı sendromu, yanlış tutuş."
+   },
+   {
+    "s": "Askı her hastaya takılır mı?",
+    "c": "Hayır. Flask kolda taşıma sırasında desteklemek için kullanılır; uzun süreli kullanım hareketsizliği ve fleksör paternde kalmayı artırır."
+   },
+   {
+    "s": "Baş üstü makara neden yok?",
+    "c": "Skapula kontrolü olmadan omzu zorlar; çalışmada pasif egzersizden daha fazla ağrı yapmıştır."
+   },
+   {
+    "s": "Pusher sendromu nedir?",
+    "c": "Hasta sağlam kol ve bacağıyla kendini hemiplejik tarafa iter ve düzeltmeye direnir. Görsel dikeylik ipuçlarıyla çalışılır."
+   }
+  ],
+  "kaynak": [
+   {
+    "ad": "StrokEngine: Shoulder Pain",
+    "url": "https://strokengine.ca/en/consequences/shoulder-pain/"
+   },
+   {
+    "ad": "MSD Manual: Stroke Rehabilitation",
+    "url": "https://www.msdmanuals.com/professional/special-subjects/rehabilitation/stroke-rehabilitation"
+   },
+   {
+    "ad": "StrokEngine: Modified Ashworth Scale",
+    "url": "https://strokengine.ca/en/assessments/modified-ashworth-scale/"
+   },
+   {
+    "ad": "StrokEngine: Berg Balance Scale",
+    "url": "https://strokengine.ca/en/assessments/berg-balance-scale-bbs/"
+   },
+   {
+    "ad": "American Heart Association sunumu: Rehabilitation Strategies for Pusher Syndrome",
+    "url": "https://heart.org/-/media/Files/Affiliates/MWA/Kansas-City/BiStateStrokeConsortium/23rd-Annual-Stroke-Symposium/Rehabilitation-Strategies-for-Pusher-Syndrome.pdf"
+   }
+  ]
+ },
+ "s04": {
+  "baslik": "63 yaşında sol hemorajik inme, belirgin güçsüzlük",
+  "giris": "Hemorajik inme, damarın yırtılıp beyin içine ya da çevresine kanamasıdır. Sol hemisfer etkilendiği için sağ tarafta belirgin güçsüzlük, dominantsa afazi beklerim. Bu hastada ana sorun belirgin kas güçsüzlüğü ve buna bağlı mobilite kaybıdır. 63 yaşta olduğu için emeklilik ya da iş durumunu, hipertansiyon öyküsünü ve antikoagülan kullanımını sorarım.",
+  "dikkat": [
+   "Mobilizasyona nörolojik ve hemodinamik stabilite ile hekim onayından sonra başlanır.",
+   "Ani şiddetli baş ağrısı, kusma, bilinç bulanıklığı yeniden kanama ya da kafa içi basınç artışı düşündürür; acil.",
+   "Tansiyon seans öncesi, sırasında ve sonrasında izlenir; sınır hekimden alınır.",
+   "Ağır dirençte nefes tutma (Valsalva) yaptırılmaz.",
+   "Nöbet öyküsü, DVT ve bası yarası kontrol edilir.",
+   "Elektrik stimülasyonu öncesi kontrendikasyon sorulur: kalp pili, kontrolsüz epilepsi (nöbet), uygulanacak bölgede DVT, tümör ya da açık yara, gebelik."
+  ],
+  "degerlendirme": [
+   {
+    "ad": "Vital bulgular ve bilinç",
+    "bak": "Tedaviye uygunluk; Glasgow Koma Skalası akut dönemde."
+   },
+   {
+    "ad": "İletişim ve yutma taraması",
+    "bak": "Sol hemisfer lezyonu olduğu için afazi ve dizartriye bakarım; yutma güvenliği netleşmeden ağızdan su ya da yiyecek vermem."
+   },
+   {
+    "ad": "Motricity Index ya da manuel kas testi",
+    "bak": "Sağ üst ve alt ekstremitede güç; spastisite varsa MMT'nin sınırlı olduğunu belirtirim."
+   },
+   {
+    "ad": "Fugl-Meyer motor",
+    "bak": "Sinerji içinde mi seçici mi hareket ettiği."
+   },
+   {
+    "ad": "Modified Ashworth",
+    "bak": "Flasklıktan spastisiteye geçişi izlerim."
+   },
+   {
+    "ad": "Trunk Impairment Scale ya da oturma dengesi",
+    "bak": "Gövde kontrolü transfer ve yürümenin ön koşulu."
+   },
+   {
+    "ad": "Barthel ya da FIM",
+    "bak": "Bakım ihtiyacı ve ilerleme."
+   },
+   {
+    "ad": "Solunum, cilt ve duyu",
+    "bak": "İmmobilite komplikasyonları."
+   }
+  ],
+  "problemler": [
+   "Sağ tarafta belirgin kas güçsüzlüğü, tonus değişikliği",
+   "Gövde kontrolünde olası zayıflık",
+   "Yatak içi hareket, transfer, ayakta durma ve yürüme güçlüğü",
+   "GYA bağımlılığı, rol ve sosyal katılım kaybı"
+  ],
+  "hedefler": {
+   "kisa": [
+    "Komplikasyonsuz erken mobilizasyon",
+    "Desteksiz oturma",
+    "Az yardımla yataktan sandalyeye transfer"
+   ],
+   "uzun": [
+    "Yardımcı cihazla ev içi yürüyüş ya da bağımsız tekerlekli sandalye kullanımı",
+    "Hastanın istediği GYA'ları en az yardımla yapma"
+   ]
+  },
+  "tedavi": [
+   {
+    "ad": "Pozisyonlama ve komplikasyon önleme",
+    "nasil": [
+     "Düzenli pozisyon değiştirme, topuk ve sakrum koruma, flask kolu destekleme.",
+     "Her eklemde pasif hareket, ayak bileği pompalama, solunum egzersizi."
+    ]
+   },
+   {
+    "ad": "Güçsüz kasın aktivasyonu",
+    "nasil": [
+     "Yerçekimi elimine pozisyonda aktif yardımlı hareket, dokunsal ve sözel uyarı.",
+     "Aktivasyon zayıfsa EMG biofeedback ya da nöromüsküler elektrik stimülasyonu.",
+     "İlerletme: yerçekimine karşı, sonra elastik bant ve ağırlık; tonusu izlerim."
+    ]
+   },
+   {
+    "ad": "Gövde kontrolü ve transfer",
+    "nasil": [
+     "Oturmada öne-yana uzanma ve geri dönme, köprü kurma.",
+     "Sit to stand yüksek yataktan başlar, yükseklik azaltılır."
+    ]
+   },
+   {
+    "ad": "Ayakta durma ve yürüme",
+    "nasil": [
+     "Tilt table ya da ayakta durma sehpası, sonra paralel bar.",
+     "Sağ diz kilitlenmesi için elle destek; düşük ayakta AFO.",
+     "Ağır etkilenimde ağırlık destekli yürüme bandı düşünülebilir."
+    ]
+   },
+   {
+    "ad": "Ayna terapisi",
+    "nasil": [
+     "Ayna orta hatta, sol elin hareketi izlenirken sağ el de yapmaya çalışır; en az 30 dakika, haftada en az 5 gün, çalışmalarda çoğunlukla 4 hafta."
+    ]
+   }
+  ],
+  "sorar": [
+   {
+    "s": "Hemorajik inmede rehabilitasyon iskemikten farklı mı?",
+    "c": "İlkeler benzer. Tansiyon kontrolü, yeniden kanama ve kafa içi basınç bulguları daha sıkı izlenir, başlama zamanı hekimle belirlenir."
+   },
+   {
+    "s": "Hemorajik inmenin prognozu?",
+    "c": "Başta genel olarak daha ağırdır. Kanama çok büyük değilse ve kafa içi basınç artışı yoksa benzer belirtili iskemik inmeden iyi sonuçlanabilir."
+   },
+   {
+    "s": "Flask dönemde neden pozisyonlama önemli?",
+    "c": "Omuz subluksasyonu, kontraktür ve bası yarasını önler."
+   },
+   {
+    "s": "En sık neden nedir?",
+    "c": "Beyin içi kanamada kontrolsüz hipertansiyon başta gelir; antikoagülan, anevrizma ve AVM de neden olabilir."
+   }
+  ],
+  "kaynak": [
+   {
+    "ad": "MSD Manual: Overview of Stroke",
+    "url": "https://www.msdmanuals.com/professional/neurologic-disorders/stroke/overview-of-stroke"
+   },
+   {
+    "ad": "MSD Manual: Stroke Rehabilitation",
+    "url": "https://www.msdmanuals.com/professional/special-subjects/rehabilitation/stroke-rehabilitation"
+   },
+   {
+    "ad": "StrokEngine: Mirror Therapy",
+    "url": "https://strokengine.ca/en/interventions/mirror-therapy-upper-extremity/"
+   },
+   {
+    "ad": "StrokEngine: Fugl-Meyer Assessment",
+    "url": "https://strokengine.ca/en/assessments/fugl-meyer-assessment-of-sensorimotor-recovery-after-stroke-fma/"
+   },
+   {
+    "ad": "StrokEngine: Modified Ashworth Scale",
+    "url": "https://strokengine.ca/en/assessments/modified-ashworth-scale/"
+   }
+  ]
+ },
+ "s05": {
+  "baslik": "52 yaşında kadın, AVM sonrası kronik sol hemiparezi",
+  "giris": "AVM, arter ile ven arasında kılcal damar olmadan bağlantı oluşturan damar yumağıdır ve kanayarak inmeye yol açabilir. Hastam 52 yaşında, sol dominant ve sol hemiparetik; yani baskın eli etkilenmiş. Olay 6 yıl önce olduğu için kronik dönemdedir; hedef öğrenilmiş kullanmamayı azaltmak, dominant elin işlevini ve kondisyonu geliştirmektir. İşini, ev rollerini ve en çok neyi yapmak istediğini sorarım.",
+  "dikkat": [
+   "AVM'nin nasıl tedavi edildiğini (cerrahi, embolizasyon, radyocerrahi) ve görüntülemede tam kapandığının doğrulanıp doğrulanmadığını sorarım.",
+   "Tam kapanmamış AVM'de kanama riski sürer; egzersiz şiddeti için hekim onayı alınır, ıkınma ve maksimal efordan kaçınılır.",
+   "Ani şiddetli baş ağrısı, kusma, yeni güçsüzlük ya da nöbet acildir.",
+   "Epilepsi ilacı kullanımı ve son nöbet zamanı sorulur.",
+   "Kronik dönem olması iyileşme bitti demek değildir; gerçekçi ama umut kıran olmayan dil kullanılır."
+  ],
+  "degerlendirme": [
+   {
+    "ad": "Dominans ve kullanım sorgusu (Motor Activity Log)",
+    "bak": "Günlükte sol elini ne sıklıkta ve ne kalitede kullanıyor."
+   },
+   {
+    "ad": "Fugl-Meyer üst ve alt",
+    "bak": "Seçici hareket düzeyi."
+   },
+   {
+    "ad": "Aktif el bileği ve parmak ekstansiyonu",
+    "bak": "CIMT uygunluğu için."
+   },
+   {
+    "ad": "Nine Hole Peg Test ve Box and Block",
+    "bak": "İnce ve kaba el becerisi."
+   },
+   {
+    "ad": "Modified Ashworth ve eklem açıklığı",
+    "bak": "Kronik spastisite ve kontraktür."
+   },
+   {
+    "ad": "10 metre yürüme, 6 dakika yürüme, Berg",
+    "bak": "Hız, dayanıklılık, denge."
+   },
+   {
+    "ad": "Yazma, giyinme, mutfak işleri gözlemi ve COPM",
+    "bak": "Dominant el kaybının yarattığı gerçek sorunlar ve hastanın öncelikleri."
+   },
+   {
+    "ad": "İhmal, görme alanı ve dil taraması",
+    "bak": "Sağ hemisfer lezyonu beklediğim için sol ihmal ve görme alanına bakarım; solak olduğu için dil işlevini de kontrol ederim."
+   }
+  ],
+  "problemler": [
+   "Dominant sol üst ekstremitede güç ve beceri kaybı",
+   "Olası spastisite, kontraktür, asimetrik yürüyüş",
+   "Yazma, yemek, giyinme ve ev işlerinde güçlük",
+   "İş, ev rolü ve sosyal katılımda kısıtlanma"
+  ],
+  "hedefler": {
+   "kisa": [
+    "Sol elin günlük görevlerde kullanım sıklığını artırmak",
+    "Kısıtlı eklemlerde açıklığı artırmak",
+    "Ev programına uyum"
+   ],
+   "uzun": [
+    "Hastanın seçtiği iki elli ya da dominant el görevini bağımsız yapmak",
+    "Toplum içinde güvenli ve dayanıklı yürüyüş"
+   ]
+  },
+  "tedavi": [
+   {
+    "ad": "Modifiye CIMT (uygunsa)",
+    "nasil": [
+     "Sağlam ele eldiven ya da askı. Modifiye CIMT protokolleri değişkendir; örnek: sağlam kol günde 5 saat kısıtlanır, haftada 3 gün terapi, 10 hafta. Klasik CIMT: uyanık sürenin yaklaşık %90'ında kısıtlama, günde 6 saat çalışma, 2 hafta.",
+     "Sol el görevleri küçük basamaklarla zorlaştırılır (shaping).",
+     "Düşme riski ve güvenlik görevlerinde kısıtlayıcı çıkarılır."
+    ]
+   },
+   {
+    "ad": "Dominant el göreve özgü eğitim",
+    "nasil": [
+     "Kalem tutma kalınlaştırıcıdan ince kaleme; çizgi, harf, imza.",
+     "Kaşık, düğme, fermuar, anahtar; hız ve doğruluk hedefi."
+    ]
+   },
+   {
+    "ad": "Spastisite ve uzunluk yönetimi",
+    "nasil": [
+     "El bileği ve parmak fleksörlerine uzun süreli germe, gerekirse gece splinti.",
+     "Ağır fokal spastisitede botulinum toksin için hekime yönlendirme."
+    ]
+   },
+   {
+    "ad": "Kuvvet ve aerobik",
+    "nasil": [
+     "Sol kalça, diz, ayak bileği ve omuz kuşağına ilerleyici direnç, nefes tutturmadan.",
+     "Yürüyüş ya da bisiklet; algılanan zorluk ve tansiyon takibi."
+    ]
+   },
+   {
+    "ad": "Ayna terapisi ve ev programı",
+    "nasil": [
+     "Günlük görev listesi ve kullanım çizelgesi; haftalık kontrol."
+    ]
+   }
+  ],
+  "sorar": [
+   {
+    "s": "Öğrenilmiş kullanmama nedir?",
+    "c": "Hasta başarısız oldukça etkilenen kolu kullanmaz, sağlam kolla telafi eder ve kullanım daha da azalır. CIMT bunu hedefler."
+   },
+   {
+    "s": "6 yıl sonra gelişme olur mu?",
+    "c": "Evet, yoğun ve göreve özgü eğitimle kronik dönemde işlevsel kazanç mümkündür; hız erken döneme göre yavaştır."
+   },
+   {
+    "s": "Sol dominant ve sol hemiparezi ne anlatır?",
+    "c": "Lezyon büyük olasılıkla sağ hemisferdedir; ihmal, dikkat ve mekansal algı sorunu da taranmalıdır."
+   },
+   {
+    "s": "Radyocerrahi sonrası neden dikkat?",
+    "c": "AVM'nin kapanması yıllar alabilir; bu sürede kanama riski devam eder."
+   }
+  ],
+  "kaynak": [
+   {
+    "ad": "Wikipedia: Cerebral arteriovenous malformation",
+    "url": "https://en.wikipedia.org/wiki/Cerebral_arteriovenous_malformation"
+   },
+   {
+    "ad": "StrokEngine: CIMT (üst ekstremite)",
+    "url": "https://strokengine.ca/en/interventions/constraint-induced-movement-therapy-upper-extremity/"
+   },
+   {
+    "ad": "StrokEngine: Mirror Therapy",
+    "url": "https://strokengine.ca/en/interventions/mirror-therapy-upper-extremity/"
+   },
+   {
+    "ad": "StrokEngine: Nine Hole Peg Test",
+    "url": "https://strokengine.ca/en/assessments/nine-hole-peg-test-nhpt/"
+   },
+   {
+    "ad": "StrokEngine: Fugl-Meyer Assessment",
+    "url": "https://strokengine.ca/en/assessments/fugl-meyer-assessment-of-sensorimotor-recovery-after-stroke-fma/"
+   }
+  ]
+ },
+ "s06": {
+  "baslik": "74 yaşında kadın, sağ hemipleji, torununa bakmak istiyor",
+  "giris": "Hastam 74 yaşında, inme sonrası sağ hemiplejik ve GYA'da kısmen bağımlı. En önemli bilgi kendi hedefi: torununa bakmak. Tedaviyi bu role göre kurarım. Torunun yaşını ve kilosunu, hangi bakım işlerini yapmak istediğini, evde yalnız kalıp kalmayacağını, konuşma sorunu olup olmadığını sorarım.",
+  "dikkat": [
+   "Denge ve sağ kol yeterli olmadan bebek ya da küçük çocuğu ayakta kucağına alıp yürümesi önerilmez; önce güvenlik.",
+   "Yaşa bağlı osteoporoz ve düşme öyküsü sorulur.",
+   "Kalp hastalığı ve tansiyon efor öncesi kontrol edilir.",
+   "Sağ omuz taşıma sırasında korunur.",
+   "Yorgunluk, dikkat ve duygu durum (inme sonrası depresyon) değerlendirilir; çocuk bakımında tek başına sorumluluk buna göre planlanır."
+  ],
+  "degerlendirme": [
+   {
+    "ad": "COPM",
+    "bak": "Torun bakımında hangi işlerin önemli olduğunu ve kendi performans puanını alırım."
+   },
+   {
+    "ad": "Barthel ve Lawton enstrümantal GYA",
+    "bak": "Temel ve ev içi aktivitelerde bağımsızlık."
+   },
+   {
+    "ad": "Fugl-Meyer ve kavrama kuvveti",
+    "bak": "Sağ kolun taşıma ve destek kapasitesi."
+   },
+   {
+    "ad": "Berg ve Timed Up and Go",
+    "bak": "Düşme riski; 45 altı Berg puanı yaşlılarda artmış düşme riskiyle ilişkilidir."
+   },
+   {
+    "ad": "Yerden kalkma, eğilme, elde yükle yürüme gözlemi",
+    "bak": "Bakım görevlerinin birebir benzetimi."
+   },
+   {
+    "ad": "MMSE ve duygu durum ölçeği",
+    "bak": "Dikkat, bellek ve depresyon; güvenli bakım için."
+   },
+   {
+    "ad": "Konuşma ve görme alanı taraması",
+    "bak": "Acil yardım çağırabilmesi ve çocuğu görebilmesi."
+   }
+  ],
+  "problemler": [
+   "Sağ hemipleji: güç, tonus, denge kaybı",
+   "Kaldırma, taşıma, eğilme, yerden kalkma ve GYA'da güçlük",
+   "Büyükanne rolünü yerine getirememe, moral kaybı"
+  ],
+  "hedefler": {
+   "kisa": [
+    "Güvenli transfer ve ayakta iki elle iş yapabilmek için denge",
+    "Yükü güvenle taşıma çalışmasına başlamak",
+    "Giyinmede yardım ihtiyacını azaltmak"
+   ],
+   "uzun": [
+    "Torunuyla güvenli biçimde vakit geçirmek; yaşına göre yedirme, giydirme, oyun",
+    "Düşmeden ev içinde yürümek ve yerden kalkabilmek"
+   ]
+  },
+  "tedavi": [
+   {
+    "ad": "Role özgü görev eğitimi",
+    "nasil": [
+     "Ağırlıklı bebek modeliyle önce oturarak tutma, sağ kol destek, sol kol ana taşıyıcı.",
+     "Masada giydirme, kaşıkla besleme, oyuncak toplama.",
+     "İlerletme: ağırlık artışı, ayakta, kısa mesafe; güvenli değilse slingli ya da oturarak yöntem."
+    ]
+   },
+   {
+    "ad": "Denge ve yerden kalkma",
+    "nasil": [
+     "Ayakta iki elle uzanma, yana ve geri adım, dönme.",
+     "Yerden kalkma: yan oturuş, diz üstü, yarım diz, sandalyeden destekle ayağa."
+    ]
+   },
+   {
+    "ad": "Kuvvet ve dayanıklılık",
+    "nasil": [
+     "Sit to stand tekrarları, kalça ve quadriceps, sağ kavrama ve omuz kuşağı.",
+     "Kısa aralıklı yürüyüş, dinlenme ile."
+    ]
+   },
+   {
+    "ad": "Sağ kolu kullanma",
+    "nasil": [
+     "Uzanma, kavrama, bırakma; top yuvarlama, küp dizme gibi oyunla."
+    ]
+   },
+   {
+    "ad": "Uyarlama ve aile eğitimi",
+    "nasil": [
+     "Yüksek alt değiştirme yüzeyi, oturarak bakım, telefonu yanında taşıma.",
+     "İlk dönemde yanında bir yetişkin olmalı."
+    ]
+   }
+  ],
+  "sorar": [
+   {
+    "s": "Hedefi gerçekçi değilse ne yaparsın?",
+    "c": "Reddetmem, parçalara ayırırım. Oturarak oyun ve besleme erken hedef, kaldırıp taşıma ileri hedef olur."
+   },
+   {
+    "s": "ICF'te torun bakımı hangi alan?",
+    "c": "Katılım; kişisel ve çevresel faktörlerden de etkilenir."
+   },
+   {
+    "s": "74 yaşta egzersiz güvenli mi?",
+    "c": "Tıbbi tarama ve takiple evet; şiddet kademeli artırılır."
+   },
+   {
+    "s": "İnme sonrası depresyon neden önemli?",
+    "c": "Katılımı ve rehabilitasyona uyumu azaltır; şüphede hekime yönlendiririm."
+   }
+  ],
+  "kaynak": [
+   {
+    "ad": "StrokEngine: Berg Balance Scale",
+    "url": "https://strokengine.ca/en/assessments/berg-balance-scale-bbs/"
+   },
+   {
+    "ad": "StrokEngine: Timed Up and Go",
+    "url": "https://strokengine.ca/en/assessments/timed-up-and-go-tug/"
+   },
+   {
+    "ad": "StrokEngine: Fugl-Meyer Assessment",
+    "url": "https://strokengine.ca/en/assessments/fugl-meyer-assessment-of-sensorimotor-recovery-after-stroke-fma/"
+   },
+   {
+    "ad": "StrokEngine: Mini-Mental State Examination",
+    "url": "https://strokengine.ca/en/assessments/mini-mental-state-examination-mmse/"
+   },
+   {
+    "ad": "MSD Manual: Stroke Rehabilitation",
+    "url": "https://www.msdmanuals.com/professional/special-subjects/rehabilitation/stroke-rehabilitation"
+   }
+  ]
+ },
+ "s07": {
+  "baslik": "Hafif sol hemipleji ve fasiyal paralizi",
+  "giris": "Hastam sağ dominant, sol hemiplejik; ekstremite etkilenimi çok az, gövde dengesi iyi ve bağımsız yürüyor. Öne çıkan sorun fasiyal paralizi ve düşme öyküsü. MMT 27 puan; bilişsel bozukluk için sık kullanılan 23 ve altı eşiğinin üstünde, komutlara uyabilir. İnmeye bağlı ise santral tip beklerim, ama muayene ile doğrularım.",
+  "dikkat": [
+   "Alın da tutulmuşsa periferik tip düşünülür; inmeli hastada bu beyin sapı lezyonu ya da ayrı bir neden olabilir, hekime bildirilir.",
+   "Ani yeni yüz kayması yeni inme olabilir; acil.",
+   "Göz tam kapanmıyorsa kornea korunur: suni gözyaşı, uykuda bantla kapatma, göz hekimi.",
+   "Yutma ve ağızda yemek birikimi sorulur; aspirasyon riski.",
+   "Hafif motor etkilenim düşmeyi önemsiz yapmaz; düşme koşulları ayrıntılı sorulur."
+  ],
+  "degerlendirme": [
+   {
+    "ad": "Santral-periferik ayrımı",
+    "bak": "Kaş kaldırma, gözü sıkı kapatma, diş gösterme, dudak büzme, yanak şişirme."
+   },
+   {
+    "ad": "House-Brackmann",
+    "bak": "I normal, VI tam paralizi; esas olarak periferik paralizi için geliştirildiğini belirtirim."
+   },
+   {
+    "ad": "Sunnybrook Fasiyal Derecelendirme",
+    "bak": "İstirahat simetrisi, istemli hareket ve sinkinezi."
+   },
+   {
+    "ad": "Yüz duyusu, tat, göz kapanması, yutma, artikülasyon",
+    "bak": "Eşlik eden kraniyal sinir ve fonksiyon sorunları."
+   },
+   {
+    "ad": "Berg, Dynamic Gait Index, çift görevli TUG",
+    "bak": "Bağımsız yürüyen hastada düşmeyi dönme, baş hareketi ve çift görevde yakalarım."
+   },
+   {
+    "ad": "Sol ihmal ve görme alanı",
+    "bak": "Sağ hemisfer lezyonunda düşme nedeni olabilir."
+   },
+   {
+    "ad": "Fugl-Meyer ve el becerisi",
+    "bak": "Hafif motor kaybı ve dominant olmayan elin becerisi."
+   }
+  ],
+  "problemler": [
+   "Fasiyal kas zayıflığı, asimetri",
+   "Hafif sol ekstremite etkilenimi, dinamik denge sorunu",
+   "Yeme-içme, konuşma netliği, mimikle ifade güçlüğü",
+   "Düşme",
+   "Görünüm kaygısıyla sosyal ortamdan kaçınma"
+  ],
+  "hedefler": {
+   "kisa": [
+    "Göz güvenliği ve ağız bakımı",
+    "Simetrik ve kontrollü yüz hareketini başlatmak",
+    "Düşme nedenlerini belirleyip ev güvenliğini sağlamak"
+   ],
+   "uzun": [
+    "Rahat yemek yeme ve anlaşılır konuşma, sosyal ortama dönüş",
+    "Düşmeden ev dışında yürümek"
+   ]
+  },
+  "tedavi": [
+   {
+    "ad": "Ayna karşısında nöromüsküler yeniden eğitim",
+    "nasil": [
+     "Alın, göz çevresi, gülümseme, dudak büzme; yavaş, küçük ve simetrik hareket.",
+     "Sağlam tarafın aşırı çalışmasını elle ya da görsel geri bildirimle azaltırım.",
+     "Az tekrar, sık set; yorgunlukta dururum. Kitlesel zorlu mimik ve sakız çiğneme önerilmez."
+    ]
+   },
+   {
+    "ad": "Masaj ve duyusal uyarım",
+    "nasil": [
+     "Etkilenen tarafta nazik yukarı ve dışa stroking, hızlı dokunuşla kolaylaştırma."
+    ]
+   },
+   {
+    "ad": "Elektrik stimülasyonu",
+    "nasil": [
+     "Fasiyal paralizide kanıtı tartışmalıdır; rutin söylemem, sinkinezi ve spastisite riskine dikkat ederim."
+    ]
+   },
+   {
+    "ad": "Dinamik denge ve çift görev",
+    "nasil": [
+     "Baş çevirerek yürüme, dönüş, engel aşma, geri yürüme, sayarak yürüme.",
+     "Zemin ve ışık koşullarını değiştirerek ilerletme."
+    ]
+   },
+   {
+    "ad": "Sol ekstremite işlevi",
+    "nasil": [
+     "Elde beceri görevleri, tek ayak ve basamak çalışması, orta şiddette yürüyüş."
+    ]
+   }
+  ],
+  "sorar": [
+   {
+    "s": "Fasiyal paralizi çeşitleri nelerdir?",
+    "c": "Santral (üst motor nöron): karşı tarafta alt yüz tutulur, alın korunur; inme, tümör. Periferik (alt motor nöron): aynı tarafta tüm yarım yüz tutulur; Bell paralizisi, Ramsay Hunt (herpes zoster), travma, tümör, Lyme, sarkoidoz, diyabetle ilişkili."
+   },
+   {
+    "s": "Alın neden korunur?",
+    "c": "Üst yüzü yöneten çekirdek bölümü iki hemisferden de lif alır."
+   },
+   {
+    "s": "Bell paralizisinde tıbbi tedavi?",
+    "c": "Erken dönemde (yaklaşık ilk 3 gün) başlanan kortikosteroid iyileşmeyi hızlandırır. Göz koruması şarttır."
+   },
+   {
+    "s": "Pons lezyonunda tablo nasıl olur?",
+    "c": "Çapraz tablo görülebilir: lezyon tarafında periferik fasiyal paralizi, karşı tarafta hemipleji (Millard-Gubler)."
+   },
+   {
+    "s": "Sinkinezi nedir?",
+    "c": "İstenen hareketle birlikte başka yüz kasının istemsiz kasılmasıdır; örneğin gülerken gözün kapanması."
+   }
+  ],
+  "kaynak": [
+   {
+    "ad": "MSD Manual: Facial Nerve Palsy",
+    "url": "https://www.msdmanuals.com/professional/neurologic-disorders/neuro-ophthalmologic-and-cranial-nerve-disorders/facial-nerve-palsy"
+   },
+   {
+    "ad": "StrokEngine: Mini-Mental State Examination",
+    "url": "https://strokengine.ca/en/assessments/mini-mental-state-examination-mmse/"
+   },
+   {
+    "ad": "StrokEngine: Berg Balance Scale",
+    "url": "https://strokengine.ca/en/assessments/berg-balance-scale-bbs/"
+   },
+   {
+    "ad": "MSD Manual: Overview of Stroke",
+    "url": "https://www.msdmanuals.com/professional/neurologic-disorders/stroke/overview-of-stroke"
+   }
+  ]
+ },
+ "s08": {
+  "baslik": "70 yaşında iskemik SVO: denge ve konuşma",
+  "giris": "Hastam 70 yaşında, iskemik inme geçirmiş; ana şikayetleri denge ve konuşma. Taraf, güç kaybı, süre ve yürüme düzeyi verilmemiş; önce bunları sorarım. Yaş ile denge bozukluğu birleşince en büyük risk düşme ve kalça kırığıdır. Konuşma sorununun afazi mi dizartri mi olduğu, ona nasıl komut vereceğimi belirler.",
+  "dikkat": [
+   "Ayakta her çalışmada yürüme kemeri ve yakın gözetim.",
+   "Antiagregan ya da antikoagülan kullanımında düşme sonrası kanama açısından dikkat.",
+   "Ortostatik hipotansiyon: yataktan kalkarken tansiyon ve baş dönmesi.",
+   "Yeni nörolojik bulguda acil yönlendirme.",
+   "Yaşa bağlı görme, işitme, vestibüler sorun, nöropati ve çoklu ilaç dengeyi ayrıca bozabilir.",
+   "Konuşma bozukluğunda yutma bozukluğu (disfaji) sorgulanır; öksürme ve ses değişikliğinde yutma değerlendirmesine yönlendirilir."
+  ],
+  "degerlendirme": [
+   {
+    "ad": "Düşme öyküsü ve düşme korkusu (FES-I)",
+    "bak": "Korku aktiviteyi kısıtlıyor mu."
+   },
+   {
+    "ad": "Berg Denge Ölçeği",
+    "bak": "0-56; yaşlılarda 45 altı artmış düşme riskiyle ilişkili."
+   },
+   {
+    "ad": "Timed Up and Go",
+    "bak": "Yaşlıda pratik; 30 saniyenin üstü çoğu aktivitede yardım gereksinimini düşündürür."
+   },
+   {
+    "ad": "Romberg, tek ayak, fonksiyonel uzanma",
+    "bak": "Statik ve dinamik denge."
+   },
+   {
+    "ad": "Duyu, vestibüler ve görme taraması",
+    "bak": "Dengenin hangi girdiden bozulduğunu bulmak."
+   },
+   {
+    "ad": "Alt ekstremite kuvveti (5 kez otur-kalk)",
+    "bak": "Yaşa bağlı güçsüzlüğün payı."
+   },
+   {
+    "ad": "Afazi-dizartri taraması",
+    "bak": "Anlama ve artikülasyon; dil ve konuşma terapisine yönlendirme."
+   },
+   {
+    "ad": "Motor, tonus ve koordinasyon muayenesi",
+    "bak": "Güç, Modified Ashworth, parmak-burun ve topuk-diz. Denge ile konuşma bozukluğu birlikteyse serebellum ve beyin sapını (dizartri, ataksi) da düşünürüm."
+   }
+  ],
+  "problemler": [
+   "Postüral kontrol bozukluğu",
+   "Konuşma bozukluğu",
+   "Transfer, dönme, yürüme ve merdivende güçlük",
+   "Düşme korkusu, evden çıkmama, iletişimde zorlanma"
+  ],
+  "hedefler": {
+   "kisa": [
+    "Destekli ayakta dengeyi artırmak",
+    "Güvenli kalkma ve dönme",
+    "Aile ile ev güvenliğini düzenlemek"
+   ],
+   "uzun": [
+    "Ev içinde ve yakın çevrede güvenle yürümek",
+    "Hastanın istediği günlük ve sosyal aktiviteye dönmek"
+   ]
+  },
+  "tedavi": [
+   {
+    "ad": "Aşamalı denge programı",
+    "nasil": [
+     "Geniş tabandan dar tabana, semitandem, tandem; sabit zeminden köpüğe.",
+     "Önce gözler açık, sonra baş hareketi ve gözler kapalı.",
+     "Beklenen ve beklenmeyen itmelerle reaktif denge, kemerle."
+    ]
+   },
+   {
+    "ad": "Fonksiyonel kuvvet",
+    "nasil": [
+     "Sit to stand, yana adım, basamağa çıkma, topuk yükseltme; yaşa uygun direnç."
+    ]
+   },
+   {
+    "ad": "Yürüme eğitimi",
+    "nasil": [
+     "Gerekirse baston ya da yürüteç; dönüş, dur-kalk, farklı zemin."
+    ]
+   },
+   {
+    "ad": "İletişim uyumu ve solunum desteği",
+    "nasil": [
+     "Yüz yüze, sessiz ortam, tek adımlı komut, evet-hayır soruları.",
+     "Dizartride dik oturuş ve nefes kontrolü; terapi planı konuşma terapistiyle."
+    ]
+   },
+   {
+    "ad": "Düşmeyi önleme eğitimi",
+    "nasil": [
+     "Gece aydınlatması, banyoda tutunma barı, halıların kaldırılması, uygun ayakkabı."
+    ]
+   }
+  ],
+  "sorar": [
+   {
+    "s": "Dengeyi hangi sistemler sağlar?",
+    "c": "Görsel, vestibüler, somatosensoriyel girdiler; merkezi işlemleme ve kas-iskelet yanıtı."
+   },
+   {
+    "s": "Denge stratejileri?",
+    "c": "Ayak bileği, kalça ve adım stratejisi."
+   },
+   {
+    "s": "Berg ile TUG farkı?",
+    "c": "Berg 14 görevle dengeyi ayrıntılı puanlar; TUG tek işlevsel görevin süresini ölçer."
+   },
+   {
+    "s": "Anlamayan hastaya egzersiz nasıl öğretilir?",
+    "c": "Gösterme, taklit, elle yönlendirme, tanıdık gerçek görevler."
+   }
+  ],
+  "kaynak": [
+   {
+    "ad": "StrokEngine: Berg Balance Scale",
+    "url": "https://strokengine.ca/en/assessments/berg-balance-scale-bbs/"
+   },
+   {
+    "ad": "StrokEngine: Timed Up and Go",
+    "url": "https://strokengine.ca/en/assessments/timed-up-and-go-tug/"
+   },
+   {
+    "ad": "Wikipedia: Aphasia",
+    "url": "https://en.wikipedia.org/wiki/Aphasia"
+   },
+   {
+    "ad": "MSD Manual: Overview of Stroke",
+    "url": "https://www.msdmanuals.com/professional/neurologic-disorders/stroke/overview-of-stroke"
+   }
+  ]
+ },
+ "s09": {
+  "baslik": "70 yaşında MCA inmesi: hafif zayıflık, ince motor",
+  "giris": "Hastam 70 yaşında, MCA iskemik inme sonrası hafif kuvvet kaybı ve elde ince motor beceri zayıflığı yaşıyor. Kaba hareket büyük ölçüde korunmuş, sorun hız, doğruluk ve parmakların ayrı hareketinde. Hangi el, dominant mı, duyu kaybı var mı ve elleriyle ne yapmak istediği sorulur. Düğme, yazı, para sayma, ilaç kutusu açma gibi işlerden hedef çıkarırım.",
+  "dikkat": [
+   "Hafif tablo olsa da tansiyon, ritim bozukluğu ve ilaç uyumu takip edilir; tekrar inme riski vardır.",
+   "Eldeki osteoartrit ve tuzak nöropati inme bulgusuyla karışabilir.",
+   "Duyu kaybı varsa kesici ve sıcak nesnelerde güvenlik.",
+   "Görme ve bilişsel durum beceri testini etkiler."
+  ],
+  "degerlendirme": [
+   {
+    "ad": "Nine Hole Peg Test",
+    "bak": "Parmak becerisi süresi; önce sağlam, sonra etkilenen el."
+   },
+   {
+    "ad": "Box and Block Test",
+    "bak": "Kaba el becerisi."
+   },
+   {
+    "ad": "Jamar kavrama ve pinçmetre",
+    "bak": "Kavrama, lateral, uç ve üçlü tutuş kuvveti."
+   },
+   {
+    "ad": "Stereognozi, iki nokta ayrımı, pozisyon hissi",
+    "bak": "İnce beceri duyuya bağlıdır."
+   },
+   {
+    "ad": "Fugl-Meyer üst ekstremite",
+    "bak": "El ve koordinasyon alt bölümleriyle motor düzey."
+   },
+   {
+    "ad": "Koordinasyon ve parmak oppozisyonu",
+    "bak": "Ataksi ve ayrık parmak hareketi."
+   },
+   {
+    "ad": "Gözlem: düğme, yazı, anahtar, ilaç açma",
+    "bak": "Gerçek görevde kompansasyon ve hata."
+   },
+   {
+    "ad": "Afazi, ihmal ve apraksi taraması",
+    "bak": "Etkilenen taraf verilmemiş. Sol lezyonda dil ve apraksi, sağ lezyonda ihmal beceri kaybına eşlik edebilir."
+   }
+  ],
+  "problemler": [
+   "Hafif güçsüzlük, ince motor beceri ve olası duyu kaybı",
+   "Düğme ilikleme, yazma, küçük nesne tutmada güçlük",
+   "Hobi ve ev işlerinde kısıtlanma, yardım isteme"
+  ],
+  "hedefler": {
+   "kisa": [
+    "Parmak ayrık hareketini ve kavrama kuvvetini artırmak",
+    "Seçilen iki görevde süreyi kısaltmak"
+   ],
+   "uzun": [
+    "GYA'da etkilenen eli doğal ve güvenle kullanmak",
+    "Hastanın seçtiği hobiye dönmek"
+   ]
+  },
+  "tedavi": [
+   {
+    "ad": "Göreve özgü beceri eğitimi",
+    "nasil": [
+     "Büyük nesneden küçüğe: küp, boncuk, bozuk para, toplu iğne.",
+     "Düğme, fermuar, ayakkabı bağı, anahtar; süre tutarak ilerletme.",
+     "Çift el görevleri ve çift görev."
+    ]
+   },
+   {
+    "ad": "Modifiye CIMT",
+    "nasil": [
+     "Kayıp hafif olduğu için büyük olasılıkla adaydır, aktif bilek ve parmak ekstansiyonunu doğrularım. Modifiye CIMT protokolleri değişkendir; örnek: sağlam kol günde 5 saat kısıtlanır, haftada 3 gün terapi, 10 hafta. Klasik CIMT: uyanık sürenin yaklaşık %90'ında kısıtlama, günde 6 saat çalışma, 2 hafta.",
+     "Denge güvenli değilse kısıtlayıcı takılmaz."
+    ]
+   },
+   {
+    "ad": "Kuvvetlendirme",
+    "nasil": [
+     "Terapi hamuru, mandal, elastik bant ile parmak ekstansiyonu.",
+     "Omuz ve dirsek stabilitesi için direnç; proksimal destek el becerisine yardım eder."
+    ]
+   },
+   {
+    "ad": "Duyu eğitimi",
+    "nasil": [
+     "Pirinç içinde nesne bulma, doku ayırt etme, gözler kapalı obje tanıma."
+    ]
+   },
+   {
+    "ad": "Genel aktivite ve ev programı",
+    "nasil": [
+     "Kısa günlük görev listesi; yürüyüş ve aerobik egzersizle vasküler risk azaltma."
+    ]
+   }
+  ],
+  "sorar": [
+   {
+    "s": "İnce motor beceriyi hangi testle ölçersin?",
+    "c": "Nine Hole Peg Test; Purdue Pegboard ve Jebsen-Taylor da kullanılır."
+   },
+   {
+    "s": "CIMT için temel koşul?",
+    "c": "Etkilenen elde bir miktar aktif bilek ve parmak hareketi; güvenli denge ve programı sürdürebilecek biliş."
+   },
+   {
+    "s": "Kuvvet hafif etkilenmişken beceri neden bozuk?",
+    "c": "Kortikospinal yol ayrık parmak kontrolünü sağlar; duyu ve motor planlama da etkiler."
+   },
+   {
+    "s": "Ayna terapisi beceriyi artırır mı?",
+    "c": "Kanıt karışıktır; asıl yöntem tekrarlı göreve özgü eğitim, ayna ektir."
+   }
+  ],
+  "kaynak": [
+   {
+    "ad": "StrokEngine: Nine Hole Peg Test",
+    "url": "https://strokengine.ca/en/assessments/nine-hole-peg-test-nhpt/"
+   },
+   {
+    "ad": "StrokEngine: CIMT (üst ekstremite)",
+    "url": "https://strokengine.ca/en/interventions/constraint-induced-movement-therapy-upper-extremity/"
+   },
+   {
+    "ad": "StrokEngine: Mirror Therapy",
+    "url": "https://strokengine.ca/en/interventions/mirror-therapy-upper-extremity/"
+   },
+   {
+    "ad": "StrokEngine: Fugl-Meyer Assessment",
+    "url": "https://strokengine.ca/en/assessments/fugl-meyer-assessment-of-sensorimotor-recovery-after-stroke-fma/"
+   },
+   {
+    "ad": "MSD Manual: Overview of Stroke",
+    "url": "https://www.msdmanuals.com/professional/neurologic-disorders/stroke/overview-of-stroke"
+   }
+  ]
+ },
+ "s10": {
+  "baslik": "İnme 3. ay ve KOAH GOLD 2, yürüyebiliyor",
+  "giris": "Hastam inmeden 3 ay sonra, subakut dönemde (erken ve geç subakut sınırında) ve 10 yıldır KOAH hastası. GOLD 2 orta hava akımı kısıtlaması demektir: FEV1 beklenenin yüzde 50-79'u. Desteksiz yürüyebildiği için asıl sorun hem inmeye hem akciğere bağlı efor kapasitesinin düşmesidir. Nörolojik rehabilitasyonu pulmoner rehabilitasyonla birleştiririm. Yaş, sigara durumu, etkilenen taraf ve inhaler kullanımı sorulur.",
+  "dikkat": [
+   "Seansta SpO2, nabız, tansiyon, solunum sayısı ve Borg dispne takip edilir; SpO2 ve oksijen sınırı hekimden alınır.",
+   "Balgam miktarı veya renginde artış, ateş, dispnede belirgin artış alevlenme düşündürür; egzersiz ertelenir.",
+   "Göğüs ağrısı, çarpıntı, baş dönmesi, yeni nörolojik bulguda durulur.",
+   "Sigara içiyorsa bırakma desteği; inme ve KOAH için ortak risktir.",
+   "Disfaji aspirasyonla akciğeri kötüleştirebilir.",
+   "Direnç egzersizinde nefes tutturulmaz."
+  ],
+  "degerlendirme": [
+   {
+    "ad": "6 Dakika Yürüme Testi",
+    "bak": "Fonksiyonel kapasite; SpO2, nabız ve Borg ile."
+   },
+   {
+    "ad": "mMRC ve CAT",
+    "bak": "Dispne düzeyi ve KOAH'ın yaşama etkisi."
+   },
+   {
+    "ad": "Spirometri raporu",
+    "bak": "FEV1 ve FEV1/FVC; evreyi doğrulamak."
+   },
+   {
+    "ad": "MIP ve MEP",
+    "bak": "İnme ve KOAH'ta solunum kası zayıflığı."
+   },
+   {
+    "ad": "Solunum paterni, göğüs ekspansiyonu, öksürük",
+    "bak": "Yardımcı kas kullanımı, sekresyon, hemiplejik tarafta ekspansiyon azlığı."
+   },
+   {
+    "ad": "Fugl-Meyer, Berg, 10 metre yürüme",
+    "bak": "İnmeye bağlı motor ve denge kaybı."
+   },
+   {
+    "ad": "Periferik kas kuvveti",
+    "bak": "Quadriceps zayıflığı her iki hastalıkta egzersizi kısıtlar."
+   }
+  ],
+  "problemler": [
+   "Hava akımı kısıtlaması, dispne, olası solunum kası zayıflığı",
+   "İnmeye bağlı motor ve denge kaybı",
+   "Yürüme dayanıklılığı, merdiven ve GYA'da güçlük",
+   "Ev dışı aktivite ve sosyal katılımda azalma"
+  ],
+  "hedefler": {
+   "kisa": [
+    "Büzük dudak ve diyafragmatik solunumu aktiviteyle birleştirmek",
+    "Aralıklı yürüyüşü tolere etmek",
+    "Etkin öksürük"
+   ],
+   "uzun": [
+    "6 dakika yürüme mesafesini artırıp toplum içinde yürümek",
+    "Hastanın istediği aktiviteyi daha az dispneyle yapmak"
+   ]
+  },
+  "tedavi": [
+   {
+    "ad": "Solunum eğitimi",
+    "nasil": [
+     "Büzük dudak solunumu: burundan alır, büzük dudakla yavaş ve uzun verir.",
+     "Dispnede öne eğik, ön kollar destekli pozisyon.",
+     "Zorlu kısımda nefes verme: kalkarken, kaldırırken."
+    ]
+   },
+   {
+    "ad": "İnspiratuar kas eğitimi",
+    "nasil": [
+     "MIP düşükse eşik yüklü cihaz; yük MIP'in bir oranıyla ayarlanır, tolerasyona göre artırılır."
+    ]
+   },
+   {
+    "ad": "Aralıklı aerobik eğitim",
+    "nasil": [
+     "Yürüyüş ya da bisiklet; kısa yüklenme ve dinlenme blokları.",
+     "Borg'a göre süre, sonra şiddet artırılır."
+    ]
+   },
+   {
+    "ad": "Kuvvet ve denge",
+    "nasil": [
+     "Alt ve üst ekstremite dirençli egzersiz, hemiplejik tarafa ek çalışma; denge ve göreve özgü yürüyüş."
+    ]
+   },
+   {
+    "ad": "Bronş hijyeni ve eğitim",
+    "nasil": [
+     "Sekresyon varsa aktif solunum teknikleri döngüsü, huffing.",
+     "İnhaler tekniği, enerji koruma, alevlenme belirtileri; inhaler için hemiplejik el uyumuna bakılır."
+    ]
+   }
+  ],
+  "sorar": [
+   {
+    "s": "GOLD evreleri?",
+    "c": "FEV1/FVC 0,70 altındayken FEV1 yüzdesi: 1 için 80 ve üstü, 2 için 50-79, 3 için 30-49, 4 için 30 altı."
+   },
+   {
+    "s": "Büzük dudak solunumu ne sağlar?",
+    "c": "Ekspirasyonu uzatır, solunum sayısını ve hava hapsini azaltır."
+   },
+   {
+    "s": "Bu hastada neden interval eğitim?",
+    "c": "Dispne ve motor kayıp sürekli yüklenmeyi zorlaştırır; aralarla toplam iş miktarı artar."
+   },
+   {
+    "s": "Egzersizi ne zaman kesersin?",
+    "c": "Göğüs ağrısı, belirgin desatürasyon, ciddi dispne, baş dönmesi, soğuk terleme ya da yeni nörolojik bulguda."
+   }
+  ],
+  "kaynak": [
+   {
+    "ad": "MSD Manual: COPD",
+    "url": "https://www.msdmanuals.com/professional/pulmonary-disorders/chronic-obstructive-pulmonary-disease-and-related-disorders/chronic-obstructive-pulmonary-disease-copd"
+   },
+   {
+    "ad": "MSD Manual: Pulmonary Rehabilitation",
+    "url": "https://www.msdmanuals.com/professional/pulmonary-disorders/pulmonary-rehabilitation/pulmonary-rehabilitation"
+   },
+   {
+    "ad": "StrokEngine: Fugl-Meyer Assessment",
+    "url": "https://strokengine.ca/en/assessments/fugl-meyer-assessment-of-sensorimotor-recovery-after-stroke-fma/"
+   },
+   {
+    "ad": "StrokEngine: Berg Balance Scale",
+    "url": "https://strokengine.ca/en/assessments/berg-balance-scale-bbs/"
+   },
+   {
+    "ad": "MSD Manual: Overview of Stroke",
+    "url": "https://www.msdmanuals.com/professional/neurologic-disorders/stroke/overview-of-stroke"
+   }
+  ]
+ },
+ "s11": {
+  "baslik": "59 yaşında AVM sonrası AFO'lu, bahçe hedefi",
+  "giris": "Hastam 59 yaşında, 6 yıl önce AVM geçirmiş ve AFO kullanıyor. Hedefi hobi bahçesinde mahsulleriyle ilgilenmek. Tedaviyi bahçedeki gerçek görevlere göre kurarım: engebeli zeminde yürümek, çömelmek, diz çökmek, yerden kalkmak, alet kullanmak ve taşımak. Etkilenen taraf, el işlevi, AFO tipi ve bahçenin zemini, mesafesi verilmemiş; önce sorarım.",
+  "dikkat": [
+   "AVM'nin tam kapandığı doğrulanmalı; egzersiz ve ağır iş için hekim onayı alınır.",
+   "Nöbet öyküsü sorulur; kesici ve motorlu alet, yalnız çalışma ve merdiven buna göre sınırlanır.",
+   "Baş aşağı uzun süre eğilme, ağır kaldırma ve nefes tutmaktan kaçınılır.",
+   "AFO altında cilt, baskı noktası ve ayakkabı uyumu kontrol edilir.",
+   "Sıcakta sıvı, gölge ve dinlenme; telefon yanında.",
+   "Ani baş ağrısı, yeni güçsüzlük acildir.",
+   "FES düşünülürse önce nöbet öyküsü (kontrolsüz epilepsi) ve kalp pili sorulur; varsa uygulanmaz, hekimle konuşulur."
+  ],
+  "degerlendirme": [
+   {
+    "ad": "COPM ile bahçe görev analizi",
+    "bak": "Ekme, sulama, yabani ot alma, hasat, taşıma; hangisi zor."
+   },
+   {
+    "ad": "AFO kontrolü",
+    "bak": "Uyum, yıpranma, dorsifleksiyon desteği, diz kontrolü; yıllar içinde ihtiyaç değişmiş olabilir."
+   },
+   {
+    "ad": "AFO'lu ve AFO'suz yürüyüş analizi",
+    "bak": "Ayak sürüme, diz hiperekstansiyonu, sirkümdüksiyon."
+   },
+   {
+    "ad": "Berg, engebeli zemin ve yerden kalkma gözlemi",
+    "bak": "Bahçeye özgü denge; düz zemin testi yetmez."
+   },
+   {
+    "ad": "6 dakika yürüme",
+    "bak": "Bahçede geçirilecek süre için dayanıklılık."
+   },
+   {
+    "ad": "Kavrama kuvveti, Modified Ashworth, el işlevi",
+    "bak": "Alet tutma; tek el ya da iki el stratejisi."
+   },
+   {
+    "ad": "Görme alanı ve duyu",
+    "bak": "Zemindeki engel ve alet güvenliği."
+   }
+  ],
+  "problemler": [
+   "AVM sonrası ayak bileği kontrol kaybı (AFO kullanıyor); hemiparezi ve taraf muayeneyle netleşir",
+   "Engebeli zeminde yürüme, eğilme, çömelme, taşıma güçlüğü",
+   "Hobisinden uzak kalma, yaşam kalitesinde azalma"
+  ],
+  "hedefler": {
+   "kisa": [
+    "Engebeli zeminde destekle güvenli yürümek",
+    "Diz çökme ve yerden kalkmayı öğrenmek",
+    "AFO uygunluğunu sağlamak"
+   ],
+   "uzun": [
+    "Bahçesinde güvenle ekim, bakım ve hasat yapmak",
+    "Gerekli molalarla istediği süre çalışmak"
+   ]
+  },
+  "tedavi": [
+   {
+    "ad": "Engebeli zemin yürüme",
+    "nasil": [
+     "Çim, toprak, çakıl, eğim, basamak; gerekirse baston.",
+     "Elde kova ile yürüme, yön değiştirme; kemerle başlanır."
+    ]
+   },
+   {
+    "ad": "AFO ve FES",
+    "nasil": [
+     "AFO yürüme hızı, mobilite ve dinamik dengeyi destekler; spastisiteyi azaltmak için verilmez.",
+     "Çömelme için eklemli AFO ya da FES gerekiyorsa ortez ekibiyle değerlendirilir."
+    ]
+   },
+   {
+    "ad": "Bahçe görevi benzetimi",
+    "nasil": [
+     "Diz altlığıyla yarım diz pozisyonunda ot alma; sabit destekten tutarak kalkma.",
+     "Uzun saplı alet, tekerlekli tabure, yükseltilmiş saksı, el arabası.",
+     "Masada saksı dikimi, sonra ayakta, sonra bahçede."
+    ]
+   },
+   {
+    "ad": "Kuvvet ve dayanıklılık",
+    "nasil": [
+     "Sit to stand, step-up, kalça abdüktörleri, gövde ve iki kol; nefes tutturmadan.",
+     "Aralıklı yürüyüş."
+    ]
+   },
+   {
+    "ad": "Enerji koruma ve güvenlik",
+    "nasil": [
+     "İşi parçalara bölme, sabah serinliği, aletleri bel yüksekliğinde tutma."
+    ]
+   }
+  ],
+  "sorar": [
+   {
+    "s": "AFO ne işe yarar?",
+    "c": "Salınımda ayak sürümesini önler, basmada ayak bileği ve dizi kontrol eder."
+   },
+   {
+    "s": "Çevresel faktör örnekleri?",
+    "c": "Zemin, eğim, sulama noktası uzaklığı, tutunacak destek, aile yardımı."
+   },
+   {
+    "s": "6 yıl sonra fizyoterapi ne kazandırır?",
+    "c": "Kondisyon, denge, görev becerisi ve uyarlama ile katılım artırılabilir."
+   },
+   {
+    "s": "Yükseltilmiş saksı neden önerirsin?",
+    "c": "Eğilme ve yere inme ihtiyacını azaltır; denge ve enerji harcaması kolaylaşır."
+   }
+  ],
+  "kaynak": [
+   {
+    "ad": "Wikipedia: Cerebral arteriovenous malformation",
+    "url": "https://en.wikipedia.org/wiki/Cerebral_arteriovenous_malformation"
+   },
+   {
+    "ad": "ANPT: AFO ve FES klinik uygulama kılavuzu (özet sayfa)",
+    "url": "https://neuropt.org/practice-resources/anpt-clinical-practice-guidelines/use-of-afo-s-and-fes-post-stroke-cpg"
+   },
+   {
+    "ad": "StrokEngine: Berg Balance Scale",
+    "url": "https://strokengine.ca/en/assessments/berg-balance-scale-bbs/"
+   },
+   {
+    "ad": "StrokEngine: Modified Ashworth Scale",
+    "url": "https://strokengine.ca/en/assessments/modified-ashworth-scale/"
+   },
+   {
+    "ad": "MSD Manual: Overview of Stroke",
+    "url": "https://www.msdmanuals.com/professional/neurologic-disorders/stroke/overview-of-stroke"
+   }
+  ]
+ }
+}

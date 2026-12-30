@@ -1,0 +1,462 @@
+{
+ "s21": {
+  "baslik": "15 yaş, C7 ASIA D, spastisite ve distal kısıtlılık",
+  "giris": "Vaka C7 seviyesinde inkomplet motor yaralanma. ASIA D, nörolojik seviyenin altındaki anahtar kasların en az yarısının 3 ve üzeri olması demektir. Buna rağmen hasta refakatçi gözetiminde tekerlekli sandalye kullanıyor, yani potansiyel ile şu anki işlev arasında fark olabilir. Öne çıkanlar alt ekstremitede istemsiz kasılma, distal kaslarda kısıtlılık ve ergenlik dönemine özgü iskelet riskleri.",
+  "dikkat": [
+   "Yaralanma T6 üstünde: otonom disrefleksi riski. Ani baş ağrısı, terleme, kızarma olursa tansiyon ölçülür, hasta dik oturtulur ve bacakları sarkıtılır, sıkan giysi açılır, mesane, bağırsak ve deri kontrol edilir. Tansiyon yaklaşık 5 dakikada bir yinelenir. Tansiyon düşmez ya da neden bulunamazsa acil sağlık yardımı (112) çağrılır.",
+   "Spazm aniden artarsa tetikleyici aranır: idrar yolu enfeksiyonu, kabızlık, basınç yarası, kırık, batık tırnak.",
+   "İskelet olgunlaşmadıysa skolyoz riski yüksek. Eğrilik hızlı ilerliyorsa veya nörolojik kötüleşme varsa siringomiyeli için hemen hekime yönlendirilir.",
+   "Yaralanma seviyesi altında kemik yoğunluğu azalır: zorlu germe ve kontrolsüz yük verme kırık yapabilir.",
+   "Yeni eklem sertliği, şişlik, sıcaklık varsa heterotopik ossifikasyon, kırık ve DVT dışlanmadan germe yapılmaz.",
+   "Önce şunu sorarım: yaralanma ne zaman ve nasıl oldu, omurga stabil mi, cerrahi kısıtlama var mı, hasta ne istiyor. 'Kısıtlılık' eklem hareket açıklığı mı yoksa kuvvet kaybı mı."
+  ],
+  "degerlendirme": [
+   {
+    "ad": "ISNCSCI (ASIA) muayenesi",
+    "bak": "Motor ve duyu seviyesini, S4-S5 korunmasını ve AIS derecesini doğrularım. Anahtar kas puanları takip için temeldir."
+   },
+   {
+    "ad": "Manuel kas testi (üst, gövde, alt ekstremite)",
+    "bak": "Triseps, el bileği, parmak kasları ve kalça, diz kasları. Ayakta durma ve yürüme potansiyelini bununla yorumlarım."
+   },
+   {
+    "ad": "Eklem hareket açıklığı, gonyometre",
+    "bak": "Distal kısıtlılığın kas kısalığı mı, eklem sertliği mi olduğunu ayırırım: el bileği, parmak, ayak bileği, hamstring, kalça."
+   },
+   {
+    "ad": "Modifiye Ashworth ve spazm sıklığı kaydı",
+    "bak": "İstemsiz kasılmanın tonus mu, spazm mı, klonus mu olduğunu, neyin tetiklediğini ve işlevi bozup bozmadığını sorarım."
+   },
+   {
+    "ad": "SCIM III",
+    "bak": "Kendine bakım, solunum ve sfinkter, mobilite bağımsızlığı. Refakatçinin neyi neden yaptığını ortaya koyar."
+   },
+   {
+    "ad": "Oturma dengesi, ayağa kalkma ve transfer gözlemi",
+    "bak": "Destekli, desteksiz, dinamik uzanma. Güvenlik yetiyorsa paralel barda ayakta durma denenir."
+   },
+   {
+    "ad": "Tekerlekli sandalye becerisi ve oturma düzeni",
+    "bak": "Gözetim kuvvet yetersizliğinden mi, beceri eksikliğinden mi, sandalye uygunsuzluğundan mı. Pelvis dizilimi ve basınç bölgeleri."
+   },
+   {
+    "ad": "Omurga, kalça ve deri muayenesi",
+    "bak": "Skolyoz, pelvik oblikite, kalça instabilitesi, basınç yarası."
+   },
+   {
+    "ad": "WISCI II (yürüme başlarsa)",
+    "bak": "Yürüme için gereken yardımcı cihaz, ortez ve destek düzeyini izlerim."
+   }
+  ],
+  "problemler": [
+   "Yapı/işlev: distal kas güçsüzlüğü, hareket açıklığı kısıtlılığı riski, alt ekstremitede istemsiz kasılma, olası gövde kontrolü ve solunum kapasitesi azalması.",
+   "Aktivite: transfer, sandalye kullanımı, ince el becerisi ve kendine bakımda bağımlılık veya gözetim.",
+   "Katılım: okula, akran etkinliklerine ve spora katılımda kısıtlanma, refakatçiye bağımlılık."
+  ],
+  "hedefler": {
+   "kisa": [
+    "Aile ve hasta otonom disrefleksi, basınç boşaltma ve germe güvenliğini anlatabilir.",
+    "Hareket açıklığı korunur, spazm tetikleyicileri kayıt altına alınır.",
+    "Yatak içi hareket ve oturma dengesinde yardım azalır."
+   ],
+   "uzun": [
+    "Gözetimsiz transfer ve sandalye kullanımı ile okulda bağımsızlık; hastanın seçtiği bir etkinlik veya spora katılım.",
+    "Kas kuvveti izin veriyorsa ortez ve yardımcı cihazla kısa mesafe yürüme denenir."
+   ]
+  },
+  "tedavi": [
+   {
+    "ad": "Kuvvetlendirme",
+    "nasil": [
+     "Kısmi felçli kaslarda aktif, yardımlı aktif, sonra dirençli çalışma. Triseps, omuz depresörleri, el bileği ekstansörleri, gövde, kalça ve diz ekstansörleri.",
+     "Oyunlaştırılmış, görev içinde tekrar. Yorgunluk ve omuz ağrısı izlenir.",
+     "Rehber kuvvet eğitimini zayıf güçte destekler; kuvvet için tek başına elektrik stimülasyonunu önermez."
+    ]
+   },
+   {
+    "ad": "Hareket açıklığı, pozisyonlama, spastisite yönetimi",
+    "nasil": [
+     "Uzun süreli, yavaş germe ve gece pozisyonlama veya splint. El için germe OT ile planlanır.",
+     "Ayak bileği nötr, kalça ve diz ekstansiyonu için pozisyon; ayakta durma (kemik ve omurga uygunsa).",
+     "Spazm işlevi bozuyorsa ilaç ve botulinum toksini için hekime danışılır."
+    ]
+   },
+   {
+    "ad": "Fonksiyonel mobilite ve görev odaklı eğitim",
+    "nasil": [
+     "Dönme, yataktan oturmaya, uzun oturma, kayma tahtalı ve tahtasız transfer, düşükten yükseğe ilerletme.",
+     "Oturmada uzanma, top tutma ile dinamik denge.",
+     "Sandalye becerisi: rampa, eşik, dönüş, sonra kaldırım; önce spotter ile."
+    ]
+   },
+   {
+    "ad": "Ayakta durma ve yürüme eğitimi",
+    "nasil": [
+     "Paralel bar, sonra walker veya koltuk değneği. Kas tablosuna göre AFO veya KAFO.",
+     "Vücut ağırlığı destekli basamaklama ek seçenek. Yürüme, sandalye becerisinin yerine geçmez."
+    ]
+   },
+   {
+    "ad": "El becerisi, solunum, kondisyon ve eğitim",
+    "nasil": [
+     "Kavrama, bırakma, yazı ve telefon kullanımı gibi okul görevleri.",
+     "Derin solunum ve öksürük çalışması; kol ergometresi veya el bisikleti.",
+     "Aileye gereğinden fazla yardım etmemeyi, hastaya kendi kontrolünü almayı öğretirim."
+    ]
+   }
+  ],
+  "sorar": [
+   {
+    "s": "ASIA C ile D farkı nedir?",
+    "c": "İkisi de motor inkomplet. C'de seviyenin altındaki anahtar kasların yarıdan fazlası 3'ün altında, D'de en az yarısı 3 ve üzerinde."
+   },
+   {
+    "s": "Spastisite her zaman azaltılmalı mı?",
+    "c": "Hayır. Ayakta durma ve transferde yardımcı olabilir. Ağrı, hijyen, uyku veya işlevi bozuyorsa tedavi edilir."
+   },
+   {
+    "s": "Otonom disrefleksi nasıl anlaşılır?",
+    "c": "Ergende (13 yaş ve üstü) sistolik basıncın kişinin bazaline göre 15-20 mmHg yükselmesi anlamlıdır (yetişkinde 20-40 mmHg). Baş ağrısı, seviye üstünde terleme ve kızarma eşlik edebilir. En sık tetikleyici dolu mesane."
+   },
+   {
+    "s": "Bu yaşta yetişkinden farkınız ne?",
+    "c": "Büyüme sürüyor: skolyoz ve kalça takibi, ortez ve sandalye ölçüsünün sık yenilenmesi, okul ve aile katılımı. 2025 rehberi 16 yaş ve üstü için yazılmış, 15 yaşa dikkatle uyarlanır."
+   }
+  ],
+  "kaynak": [
+   {
+    "ad": "Merck Manual: Spinal Injury Impairment Scale",
+    "url": "https://www.merckmanuals.com/professional/multimedia/table/spinal-injury-impairment-scale"
+   },
+   {
+    "ad": "Avustralya ve Yeni Zelanda omurilik yaralanması fizyoterapi rehberi (Spinal Cord, 2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12413318/"
+   },
+   {
+    "ad": "SCIRE: çocukluk çağı omurilik yaralanmasında ortopedik komplikasyonlar",
+    "url": "https://scireproject.com/evidence/pediatric-onset-rehabilitation/neuromusculoskeletal-complications-of-sci/musculoskeletal-function/orthopedic-complications/"
+   },
+   {
+    "ad": "Merck Manual: Autonomic Dysreflexia",
+    "url": "https://www.merckmanuals.com/professional/neurologic-disorders/spinal-cord-disorders/spinal-cord-autonomic-dysreflexia"
+   },
+   {
+    "ad": "MSKTC: Autonomic Dysreflexia",
+    "url": "https://msktc.org/sci/factsheets/autonomic-dysreflexia"
+   },
+   {
+    "ad": "MSKTC: Gait Training and SCI",
+    "url": "https://msktc.org/sci/factsheets/Gait-Training-and-SCI"
+   },
+   {
+    "ad": "Holland Bloorview: Autonomic Dysreflexia Summary",
+    "url": "https://hollandbloorview.ca/sites/default/files/2026-01/Autonomic-Dysreflexia-Summary.pdf"
+   }
+  ]
+ },
+ "s22": {
+  "baslik": "C7 komplet tetrapleji, 2. yıl, işe dönüş",
+  "giris": "Hastada 2 yıl önce olmuş C7 komplet omurilik yaralanması var. Seviyenin altında motor ve duyu işlevi beklenmez, triseps ve el bileği ekstansiyonu en önemli kazanımdır, parmak kavraması ise çok sınırlıdır. Kronik dönemde hedefim nörolojik iyileşme değil, bağımsızlığı ve katılımı artırmak. Hastanın isteği işe dönmek, bu yüzden planı mesleğinden geriye doğru kurarım.",
+  "dikkat": [
+   "Otonom disrefleksi (T6 üstü yaralanma): tansiyon, baş ağrısı, terleme. İşte de uygulanacak bir eylem planı ve tanıtım kartı olmalı. Atakta egzersiz durur, hasta dik oturtulur, sıkan giysi açılır, mesane, bağırsak ve deri kontrol edilir. Tansiyon düşmez ya da neden bulunamazsa acil sağlık yardımı (112) çağrılır.",
+   "Basınç yarası: uzun masa başı oturmada düzenli basınç boşaltma şart.",
+   "Omuz, dirsek, el bileği aşırı kullanımı: omuz ağrısı bağımsızlığı bitirebilir.",
+   "Tenodezi korunacaksa el bileği ekstansiyondayken parmaklar tam ekstansiyona zorla gerilmez, yük verirken parmaklar avuca kıvrılır.",
+   "Yeni güç veya duyu kaybı, spastisite artışı olursa siringomiyeli dahil nörolojik kötüleşme için hekime yönlendirilir.",
+   "Öksürük zayıf, solunum enfeksiyonu riski var. Ortostatik hipotansiyon ve ısı düzenleme bozukluğu egzersizde izlenir.",
+   "Önce şunu sorarım: mesleği, eski işine mi yeni işe mi, ulaşım, ev ve iş yeri erişimi, mesane ve bağırsak rutini, ruh hali."
+  ],
+  "degerlendirme": [
+   {
+    "ad": "ISNCSCI muayenesi",
+    "bak": "Komplet yaralanma ve seviyeyi (sağ, sol) doğrularım. Kısmi korunma bölgesi el işlevi için önemli."
+   },
+   {
+    "ad": "Üst ekstremite kas testi",
+    "bak": "Triseps, el bileği ekstansörleri ve fleksörleri, parmak kasları, omuz depresörleri. Transfer ve sürüş kapasitesini belirler."
+   },
+   {
+    "ad": "El işlevi ve tenodezi kavraması",
+    "bak": "Lateral ve palmar kavrama, klavye, telefon, kalem. Gerekirse GRASSP."
+   },
+   {
+    "ad": "SCIM III",
+    "bak": "Kendine bakım ve mobilitede güncel bağımsızlık düzeyi."
+   },
+   {
+    "ad": "Tekerlekli Sandalye Beceri Testi ve itiş analizi",
+    "bak": "İş yolundaki rampa, eşik, kapı. Uzun mesafede akülü veya güç destekli sandalye gerekip gerekmediği."
+   },
+   {
+    "ad": "Omuz muayenesi ve ağrı (WUSPI)",
+    "bak": "İşlevi sınırlayacak erken rotator manşet ve impingement bulguları."
+   },
+   {
+    "ad": "Deri, oturma düzeni ve basınç boşaltma becerisi",
+    "bak": "Minder, sırt desteği, kendi kendine boşaltabiliyor mu."
+   },
+   {
+    "ad": "İş analizi",
+    "bak": "Görevler, masa yüksekliği, tuvalet, asansör, park, çalışma süresi, ulaşım; mümkünse yerinde ziyaret."
+   },
+   {
+    "ad": "Psikososyal tarama",
+    "bak": "Depresyon, kaygı, motivasyon, aile ve işveren desteği."
+   }
+  ],
+  "problemler": [
+   "Yapı/işlev: seviye altı paralizi, sınırlı parmak kavraması, gövde ve solunum kaslarında kayıp, omuz aşırı yüklenme ve basınç yarası riski.",
+   "Aktivite: ince el görevleri, yüksek veya yer seviyesinden transfer, uzun mesafe ve engebeli zeminde hareket.",
+   "Katılım: işe dönüş, ulaşım, sosyal yaşam ve ekonomik bağımsızlık."
+  ],
+  "hedefler": {
+   "kisa": [
+    "İş görevleri ve engeller listelenir, sandalye ve oturma düzeni gözden geçirilir.",
+    "Basınç boşaltma ve omuz koruma iş günü rutinine yerleşir.",
+    "Ağrısız ve güvenli eşit seviye ve araç transferi."
+   ],
+   "uzun": [
+    "Gerekli uyarlamalarla işe (tam veya kademeli) dönüş.",
+    "İşe bağımsız ulaşım: el kumandalı araç veya erişilebilir toplu taşıma."
+   ]
+  },
+  "tedavi": [
+   {
+    "ad": "Kuvvet ve dayanıklılık",
+    "nasil": [
+     "Triseps, serratus anterior, latissimus, skapular retraktör, rotator manşet; itiş kaslarıyla çekiş kaslarını dengeli çalıştırırım.",
+     "Kol ergometresi, el bisikleti, devre antrenmanı ile kardiyorespiratuvar kapasite."
+    ]
+   },
+   {
+    "ad": "Omuz ve el koruma",
+    "nasil": [
+     "Uzun, akıcı, dairesel itiş. Arka aks dengesiz olmadan mümkün olduğunca önde; el tekerlek tepesindeyken dirsek 100-120 derece.",
+     "Günlük transfer sayısını azaltma, baş üstü uzanmayı azaltma, sık kullanılan eşyayı alçak ve yakın koyma.",
+     "El ve parmak eklem açıklığı, tenodeziyi koruyacak şekilde; gece splinti OT ile."
+    ]
+   },
+   {
+    "ad": "Transfer, sandalye ve ulaşım eğitimi",
+    "nasil": [
+     "Kayma tahtası, baş-kalça ilişkisi, araç transferi, sandalyeyi araca alma.",
+     "Rampa, eşik, teker üstü denge spotter ve devrilme önleyici ile.",
+     "Sürücü değerlendirme merkezine el kumandası için yönlendirme."
+    ]
+   },
+   {
+    "ad": "İşe dönüş ve çevre düzenleme",
+    "nasil": [
+     "Sandalyenin girdiği masa, ses komutu ve uyarlanmış klavye, tenodezi veya ortezle araç kullanımı.",
+     "Kademeli mesai, iş yerinde mesane bakımı ve basınç boşaltma için zaman ve mekan.",
+     "Mesleki rehabilitasyon, sosyal hizmet, OT ve işverenle ekip çalışması."
+    ]
+   },
+   {
+    "ad": "Basınç boşaltma ve solunum",
+    "nasil": [
+     "Öne veya yana eğilme 30-90 saniye; akülü sandalyede tilt ve recline. Push-up omuza zarar verebileceği için diğerleri yapılamazsa kullanılır.",
+     "Derin solunum, yardımlı öksürük, hasta ve yakınına öğretim."
+    ]
+   }
+  ],
+  "sorar": [
+   {
+    "s": "C7'de hangi bağımsızlık beklenir?",
+    "c": "Beslenme, bakım, giyinme, yatakta dönme ve oturma, transferde genellikle bağımsızlık ve el kumandasıyla araç kullanma olasılığı. Yaş, kilo, spastisite ve komplikasyonlar sonucu değiştirir."
+   },
+   {
+    "s": "C6 ile C7 arasındaki en önemli fark nedir?",
+    "c": "C7'de triseps çalışır. Dirsek aktif uzatılabildiği için transfer, basınç boşaltma ve itiş belirgin kolaylaşır."
+   },
+   {
+    "s": "Tenodezi nedir?",
+    "c": "El bileği ekstansiyonunda parmak ve başparmağın pasif olarak kapanmasıdır. Aktif parmak fleksiyonu yoksa kavrama sağlar; fleksörlerin hafif kısalığı bu yüzden korunur."
+   },
+   {
+    "s": "El işlevini artıracak cerrahi var mı?",
+    "c": "Uygun hastada tendon veya sinir transferi seçenek olabilir; el cerrahisi ve rehabilitasyon ekibi değerlendirir."
+   },
+   {
+    "s": "İşe dönüşü ne belirler?",
+    "c": "Yalnız fizik kapasite değil: ulaşım, erişilebilirlik, eğitim, işveren desteği ve sağlık sorunlarının yönetimi. Mesleki danışmanlık erken başlamalı."
+   }
+  ],
+  "kaynak": [
+   {
+    "ad": "LHSC: Spinal Cord Functioning at C7",
+    "url": "https://lhsc.on.ca/critical-care-trauma-centre/spinal-cord-functioning-at-c7"
+   },
+   {
+    "ad": "UW Medicine: Preserving Your Shoulders, Arms, Wrists and Hands",
+    "url": "https://sci.washington.edu/empowerment/Preserving_Your_Shoulders_Arms_Wrists_and_Hands_2018.pdf"
+   },
+   {
+    "ad": "MSKTC: Pressure relief (UW sayfası)",
+    "url": "https://sci.washington.edu/info/pamphlets/msktc-pressure_relief.asp"
+   },
+   {
+    "ad": "MSKTC: Employment After Spinal Cord Injury",
+    "url": "https://msktc.org/sci/factsheets/Employment-After-Spinal-Cord-Injury"
+   },
+   {
+    "ad": "Avustralya ve Yeni Zelanda omurilik yaralanması fizyoterapi rehberi (Spinal Cord, 2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12413318/"
+   },
+   {
+    "ad": "Merck Manual: Autonomic Dysreflexia",
+    "url": "https://www.merckmanuals.com/professional/neurologic-disorders/spinal-cord-disorders/spinal-cord-autonomic-dysreflexia"
+   },
+   {
+    "ad": "MSKTC: Autonomic Dysreflexia",
+    "url": "https://msktc.org/sci/factsheets/autonomic-dysreflexia"
+   }
+  ]
+ },
+ "s23": {
+  "baslik": "24 yaş, T12 ASIA C, ambulasyon potansiyeli",
+  "giris": "Vaka T12 seviyesinde motor inkomplet paraplejidir. ASIA C, seviyenin altında motor işlevin korunduğunu ama anahtar kasların yarıdan fazlasının 3'ün altında olduğunu gösterir. Üst ekstremiteler sağlamdır, yani transfer ve sandalyede tam bağımsızlık beklenir. Genç ve inkomplet olduğu için yürüme potansiyelini de ciddi biçimde değerlendiririm.",
+  "dikkat": [
+   "Önce şunu sorarım: yaralanma tarihi, travma mı, cerrahi ve stabilizasyon durumu, ortez veya hareket kısıtlaması, ek kırık ve kafa travması.",
+   "Akut veya subakut dönemse DVT ve pulmoner emboli bulguları (tek taraflı şişlik, ani nefes darlığı) egzersizden önce dışlanır.",
+   "Basınç yarası riski: duyu kaybı olan bölgeler her gün kontrol edilir.",
+   "Kemik yoğunluğu azalır: yük verme ve germe kontrollü, kırık bulgusu izlenir.",
+   "Nörojenik mesane ve bağırsak rutini tedavi saatlerine göre planlanır.",
+   "Güç veya duyuda gerileme, yeni idrar tutamama olursa acil hekim değerlendirmesi.",
+   "Otonom disrefleksi T10 altında beklenmez; T12 için tipik risk değildir, bunu bilerek söylerim.",
+   "Kalça ya da dizde yeni şişlik, sıcaklık ve hareket kaybında heterotopik ossifikasyon, kırık ve DVT dışlanmadan germe yapılmaz."
+  ],
+  "degerlendirme": [
+   {
+    "ad": "ISNCSCI muayenesi",
+    "bak": "Seviye, AIS derecesi ve alt ekstremite motor puanı. Tekrarlayarak iyileşmeyi izlerim."
+   },
+   {
+    "ad": "Alt ekstremite kas testi",
+    "bak": "Özellikle kalça fleksörü ve diz ekstansörü: yürüme potansiyelinin ana belirleyicileri."
+   },
+   {
+    "ad": "Tonus ve refleks muayenesi",
+    "bak": "T12 alt düzeyde olduğundan üst motor nöron (spastik) ve alt motor nöron (flask) bulguları karışabilir; ortez ve mesane planı buna göre değişir."
+   },
+   {
+    "ad": "Duyu ve propriyosepsiyon",
+    "bak": "Ayak altı ve kalça, diz eklem pozisyon hissi; yürümede görsel kontrol ihtiyacı."
+   },
+   {
+    "ad": "Oturma ve ayakta denge",
+    "bak": "Destekli, desteksiz, uzanma; gövde kontrolü ortez seçimini etkiler."
+   },
+   {
+    "ad": "SCIM III",
+    "bak": "Kendine bakım, sfinkter, mobilite bağımsızlığı."
+   },
+   {
+    "ad": "Eklem hareket açıklığı",
+    "bak": "Kalça fleksörü, hamstring, gastroknemius kısalığı ayakta durmayı engeller."
+   },
+   {
+    "ad": "WISCI II, 10 metre ve 6 dakika yürüme testi",
+    "bak": "Yürüme başladığında destek düzeyi, hız ve dayanıklılık."
+   },
+   {
+    "ad": "Deri, ağrı, psikososyal durum, meslek",
+    "bak": "Genç hastanın okul, iş, spor hedefi planı belirler."
+   }
+  ],
+  "problemler": [
+   "Yapı/işlev: alt ekstremite güçsüzlüğü ve duyu kaybı, mesane ve bağırsak işlev bozukluğu, tonus değişikliği.",
+   "Aktivite: ayağa kalkma, yürüme, merdiven, transfer.",
+   "Katılım: iş veya okul, spor, sosyal yaşam ve ulaşımda kısıtlanma."
+  ],
+  "hedefler": {
+   "kisa": [
+    "Bağımsız yatak içi hareket, oturma dengesi, transfer ve basınç boşaltma.",
+    "Paralel barda güvenli ayakta durma."
+   ],
+   "uzun": [
+    "Sandalye ile toplumsal düzeyde tam bağımsızlık.",
+    "Kas tablosu izin veriyorsa ortez ve yardımcı cihazla ev içi veya toplum içi yürüme; hastanın kendi seçtiği iş ve spor hedefine dönüş."
+   ]
+  },
+  "tedavi": [
+   {
+    "ad": "Kuvvetlendirme",
+    "nasil": [
+     "Kısmi felçli kaslarda yerçekimsiz, yerçekimine karşı, dirençli ilerleme: iliopsoas, kuadriseps, gluteuslar, hamstring.",
+     "Üst ekstremite ve gövde: omuz depresörleri, triseps, latissimus (walker ve değnek için).",
+     "FES bisikleti atrofiyi azaltmak için düşünülebilir; kalp pili, kontrolsüz epilepsi, DVT ve kırıkta uygulanmaz, alt motor nöron hasarlı kasta yanıt alınmaz."
+    ]
+   },
+   {
+    "ad": "Denge ve fonksiyonel eğitim",
+    "nasil": [
+     "Köprü, emekleme pozisyonu, diz üstü, yarım diz üstü, oturmadan ayağa.",
+     "Stabil zeminden hareketli zemine, iki elden tek ele, görsel destekten desteksize."
+    ]
+   },
+   {
+    "ad": "Yürüme eğitimi ve ortez",
+    "nasil": [
+     "Paralel bar, walker, kanadyen değnek sırası. Diz kontrolü yoksa KAFO, diz güçlü ama ayak bileği zayıfsa AFO.",
+     "Vücut ağırlığı destekli koşu bandı veya yer üstü basamaklama; sonra halı, rampa, kaldırım, merdiven.",
+     "Düşme ve yerden kalkma eğitimi."
+    ]
+   },
+   {
+    "ad": "Sandalye becerisi ve kondisyon",
+    "nasil": [
+     "Uygun manuel sandalye, teker üstü denge, kaldırım, yerden sandalyeye transfer.",
+     "El bisikleti, yüzme, tekerlekli sandalye sporları."
+    ]
+   },
+   {
+    "ad": "Öz bakım eğitimi",
+    "nasil": [
+     "Düzenli basınç boşaltma, deri kontrolü, omuz koruma (uzun akıcı itiş, sağlıklı kilo).",
+     "Hastaya ve aileye mesane, bağırsak ve acil durum bilgisi için ekiple eğitim."
+    ]
+   }
+  ],
+  "sorar": [
+   {
+    "s": "Bu hasta yürür mü?",
+    "c": "Kesin söylenmez. T11 altı yaralanmada ortez ve cihazla yürüme şansı genel olarak iyi, güçlü kalça fleksörü ve diz ekstansörü olasılığı artırır. Seri muayene ile karar veririm."
+   },
+   {
+    "s": "Yürüme çalışırken sandalye eğitimi bırakılır mı?",
+    "c": "Hayır. Sandalye çoğu zaman daha güvenli ve verimlidir; ikisi birlikte yürütülür."
+   },
+   {
+    "s": "KAFO mu AFO mu?",
+    "c": "Kuadriseps diz kontrolü sağlayamıyorsa KAFO, sağlıyorsa ve sorun ayak bileğindeyse AFO."
+   },
+   {
+    "s": "T12 ile C7 rehabilitasyonu farkı?",
+    "c": "T12'de el ve kollar tam, gövde kontrolü büyük ölçüde korunmuş, otonom disrefleksi beklenmez ve yürüme daha gerçekçi bir hedeftir."
+   }
+  ],
+  "kaynak": [
+   {
+    "ad": "Merck Manual: Spinal Injury Impairment Scale",
+    "url": "https://www.merckmanuals.com/professional/multimedia/table/spinal-injury-impairment-scale"
+   },
+   {
+    "ad": "Avustralya ve Yeni Zelanda omurilik yaralanması fizyoterapi rehberi (Spinal Cord, 2025)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12413318/"
+   },
+   {
+    "ad": "MSKTC: Gait Training and SCI",
+    "url": "https://msktc.org/sci/factsheets/Gait-Training-and-SCI"
+   },
+   {
+    "ad": "UW Medicine: Preserving Your Shoulders, Arms, Wrists and Hands",
+    "url": "https://sci.washington.edu/empowerment/Preserving_Your_Shoulders_Arms_Wrists_and_Hands_2018.pdf"
+   },
+   {
+    "ad": "Merck Manual: Autonomic Dysreflexia",
+    "url": "https://www.merckmanuals.com/professional/neurologic-disorders/spinal-cord-disorders/spinal-cord-autonomic-dysreflexia"
+   }
+  ]
+ }
+}

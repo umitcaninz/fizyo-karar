@@ -1,18 +1,18 @@
-import { durum, kararHasta, hastaYap, metinSuz } from '../js/karar.js?v=dbc95febd1';
-import { ILETISIM, ILETISIM_NOT, TEDAVI, gozlem, gozlemGoster, iletisimDurum, iletisimSorulur, iletisimYaz, komutGirdisi, muayeneNot } from '../js/iletisim.js?v=dbc95febd1';
-import { TARAF, taraflar, ikiYanli, nesne, oku, yaz, yeniHasta, sayiOku, bant, deger, yetiYanlari, hamHesapla, sirada, kosulTutar, sorulur, teyit, celiskiSorusu, formZorunlu, tutan, bayrakIsleri, tarafGirdi, tarafYaz, formAlanlari, hesaplananlar, celiski, tuhafSayi, yeniSeans, terslikler } from '../js/hasta.js?v=dbc95febd1';
-import { YETI, KAS, EKIPMAN, BOLGE, SONUCLAR, SOZLUK, ESANLAM } from '../kaynak/ortak.mjs?v=dbc95febd1';
-import { Sahne, modeldeVar } from '../js/uc.js?v=dbc95febd1';
-import * as depo from '../js/depo.js?v=dbc95febd1';
-import { anlat, sorular, adi, ilkPlan, vakaListesi, kartMetinleri, yetiBaslik } from '../js/pratik.js?v=dbc95febd1';
-import { bulguAd, bulguDeger, gerekceler } from '../js/gerekce.js?v=dbc95febd1'; import { BOLGE_GORUNUM, adimBolge, vakaAdimlari } from '../js/vaka-sahne.js?v=dbc95febd1';
-import { latince, latinceYap, EK_SOZLUK, isaretle, basIsaretle, kacis as e } from '../js/terim.mjs?v=dbc95febd1'; import { kartAdla } from '../js/kart-ad.mjs?v=dbc95febd1';
-import { seslendir } from '../js/ses.js?v=dbc95febd1'; import { RESIM } from '../js/figur.js?v=dbc95febd1'; import KONU_EK from '../js/konu-ek.mjs?v=dbc95febd1';
-import { tedaviHareketi, muayeneHareketi, adimHareketi, adimOynar, eklemYazi, oynar, sahneTam } from '../js/hareket.js?v=dbc95febd1';
-import { notYap, sema } from '../js/not.js?v=dbc95febd1';
-import { LISTE, notOku } from '../kaynak/notlar.mjs?v=dbc95febd1';
-import { olcumler, seriler, agriSerisi, uyarilar, hedefDurum, olcumSeansi } from '../js/takip.js?v=dbc95febd1';
-import { sahneBul } from '../js/aci-sec.js?v=dbc95febd1'; // açıyı ekrandan sürükleyerek seçme
+import { durum, kararHasta, hastaYap, metinSuz } from '../js/karar.js?v=81d56b406f';
+import { ILETISIM, ILETISIM_NOT, TEDAVI, gozlem, gozlemGoster, iletisimDurum, iletisimSorulur, iletisimYaz, komutGirdisi, muayeneNot } from '../js/iletisim.js?v=81d56b406f';
+import { TARAF, taraflar, ikiYanli, nesne, oku, yaz, yeniHasta, sayiOku, bant, deger, yetiYanlari, hamHesapla, sirada, kosulTutar, sorulur, teyit, celiskiSorusu, formZorunlu, tutan, bayrakIsleri, tarafGirdi, tarafYaz, formAlanlari, hesaplananlar, celiski, tuhafSayi, yeniSeans, terslikler } from '../js/hasta.js?v=81d56b406f';
+import { YETI, KAS, EKIPMAN, BOLGE, SONUCLAR, SOZLUK, ESANLAM } from '../kaynak/ortak.mjs?v=81d56b406f';
+import { Sahne, modeldeVar } from '../js/uc.js?v=81d56b406f';
+import * as depo from '../js/depo.js?v=81d56b406f';
+import { anlat, sorular, adi, ilkPlan, vakaListesi, kartMetinleri, yetiBaslik } from '../js/pratik.js?v=81d56b406f';
+import { bulguAd, bulguDeger, gerekceler } from '../js/gerekce.js?v=81d56b406f'; import { BOLGE_GORUNUM, adimBolge, vakaAdimlari } from '../js/vaka-sahne.js?v=81d56b406f';
+import { latince, latinceYap, EK_SOZLUK, isaretle, basIsaretle, kacis as e } from '../js/terim.mjs?v=81d56b406f'; import { kartAdla } from '../js/kart-ad.mjs?v=81d56b406f';
+import { seslendir } from '../js/ses.js?v=81d56b406f'; import { RESIM } from '../js/figur.js?v=81d56b406f'; import KONU_EK from '../js/konu-ek.mjs?v=81d56b406f';
+import { tedaviHareketi, muayeneHareketi, adimHareketi, adimOynar, eklemYazi, oynar, sahneTam } from '../js/hareket.js?v=81d56b406f';
+import { notYap, sema } from '../js/not.js?v=81d56b406f';
+import { LISTE, notOku } from '../kaynak/notlar.mjs?v=81d56b406f';
+import { olcumler, seriler, agriSerisi, uyarilar, hedefDurum, olcumSeansi } from '../js/takip.js?v=81d56b406f';
+import { sahneBul } from '../js/aci-sec.js?v=81d56b406f'; // açıyı ekrandan sürükleyerek seçme
 
 const $ = (s, k = document) => k.querySelector(s), $$ = (s, k = document) => [...k.querySelectorAll(s)], ana = $('#ana');
 // [ad, giriş grubu, hasta bul: kim (ikisi: çocukta da yetişkinde de), hasta bul: nerede]
@@ -91,6 +91,7 @@ async function ciz() {
     if (a === 'vaka') return c !== undefined ? await cizPratik(b, Number(c)) : await cizVaka(b);
     if (a === 'not') { cizNotlar(); if (LISTE.some((x) => x[0] === b)) await notAc(b); return; }
     if (a === 'kayit') return await cizKayit();
+    if (a === 'sinav') return await cizSinav(b);
     if (a === 'bul') return cizBulSayfa(); cizGiris();
   } catch (x) { console.error(x); ana.innerHTML = `<div class="iki"><div class="sol"><h1>Açılmadı</h1><p>${e(x.message)}</p><p><a class="alt" href="#giris">Hastalıklara dön</a></p></div><div class="sag"></div></div>`; }
 }
@@ -642,6 +643,26 @@ function takipYaz(el, sonDeger) {
 // Yeniden çizince kaydırma ve klavye odağı yerinde kalır
 function takipTazele(secici) { const y = scrollY; cizTakip(D.v[D.h.konu].v); scrollTo(0, y); if (secici) $(secici)?.focus({ preventScroll: true }); }
 
+// ---------- sınav vakaları ----------
+const SINAV = {};
+const sinavOku = async (ad) => (SINAV[ad] ??= await fetch(depo.adres(`kaynak/sinav/${ad}.json`)).then((r) => (r.ok ? r.json() : Promise.reject(new Error('Sınav dosyası okunamadı')))));
+async function cizSinav(id) {
+  const ist = location.hash, gruplar = await sinavOku('sorular'); if (location.hash !== ist) return;
+  const hepsi = gruplar.flatMap((g) => g.sorular.map((q) => ({ ...q, grup: g }))), no = hepsi.findIndex((q) => q.id === id), q = hepsi[no];
+  if (!q) return sayfa(`<div class="iki ek sinavv"><div class="sol"><h1>Sınav vakaları</h1><p>${hepsi.length} soru. Vakayı aç, önce kendin anlat, sonra başlıkları tek tek açıp karşılaştır.</p><p>Cevaplar taslaktır, fizyoterapist onayı yok. Ders notundan da doğrula.</p><p><button type="button" class="dugme" data-rastgele="">Rastgele vaka sor</button></p></div><div class="sag">${gruplar.map((g) => `<section><h2>${e(g.ad)}</h2><ul class="slist">${g.sorular.map((s) => `<li><a href="#sinav/${s.id}">${e(s.soru)}</a></li>`).join('')}</ul></section>`).join('')}</div></div>`, 'Sınav vakaları');
+  const c = (await sinavOku(q.grup.id))[q.id]; if (location.hash !== ist) return;
+  const l = (x) => `<ul>${(x || []).map((t) => `<li>${e(t)}</li>`).join('')}</ul>`, bol = (ad, ic) => (ic ? `<details class="sbol"><summary>${ad}</summary>${ic}</details>` : '');
+  sayfa(`<div class="iki ek sinavv"><div class="sol"><p>${e(q.grup.ad)}, ${no + 1}/${hepsi.length}</p><h1>${e(c?.baslik || 'Cevap henüz yok')}</h1><p class="ssoru">${e(q.soru)}</p><div class="son"><button type="button" class="dugme" data-rastgele="${q.id}">Başka vaka sor</button><button type="button" class="dugme bos" data-is="sinav-ac">Hepsini aç</button><a class="dugme bos" href="#sinav">Liste</a></div></div><div class="sag">${c ? [
+    bol('Vakaya giriş: nasıl anlatırım', `<p>${e(c.giris)}</p>`), bol('Dikkat: atlama', l(c.dikkat)),
+    bol('Değerlendirme', `<dl>${c.degerlendirme.map((d) => `<dt>${e(d.ad)}</dt><dd>${e(d.bak)}</dd>`).join('')}</dl>`), bol('Problem listesi', l(c.problemler)),
+    bol('Hedefler', `<h3>Kısa dönem</h3>${l(c.hedefler?.kisa)}<h3>Uzun dönem</h3>${l(c.hedefler?.uzun)}`), bol('Tedavi', c.tedavi.map((t) => `<h3>${e(t.ad)}</h3>${l(t.nasil)}`).join('')),
+    bol('Hoca şunu da sorabilir', c.sorar.map((s) => `<details class="ssoran"><summary>${e(s.s)}</summary><p>${e(s.c)}</p></details>`).join('')),
+    bol('Kaynaklar', c.kaynak?.length ? `<ul>${c.kaynak.filter((k) => /^https?:/.test(k.url || '')).map((k) => `<li><a href="${e(k.url)}" target="_blank" rel="noopener">${e(k.ad)}</a></li>`).join('')}</ul>` : ''),
+  ].join('') : '<p>Bu sorunun cevabı henüz yazılmadı.</p>'}</div></div>`, c?.baslik || 'Sınav vakası');
+}
+// Yazdırırken kapalı başlıklar boş kalmasın
+addEventListener('beforeprint', () => { for (const q of $$('.sbol,.ssoran')) q.open = true; });
+
 // ---------- vaka ----------
 async function cizVaka(konu) {
   const k = konu && D.konular.some((x) => x.id === konu) ? konu : D.konular.some((x) => x.id === 'cp') ? 'cp' : D.konular[0].id, ist = location.hash, { v, hesap } = await konuYukle(k); if (location.hash !== ist) return; D.vakaKonu = k; // yüklenirken başka ekrana geçildiyse çizme
@@ -821,6 +842,8 @@ document.addEventListener('click', (o) => {
   if (x('[data-is=not-yazdir]')) return print();
   if (x('[data-is=not-sorular]')) return $('#dersnotu .sinav').scrollIntoView({ block: 'start' });
   if ((d = x('[data-ac]'))) { const h = document.getElementById(d.dataset.ac); h.hidden = !h.hidden; d.setAttribute('aria-expanded', String(!h.hidden)); return; }
+  if ((d = x('[data-rastgele]'))) return sinavOku('sorular').then((g) => { const l = g.flatMap((z) => z.sorular.map((q) => q.id)).filter((q) => q !== d.dataset.rastgele); git('#sinav/' + l[Math.floor(Math.random() * l.length)]); });
+  if ((d = x('[data-is=sinav-ac]'))) { const l = $$('.sbol'), ac = l.some((q) => !q.open); for (const q of l) q.open = ac; d.textContent = ac ? 'Hepsini kapat' : 'Hepsini aç'; return; }
   if ((d = x('[data-tahmin]'))) { D.h.vaka.tahmin = d.dataset.tahmin; kaydet(); return ciz(); }
   if ((d = x('[data-sil]'))) { if (confirm(`"${d.dataset.ad}" kaydı listeden kalksın mı?${depo.yerel ? ' Dosyası kayitlar/silinen klasörüne taşınır.' : ''}`)) depo.sil(d.dataset.sil).then(() => { if (D.bellek?.id === d.dataset.sil) D.bellek = null; ciz(); }); return; }
   if ((d = x('[data-seanslar]'))) return depo.getir(d.dataset.seanslar).then(async (h) => { const { v } = await konuYukle(h.konu); if (d.isConnected) kutuAc(d, `<b>${e(h.takma || 'Adsız')}, seanslar</b>${seansListe(v, h)}`); }).catch(() => duyur('Seanslar okunamadı', 4000));

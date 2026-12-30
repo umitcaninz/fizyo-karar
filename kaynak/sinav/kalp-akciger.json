@@ -1,0 +1,708 @@
+{
+ "s36": {
+  "baslik": "CABG sonrası 3. hafta: faz 2'ye geçiş",
+  "giris": "Koroner arter bypass greft (CABG), tıkalı koroner arterin greftle köprülenmesidir; çoğunlukla median sternotomi ile yapılır. 66 yaşındaki emekli hastam ameliyat sonrası 3. haftada, yani hastane dönemi (faz 1) bitmiş, ayaktan kardiyak rehabilitasyon (faz 2) başlangıcındadır. Öne çıkan sorunlar efor kapasitesinde düşme, yorgunluk, iyileşmekte olan sternum ve greft alınan bölge, duruş bozukluğu ve harekete karşı çekingenliktir. Hedefim güvenli, monitörize ve kademeli bir egzersiz programı ile risk faktörü eğitimidir.",
+  "dikkat": [
+   "Seans öncesi dur: dinlenmede göğüs ağrısı (anstabil angina), dekompanse kalp yetmezliği, kontrolsüz aritmi, kontrolsüz hipertansiyon, ateş ya da aktif enfeksiyon.",
+   "Egzersizi kes: göğüs ağrısı, belirgin ya da orantısız dispne, baş dönmesi, senkop hissi, soğuk terleme, yeni çarpıntı, egzersizle tansiyon düşmesi.",
+   "Atrial fibrilasyon CABG sonrası sık görülür; her seansta nabzın ritmini elle ve monitörle kontrol ederim.",
+   "Sternumda klik, oynama, artan ağrı; yarada kızarıklık, akıntı, ateş olursa cerrahi ekibe yönlendiririm.",
+   "Tek taraflı bacak şişliği, ağrı, ani nefes darlığı: DVT ve pulmoner emboli şüphesi, acil.",
+   "Sternal önlem protokolü merkeze göre değişir; cerrahın talimatını sorarım."
+  ],
+  "degerlendirme": [
+   {
+    "ad": "Dosya ve anamnez",
+    "bak": "Ameliyat raporu, greft tipi (LIMA, safen), ejeksiyon fraksiyonu, komplikasyon, ilaçlar (beta bloker nabız yanıtını baskılar), diyabet, hipertansiyon, KOAH, sigara."
+   },
+   {
+    "ad": "Vital bulgular",
+    "bak": "Nabız ve ritim, kan basıncı, SpO2, solunum sayısı; dinlenme, egzersiz ve toparlanmada karşılaştırırım."
+   },
+   {
+    "ad": "6 dakika yürüme testi",
+    "bak": "Başlangıç fonksiyonel kapasitesi ve takip ölçütü. Mesafe, Borg, nabız, SpO2 kaydederim. Varsa semptomla sınırlı egzersiz testi sonucunu reçetede kullanırım."
+   },
+   {
+    "ad": "Borg algılanan zorluk ve dispne skalası",
+    "bak": "Beta bloker kullananda yoğunluğu izlemenin pratik yolu."
+   },
+   {
+    "ad": "Sternum ve yara muayenesi",
+    "bak": "İnspeksiyon, ağrı (NRS), nazik palpasyonla stabilite; gerekirse Sternal Instability Scale. Safen ya da radial greft bölgesinde ödem, yara, duyu."
+   },
+   {
+    "ad": "Solunum ve göğüs ekspansiyonu",
+    "bak": "Solunum paterni, oskültasyon, etkin öksürük, mezura ile göğüs ekspansiyonu."
+   },
+   {
+    "ad": "Omuz, boyun, torakal hareket ve postür",
+    "bak": "Koruyucu fleksiyon postürü, omuz protraksiyonu, ROM kaybı."
+   },
+   {
+    "ad": "Kas kuvveti ve fonksiyon",
+    "bak": "30 saniye otur kalk testi, el dinamometresi."
+   },
+   {
+    "ad": "HADS ve yaşam kalitesi ölçeği",
+    "bak": "CABG sonrası anksiyete ve depresyon sık atlanır; emeklide sosyal geri çekilme riskine bakarım."
+   }
+  ],
+  "problemler": [
+   "Yapı/işlev: sternotomi ve greft yarası, ağrı, azalmış aerobik kapasite, azalmış göğüs ekspansiyonu, postür bozukluğu, kas kuvvetinde azalma.",
+   "Aktivite: uzun yürüme, merdiven, yük taşıma ve kol kullanılan işlerde zorlanma.",
+   "Katılım: ev dışı etkinlik, sosyal yaşam ve araç kullanmada kısıtlanma."
+  ],
+  "hedefler": {
+   "kisa": [
+    "Semptomsuz, hemodinamik olarak stabil şekilde egzersiz yapabilmek.",
+    "Yürüyüş süresini kademeli artırmak.",
+    "Omuz ve torakal hareketi ağrısız geri kazanmak.",
+    "Uyarı bulgularını ve Borg kullanımını öğrenmek."
+   ],
+   "uzun": [
+    "Önce hastaya ne yapmak istediğini sorarım (yürüyüş, alışveriş, torun, hobi) ve hedefi buna bağlarım.",
+    "6 dakika yürüme mesafesini artırmak, günlük yaşama tam dönmek.",
+    "Düzenli egzersiz, sigarasız yaşam, kilo, tansiyon, şeker ve lipid kontrolünü sürdürmek."
+   ]
+  },
+  "tedavi": [
+   {
+    "ad": "Aerobik egzersiz",
+    "nasil": [
+     "Monitörize yürüyüş bandı ya da bacak bisikleti.",
+     "Isınma, ana yüklenme, soğuma. Başta kısa ve aralıklı, sonra sürekli.",
+     "Yoğunluğu Borg, nabız ve semptoma göre ayarlarım; önce süre, sonra sıklık, sonra şiddet artar.",
+     "Egzersiz testi yoksa başlangıçta nabız üst sınırı dinlenme nabzı +30, Borg (6-20) yaklaşık 11-13; beta bloker kullanıyorsa Borg ve semptom esas."
+    ]
+   },
+   {
+    "ad": "Üst ekstremite ve postür",
+    "nasil": [
+     "Ağrısız aralıkta aktif omuz fleksiyon ve abdüksiyon, omuz çevirme, skapular retraksiyon.",
+     "Kollar gövdeye yakın yük alır (Keep Your Move in the Tube); ağrı artmadıkça tüpün dışına kademeli çıkılır.",
+     "Sandalyeden kalkarken ve yataktan yan dönerek kalkarken kollarla asılmaz, itmez."
+    ]
+   },
+   {
+    "ad": "Dirençli egzersiz",
+    "nasil": [
+     "Önce alt ekstremite: otur kalk, step, hafif elastik bant.",
+     "Üst ekstremitede düşük yükle, nefes tutmadan (Valsalva yok); sternum stabilse ve cerrah onaylıyorsa artırırım."
+    ]
+   },
+   {
+    "ad": "Solunum egzersizi",
+    "nasil": [
+     "Oturarak yavaş derin inspirasyon, alt kostal ekspansiyon.",
+     "Sekresyon varsa göğsü destekleyerek huffing ve öksürük."
+    ]
+   },
+   {
+    "ad": "Eğitim ve psikososyal destek",
+    "nasil": [
+     "Uyarı bulguları, ilaç uyumu, sigara bırakma, beslenme, güvenli aktivite, araç kullanma ve cinsel yaşam soruları için hekim onayı.",
+     "Ev yürüyüş günlüğü; kaygıda psikolojik desteğe yönlendirme."
+    ]
+   }
+  ],
+  "sorar": [
+   {
+    "s": "Kardiyak rehabilitasyonun fazları nelerdir?",
+    "c": "Faz 1 hastane içi erken mobilizasyon; faz 2 taburculuk sonrası gözetimli ayaktan program; faz 3 uzun dönem sürdürme."
+   },
+   {
+    "s": "Beta bloker kullanan hastada yoğunluğu nasıl izlersin?",
+    "c": "Nabız yanıtı baskılandığı için Borg, semptom ve konuşma testini kullanırım; test varsa ilaçlı testteki nabzı esas alırım."
+   },
+   {
+    "s": "Araç kullanabilir mi, ağır kaldırabilir mi?",
+    "c": "NHS bilgisine göre en az 4 hafta araç kullanılmaz ve 3 ay ağır kaldırılmaz. Ülke ve cerrah protokolü önceliklidir."
+   },
+   {
+    "s": "Klasik sternal önlemlerle tüp yaklaşımının farkı nedir?",
+    "c": "Klasik yaklaşım sabit ağırlık ve kol hareketi sınırı koyar. Tüp yaklaşımı yükü gövdeye yakın tutarak kaldıraç kolunu kısaltır ve ağrıyı rehber alır."
+   },
+   {
+    "s": "Sternum ne kadar sürede iyileşir?",
+    "c": "Kaynaklar farklı: MSD Manual 4 ila 6 hafta, Cleveland Clinic yaklaşık 8 hafta verir. Bu hasta 3. haftada olduğu için iyileşme sürüyor; cerrahın talimatı önceliklidir."
+   }
+  ],
+  "kaynak": [
+   {
+    "ad": "NHS: koroner bypass sonrası iyileşme",
+    "url": "https://www.nhs.uk/conditions/coronary-artery-bypass-graft-cabg/recovery/"
+   },
+   {
+    "ad": "NHS: koroner bypass riskleri ve uyarı bulguları",
+    "url": "https://www.nhs.uk/conditions/coronary-artery-bypass-graft-cabg/risks/"
+   },
+   {
+    "ad": "University Hospital Southampton: kalp cerrahisi sonrası hareket ve kaldırma",
+    "url": "https://www.uhs.nhs.uk/Media/UHS-website-2019/Patientinformation/Heartandlungs/Post-sternotomy-activity-3135-PIL.pdf"
+   },
+   {
+    "ad": "MSD Manual: koroner arter bypass greftleme",
+    "url": "https://www.msdmanuals.com/professional/cardiovascular-disorders/coronary-artery-disease/coronary-artery-bypass-grafting-cabg"
+   },
+   {
+    "ad": "Cleveland Clinic: Sternotomy",
+    "url": "https://my.clevelandclinic.org/health/treatments/24016-sternotomy"
+   },
+   {
+    "ad": "GVSU: Outpatient Cardiac Rehab, Phase II (ders kitabı)",
+    "url": "https://pressbooks.gvsu.edu/cardiacrehab/?p=708"
+   }
+  ]
+ },
+ "s37": {
+  "baslik": "CABG 3. hafta: öksürürken göğüste rahatsızlık",
+  "giris": "66 yaşındaki emekli erkek hastam 3 hafta önce koroner bypass geçirmiş ve yüzeyel ve derin öksürükte rahatsızlık tarif ediyor. Bu yakınma sternotomiye bağlı beklenen insizyon ağrısı olabilir. Ama sternal instabilite, yara ya da mediasten enfeksiyonu, plevral efüzyon, perikardit, akciğer enfeksiyonu ve yeni kardiyak olay mutlaka dışlanmalıdır. Önce ayırıcı değerlendirme yapar, güvenliyse destekli öksürük ve solunum fizyoterapisi ile ilerlerim.",
+  "dikkat": [
+   "Öksürükle sternumda klik, kayma, basamak hissi: instabilite şüphesi, cerraha haber veririm ve kol yüklemesini kısıtlarım.",
+   "Ateş, yarada kızarıklık, ısı artışı, akıntı: enfeksiyon; mediastinit ciddi bir tablodur, acil yönlendirme.",
+   "Dinlenmede baskı tarzı, kola ya da çeneye yayılan, terleme ve dispneyle gelen ağrı: kardiyak acil, 112.",
+   "Ani dispne, plöretik ağrı, hemoptizi, baldır ağrısı: pulmoner emboli.",
+   "Yatınca artıp öne eğilince azalan ağrı ya da artan dispne ve çarpıntı: perikardit, efüzyon, atrial fibrilasyon açısından hekime bildiririm.",
+   "Sternum üzerine perküsyon ya da vibrasyon uygulamam."
+  ],
+  "degerlendirme": [
+   {
+    "ad": "Ağrı sorgusu",
+    "bak": "Yeri, niteliği, ne zaman arttığı (öksürük, hareket, nefes, efor, pozisyon), NRS; öksürüğün balgamlı olup olmadığı, balgam rengi ve miktarı, sigara öyküsü."
+   },
+   {
+    "ad": "Vital bulgular",
+    "bak": "Ateş, nabız ve ritim, kan basıncı, SpO2, solunum sayısı."
+   },
+   {
+    "ad": "Yara inspeksiyonu",
+    "bak": "Sternotomi, dren yeri ve greft alınan bölge: kızarıklık, akıntı, açılma, ödem."
+   },
+   {
+    "ad": "Sternal stabilite",
+    "bak": "Sternum üzerine hafif palpasyon; hasta nazikçe öksürür ya da kolunu kaldırırken hareket hissederim. Sternal Instability Scale: 0 stabil, 3 tam ayrılma; anılan çalışmada 2 ve üzeri instabilite sayılır."
+   },
+   {
+    "ad": "Oskültasyon ve perküsyon",
+    "bak": "Bazallerde azalmış ses (atelektazi, efüzyon), ral, ronküs, frotman. Perküsyon sternumdan uzakta yapılır."
+   },
+   {
+    "ad": "Öksürük etkinliği ve göğüs ekspansiyonu",
+    "bak": "Ağrı yüzünden yüzeyel soluma ve baskılanmış öksürük var mı; mezura ile ekspansiyon, gerekirse peak cough flow."
+   },
+   {
+    "ad": "Dosya, akciğer grafisi ve laboratuvar",
+    "bak": "Efüzyon, atelektazi, enfeksiyon göstergeleri; hekim değerlendirmesiyle birlikte."
+   },
+   {
+    "ad": "Fonksiyon",
+    "bak": "Yataktan kalkma, otur kalk, 6 dakika yürüme (yalnız kardiyak ve sternal güvenlik sağlandıktan sonra)."
+   }
+  ],
+  "problemler": [
+   "Yapı/işlev: insizyon ağrısı, etkisiz öksürük, yüzeyel solunum, atelektazi ve sekresyon riski, azalmış efor kapasitesi.",
+   "Aktivite: öksürme, yatakta dönme, yataktan kalkma ve kol kullanımında zorlanma.",
+   "Katılım: ağrı ve korku nedeniyle yürüyüş ve sosyal yaşamdan kaçınma."
+  ],
+  "hedefler": {
+   "kisa": [
+    "Destekli teknikle ağrıyı azaltarak etkin öksürebilmek.",
+    "Akciğer bazallerini havalandırmak, sekresyonu temizlemek.",
+    "Uyarı bulgularını tanıyıp bildirebilmek."
+   ],
+   "uzun": [
+    "Hastanın istediği günlük etkinliklere ağrısız dönmek (önce neyi özlediğini sorarım).",
+    "Faz 2 kardiyak rehabilitasyonu tamamlayıp egzersizi sürdürmek."
+   ]
+  },
+  "tedavi": [
+   {
+    "ad": "Destekli öksürük ve huffing",
+    "nasil": [
+     "Oturur ya da hafif öne eğik pozisyon; kollar göğüste çapraz ya da yastık sternuma bastırılır.",
+     "Derin nefes, açık ağızla huff, gerekiyorsa kısa ve kontrollü öksürük.",
+     "Balgam yoksa zorlu öksürüğü tekrarlatmam."
+    ]
+   },
+   {
+    "ad": "Solunum egzersizleri",
+    "nasil": [
+     "Dik oturuşta yavaş, derin burun inspirasyonu, ağızdan ekspirasyon; alt kostalarda genişleme hissettirilir.",
+     "Uyanıkken sık, kısa setler. Aktif solunum teknikleri döngüsü; gerekirse insentif spirometre."
+    ]
+   },
+   {
+    "ad": "Ağrı yönetimi",
+    "nasil": [
+     "Seansı analjezik etkisine denk getiririm (hekim planı).",
+     "Yataktan yan yatıp bacakları sarkıtarak kalkma; gevşeme."
+    ]
+   },
+   {
+    "ad": "Mobilizasyon ve yürüyüş",
+    "nasil": [
+     "Ağrı ve vital bulguya göre kademeli yürüyüş; akciğer havalanmasını da artırır."
+    ]
+   },
+   {
+    "ad": "Omuz ve postür egzersizi",
+    "nasil": [
+     "Ağrısız aralıkta kol kaldırma, omuz çevirme, skapula setleme.",
+     "Yük alırken kollar gövdeye yakın; instabilite varsa asimetrik ve dirençli kol işi durdurulur."
+    ]
+   },
+   {
+    "ad": "Eğitim",
+    "nasil": [
+     "Beklenen ağrı ile alarm bulgusu farkı; ev programı ve takip."
+    ]
+   }
+  ],
+  "sorar": [
+   {
+    "s": "Bu ağrıda ilk neyi dışlarsın?",
+    "c": "Kardiyak olay, pulmoner emboli, sternal instabilite ve enfeksiyon."
+   },
+   {
+    "s": "Huffing öksürükten neden farklı?",
+    "c": "Glottis açık yapılan zorlu ekspirasyondur; göğüs içi basınç daha az yükselir, sternuma binen stres ve ağrı azalır."
+   },
+   {
+    "s": "Postoperatif akciğer komplikasyonu riski neden artar?",
+    "c": "Anestezi, kardiyopulmoner bypass, ağrı, immobilite ve diyafram işlevinin bozulması atelektaziye zemin hazırlar."
+   },
+   {
+    "s": "CABG sonrası en sık ritim sorunu nedir?",
+    "c": "Atrial fibrilasyon; çoğunlukla ameliyat sonrası 2 ila 4. günde başlar ama sonra da görülebilir."
+   },
+   {
+    "s": "Sternal instabilite saptarsan ne yaparsın?",
+    "c": "Cerraha bildiririm, itme, çekme ve tek kol yüklemesini kısıtlarım, destekli öksürüğü sürdürür, gövde stabilizasyonunu onayla planlarım."
+   }
+  ],
+  "kaynak": [
+   {
+    "ad": "University Hospital Southampton: kalp cerrahisi sonrası hareket ve kaldırma",
+    "url": "https://www.uhs.nhs.uk/Media/UHS-website-2019/Patientinformation/Heartandlungs/Post-sternotomy-activity-3135-PIL.pdf"
+   },
+   {
+    "ad": "Sternal Instability Scale güvenirlik çalışması (IJPTR 2018)",
+    "url": "https://www.graphyonline.com/archives/IJPTR/2018/IJPTR-140/index.php"
+   },
+   {
+    "ad": "NHS: koroner bypass riskleri ve uyarı bulguları",
+    "url": "https://www.nhs.uk/conditions/coronary-artery-bypass-graft-cabg/risks/"
+   },
+   {
+    "ad": "MSD Manual: koroner arter bypass greftleme",
+    "url": "https://www.msdmanuals.com/professional/cardiovascular-disorders/coronary-artery-disease/coronary-artery-bypass-grafting-cabg"
+   }
+  ]
+ },
+ "s38": {
+  "baslik": "55 yaşında sedanter kadın: ateroskleroz, dispne",
+  "giris": "Ateroskleroz, arter duvarında plak birikimiyle damarın daralmasıdır; koroner, serebral ve periferik damarları birlikte tutabilir. 55 yaşında, sedanter ofis çalışanı hastamda dispne ve bacak yorgunluğu öne çıkıyor. Bacak yakınması periferik arter hastalığında klodikasyo, dispne ise koroner arter hastalığı ya da kalp yetmezliği işareti olabilir. Vakada tutulan damar belirtilmediği için önce bunu, tanı testlerini ve kardiyoloji onayını sorarım.",
+  "dikkat": [
+   "Kadında koroner yakınma atipik olabilir: eforla dispne, halsizlik, çene ya da sırt ağrısı. Kardiyak değerlendirme olmadan yüklemeli teste başlamam.",
+   "Dinlenmede göğüs ağrısı, senkop, yeni ya da hızla artan dispne: durdur ve acil yönlendir.",
+   "Bacakta dinlenme ağrısı, iyileşmeyen yara, gangren: ekstremiteyi tehdit eden iskemi, damar cerrahisi.",
+   "Ani soğuk, soluk, ağrılı, nabızsız bacak: akut iskemi, acil.",
+   "Ani yüz, kol, konuşma bulgusu: inme, 112.",
+   "Diyabet varsa ayak ve duyu kontrolü; ABI yanıltıcı yüksek çıkabilir."
+  ],
+  "degerlendirme": [
+   {
+    "ad": "Anamnez ve risk faktörleri",
+    "bak": "Sigara, hipertansiyon, diyabet, dislipidemi, aile öyküsü, menopoz, kilo, ilaçlar, günlük oturma süresi."
+   },
+   {
+    "ad": "Yakınma ayrımı",
+    "bak": "Bacak yorgunluğu yürüyünce başlayıp durunca geçiyor mu, hangi kasta, kaç metrede; bel kaynaklı nörojenik klodikasyodan ayırırım (oturma ve öne eğilme ile geçmesi)."
+   },
+   {
+    "ad": "Ankle-brachial index (ABI)",
+    "bak": "0,90 ve altı PAH tanısı koydurur; 0,91 ile 0,99 sınırda; 1,00 ile 1,40 normal; 1,40 üstü damar sertliğini düşündürür. Normal ama şüphe yüksekse egzersiz sonrası ABI."
+   },
+   {
+    "ad": "Periferik muayene",
+    "bak": "Dorsalis pedis ve tibialis posterior nabızları, cilt rengi, ısı, kıllanma, yara."
+   },
+   {
+    "ad": "6 dakika yürüme ya da yürüme bandı testi",
+    "bak": "Ağrının başladığı mesafe ve toplam mesafe; Borg dispne, nabız, kan basıncı, SpO2."
+   },
+   {
+    "ad": "Walking Impairment Questionnaire ve VascuQoL-6",
+    "bak": "Yürüme kısıtlılığı ve yaşam kalitesi."
+   },
+   {
+    "ad": "Kuvvet ve vücut kompozisyonu",
+    "bak": "Otur kalk testi, parmak ucunda yükselme, beden kitle indeksi, bel çevresi."
+   },
+   {
+    "ad": "IPAQ, işyeri sorgusu, HADS",
+    "bak": "Fiziksel aktivite düzeyi, oturarak çalışma düzeni, kaygı ve değişime hazır oluş."
+   }
+  ],
+  "problemler": [
+   "Yapı/işlev: arter daralması, azalmış aerobik kapasite, dispne, bacakta egzersiz intoleransı ve kas dekondisyonu.",
+   "Aktivite: yürüme mesafesi ve merdiven çıkmada kısıtlanma.",
+   "Katılım: iş günü ve sosyal etkinliklerde yorgunluk nedeniyle kaçınma."
+  ],
+  "hedefler": {
+   "kisa": [
+    "Kardiyak güvenliği netleştirip programa başlamak.",
+    "Mesai içinde oturmayı düzenli aralıklarla bölmek.",
+    "Ağrı ve dispne skalalarını kullanmayı öğrenmek."
+   ],
+   "uzun": [
+    "Hastanın istediği mesafeyi (işe yürümek, merdiven, gezi) rahat yapabilmek.",
+    "Ağrısız yürüme ve toplam yürüme mesafesini artırmak.",
+    "Sigara, tansiyon, lipid, şeker ve kilo kontrolü ile ikincil korunma."
+   ]
+  },
+  "tedavi": [
+   {
+    "ad": "Aralıklı yürüme eğitimi (PAH varsa ilk seçenek)",
+    "nasil": [
+     "Gözetimli, haftada en az 3 gün, en az 12 hafta.",
+     "Orta-yüksek klodikasyo ağrısına (0-4 skalada 3-4) kadar yürü, ağrı geçene kadar dinlen, tekrarla.",
+     "10-15 dakika yürüme ile başlayıp 30-60 dakikaya çıkarım. Ağrıyı tolere edemiyorsa hafif ağrıda durur."
+    ]
+   },
+   {
+    "ad": "Alternatif aerobik",
+    "nasil": [
+     "Yürüyemiyorsa kol ergometresi ya da bisiklet.",
+     "PAH yoksa ve sorun koroner ise kardiyak rehabilitasyon ilkeleri: ısınma, orta şiddette yüklenme, soğuma."
+    ]
+   },
+   {
+    "ad": "Dirençli egzersiz",
+    "nasil": [
+     "Büyük alt ve üst ekstremite kasları; hafif yükle, çok tekrarla başlayıp kademeli artırırım.",
+     "Nefes tutturmam."
+    ]
+   },
+   {
+    "ad": "Solunum ve dispne kontrolü",
+    "nasil": [
+     "Diyafragmatik solunum, büzük dudak, efor sırasında ritimli nefes. Asıl çözüm kondisyonu artırmaktır."
+    ]
+   },
+   {
+    "ad": "Yaşam tarzı ve ofis düzeni",
+    "nasil": [
+     "Saat başı kalkma, yürüyerek telefon görüşmesi, merdiven; sigara bırakma, beslenme, ayak bakımı.",
+     "Ev programında adımsayar ve günlük ile takip."
+    ]
+   }
+  ],
+  "sorar": [
+   {
+    "s": "Vasküler ile nörojenik klodikasyoyu nasıl ayırırsın?",
+    "c": "Vasküler ağrı yürüyünce gelir, ayakta durarak dinlenince geçer, nabız zayıf ve ABI düşüktür. Nörojenik ağrı ayakta durmakla da olur, oturma ya da öne eğilme ile geçer."
+   },
+   {
+    "s": "Egzersiz PAH'ta neden işe yarar?",
+    "c": "Kollateral dolaşım, endotel işlevi, kasın oksijen kullanımı ve yürüme ekonomisi gelişir."
+   },
+   {
+    "s": "ABI nasıl hesaplanır?",
+    "c": "Her bacak için o taraftaki en yüksek ayak bileği sistolik basıncı, iki koldan yüksek olan sistolik basınca bölünür."
+   },
+   {
+    "s": "Gözetimli program mümkün değilse?",
+    "c": "Yapılandırılmış ev programı: hedef, günlük, telefon ya da cihazla takip. Haftada 3 seans, kademeli süre artışı."
+   },
+   {
+    "s": "Dispnesi için neyi dışlamadan egzersiz vermezsin?",
+    "c": "Koroner iskemi, kalp yetmezliği, ritim bozukluğu, akciğer hastalığı ve anemi."
+   }
+  ],
+  "kaynak": [
+   {
+    "ad": "MSD Manual: periferik arter hastalığı",
+    "url": "https://www.msdmanuals.com/professional/cardiovascular-disorders/peripheral-arterial-disorders/peripheral-arterial-disease"
+   },
+   {
+    "ad": "ESC 2024 uzlaşı: periferik arter hastalığında egzersiz tedavisi",
+    "url": "https://academic.oup.com/eurheartj/article/45/15/1303/7618763"
+   }
+  ]
+ },
+ "s39": {
+  "baslik": "57 yaşında emekli terzi, KOAH: yorgunluk ve dispne",
+  "giris": "KOAH, hava yolu ve alveol hasarına bağlı kalıcı, çoğu kez ilerleyici hava akımı kısıtlanmasıdır; tanıda bronkodilatör sonrası FEV1/FVC 0,7'nin altındadır. 57 yaşındaki emekli terzi hastamda günlük yaşamda yorgunluk ve dispne öne çıkıyor. Temel sorun dispne, hareketsizlik ve kondisyon kaybının oluşturduğu kısır döngüdür. Pulmoner rehabilitasyonun merkezinde egzersiz eğitimi, solunum kontrolü ve enerji koruma vardır.",
+  "dikkat": [
+   "Alevlenme bulguları: dispne, öksürük, balgam miktarı ya da renginde artış, ateş. Bu durumda yüklemeli programı erteler, hekime yönlendiririm.",
+   "Ani dispne ve göğüs ağrısı: pnömotoraks, pulmoner emboli ya da kardiyak olay, acil.",
+   "Siyanoz, bilinç bulanıklığı, sabah baş ağrısı: hipoksemi ve hiperkapni.",
+   "Egzersizde SpO2 izlerim; oksijen akışını hekim reçetesi olmadan değiştirmem.",
+   "Ayak bileği ödemi (kor pulmonale), eşlik eden kalp hastalığı ve osteoporozu sorgularım.",
+   "Sigara durumu ve mesleki tekstil tozu maruziyetini atlamam."
+  ],
+  "degerlendirme": [
+   {
+    "ad": "Anamnez ve dosya",
+    "bak": "GOLD evresi (spirometri), alevlenme ve yatış sayısı, ilaçlar, sigara, tekstil tozu öyküsü, evde oksijen."
+   },
+   {
+    "ad": "mMRC ve CAT",
+    "bak": "Dispne düzeyi ve semptom yükü; GOLD A, B, E gruplamasında alevlenme öyküsü ile birlikte kullanılır."
+   },
+   {
+    "ad": "6 dakika yürüme ya da mekik yürüme testi",
+    "bak": "Fonksiyonel kapasite; SpO2, nabız, Borg dispne ve bacak yorgunluğu."
+   },
+   {
+    "ad": "Solunum paterni ve gövde muayenesi",
+    "bak": "Yardımcı kas kullanımı, paradoksal solunum, hiperinflasyon, omuz ve torakal postür (yıllarca öne eğik dikiş), oskültasyon."
+   },
+   {
+    "ad": "Solunum kas kuvveti",
+    "bak": "Ağız basıncı ölçümü (MIP, MEP)."
+   },
+   {
+    "ad": "Periferik kas kuvveti",
+    "bak": "Quadriceps dinamometresi, el kavrama, otur kalk testi."
+   },
+   {
+    "ad": "GYA ve yorgunluk",
+    "bak": "London Chest Activity of Daily Living ölçeği, yorgunluk şiddeti ölçeği; hangi iş (banyo, giyinme, kolları yukarıda iş) en çok yoruyor."
+   },
+   {
+    "ad": "Beslenme, HADS, inhaler tekniği",
+    "bak": "Kilo kaybı, anksiyete ve depresyon; inhaleri kendisi göstererek kullanır."
+   }
+  ],
+  "problemler": [
+   "Yapı/işlev: hava akımı kısıtlanması, hiperinflasyon, dispne, yorgunluk, kas güçsüzlüğü, postür bozukluğu.",
+   "Aktivite: yürüme, merdiven, banyo, giyinme ve kol kullanılan işlerde zorlanma.",
+   "Katılım: ev dışına çıkma, sosyal yaşam ve hobi (dikiş dahil) kısıtlanması."
+  ],
+  "hedefler": {
+   "kisa": [
+    "Büzük dudak solunumu ve dispne pozisyonlarını kendi başına uygulayabilmek.",
+    "İnhaleri doğru kullanmak.",
+    "Günlük işleri dinlenme aralarıyla tamamlayabilmek."
+   ],
+   "uzun": [
+    "Önce ne yapmak istediğini sorarım (ör. evde dikiş, torun, pazar); o etkinliği daha az dispne ile yapmak.",
+    "Yürüme mesafesini artırmak, programdan sonra egzersizi sürdürmek."
+   ]
+  },
+  "tedavi": [
+   {
+    "ad": "Dayanıklılık eğitimi",
+    "nasil": [
+     "Yürüyüş ve bisiklet; sürekli yapamıyorsa aralıklı.",
+     "Borg dispne ve SpO2 ile şiddet ayarlanır. Tipik ayaktan program 8-12 hafta, haftada 2-3 gün."
+    ]
+   },
+   {
+    "ad": "Kuvvetlendirme",
+    "nasil": [
+     "Quadriceps, kalça, omuz kuşağı; elastik bant ve serbest ağırlık.",
+     "Zorlanma fazında nefes verir."
+    ]
+   },
+   {
+    "ad": "Solunum teknikleri",
+    "nasil": [
+     "Büzük dudak: burundan al, büzülmüş dudaktan uzun ver.",
+     "Dispne pozisyonları: öne eğik oturuş, dirsekler dizlerde; duvara ya da masaya dayanma.",
+     "MIP düşükse inspiratuar kas eğitimi."
+    ]
+   },
+   {
+    "ad": "Enerji koruma",
+    "nasil": [
+     "Planla, önceliklendir, yavaşla; oturarak banyo ve ütü; sık kullanılanlar bel hizasında; kaldırırken ve itirken nefes ver.",
+     "Dikiş yapıyorsa: masa ve sandalye yüksekliği, kol desteği, düzenli mola, tozdan korunma."
+    ]
+   },
+   {
+    "ad": "Hava yolu temizliği ve postür",
+    "nasil": [
+     "Balgam varsa aktif solunum teknikleri döngüsü ve huffing.",
+     "Torakal ekstansiyon, pektoral germe, skapular retraksiyon."
+    ]
+   },
+   {
+    "ad": "Eğitim ve öz yönetim",
+    "nasil": [
+     "Sigara bırakma, aşılar (grip, pnömokok, RSV, COVID-19; hekimle), alevlenme eylem planı, beslenme."
+    ]
+   }
+  ],
+  "sorar": [
+   {
+    "s": "GOLD spirometrik evreleri nelerdir?",
+    "c": "FEV1 beklenenin yüzdesi olarak: GOLD 1 80 ve üstü, GOLD 2 50-79, GOLD 3 30-49, GOLD 4 30'un altı."
+   },
+   {
+    "s": "Büzük dudak solunumu ne işe yarar?",
+    "c": "Ekspirasyonu uzatır, hava yolunda pozitif basınç oluşturarak erken kapanmayı ve hava hapsini azaltır."
+   },
+   {
+    "s": "Pulmoner rehabilitasyon FEV1'i düzeltir mi?",
+    "c": "Beklenen kazanım akciğer fonksiyonunda değil; egzersiz kapasitesi, semptom ve yaşam kalitesindedir."
+   },
+   {
+    "s": "Uzun süreli oksijen tedavisi kime?",
+    "c": "Ağır istirahat hipoksemisinde: GOLD'a göre PaO2 55 mmHg ve altı, kor pulmonale ya da sekonder polisitemi varsa 60'ın altı. Orta düzey desatürasyonda rutin verilmez."
+   },
+   {
+    "s": "Alevlenme nedir?",
+    "c": "Birkaç gün içinde (14 güne kadar) dispne, öksürük ve balgamda artışla kötüleşen akut tablodur."
+   }
+  ],
+  "kaynak": [
+   {
+    "ad": "GOLD 2026 cep rehberi",
+    "url": "https://goldcopd.org/wp-content/uploads/2025/11/GOLD-Pocket-Guide-2026-v1.1-20Nov2025_WMV.pdf"
+   },
+   {
+    "ad": "Harrison's: GOLD spirometrik evreleme tablosu",
+    "url": "https://download.skyscape.com/download/ota/lonestar/76CD77F7-898A-4928-AE45-A3D54D0FF0F0/harrisons.ed20/content/HTML/s/tu12.htm"
+   },
+   {
+    "ad": "Merck Manual: pulmoner rehabilitasyon",
+    "url": "https://www.merckmanuals.com/professional/pulmonary-disorders/pulmonary-rehabilitation/pulmonary-rehabilitation"
+   }
+  ]
+ },
+ "s40": {
+  "baslik": "28 yaşında öğretmen, astım: eforda nefes darlığı",
+  "giris": "Astım, kronik hava yolu inflamasyonu ile değişken semptom ve değişken ekspiratuar hava akımı kısıtlanmasıdır. 28 yaşındaki öğretmen hastam GYA'da bağımsız, ama işte merdiven çıkarken ve ayakta dururken nefes darlığı yaşıyor ve bronkodilatörle rahatlıyor. Kurtarıcı ilaca sık ihtiyaç duyması kontrolün yetersiz olduğunu gösterebilir; bunu sorgular, hekimle paylaşırım. Ayakta dururken dispne efor astımıyla tam açıklanmaz; kondisyon kaybı, disfonksiyonel solunum, tetikleyici ve diğer nedenleri de araştırırım.",
+  "dikkat": [
+   "Ağır atak: cümle kuramama, yardımcı kas kullanımı, sessiz akciğer, siyanoz, bilinç değişikliği, kurtarıcıya yanıtsızlık. Acil.",
+   "Kurtarıcı ilaç yanında olmadan egzersiz testi ve eğitimi yapmam.",
+   "Alevlenme, enfeksiyon ya da düşük PEF döneminde yüklemeyi ertelerim.",
+   "Yalnız kısa etkili beta agonist kullanıp inhale kortikosteroid almıyorsa hekime yönlendiririm; ilaç düzenlemesi fizyoterapistin işi değildir.",
+   "Gebelik, reflü, rinit, anemi, kalp nedenleri ve indüklenebilir laringeal obstrüksiyonu (gürültülü inspirasyon) sorgularım.",
+   "Solunum egzersizi ilacın yerine geçmez."
+  ],
+  "degerlendirme": [
+   {
+    "ad": "GINA semptom kontrol soruları",
+    "bak": "Son 4 haftada haftada ikiden fazla gündüz semptomu, gece uyanma, haftada ikiden fazla SABA ihtiyacı, aktivite kısıtlanması. SABA sorusu as-needed ICS-formoterol kullanana uygulanmaz."
+   },
+   {
+    "ad": "Astım Kontrol Testi (ACT)",
+    "bak": "5-25 puan; 20-25 iyi kontrollü, 16-19 iyi kontrollü değil, 5-15 çok kötü kontrollü."
+   },
+   {
+    "ad": "Tetikleyici ve meslek sorgusu",
+    "bak": "Tebeşir tozu, sınıf havalandırması, soğuk, viral enfeksiyon, uzun konuşma, stres."
+   },
+   {
+    "ad": "PEF günlüğü ve spirometri",
+    "bak": "Gün içi ve iş günü, tatil günü farkı; efor öncesi ve sonrası ölçüm."
+   },
+   {
+    "ad": "Egzersiz testi",
+    "bak": "6 dakika yürüme ya da merdiven testi; öncesi ve sonrası SpO2, nabız, Borg, PEF."
+   },
+   {
+    "ad": "Solunum paterni ve Nijmegen anketi",
+    "bak": "Üst göğüs solunumu, hiperventilasyon, ağız solunumu."
+   },
+   {
+    "ad": "İnhaler tekniği ve ilaç uyumu",
+    "bak": "Cihazı kendisi göstererek kullanır."
+   },
+   {
+    "ad": "AQLQ ve fiziksel aktivite düzeyi",
+    "bak": "Yaşam kalitesi; semptom korkusuyla egzersizden kaçınma var mı."
+   }
+  ],
+  "problemler": [
+   "Yapı/işlev: bronş aşırı duyarlılığı, eforda dispne, olası solunum paterni bozukluğu ve kondisyon kaybı.",
+   "Aktivite: merdiven çıkma ve uzun süre ayakta durmada zorlanma.",
+   "Katılım: ders anlatma ve nöbet gibi iş görevlerinde etkilenme."
+  ],
+  "hedefler": {
+   "kisa": [
+    "Tetikleyicileri ve erken uyarı bulgularını tanımak.",
+    "İnhaleri doğru kullanmak, ısınma alışkanlığı kazanmak.",
+    "Merdivende solunum kontrolü uygulayabilmek."
+   ],
+   "uzun": [
+    "Ders günü boyunca ayakta anlatmayı ve merdiven çıkmayı belirgin dispne olmadan yapmak.",
+    "Düzenli fiziksel aktiviteyi sürdürmek."
+   ]
+  },
+  "tedavi": [
+   {
+    "ad": "Aerobik eğitim",
+    "nasil": [
+     "Sevdiği aktivite: tempolu yürüyüş, bisiklet, yüzme (klor tetikliyorsa dikkat).",
+     "Orta şiddetten başlayıp süre ve şiddeti kademeli artırırım; soğuma ile bitiririm."
+    ]
+   },
+   {
+    "ad": "Efor bronkokonstriksiyonunu önleme",
+    "nasil": [
+     "Egzersiz öncesi aralıklı ya da kombine ısınma.",
+     "Hekim önerdiyse efor öncesi inhaler (ATS: SABA tipik olarak 15 dakika önce; GINA ayrıca düşük doz ICS-formoterolü seçenek sayar).",
+     "Soğukta ağız ve burnu örtme, burundan nefes."
+    ]
+   },
+   {
+    "ad": "Solunum egzersizleri (ek tedavi)",
+    "nasil": [
+     "Diyafragmatik, yavaş ve burundan solunum; Buteyko ya da Papworth ilkeleri.",
+     "Semptom ve yaşam kalitesine katkı verebilir; akciğer fonksiyonunda tutarlı etki yoktur."
+    ]
+   },
+   {
+    "ad": "İşe yönelik düzenleme",
+    "nasil": [
+     "Merdivende adım ritmiyle nefes, ekspirasyonu uzatma, gerekirse kısa mola.",
+     "Derste ara ara oturma, sesi zorlamama, mikrofon, havalandırma, tozsuz kalem."
+    ]
+   },
+   {
+    "ad": "Eğitim",
+    "nasil": [
+     "Yazılı astım eylem planı, PEF takibi, sigara dumanından kaçınma, aşı ve takip için hekim."
+    ]
+   }
+  ],
+  "sorar": [
+   {
+    "s": "Astım ile KOAH farkı nedir?",
+    "c": "Astımda semptom ve obstrüksiyon değişkendir, çoğunlukla geri dönüşlüdür ve genç yaşta başlayabilir. KOAH'ta kısıtlanma kalıcıdır ve sigara ya da toz maruziyetiyle ilişkilidir."
+   },
+   {
+    "s": "Astımlıya egzersiz yasaklanır mı?",
+    "c": "Hayır. GINA düzenli fiziksel aktiviteyi teşvik eder; efor semptomu uygun tedavi ve ısınma ile yönetilir."
+   },
+   {
+    "s": "Efor bronkokonstriksiyonu nedir?",
+    "c": "Egzersiz sırasında ya da sonrasında geçici hava yolu daralmasıdır."
+   },
+   {
+    "s": "Bronkodilatörle tolere etmesi yeterli mi?",
+    "c": "Tek başına yeterli sayılmaz. Kontrolü ölçerim; inflamasyon tedavisi ve teknik hekimle gözden geçirilmelidir."
+   },
+   {
+    "s": "Atak sırasında ne yaparsın?",
+    "c": "Egzersizi keser, dik oturtur, eylem planındaki kurtarıcı ilacı aldırır, sakin solunum sağlarım; yanıt yoksa 112."
+   }
+  ],
+  "kaynak": [
+   {
+    "ad": "GINA 2025 strateji raporu (izlenen değişiklikli arşiv sürümü)",
+    "url": "https://ginasthma.org/wp-content/uploads/2025/05/GINA-2025_tracked-for-archive-WMSA.pdf"
+   },
+   {
+    "ad": "ATS kılavuzu: egzersizle indüklenen bronkokonstriksiyon",
+    "url": "https://thoracic.org/statements/resources/allergy-asthma/exercise-induced-bronchoconstriction.pdf"
+   }
+  ]
+ }
+}
