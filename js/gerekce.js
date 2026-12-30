@@ -1,11 +1,11 @@
 // Vaka pratiğinde yanlış şıkkın tek cümlelik gerekçesi. Cümle ağacın satırlarından ve hastanın kendi bulgusundan kurulur, elle klinik bilgi eklenmez.
 // Tek istisna iletişim sorusu: gerekçesi şıkkın yanında yazılıdır (js/iletisim.js).
-import { durum, kapi, kosul, yan, yetiVar } from './karar.js?v=6df0978155';
-import { deger, nesne } from './hasta.js?v=6df0978155';
-import { latince } from './terim.mjs?v=6df0978155';
-import { nerede, yetiBaslik } from './pratik.js?v=6df0978155';
-import KONU_EK from './konu-ek.mjs?v=6df0978155';
-import { BOLGE, KAS } from '../kaynak/ortak.mjs?v=6df0978155';
+import { durum, kapi, kosul, yan, yetiVar } from './karar.js?v=20f03492d7';
+import { deger, nesne } from './hasta.js?v=20f03492d7';
+import { latince } from './terim.mjs?v=20f03492d7';
+import { nerede, yetiBaslik } from './pratik.js?v=20f03492d7';
+import KONU_EK from './konu-ek.mjs?v=20f03492d7';
+import { BOLGE, KAS } from '../kaynak/ortak.mjs?v=20f03492d7';
 
 // Bulgunun ekrandaki adı ve değeri
 export const bulguAd = (g) => (g.id === 'ortak.girdi.yas' ? 'Yaş' : g.uzunAd || g.ad);
