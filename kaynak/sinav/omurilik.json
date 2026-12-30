@@ -70,7 +70,7 @@
     "nasil": [
      "Kısmi felçli kaslarda aktif, yardımlı aktif, sonra dirençli çalışma. Triseps, omuz depresörleri, el bileği ekstansörleri, gövde, kalça ve diz ekstansörleri.",
      "Oyunlaştırılmış, görev içinde tekrar. Yorgunluk ve omuz ağrısı izlenir.",
-     "Rehber kuvvet eğitimini zayıf güçte destekler; kuvvet için tek başına elektrik stimülasyonunu önermez."
+     "Rehber, kısmi felçli kasta kuvvet eğitimini zayıf öneriyle destekler; aynı kasta tek başına elektrik stimülasyonuna karşı zayıf öneri verir."
     ]
    },
    {
@@ -120,7 +120,7 @@
    },
    {
     "s": "Bu yaşta yetişkinden farkınız ne?",
-    "c": "Büyüme sürüyor: skolyoz ve kalça takibi, ortez ve sandalye ölçüsünün sık yenilenmesi, okul ve aile katılımı. 2025 rehberi 16 yaş ve üstü için yazılmış, 15 yaşa dikkatle uyarlanır."
+    "c": "Büyüme sürüyor: skolyoz ve kalça takibi, ortez ve sandalye ölçüsünün sık yenilenmesi, okul ve aile katılımı. 2025 rehberi 16 yaşından büyükler için yazılmış, 15 yaşa dikkatle uyarlanır."
    }
   ],
   "kaynak": [

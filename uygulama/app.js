@@ -1,18 +1,18 @@
-import { durum, kararHasta, hastaYap, metinSuz } from '../js/karar.js?v=81d56b406f';
-import { ILETISIM, ILETISIM_NOT, TEDAVI, gozlem, gozlemGoster, iletisimDurum, iletisimSorulur, iletisimYaz, komutGirdisi, muayeneNot } from '../js/iletisim.js?v=81d56b406f';
-import { TARAF, taraflar, ikiYanli, nesne, oku, yaz, yeniHasta, sayiOku, bant, deger, yetiYanlari, hamHesapla, sirada, kosulTutar, sorulur, teyit, celiskiSorusu, formZorunlu, tutan, bayrakIsleri, tarafGirdi, tarafYaz, formAlanlari, hesaplananlar, celiski, tuhafSayi, yeniSeans, terslikler } from '../js/hasta.js?v=81d56b406f';
-import { YETI, KAS, EKIPMAN, BOLGE, SONUCLAR, SOZLUK, ESANLAM } from '../kaynak/ortak.mjs?v=81d56b406f';
-import { Sahne, modeldeVar } from '../js/uc.js?v=81d56b406f';
-import * as depo from '../js/depo.js?v=81d56b406f';
-import { anlat, sorular, adi, ilkPlan, vakaListesi, kartMetinleri, yetiBaslik } from '../js/pratik.js?v=81d56b406f';
-import { bulguAd, bulguDeger, gerekceler } from '../js/gerekce.js?v=81d56b406f'; import { BOLGE_GORUNUM, adimBolge, vakaAdimlari } from '../js/vaka-sahne.js?v=81d56b406f';
-import { latince, latinceYap, EK_SOZLUK, isaretle, basIsaretle, kacis as e } from '../js/terim.mjs?v=81d56b406f'; import { kartAdla } from '../js/kart-ad.mjs?v=81d56b406f';
-import { seslendir } from '../js/ses.js?v=81d56b406f'; import { RESIM } from '../js/figur.js?v=81d56b406f'; import KONU_EK from '../js/konu-ek.mjs?v=81d56b406f';
-import { tedaviHareketi, muayeneHareketi, adimHareketi, adimOynar, eklemYazi, oynar, sahneTam } from '../js/hareket.js?v=81d56b406f';
-import { notYap, sema } from '../js/not.js?v=81d56b406f';
-import { LISTE, notOku } from '../kaynak/notlar.mjs?v=81d56b406f';
-import { olcumler, seriler, agriSerisi, uyarilar, hedefDurum, olcumSeansi } from '../js/takip.js?v=81d56b406f';
-import { sahneBul } from '../js/aci-sec.js?v=81d56b406f'; // açıyı ekrandan sürükleyerek seçme
+import { durum, kararHasta, hastaYap, metinSuz } from '../js/karar.js?v=6df0978155';
+import { ILETISIM, ILETISIM_NOT, TEDAVI, gozlem, gozlemGoster, iletisimDurum, iletisimSorulur, iletisimYaz, komutGirdisi, muayeneNot } from '../js/iletisim.js?v=6df0978155';
+import { TARAF, taraflar, ikiYanli, nesne, oku, yaz, yeniHasta, sayiOku, bant, deger, yetiYanlari, hamHesapla, sirada, kosulTutar, sorulur, teyit, celiskiSorusu, formZorunlu, tutan, bayrakIsleri, tarafGirdi, tarafYaz, formAlanlari, hesaplananlar, celiski, tuhafSayi, yeniSeans, terslikler } from '../js/hasta.js?v=6df0978155';
+import { YETI, KAS, EKIPMAN, BOLGE, SONUCLAR, SOZLUK, ESANLAM } from '../kaynak/ortak.mjs?v=6df0978155';
+import { Sahne, modeldeVar } from '../js/uc.js?v=6df0978155';
+import * as depo from '../js/depo.js?v=6df0978155';
+import { anlat, sorular, adi, ilkPlan, vakaListesi, kartMetinleri, yetiBaslik } from '../js/pratik.js?v=6df0978155';
+import { bulguAd, bulguDeger, gerekceler } from '../js/gerekce.js?v=6df0978155'; import { BOLGE_GORUNUM, adimBolge, vakaAdimlari } from '../js/vaka-sahne.js?v=6df0978155';
+import { latince, latinceYap, EK_SOZLUK, isaretle, basIsaretle, kacis as e } from '../js/terim.mjs?v=6df0978155'; import { kartAdla } from '../js/kart-ad.mjs?v=6df0978155';
+import { seslendir } from '../js/ses.js?v=6df0978155'; import { RESIM } from '../js/figur.js?v=6df0978155'; import KONU_EK from '../js/konu-ek.mjs?v=6df0978155';
+import { tedaviHareketi, muayeneHareketi, adimHareketi, adimOynar, eklemYazi, oynar, sahneTam } from '../js/hareket.js?v=6df0978155';
+import { notYap, sema } from '../js/not.js?v=6df0978155';
+import { LISTE, notOku } from '../kaynak/notlar.mjs?v=6df0978155';
+import { olcumler, seriler, agriSerisi, uyarilar, hedefDurum, olcumSeansi } from '../js/takip.js?v=6df0978155';
+import { sahneBul } from '../js/aci-sec.js?v=6df0978155'; // açıyı ekrandan sürükleyerek seçme
 
 const $ = (s, k = document) => k.querySelector(s), $$ = (s, k = document) => [...k.querySelectorAll(s)], ana = $('#ana');
 // [ad, giriş grubu, hasta bul: kim (ikisi: çocukta da yetişkinde de), hasta bul: nerede]

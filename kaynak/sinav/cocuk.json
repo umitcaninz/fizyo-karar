@@ -24,7 +24,7 @@
    },
    {
     "ad": "Egzersiz testi",
-    "bak": "Yaşa uygun saha testi (ör. 10 m modifiye shuttle walk, iSTEP). Önce alıştırma yapılır; SpO2, nabız ve yorgunluk izlenir."
+    "bak": "10 m modifiye shuttle walk ve iSTEP gibi saha testleri 6 yaş ve üstünde geçerlidir; 5 yaşında önce alıştırma ve oyun içinde efor gözlemi yapılır; SpO2, nabız ve yorgunluk izlenir."
    },
    {
     "ad": "Postür ve kas iskelet",
@@ -130,7 +130,7 @@
   "giris": "Serebral palsi, gelişmekte olan beyinde ilerleyici olmayan bir hasara bağlı kalıcı hareket ve postür bozukluğudur; kas iskelet sorunları zamanla değişebilir. Hemiparetik tipte vücudun bir tarafı etkilenir, çoğunlukla üst ekstremite ve el kullanımı öne çıkar. Soruda GMFCS, MACS ve taraf verilmemiş; önce bunları ve çocukla ailenin hedefini sorarım. Plan okul çağındaki bu çocukta iki el kullanımı ve katılım üzerine kurulur.",
   "dikkat": [
    "Kazanılmış beceri kaybı veya ilerleyen bulgu CP ile açıklanmaz; hekime yönlendirilir.",
-   "Epilepsi öyküsü mutlaka sorulur; hemiplejik tipte nöbet riski daha yüksektir.",
+   "Epilepsi öyküsü mutlaka sorulur; hemiplejik tipte epilepsi sık eşlik eder.",
    "Homonim hemianopsi olabilir; etkilenen tarafta çarpma ve düşmeye yol açar.",
    "Ağrı doğrudan sorulur. Kalça yer değiştirmesi GMFCS düzeyine göre, skolyoz büyüme döneminde izlenir.",
    "Sağlam eli kısıtlayan tedavide cilt, duygu durumu ve güvenlik izlenir."
@@ -853,7 +853,7 @@
    },
    {
     "ad": "Dias ve ark. 2021: Myelomeningocele functional classification",
-    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7907765/fullTextXML"
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7907765/"
    },
    {
     "ad": "Conklin ve ark. 2020: Spina bifida ortopedi rehberi",

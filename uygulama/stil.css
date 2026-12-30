@@ -562,4 +562,4 @@ body:has(#ana>.iki) .ust{background:#fff;border-bottom:1px solid var(--cizgi)}
 .sbol{border-top:1.5px solid var(--bordo);max-width:58rem}.sbol>summary{cursor:pointer;font:600 1.35rem var(--bas);padding:.6em 0}.sbol[open]{padding-bottom:1rem}
 .sbol ul{list-style:disc;padding-left:1.2em}.sbol li{padding:.18em 0;line-height:1.4}.sbol p{line-height:1.45}.sbol h3{font-size:1.1rem;margin:.9em 0 .3em}.sbol dt{font-weight:600;margin-top:.6em}.sbol dd{line-height:1.4}
 .ssoran{border-top:1px solid var(--cizgi);padding:.55em 0}.ssoran summary{cursor:pointer;font-weight:500}.ssoran p{margin-top:.4em}
-@media print{.sinavv .son{display:none}.sinavv{display:block}.sinavv .sol{position:static;height:auto}}
+@media print{body:has(.sinavv),.sinavv,.sinavv>div{background:none!important;min-height:0!important;height:auto!important;padding-top:0!important;padding-bottom:0!important}.sinavv .son{display:none!important}.sinavv{display:block!important}.sinavv .sol{position:static!important}}

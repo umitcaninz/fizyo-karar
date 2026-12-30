@@ -617,7 +617,7 @@
    {
     "ad": "Modifiye CIMT (uygunsa)",
     "nasil": [
-     "Sağlam ele eldiven ya da askı. Modifiye CIMT protokolleri değişkendir; örnek: sağlam kol günde 5 saat kısıtlanır, haftada 3 gün terapi, 10 hafta. Klasik CIMT: uyanık sürenin yaklaşık %90'ında kısıtlama, günde 6 saat çalışma, 2 hafta.",
+     "Sağlam ele eldiven ya da askı. Modifiye CIMT protokolleri değişkendir; örnek: sağlam kol günde 5 saat kısıtlanır, haftada 3 gün 30 dakika terapi, 10 hafta. Klasik CIMT: uyanık sürenin yaklaşık %90'ında kısıtlama, günde 6 saat çalışma, 2-3 hafta.",
      "Sol el görevleri küçük basamaklarla zorlaştırılır (shaping).",
      "Düşme riski ve güvenlik görevlerinde kısıtlayıcı çıkarılır."
     ]
@@ -827,7 +827,7 @@
  },
  "s07": {
   "baslik": "Hafif sol hemipleji ve fasiyal paralizi",
-  "giris": "Hastam sağ dominant, sol hemiplejik; ekstremite etkilenimi çok az, gövde dengesi iyi ve bağımsız yürüyor. Öne çıkan sorun fasiyal paralizi ve düşme öyküsü. MMT 27 puan; bilişsel bozukluk için sık kullanılan 23 ve altı eşiğinin üstünde, komutlara uyabilir. İnmeye bağlı ise santral tip beklerim, ama muayene ile doğrularım.",
+  "giris": "Hastam sağ dominant, sol hemiplejik; ekstremite etkilenimi çok az, gövde dengesi iyi ve bağımsız yürüyor. Öne çıkan sorun fasiyal paralizi ve düşme öyküsü. MMT (Mini Mental Test) 27 puan; bilişsel bozukluk için sık kullanılan 23 ve altı eşiğinin üstünde, komutlara uyabilir. İnmeye bağlı ise santral tip beklerim, ama muayene ile doğrularım.",
   "dikkat": [
    "Alın da tutulmuşsa periferik tip düşünülür; inmeli hastada bu beyin sapı lezyonu ya da ayrı bir neden olabilir, hekime bildirilir.",
    "Ani yeni yüz kayması yeni inme olabilir; acil.",
@@ -901,7 +901,7 @@
    {
     "ad": "Elektrik stimülasyonu",
     "nasil": [
-     "Fasiyal paralizide kanıtı tartışmalıdır; rutin söylemem, sinkinezi ve spastisite riskine dikkat ederim."
+     "Fasiyal paralizide kanıtı tartışmalıdır; rutin söylemem, sinkinezi ve kitlesel kasılma riskine dikkat ederim."
     ]
    },
    {
@@ -1163,7 +1163,7 @@
    {
     "ad": "Modifiye CIMT",
     "nasil": [
-     "Kayıp hafif olduğu için büyük olasılıkla adaydır, aktif bilek ve parmak ekstansiyonunu doğrularım. Modifiye CIMT protokolleri değişkendir; örnek: sağlam kol günde 5 saat kısıtlanır, haftada 3 gün terapi, 10 hafta. Klasik CIMT: uyanık sürenin yaklaşık %90'ında kısıtlama, günde 6 saat çalışma, 2 hafta.",
+     "Kayıp hafif olduğu için büyük olasılıkla adaydır, aktif bilek ve parmak ekstansiyonunu doğrularım. Modifiye CIMT protokolleri değişkendir; örnek: sağlam kol günde 5 saat kısıtlanır, haftada 3 gün 30 dakika terapi, 10 hafta. Klasik CIMT: uyanık sürenin yaklaşık %90'ında kısıtlama, günde 6 saat çalışma, 2-3 hafta.",
      "Denge güvenli değilse kısıtlayıcı takılmaz."
     ]
    },
@@ -1432,7 +1432,7 @@
    {
     "ad": "AFO ve FES",
     "nasil": [
-     "AFO yürüme hızı, mobilite ve dinamik dengeyi destekler; spastisiteyi azaltmak için verilmez.",
+     "AFO yürüme hızı, mobilite ve dinamik dengeyi destekler; asıl verilme amacı spastisite tedavisi değildir.",
      "Çömelme için eklemli AFO ya da FES gerekiyorsa ortez ekibiyle değerlendirilir."
     ]
    },
